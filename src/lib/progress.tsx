@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { bus } from './bus'
+import { ripulisci } from './unione'
 
 export interface TopicStat {
   tries: number
@@ -51,7 +52,9 @@ export interface Progress {
   lette: Record<string, number> // sezioni di teoria lette, `capitolo:sezione` (timestamp)
   carte: Record<string, Carta> // scatole delle carte da ripassare, `capitolo:indice`
   esame: string // data dell'esame (YYYY-MM-DD), vuota se non impostata
+  esameT: number // quando è stata scelta la data (timestamp): tra due dispositivi vale l'ultima
   piano: { day: string; esame: string; ids: string[] } // attività fissate per oggi dal piano d'esame
+  azzerato: number // ultimo azzeramento (timestamp)
 }
 
 /** Ripetizione dilazionata: scatola 0-5 e giorno in cui la carta torna. */
@@ -62,16 +65,15 @@ export interface Carta {
 }
 export const readKey = (chapter: number, section: number) => `${chapter}:${section}`
 
-const KEY = 'asd-lab-progress-v1'
+/** Copia sul dispositivo. Senza account: i progressi raccolti prima che gli account esistessero. */
+export const chiaveProgressi = (conto = '') => `asd-lab-progress-v1${conto && `:${conto}`}`
 const noToday = (day = ''): Today => ({ day, ok: 0, combo: 0, moves: 0, ch: {}, games: {} })
-export const emptyProgress: Progress = { xp: 0, days: [], topics: {}, seen: {}, exams: [], log: {}, ach: {}, flags: {}, best: {}, sound: false, vibra: true, bestCombo: 0, today: noToday(), daily: {}, libretto: {}, tentativi: {}, ghost: [], lette: {}, carte: {}, esame: '', piano: { day: '', esame: '', ids: [] } }
+export const emptyProgress: Progress = { xp: 0, days: [], topics: {}, seen: {}, exams: [], log: {}, ach: {}, flags: {}, best: {}, sound: false, vibra: true, bestCombo: 0, today: noToday(), daily: {}, libretto: {}, tentativi: {}, ghost: [], lette: {}, carte: {}, esame: '', esameT: 0, piano: { day: '', esame: '', ids: [] }, azzerato: 0 }
 const empty = emptyProgress
 
-function load(): Progress {
+export function caricaProgressi(conto = ''): Progress {
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return empty
-    return { ...empty, ...JSON.parse(raw) }
+    return ripulisci(JSON.parse(localStorage.getItem(chiaveProgressi(conto)) ?? 'null'), empty)
   } catch {
     return empty
   }
@@ -170,6 +172,7 @@ interface Ctx {
   played: (format: string) => void
   /** Aggiornamento libero dello stato salvato. */
   patch: (fn: (p: Progress) => Partial<Progress>) => void
+  accogli: (fn: (p: Progress) => Progress) => void
   reset: () => void
   combo: number
   streakDays: number
@@ -190,8 +193,9 @@ function streakOf(days: string[]) {
   return n
 }
 
-export function ProgressProvider({ children }: { children: React.ReactNode }) {
-  const [p, setP] = useState<Progress>(load)
+export function ProgressProvider({ conto, children }: { conto: string; children: React.ReactNode }) {
+  const KEY = chiaveProgressi(conto)
+  const [p, setP] = useState<Progress>(() => caricaProgressi(conto))
   const [combo, setCombo] = useState(0)
   const comboRef = useRef(0)
   const prevRef = useRef<Progress>(p)
@@ -217,19 +221,19 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       setP((q) => ({ ...q, ach: { ...q.ach, ...Object.fromEntries(fresh.map((a) => [a.id, now])) } }))
       fresh.forEach((a, i) => window.setTimeout(() => bus.emit({ type: 'achievement', id: a.id, title: a.title, desc: a.desc, icon: a.icon }), 400 + i * 900))
     }
-  }, [p])
+  }, [p, KEY])
 
   // l'app installata e una scheda del browser condividono i dati: chi resta aperto segue l'altro
   useEffect(() => {
     const on = (e: StorageEvent) => {
       if (e.key !== KEY || !e.newValue) return
-      const q = load()
+      const q = caricaProgressi(conto)
       prevRef.current = q
       setP(q)
     }
     window.addEventListener('storage', on)
     return () => window.removeEventListener('storage', on)
-  }, [])
+  }, [KEY, conto])
 
   const todayOf = (q: Progress): Today => (q.today.day === dayKey() ? q.today : noToday(dayKey()))
 
@@ -290,14 +294,23 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const td = todayOf(q)
     return { ...q, today: { ...td, games: { ...td.games, [format]: (td.games[format] ?? 0) + 1 } } }
   }), [])
-  const patch = useCallback((fn: (p: Progress) => Partial<Progress>) => setP((q) => ({ ...q, ...fn(q) })), [])
+  const patch = useCallback((fn: (p: Progress) => Partial<Progress>) => setP((q) => {
+    const x = fn(q)
+    return { ...q, ...x, ...(x.esame !== undefined && x.esame !== q.esame && x.esameT === undefined && { esameT: Date.now() }) }
+  }), [])
+  /** Dati arrivati da un altro dispositivo: niente feste per livelli e traguardi già presi altrove. */
+  const accogli = useCallback((fn: (p: Progress) => Progress) => setP((q) => {
+    const x = fn(q)
+    prevRef.current = x
+    return x
+  }), [])
   const setSound = useCallback((on: boolean) => setP((q) => ({ ...q, sound: on })), [])
-  const reset = useCallback(() => setP(empty), [])
+  const reset = useCallback(() => setP((q) => ({ ...empty, sound: q.sound, vibra: q.vibra, azzerato: Date.now() })), [])
 
   const streakDays = useMemo(() => streakOf(p.days), [p.days])
   const level = useMemo(() => levelFor(p.xp), [p.xp])
 
-  return <ProgressCtx.Provider value={{ p, record, addXp, markSeen, saveExam, flag, setBest, setSound, played, patch, reset, combo, streakDays, level }}>{children}</ProgressCtx.Provider>
+  return <ProgressCtx.Provider value={{ p, record, addXp, markSeen, saveExam, flag, setBest, setSound, played, patch, accogli, reset, combo, streakDays, level }}>{children}</ProgressCtx.Provider>
 }
 
 export function useProgress() {

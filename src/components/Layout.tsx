@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BarChart3, CalendarDays, Dumbbell, Flame, FlaskConical, GraduationCap, Home, Layers, Menu, NotebookPen, Palette, Search, Smartphone, Sun, Swords, Table2, Vibrate, Volume2, VolumeX, X } from 'lucide-react'
+import { BarChart3, CalendarDays, CircleUser, Dumbbell, Flame, FlaskConical, GraduationCap, Home, Layers, Menu, NotebookPen, Palette, Search, Smartphone, Sun, Swords, Table2, Vibrate, Volume2, VolumeX, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom'
 import { ErrorBoundary } from './ErrorBoundary'
 import { algoById, chapters } from '../content/chapters'
 import { DAILY_COUNT, dailyKey } from '../lib/daily'
 import { chInk, chOnInk } from '../lib/palette'
+import { useAccount } from '../lib/account'
 import { dayKey, useProgress } from '../lib/progress'
 import { dueCards } from '../lib/ripasso'
-import { isApp } from '../lib/pwa'
 import { UpdateToast } from './AppStrips'
 import { CommandPalette } from './CommandPalette'
 import { FxLayer } from './FxLayer'
@@ -129,6 +129,7 @@ function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
 
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const { p } = useProgress()
+  const { conto } = useAccount()
   const due = dueCards(p, dayKey()).length
   const todo = (p.flags[dailyKey()] ?? 0) < DAILY_COUNT
   return (
@@ -177,11 +178,14 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
         </NavLink>
       </Group>
       <Group title="Altro">
+        <NavLink to="/account" className={linkCls} onClick={onNavigate}>
+          <CircleUser size={17} className="shrink-0" /> <span className="truncate">Account di {conto?.nome}</span>
+        </NavLink>
         <NavLink to="/arte" className={linkCls} onClick={onNavigate}>
           <Palette size={17} /> Tavola generativa
         </NavLink>
         <NavLink to="/telefono" className={linkCls} onClick={onNavigate}>
-          <Smartphone size={17} /> {isApp() ? 'App e progressi' : 'App per il telefono'}
+          <Smartphone size={17} /> App per il telefono
         </NavLink>
       </Group>
     </nav>

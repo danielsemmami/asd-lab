@@ -320,10 +320,10 @@ export default function Dashboard() {
 
       <section className="mt-10 rounded-2xl border-2 border-dashed border-red/50 p-5">
         <h2 className="font-display text-lg font-black">Ricomincia da zero</h2>
-        <p className="mt-1 text-sm text-ink-soft">I progressi sono salvati solo su questo dispositivo: per farne una copia o portarli altrove c’è la pagina <Link to="/telefono" className="font-bold underline decoration-2 underline-offset-2">App per il telefono</Link>. Azzerarli cancella XP, traguardi, record e storico, senza possibilità di recupero.</p>
+        <p className="mt-1 text-sm text-ink-soft">Cancella XP, traguardi, record e storico dal tuo account e da tutti i dispositivi dove sei entrato. Non si può annullare.</p>
         <button
           onClick={() => {
-            if (window.confirm('Cancellare tutti i progressi salvati in questo browser? Non si può annullare.')) reset()
+            if (window.confirm('Cancellare tutti i progressi, su questo e sugli altri dispositivi? Non si può annullare.')) reset()
           }}
           className="btn btn-sm mt-3 !bg-red-soft"
         >

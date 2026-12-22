@@ -1,14 +1,11 @@
 import qrcode from 'qrcode-generator'
 import { useMemo } from 'react'
 
-export const QR_MAX = 2400 // oltre, i quadratini diventano troppo fitti per una fotocamera
-
-/** Codice QR come unico tracciato SVG. `code` va in modo alfanumerico, più compatto. */
-export function Qr({ url, code = '', label }: { url: string; code?: string; label: string }) {
+/** Codice QR come unico tracciato SVG. */
+export function Qr({ url, label }: { url: string; label: string }) {
   const { n, d } = useMemo(() => {
-    const q = qrcode(0, code ? 'L' : 'M')
+    const q = qrcode(0, 'M')
     q.addData(url, 'Byte')
-    if (code) q.addData(code, 'Alphanumeric')
     q.make()
     const n = q.getModuleCount()
     let d = ''
@@ -20,7 +17,7 @@ export function Qr({ url, code = '', label }: { url: string; code?: string; labe
         c += w || 1
       }
     return { n, d }
-  }, [url, code])
+  }, [url])
   return (
     <svg viewBox={`-3 -3 ${n + 6} ${n + 6}`} className="block w-full" shapeRendering="crispEdges" role="img" aria-label={label}>
       <rect x="-3" y="-3" width={n + 6} height={n + 6} fill="#fff" />

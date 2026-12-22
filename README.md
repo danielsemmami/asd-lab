@@ -32,7 +32,7 @@ Laboratorio interattivo per il corso di **Algoritmi e Strutture Dati** (Universi
 - **Ricerca rapida**: `Ctrl K` (o `/`) apre algoritmi, esercizi, capitoli, giochi e laboratori.
 - **Strumenti nei capitoli**: crescita delle funzioni, Master Theorem, coda circolare, alberi di Fibonacci, rappresentazioni dei grafi, regole del taglio e del ciclo; tabella dei costi con modalità ripasso.
 - **Rilassamento**: tavola generativa (p5.js) fatta di onde di Dijkstra, con parametri, semi e download PNG. La filosofia è in [`arte/RILASSAMENTO.md`](arte/RILASSAMENTO.md); `public/arte/rilassamento.html` è la versione autonoma, generata da `npm run art`.
-- **Progressi**: XP, livelli, serie, traguardi, calendario di studio e padronanza per capitolo, salvati nel browser (localStorage), senza account.
+- **Progressi**: XP, livelli, serie, traguardi, calendario di studio e padronanza per capitolo, salvati nel proprio account e sul dispositivo.
 
 ## Sul telefono
 
@@ -44,7 +44,33 @@ L'app si installa dal browser, senza passare da uno store. Una volta pubblicato 
 
 Dopo la prima apertura funziona anche senza connessione. Quando pubblichi una versione nuova, l'app se ne accorge e propone di aggiornarsi.
 
-I progressi restano sul dispositivo, senza account. Per averli sia sul PC sia sul telefono apri *App per il telefono* sul PC: il codice QR può contenere anche i progressi, che all'arrivo si uniscono a quelli già presenti. Se sono troppi per un QR ci sono il codice da copiare e il file. Su iPhone l'app installata ha una memoria separata da Safari: incolla il codice dentro l'app.
+Al primo avvio si entra con il proprio account e i progressi sono già lì. Senza connessione si studia lo stesso: al ritorno della rete le due copie si uniscono.
+
+## Account
+
+Per usare l'app serve un account: nome utente e password, nessuna email. Dietro c'è un progetto [Supabase](https://supabase.com) (Postgres con autenticazione).
+
+**Come è protetto**
+
+- Le password le gestisce Supabase Auth: nel database c'è solo l'impronta bcrypt, e i tentativi sono limitati per indirizzo IP.
+- L'app non scrive SQL. Chiama cinque funzioni del database passando i valori come parametri, quindi quello che si digita resta testo (niente SQL injection).
+- Row Level Security: ogni persona legge e scrive solo la propria riga, anche interrogando il database senza passare dall'app.
+- Eliminare l'account o creare un codice di recupero richiede la password digitata negli ultimi cinque minuti.
+- Una Content Security Policy fa eseguire alla pagina solo i propri file e la fa parlare solo con il proprio database.
+- `src/account.test.ts` prova questi attacchi su un Postgres vero a ogni pubblicazione.
+
+La chiave in `supabase/config.json` è quella pubblica (*publishable*) e può stare nel repository. La chiave segreta (*secret*, *service_role*) non va mai messa qui.
+
+Il codice e i contenuti dell'app sono pubblici come il repository: l'account protegge i dati delle persone, non le lezioni.
+
+**Collegare un database**
+
+1. Crea un progetto su Supabase, regione europea.
+2. In **SQL Editor** esegui tutto `supabase/schema.sql`.
+3. In **Authentication**, provider **Email**: togli *Confirm email* e porta la lunghezza minima della password a 10.
+4. Copia l'indirizzo del progetto e la chiave *publishable* in `supabase/config.json`.
+
+Il piano gratuito mette in pausa i progetti senza attività da una settimana: si riattivano dal pannello di Supabase. Nel frattempo chi è già entrato continua a studiare sul dispositivo.
 
 ## Avvio in locale
 
@@ -56,6 +82,16 @@ npm run dev
 ```
 
 Altri comandi: `npm test` (test automatici su tutti gli algoritmi, i generatori di esercizi e gli ordinamenti dei laboratori), `npm run build` (rigenera la tavola autonoma e crea la versione di produzione in `dist/`), `npm run preview`.
+
+Per provare gli account senza toccare il database vero, in due terminali:
+
+```bash
+npm run db:locale
+```
+
+```bash
+npm run dev:locale
+```
 
 ## Pubblicazione su GitHub Pages
 

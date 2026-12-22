@@ -4,8 +4,11 @@ import { HashRouter, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import './index.css'
 import { Layout } from './components/Layout'
+import { Sync } from './components/Sync'
+import { AccountProvider, useAccount } from './lib/account'
 import { ProgressProvider } from './lib/progress'
 import { startPwa } from './lib/pwa'
+import Accesso from './pages/Accesso'
 import Home from './pages/Home'
 
 const ChapterPage = lazy(() => import('./pages/ChapterPage'))
@@ -24,6 +27,7 @@ const Libretto = lazy(() => import('./pages/Libretto'))
 const Labs = lazy(() => import('./pages/Labs'))
 const Art = lazy(() => import('./pages/Art'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Account = lazy(() => import('./pages/Account'))
 
 function Loading() {
   return (
@@ -38,12 +42,25 @@ function Loading() {
   )
 }
 
+/** Senza account non si passa; cambiando account si riparte da capo con i suoi dati. */
+function Cancello({ children }: { children: React.ReactNode }) {
+  const { conto } = useAccount()
+  if (!conto) return <Accesso />
+  return (
+    <ProgressProvider key={conto.id} conto={conto.id}>
+      <Sync />
+      {children}
+    </ProgressProvider>
+  )
+}
+
 startPwa()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <ProgressProvider>
+      <AccountProvider>
+        <Cancello>
         <HashRouter>
           <Suspense fallback={<Loading />}>
             <Routes>
@@ -68,13 +85,15 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="laboratorio" element={<Labs />} />
                 <Route path="laboratorio/:id" element={<Labs />} />
                 <Route path="arte" element={<Art />} />
+                <Route path="account" element={<Account />} />
                 <Route path="progressi" element={<Dashboard />} />
                 <Route path="*" element={<Home />} />
               </Route>
             </Routes>
           </Suspense>
         </HashRouter>
-      </ProgressProvider>
+        </Cancello>
+      </AccountProvider>
     </MotionConfig>
   </StrictMode>,
 )

@@ -13,8 +13,7 @@ import { ACHIEVEMENTS, LESSON_SECTIONS, emptyProgress, readKey, type Progress } 
 import { CARDS, WAIT, addDays, daysBetween, dueCards, grade, session } from './lib/ripasso'
 import { makeRng } from './lib/rng'
 import { COLS, ROWS, newCartella } from './lib/tombola'
-import { KNOWN_IDS, decode, encode, fromBase32, merge, sigla, toBase32 } from './lib/trasferisci'
-import { QR_MAX } from './components/Qr'
+import { daSalvare, forma, merge, ripulisci, uguali } from './lib/unione'
 import { texHtml } from './components/Tex'
 
 const OGGI = '2026-12-22'
@@ -115,60 +114,48 @@ describe('piano d’esame', () => {
 })
 
 describe('progressi da un dispositivo all’altro', () => {
-  it('base32 va e torna', () => {
-    for (let n = 0; n < 40; n++) {
-      const b = Uint8Array.from({ length: n }, (_, i) => (i * 73 + n * 31) & 255)
-      expect([...fromBase32(toBase32(b))]).toEqual([...b])
+  it('l’ordine non conta e ripetere non cambia nulla', () => {
+    for (let k = 0; k < 12; k++) {
+      const [a, b, c] = [heavy(k), heavy(k + 50), heavy(k + 90)]
+      a.today = { day: OGGI, ok: k, combo: 2, moves: 0, ch: { 1: 3 }, games: { lampo: 1 } }
+      b.today = { day: OGGI, ok: 4, combo: 1, moves: 2, ch: { 1: 1, 2: 5 }, games: {} }
+      const ab = daSalvare(merge(a, b))
+      expect(uguali(ab, daSalvare(merge(b, a)))).toBe(true)
+      expect(uguali(daSalvare(merge(merge(a, b), b)), ab)).toBe(true)
+      expect(uguali(daSalvare(merge(merge(a, b), c)), daSalvare(merge(a, merge(b, c))))).toBe(true)
+      for (const d of [...a.days, ...b.days]) expect(ab.days).toContain(d)
+      expect(ab.xp).toBeGreaterThanOrEqual(Math.max(a.xp, b.xp))
     }
   })
-  it('le sigle degli identificativi non si confondono', () => {
-    expect(new Set(KNOWN_IDS.map(sigla)).size).toBe(KNOWN_IDS.length)
+  it('a parità di tentativi due dispositivi scelgono la stessa risposta', () => {
+    const t = (correct: number, streak: number) => base({ topics: { x: { tries: 3, correct, streak, last: 5 } } })
+    expect(merge(t(2, 0), t(1, 3)).topics).toEqual(merge(t(1, 3), t(2, 0)).topics)
   })
-  it('il codice conserva tutto quello che conta', async () => {
-    const p = heavy()
-    const q = await decode(await encode(p))
-    expect(q.xp).toBe(p.xp)
-    expect(q.days).toEqual(p.days)
-    expect(q.log).toEqual(p.log)
-    expect(q.libretto).toEqual(p.libretto)
-    expect(q.carte).toEqual(p.carte)
-    expect(q.daily).toEqual(p.daily)
-    expect(q.flags).toEqual(p.flags)
-    expect(q.exams).toEqual(p.exams)
-    expect(Object.keys(q.lette)).toEqual(Object.keys(p.lette))
-    expect(Object.keys(q.topics)).toEqual(Object.keys(p.topics))
-    expect(Object.keys(q.ach)).toEqual(Object.keys(p.ach))
-    expect(q.seen).toEqual(p.seen)
-    expect(Object.values(q.topics).map((t) => [t.tries, t.correct, t.streak])).toEqual(Object.values(p.topics).map((t) => [t.tries, t.correct, t.streak]))
-    expect(q.esame).toBe(p.esame)
+  it('cambiare o togliere la data d’esame si propaga', () => {
+    const pc = base({ esame: '2027-01-14', esameT: 100 })
+    const tel = base({ esame: '2027-02-03', esameT: 200 })
+    expect(merge(pc, tel).esame).toBe('2027-02-03')
+    expect(merge(tel, pc).esame).toBe('2027-02-03')
+    expect(merge(base({ esame: '', esameT: 300 }), tel).esame).toBe('')
   })
-  it('si legge anche da un link o con spazi in mezzo', async () => {
-    const c = await encode(base({ xp: 42 }))
-    expect((await decode(`https://esempio.it/app/#/telefono?dati=${c}`)).xp).toBe(42)
-    expect((await decode(`  ${c.slice(0, 9)}\n${c.slice(9)} `)).xp).toBe(42)
+  it('azzerare vince sui dati vecchi degli altri dispositivi', () => {
+    const vuoto = base({ azzerato: 1000 })
+    expect(merge(heavy(), vuoto).xp).toBe(0)
+    expect(merge(vuoto, heavy()).topics).toEqual({})
   })
-  it('un codice rotto viene rifiutato', async () => {
-    const c = await encode(heavy())
-    await expect(decode('ciao')).rejects.toThrow()
-    await expect(decode(c.slice(0, c.length >> 1))).rejects.toThrow()
+  it('suoni e vibrazione restano del dispositivo', () => {
+    expect(merge(base({ sound: true, vibra: false }), base())).toMatchObject({ sound: true, vibra: false })
+    expect(daSalvare(base())).not.toHaveProperty('sound')
   })
-  it('chi comincia sta nel QR', async () => {
-    const h = heavy()
-    const few = base({ ...h, topics: Object.fromEntries(Object.entries(h.topics).slice(0, 40)), carte: Object.fromEntries(Object.entries(h.carte).slice(0, 30)), days: h.days.slice(0, 14), log: Object.fromEntries(Object.entries(h.log).slice(0, 14)), lette: Object.fromEntries(Object.entries(h.lette).slice(0, 25)), daily: {}, exams: h.exams.slice(0, 2), libretto: { 1: h.libretto[1], 2: h.libretto[2] }, flags: { chaptersDone: 4 }, ach: {} })
-    const n = (await encode(few)).length
-    const big = (await encode(h)).length
-    expect(n).toBeLessThanOrEqual(QR_MAX)
-    expect(big).toBeGreaterThan(n)
+  it('dati rovinati o costruiti a mano non fanno danni', () => {
+    for (const x of [null, 3, 'ciao', [], [1]]) expect(ripulisci(x, emptyProgress)).toEqual(emptyProgress)
+    const q = ripulisci({ xp: 'mille', days: {}, topics: [], flags: { a: 1 }, extra: 1, today: null }, emptyProgress)
+    expect(q).toEqual({ ...emptyProgress, flags: { a: 1 } })
+    ripulisci(JSON.parse('{"__proto__":{"rotto":1},"flags":{"__proto__":{"rotto":1}}}'), emptyProgress)
+    expect(({} as Record<string, unknown>).rotto).toBeUndefined()
   })
-  it('unire è simmetrico, ripetibile e non perde nulla', () => {
-    const a = heavy(1)
-    const b = heavy(2)
-    const ab = merge(a, b)
-    expect(merge(ab, b)).toEqual(ab)
-    expect(merge(ab, a)).toEqual(ab)
-    expect(merge(b, a).xp).toBe(ab.xp)
-    expect(ab.xp).toBeGreaterThanOrEqual(Math.max(a.xp, b.xp))
-    for (const k of [...a.days, ...b.days]) expect(ab.days).toContain(k)
+  it('una storia lunga sta nel limite del database', () => {
+    expect(forma(daSalvare(heavy())).length).toBeLessThan(100000)
   })
   it('due giorni diversi si sommano, lo stesso giorno no', () => {
     const day = (d: string, xp: number) => base({ xp, days: [d], log: { [d]: { xp, ok: 1, tries: 1 } } })
