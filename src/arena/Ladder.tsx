@@ -9,7 +9,7 @@ import { FNS, type Fn } from '../content/crescita'
 import { bus } from '../lib/bus'
 import { makeRng } from '../lib/rng'
 
-const INK = '#7bd06a'
+const INK = '#6fc27a'
 const LIVES = 3
 interface Rung {
   rank: number
@@ -135,7 +135,7 @@ export function Ladder() {
                 style={{ background: `linear-gradient(90deg, color-mix(in srgb, ${INK} 34%, white) ${((i + 1) / n) * 100}%, #fff 0)` }}
               >
                 {g.items.map((f, j) => (
-                  <motion.span key={f.tex} initial={s.last && s.last.tex === f.tex ? { scale: 1.7, color: s.last.ok ? '#20702c' : '#d03a28' } : false} animate={{ scale: 1, color: '#17362d' }} transition={{ duration: 0.6 }} className="inline-flex items-center gap-5">
+                  <motion.span key={f.tex} initial={s.last && s.last.tex === f.tex ? { scale: 1.7, color: s.last.ok ? '#20702c' : '#d03a28' } : false} animate={{ scale: 1, color: '#15213a' }} transition={{ duration: 0.6 }} className="inline-flex items-center gap-5">
                     {j > 0 && <span className="text-[15px] font-semibold text-ink-soft">=</span>}
                     <M className="text-[19px]">{f.tex}</M>
                   </motion.span>

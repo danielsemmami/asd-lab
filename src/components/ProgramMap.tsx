@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { BookOpen, Dumbbell, GraduationCap } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -9,8 +9,6 @@ import { INK, chInk, chOnInk, chSoft, chVars, medio } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { useProgress } from '../lib/progress'
 import { ChapterCover } from './ChapterCover'
-import { Cipresso } from './disegno'
-import { DisegnoPapera } from './Paperella'
 
 const W = 1000
 const H = 640
@@ -90,7 +88,6 @@ function Detail({ n, m, next, onPick }: { n: number; m: number; next: boolean; o
 export function ProgramMap() {
   const { p } = useProgress()
   const nav = useNavigate()
-  const fermo = useReducedMotion()
   const m = useChapterMastery()
   const next = suggest(m)
   const [picked, setPicked] = useState<number | null>(null)
@@ -102,20 +99,15 @@ export function ProgramMap() {
   return (
     <div className="paper grid grid-cols-1 overflow-hidden xl:grid-cols-[minmax(0,1fr)_330px]">
       {/* schermi larghi: il grafo */}
-      <div className="hidden items-center bg-[#d0f0b8] md:flex xl:border-r xl:border-line">
+      <div className="hidden items-center bg-ink md:flex xl:border-r xl:border-line">
       <div className="relative w-full [container-type:inline-size]" onMouseLeave={() => setHover(null)}>
         <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" aria-hidden>
-          {[[70, 130, 74], [98, 138, 50], [300, 62, 62], [770, 330, 82], [800, 338, 56], [742, 336, 44], [120, 600, 70], [148, 608, 48], [915, 560, 78], [944, 568, 54], [886, 566, 40], [485, 262, 46]].map(([x, y, h]) => (
-            <g key={`${x}${y}`} transform={`translate(${x} ${y})`} opacity="0.75">
-              <Cipresso h={h} w={0.95} fill="#7acb63" />
-            </g>
-          ))}
           {MAP_EDGES.map(([a, b]) => {
             const on = onPath(b) && onPath(a)
             return (
               <g key={`${a}-${b}`}>
-                <path d={edgePath(a, b)} fill="none" stroke={on ? '#ffcb3d' : '#fff9e3'} strokeWidth={on ? 13 : 10} strokeLinecap="round" className="transition-all duration-300" />
-                {on && <path d={edgePath(a, b)} fill="none" stroke="#996641" strokeWidth={2.5} strokeDasharray="2 12" strokeLinecap="round" className="map-flow" />}
+                <path d={edgePath(a, b)} fill="none" stroke={on ? '#f7bf3c' : '#46567d'} strokeWidth={on ? 6 : 3} strokeLinecap="round" className="transition-all duration-300" />
+                {on && <path d={edgePath(a, b)} fill="none" stroke="#15213a" strokeWidth={2} strokeDasharray="2 12" strokeLinecap="round" className="map-flow" />}
               </g>
             )
           })}
@@ -124,9 +116,9 @@ export function ProgramMap() {
             const C = 2 * Math.PI * (R + 7)
             return (
               <g key={c.n}>
-                <circle cx={x} cy={y} r={R + 11} fill="#fff" />
-                <circle cx={x} cy={y} r={R + 7} fill="none" stroke="#d8ebe1" strokeWidth="5" />
-                <motion.circle cx={x} cy={y} r={R + 7} fill="none" stroke="#0f7a55" strokeWidth="5" transform={`rotate(-90 ${x} ${y})`} strokeDasharray={C} initial={{ strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - m[c.n] / 100) }} transition={{ duration: 0.8, delay: 0.1 }} />
+                <circle cx={x} cy={y} r={R + 11} fill="#15213a" />
+                <circle cx={x} cy={y} r={R + 7} fill="none" stroke="#3a4a72" strokeWidth="5" />
+                <motion.circle cx={x} cy={y} r={R + 7} fill="none" stroke="#6fc27a" strokeWidth="5" transform={`rotate(-90 ${x} ${y})`} strokeDasharray={C} initial={{ strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - m[c.n] / 100) }} transition={{ duration: 0.8, delay: 0.1 }} />
               </g>
             )
           })}
@@ -158,9 +150,6 @@ export function ProgramMap() {
             )
           })}
         </ol>
-          <motion.div className="pointer-events-none absolute w-[7cqw] -translate-x-1/2" aria-hidden initial={false} animate={{ left: `${(MAP_POS[cur][0] / W) * 100}%`, top: `${((MAP_POS[cur][1] - R - 71) / H) * 100}%` }} transition={fermo ? { duration: 0 } : { type: 'spring', stiffness: 90, damping: 15 }}>
-            <DisegnoPapera className="w-full" />
-          </motion.div>
       </div>
       </div>
 
@@ -168,7 +157,7 @@ export function ProgramMap() {
       <ol className="relative p-4 md:hidden" aria-label="Capitoli">
         {chapters.map((c, i) => (
           <li key={c.n} className="relative">
-            {i < 13 && <span className="absolute left-[21px] top-10 h-full w-[7px] -translate-x-1/2 bg-[#d0f0b8]" aria-hidden />}
+            {i < 13 && <span className="absolute left-[21px] top-10 h-full w-[7px] -translate-x-1/2 bg-ink" aria-hidden />}
             <Link to={`/capitolo/${c.n}`} className="relative flex min-h-[58px] items-center gap-3 rounded-xl active:bg-paper">
               <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border-[1.5px] border-line font-display text-lg font-semibold" style={{ background: chInk(c.n), color: chOnInk(c.n) }}>
                 {c.n}

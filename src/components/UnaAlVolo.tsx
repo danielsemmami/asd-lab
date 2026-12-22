@@ -7,7 +7,7 @@ import { bus, celebrate } from '../lib/bus'
 import { medio, chInk } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
-import { DisegnoPapera } from './Paperella'
+import { SegnoGuida } from './Guida'
 import { T as Testo } from './Tex'
 
 /** Una frase da giudicare subito, senza tempo e senza punteggio finale. */
@@ -43,7 +43,7 @@ export function UnaAlVolo() {
   }
 
   return (
-    <section className="rounded-[26px] p-5 transition-colors duration-500 sm:p-8" style={{ background: medio(chInk(cap)) }} aria-labelledby="al-volo">
+    <section className="rounded-[16px] p-5 transition-colors duration-500 sm:p-8" style={{ background: medio(chInk(cap)) }} aria-labelledby="al-volo">
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 id="al-volo" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
@@ -51,7 +51,7 @@ export function UnaAlVolo() {
           </h2>
           <p className="mt-1 text-[17px]">{fila > 1 ? `${fila} giuste di fila, continua così.` : 'Vero o falso? Trascina la carta o usa i bottoni.'}</p>
         </div>
-        <DisegnoPapera umore={ok === null ? 'calma' : ok ? 'felice' : 'triste'} className="w-20 shrink-0 sm:w-28" />
+        <SegnoGuida umore={ok === null ? 'calma' : ok ? 'felice' : 'triste'} className="w-12 shrink-0 sm:w-16" />
       </div>
       <div className="relative mt-5 min-h-[250px]">
         {/* le carte sotto */}
@@ -89,10 +89,10 @@ export function UnaAlVolo() {
       <div className="mt-6 flex justify-center gap-3">
         {detto === null ? (
           <>
-            <button onClick={(e) => rispondi(false, e.currentTarget)} className="btn min-w-32 !py-3 text-lg" style={{ ['--btn-bg' as string]: '#ff8fab', ['--btn-line' as string]: '#f27595' }}>
+            <button onClick={(e) => rispondi(false, e.currentTarget)} className="btn min-w-32 !py-3 text-lg" style={{ ['--btn-bg' as string]: '#ee829c', ['--btn-line' as string]: '#f27595' }}>
               <X size={20} strokeWidth={3} /> Falso
             </button>
-            <button onClick={(e) => rispondi(true, e.currentTarget)} className="btn min-w-32 !py-3 text-lg" style={{ ['--btn-bg' as string]: '#7bd06a', ['--btn-line' as string]: '#5fb84d' }}>
+            <button onClick={(e) => rispondi(true, e.currentTarget)} className="btn min-w-32 !py-3 text-lg" style={{ ['--btn-bg' as string]: '#6fc27a', ['--btn-line' as string]: '#5fb84d' }}>
               <Check size={20} strokeWidth={3} /> Vero
             </button>
           </>

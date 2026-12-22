@@ -148,7 +148,7 @@ export default function AlgorithmPage() {
 
   return (
     <div style={chVars(ch.n)}>
-      <header className="rounded-[26px] px-5 py-5 sm:px-7 sm:py-6" style={{ background: medio(chInk(ch.n)) }}>
+      <header className="rounded-[16px] px-5 py-5 sm:px-7 sm:py-6" style={{ background: medio(chInk(ch.n)) }}>
       <Link to={`/capitolo/${ch.n}`} className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">
         <span className="grid h-5 w-5 place-items-center rounded-md text-[12.5px] font-semibold" style={{ background: chInk(ch.n), color: chOnInk(ch.n) }}>{ch.n}</span>
         {ch.title}
@@ -182,7 +182,7 @@ export default function AlgorithmPage() {
       </div>
 
       {tab === 'gioca' && gioco ? (
-        <div className="mt-5 overflow-hidden rounded-[28px]" style={{ background: gioco.c }}>
+        <div className="mt-5 overflow-hidden rounded-[18px]" style={{ background: gioco.c }}>
           <Tavolo id={gioco.id} titolo="h2" />
         </div>
       ) : tab === 'teoria' ? (

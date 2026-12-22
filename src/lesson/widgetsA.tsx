@@ -82,7 +82,7 @@ export function BoundsLab() {
           ))}
         <g className="cursor-ew-resize">
           <line x1={x(n0)} x2={x(n0)} y1={m.t - 6} y2={H - m.b} stroke={INKS.ink} strokeWidth="2.5" />
-          <circle cx={x(n0)} cy={H - m.b} r="9" fill="#ffcb3d" stroke={INKS.ink} strokeWidth="2.5" />
+          <circle cx={x(n0)} cy={H - m.b} r="9" fill="#f7bf3c" stroke={INKS.ink} strokeWidth="2.5" />
           <text x={x(n0)} y={H - 4} textAnchor="middle" fontSize="16" fontWeight="600" fill={INKS.ink} style={serifI} />
           <text x={x(n0) + 14} y={H - 8} fontSize="17" fontWeight="600" fill={INKS.ink} style={serifI}>
             n₀ = {n0}
@@ -252,7 +252,7 @@ export function DecisionTree() {
         </g>)}
         {nodes.map(({ n, key, on }) => (
           <g key={key}>
-            {n.q ? <ellipse cx={n.x} cy={n.y} rx="42" ry="20" fill={n === cur ? '#ffcb3d' : '#fff'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" /> : <rect x={n.x - 40} y={n.y - 17} width="80" height="34" rx="8" fill={on ? 'var(--accent)' : 'var(--accent-soft)'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" />}
+            {n.q ? <ellipse cx={n.x} cy={n.y} rx="42" ry="20" fill={n === cur ? '#f7bf3c' : '#fff'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" /> : <rect x={n.x - 40} y={n.y - 17} width="80" height="34" rx="8" fill={on ? 'var(--accent)' : 'var(--accent-soft)'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" />}
             <text x={n.x} y={n.y} dy="0.33em" textAnchor="middle" fontSize="17" fontWeight="600" fill={n.leaf && on ? 'var(--on-accent)' : INKS.ink} style={serifI}>
               {n.q ? `${n.q[0]} < ${n.q[1]} ?` : n.leaf!.split(' ').join(', ')}
             </text>
@@ -289,7 +289,7 @@ export function StableDemo() {
       <Pick label="Algoritmo" value={id} onChange={(v) => { setId(v); setK(0) }} options={Object.entries(RUNS).map(([i, r]) => ({ id: i, label: r.name }))} />
       <ul className="mt-5 flex justify-center gap-3 sm:gap-5">
         {R.st[k].map((c) => (
-          <motion.li key={c} layout transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="grid h-24 w-16 place-items-center rounded-xl border-[1.5px] border-line text-4xl font-bold sm:h-28 sm:w-20" style={{ ...serif, background: c === '7a' ? '#ff8fab' : c === '7b' ? '#1c73b3' : '#fff', color: c === '7b' ? '#fff' : '#17362d', boxShadow: '4px 4px 0 #17362d' }}>
+          <motion.li key={c} layout transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="grid h-24 w-16 place-items-center rounded-xl border-[1.5px] border-line text-4xl font-bold sm:h-28 sm:w-20" style={{ ...serif, background: c === '7a' ? '#ee829c' : c === '7b' ? '#1c73b3' : '#fff', color: c === '7b' ? '#fff' : '#15213a', boxShadow: '4px 4px 0 #15213a' }}>
             {c[0]}
           </motion.li>
         ))}

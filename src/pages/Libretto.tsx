@@ -94,7 +94,7 @@ function Booklet() {
       </div>
 
       {/* due facciate con la piega in mezzo */}
-      <div className="mt-8 rounded-[22px] border-[1.5px] border-line bg-blue p-2.5 sm:p-3.5">
+      <div className="mt-8 rounded-[16px] border-[1.5px] border-line bg-blue p-2.5 sm:p-3.5">
         <div className="relative grid grid-cols-1 overflow-hidden rounded-xl border-[1.5px] border-line bg-white lg:grid-cols-2">
           <div className="flex p-3 sm:p-5 lg:border-r lg:border-line">
             <Page list={chapters.slice(0, 7)} just={just} />

@@ -15,16 +15,16 @@ const muovi = { transition: 'transform .34s cubic-bezier(.3,1.3,.5,1)' }
 const tinta = { transition: 'fill .25s, stroke .25s, height .3s, y .3s' }
 
 const PIENO: Record<Tone, [string, string]> = {
-  idle: ['#a6dbf6', '#17362d'],
-  active: ['#ffcb3d', '#17362d'],
+  idle: ['#a6dbf6', '#15213a'],
+  active: ['#f7bf3c', '#15213a'],
   compare: ['#1c73b3', '#ffffff'],
-  swap: ['#ff8fab', '#17362d'],
+  swap: ['#ee829c', '#15213a'],
   pivot: ['#7550cf', '#ffffff'],
-  done: ['#7bd06a', '#17362d'],
+  done: ['#6fc27a', '#15213a'],
   muted: ['#e3efe9', '#7a978a'],
   bad: ['#d03a28', '#ffffff'],
   path: ['#1c73b3', '#ffffff'],
-  frontier: ['#ffa256', '#17362d'],
+  frontier: ['#f29c55', '#15213a'],
 }
 
 /** In un fotogramma con più pezzi si mostra quello che racconta meglio. */
@@ -72,7 +72,7 @@ function Una({ v }: { v: View }) {
       <>
         {Object.values(v.nodes).flatMap((n) => n.children.filter((c): c is string => !!c && !!pos[c] && !!pos[n.id]).map((c) => {
           const t = v.edgeTones?.[`${n.id}-${c}`]
-          return <line key={`${n.id}-${c}`} x1={px(pos[n.id].x)} y1={py(pos[n.id].y)} x2={px(pos[c].x)} y2={py(pos[c].y)} stroke={t && t !== 'idle' ? edgeColor[t] : '#8bb3a2'} strokeWidth={t && t !== 'idle' ? 3.6 : 2.2} strokeLinecap="round" />
+          return <line key={`${n.id}-${c}`} x1={px(pos[n.id].x)} y1={py(pos[n.id].y)} x2={px(pos[c].x)} y2={py(pos[c].y)} stroke={t && t !== 'idle' ? edgeColor[t] : '#93a3bd'} strokeWidth={t && t !== 'idle' ? 3.6 : 2.2} strokeLinecap="round" />
         }))}
         {Object.values(v.nodes).map((n) => {
           if (!pos[n.id]) return null
@@ -148,8 +148,8 @@ function Una({ v }: { v: View }) {
               {s !== null && <text x={l / 2} y={l / 2 + 7} textAnchor="middle" fontSize={l * 0.46} fill={t} style={testo}>{s}</text>}
               {v.chains?.[i].map((k, j) => (
                 <g key={`${k}`} transform={`translate(0 ${l + 12 + j * 21})`}>
-                  <rect x="1.3" width={l - 2.6} height="17" rx="5" fill="#ffcb3d" />
-                  <text x={l / 2} y="12.5" textAnchor="middle" fontSize="10.5" fill="#17362d" style={testo}>{k}</text>
+                  <rect x="1.3" width={l - 2.6} height="17" rx="5" fill="#f7bf3c" />
+                  <text x={l / 2} y="12.5" textAnchor="middle" fontSize="10.5" fill="#15213a" style={testo}>{k}</text>
                 </g>
               ))}
             </g>
@@ -159,7 +159,7 @@ function Una({ v }: { v: View }) {
     )
   }
   if (v.kind === 'pegs') {
-    const C = ['#ff8fab', '#ffcb3d', '#55cdbd', '#1c73b3', '#d03a28', '#7550cf']
+    const C = ['#ee829c', '#f7bf3c', '#4fc0b5', '#1c73b3', '#d03a28', '#7550cf']
     return (
       <>
         <rect x="10" y={H - 14} width={W - 20} height="6" rx="3" fill="#7a4c2a" />

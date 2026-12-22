@@ -171,7 +171,7 @@ export function GraphLab() {
               <rect className="bg" x={0} y={0} width={100} height={100} fill="transparent" />
               <defs>
                 <marker id="ed-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
-                  <path d="M0,0 L10,5 L0,10 z" fill="#17362d" />
+                  <path d="M0,0 L10,5 L0,10 z" fill="#15213a" />
                 </marker>
               </defs>
               {edges.map((e, i) => {
@@ -202,11 +202,11 @@ export function GraphLab() {
                     className="cursor-pointer"
                   >
                     <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="transparent" strokeWidth={5} />
-                    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on ? '#ff8fab' : '#17362d'} strokeWidth={on ? 1.4 : 0.8} markerEnd={effDirected ? 'url(#ed-arr)' : undefined} />
+                    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on ? '#ee829c' : '#15213a'} strokeWidth={on ? 1.4 : 0.8} markerEnd={effDirected ? 'url(#ed-arr)' : undefined} />
                     {weighted && (
                       <g transform={`translate(${(x1 + x2) / 2 + nx * 1.4} ${(y1 + y2) / 2 + ny * 1.4})`}>
-                        <rect x={-3.4} y={-2.6} width={6.8} height={5.2} rx={1.4} fill={on ? '#ff8fab' : '#ffcb3d'} stroke="#17362d" strokeWidth={0.5} />
-                        <text textAnchor="middle" dy="1.15" fontSize={3.3} fontWeight={600} fill="#17362d" style={{ fontFamily: "'Atkinson Hyperlegible Next Variable'" }}>
+                        <rect x={-3.4} y={-2.6} width={6.8} height={5.2} rx={1.4} fill={on ? '#ee829c' : '#f7bf3c'} stroke="#15213a" strokeWidth={0.5} />
+                        <text textAnchor="middle" dy="1.15" fontSize={3.3} fontWeight={600} fill="#15213a" style={{ fontFamily: "'Atkinson Hyperlegible Next Variable'" }}>
                           {e.w}
                         </text>
                       </g>
@@ -220,9 +220,9 @@ export function GraphLab() {
                 const isS = needsSource && source === v
                 return (
                   <motion.g key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} onPointerDown={(e) => onNodeDown(e, i)} className="cursor-grab active:cursor-grabbing">
-                    <circle cx={p[0] + 0.8} cy={p[1] + 0.8} r={R} fill={on ? '#ff8fab' : '#55cdbd'} />
-                    <circle cx={p[0]} cy={p[1]} r={R} fill={on ? '#ffe0e8' : isS ? '#ffcb3d' : 'white'} stroke="#17362d" strokeWidth={0.8} />
-                    <text x={p[0]} y={p[1]} dy="1.3" textAnchor="middle" fontSize={3.8} fontWeight={600} fill="#17362d" style={{ fontFamily: "'Literata Variable'", pointerEvents: 'none' }}>
+                    <circle cx={p[0] + 0.8} cy={p[1] + 0.8} r={R} fill={on ? '#ee829c' : '#4fc0b5'} />
+                    <circle cx={p[0]} cy={p[1]} r={R} fill={on ? '#fbe6eb' : isS ? '#f7bf3c' : 'white'} stroke="#15213a" strokeWidth={0.8} />
+                    <text x={p[0]} y={p[1]} dy="1.3" textAnchor="middle" fontSize={3.8} fontWeight={600} fill="#15213a" style={{ fontFamily: "'Literata Variable'", pointerEvents: 'none' }}>
                       {v}
                     </text>
                   </motion.g>
@@ -321,7 +321,7 @@ export function GraphLab() {
           <h3 className="font-display text-lg font-semibold">Algoritmo</h3>
           <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Algoritmo da eseguire">
             {ALGOS.map((id) => (
-              <button key={id} role="radio" aria-checked={algoId === id} aria-pressed={algoId === id} onClick={() => (edit(), setAlgoId(id))} className="chip" style={{ ['--chip' as string]: '#55cdbd', ...(algoId === id ? { background: '#55cdbd', color: '#17362d' } : {}) }}>
+              <button key={id} role="radio" aria-checked={algoId === id} aria-pressed={algoId === id} onClick={() => (edit(), setAlgoId(id))} className="chip" style={{ ['--chip' as string]: '#4fc0b5', ...(algoId === id ? { background: '#4fc0b5', color: '#15213a' } : {}) }}>
                 {algoById[id].name.replace(/\s*\(.*\)/, '')}
               </button>
             ))}

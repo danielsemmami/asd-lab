@@ -82,7 +82,7 @@ export function PlanBand() {
   const { left, tasks } = useTodayPlan()
   if (!p.esame || left === null || left < 0)
     return (
-      <section className="mt-12 grid grid-cols-1 items-center gap-6 rounded-[26px] bg-[#bfe6fa] px-5 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <section className="mt-12 grid grid-cols-1 items-center gap-6 rounded-[16px] bg-[#d1e5f4] px-5 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <h2 className="flex items-center gap-3 font-display text-2xl font-semibold sm:text-3xl">
             <CalendarDays size={28} className="shrink-0" /> Hai un esame in arrivo?

@@ -160,27 +160,27 @@ export function TreeRender({ v }: { v: TreeView }) {
             if (!p) return null
             const tone = n.tone ?? 'idle'
             const [fill, stroke, text] = toneSvg[tone]
-            const ring = pick.right === n.id ? '#7bd06a' : pick.wrong === n.id ? '#d03a28' : null
+            const ring = pick.right === n.id ? '#6fc27a' : pick.wrong === n.id ? '#d03a28' : null
             const label = String(n.label)
             return (
               <motion.g key={n.id} initial={false} animate={{ x: px(p), y: py(p) }} transition={spring} onClick={() => canPick && pick.onPick(n.id)} style={{ cursor: canPick ? 'pointer' : 'default' }} role={canPick ? 'button' : undefined} aria-label={canPick ? `Nodo ${label}` : undefined} tabIndex={canPick ? 0 : undefined} onKeyDown={(ev) => canPick && (ev.key === 'Enter' || ev.key === ' ') && pick.onPick(n.id)}>
                 {ring && <circle r={R + 6} fill="none" stroke={ring} strokeWidth={4} opacity={0.7} />}
-                {canPick && <circle r={R + 4} fill="none" stroke="#ff8fab" strokeWidth={2} strokeDasharray="4 3" />}
+                {canPick && <circle r={R + 4} fill="none" stroke="#ee829c" strokeWidth={2} strokeDasharray="4 3" />}
                 <motion.circle key={tone} r={R} fill={fill} stroke={stroke} strokeWidth={2.4} initial={{ scale: tone === 'idle' || tone === 'muted' ? 1 : 1.32 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 13 }} />
                 <text textAnchor="middle" dy="0.35em" fontSize={label.length > 4 ? 9 : label.length > 2 ? 11 : 13.5} fontWeight={600} fill={text} style={monoStyle}>
                   {label}
                 </text>
                 {toneGlyph[tone] && tone !== 'path' && (
-                  <text x={-R + 1} y={-R + 5} fontSize={10} fontWeight={600} fill="#17362d" aria-hidden>{toneGlyph[tone]}</text>
+                  <text x={-R + 1} y={-R + 5} fontSize={10} fontWeight={600} fill="#15213a" aria-hidden>{toneGlyph[tone]}</text>
                 )}
                 {n.badge && (
                   <g transform={`translate(${R - 2}, ${-R + 1})`}>
-                    <rect x={-2} y={-9} width={n.badge.length * 6.4 + 7} height={14} rx={7} fill="#ffb8ca" />
-                    <text x={1.5} y={1.5} fontSize={9.5} fontWeight={700} fill="#17362d" style={monoStyle}>{n.badge}</text>
+                    <rect x={-2} y={-9} width={n.badge.length * 6.4 + 7} height={14} rx={7} fill="#f5c9d3" />
+                    <text x={1.5} y={1.5} fontSize={9.5} fontWeight={700} fill="#15213a" style={monoStyle}>{n.badge}</text>
                   </g>
                 )}
                 {n.sub && (
-                  <text y={R + 13} textAnchor="middle" fontSize={10} fontWeight={600} fill="#3a584d" style={monoStyle}>
+                  <text y={R + 13} textAnchor="middle" fontSize={10} fontWeight={600} fill="#3b4863" style={monoStyle}>
                     {n.sub}
                   </text>
                 )}
@@ -239,8 +239,8 @@ export function GraphRender({ v }: { v: GraphView }) {
               <motion.path initial={false} animate={{ d, stroke: edgeColor[tone] }} strokeWidth={lw} strokeLinecap="round" fill="none" markerEnd={v.directed ? `url(#arr-${tone})` : undefined} strokeDasharray={tone === 'frontier' ? '1.6 1.2' : tone === 'muted' ? '1 1' : undefined} />
               {v.weighted && e.w !== undefined && (
                 <g transform={`translate(${curved ? mx : (a.x + b.x) / 2}, ${curved ? my : (a.y + b.y) / 2})`}>
-                  <rect x={-3.6} y={-2.7} width={7.2} height={5.4} rx={2.7} fill={tone === 'idle' || tone === 'muted' ? '#fff' : edgeColor[tone]} stroke="#8bb3a2" strokeWidth={0.4} />
-                  <text textAnchor="middle" dy="0.36em" fontSize={3.5} fontWeight={600} fill={tone === 'idle' ? '#17362d' : tone === 'muted' ? '#7a978a' : '#fff'} style={monoStyle}>
+                  <rect x={-3.6} y={-2.7} width={7.2} height={5.4} rx={2.7} fill={tone === 'idle' || tone === 'muted' ? '#fff' : edgeColor[tone]} stroke="#93a3bd" strokeWidth={0.4} />
+                  <text textAnchor="middle" dy="0.36em" fontSize={3.5} fontWeight={600} fill={tone === 'idle' ? '#15213a' : tone === 'muted' ? '#7a978a' : '#fff'} style={monoStyle}>
                     {e.w}
                   </text>
                 </g>
@@ -251,19 +251,19 @@ export function GraphRender({ v }: { v: GraphView }) {
         {v.nodes.map((n) => {
           const tone = n.tone ?? 'idle'
           const [fill, stroke, text] = toneSvg[tone]
-          const ring = pick.right === n.id ? '#7bd06a' : pick.wrong === n.id ? '#d03a28' : null
+          const ring = pick.right === n.id ? '#6fc27a' : pick.wrong === n.id ? '#d03a28' : null
           return (
             <g key={n.id} transform={`translate(${n.x}, ${n.y})`} onClick={() => canPick && pick.onPick(n.id)} style={{ cursor: canPick ? 'pointer' : 'default' }} role={canPick ? 'button' : undefined} tabIndex={canPick ? 0 : undefined} aria-label={canPick ? `Vertice ${n.label}` : undefined} onKeyDown={(ev) => canPick && (ev.key === 'Enter' || ev.key === ' ') && pick.onPick(n.id)}>
               {ring && <circle r={R + 1.8} fill="none" stroke={ring} strokeWidth={1.2} />}
-              {canPick && <circle r={R + 1.3} fill="none" stroke="#ff8fab" strokeWidth={0.5} strokeDasharray="1.2 1" />}
+              {canPick && <circle r={R + 1.3} fill="none" stroke="#ee829c" strokeWidth={0.5} strokeDasharray="1.2 1" />}
               <motion.circle key={tone} r={R} fill={fill} stroke={stroke} strokeWidth={0.75} initial={{ scale: tone === 'idle' || tone === 'muted' ? 1 : 1.32 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 13 }} />
               <text textAnchor="middle" dy="0.36em" fontSize={4.3} fontWeight={600} fill={text} style={{ fontFamily: DISPLAY }}>
                 {n.label}
               </text>
               {n.badge && (
                 <g transform={`translate(${R * 0.55}, ${-R - 1.4})`}>
-                  <rect x={-0.6} y={-2.8} width={n.badge.length * 2.25 + 2} height={4} rx={2} fill="#ffb8ca" />
-                  <text x={0.4} y={0.15} fontSize={3} fontWeight={700} fill="#17362d" style={monoStyle}>
+                  <rect x={-0.6} y={-2.8} width={n.badge.length * 2.25 + 2} height={4} rx={2} fill="#f5c9d3" />
+                  <text x={0.4} y={0.15} fontSize={3} fontWeight={700} fill="#15213a" style={monoStyle}>
                     {n.badge}
                   </text>
                 </g>
@@ -358,18 +358,18 @@ export function HashRender({ v }: { v: HashView }) {
 }
 
 /* ------------------------------- Pegs (Hanoi) ---------------------------- */
-const discColors = ['#ff8fab', '#1c73b3', '#ffcb3d', '#7bd06a', '#7550cf', '#ffa256', '#55cdbd']
+const discColors = ['#ee829c', '#1c73b3', '#f7bf3c', '#6fc27a', '#7550cf', '#f29c55', '#4fc0b5']
 export function PegsRender({ v }: { v: PegsView }) {
   const W = 330
   const H = 40 + v.n * 18
   const pegX = [55, 165, 275]
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-[600px]" role="img" aria-label="Torre di Hanoi">
-      <rect x={10} y={H - 10} width={W - 20} height={7} rx={3.5} fill="#17362d" />
+      <rect x={10} y={H - 10} width={W - 20} height={7} rx={3.5} fill="#15213a" />
       {pegX.map((x, i) => (
         <g key={i}>
-          <rect x={x - 3} y={20} width={6} height={H - 30} rx={3} fill="#17362d" />
-          <text x={x} y={13} textAnchor="middle" fontSize={11} fontWeight={700} fill="#3a584d">
+          <rect x={x - 3} y={20} width={6} height={H - 30} rx={3} fill="#15213a" />
+          <text x={x} y={13} textAnchor="middle" fontSize={11} fontWeight={700} fill="#3b4863">
             piolo {i + 1}
           </text>
         </g>
@@ -378,7 +378,7 @@ export function PegsRender({ v }: { v: PegsView }) {
         peg.map((d, level) => {
           const w = 24 + (d / v.n) * 80
           return (
-            <motion.rect key={`d${d}`} layout initial={false} animate={{ x: pegX[pi] - w / 2, y: H - 10 - (level + 1) * 17 }} transition={spring} width={w} height={15} rx={7.5} fill={discColors[(d - 1) % discColors.length]} stroke="#17362d" strokeWidth={v.moving === d ? 3.5 : 2} />
+            <motion.rect key={`d${d}`} layout initial={false} animate={{ x: pegX[pi] - w / 2, y: H - 10 - (level + 1) * 17 }} transition={spring} width={w} height={15} rx={7.5} fill={discColors[(d - 1) % discColors.length]} stroke="#15213a" strokeWidth={v.moving === d ? 3.5 : 2} />
           )
         }),
       )}

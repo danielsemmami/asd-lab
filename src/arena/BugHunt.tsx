@@ -143,7 +143,7 @@ export function BugHunt() {
       <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <ol className="flex flex-1 gap-1.5" aria-label={`Bug ${i + 1} di ${rounds.length}`}>
           {rounds.map((r, k) => (
-            <li key={k} className="h-4 min-w-4 flex-1 rounded-full border-[1.5px] border-line transition-colors" style={{ background: k < i || (k === i && step === 'done') ? chInk(algoById[r.bug.algo].chapter) : k === i ? '#ffcb3d' : '#fff' }} />
+            <li key={k} className="h-4 min-w-4 flex-1 rounded-full border-[1.5px] border-line transition-colors" style={{ background: k < i || (k === i && step === 'done') ? chInk(algoById[r.bug.algo].chapter) : k === i ? '#f7bf3c' : '#fff' }} />
           ))}
         </ol>
         <Lives left={Math.max(0, lives)} total={LIVES} />
@@ -193,7 +193,7 @@ export function BugHunt() {
                   <span>
                     {' '.repeat(ind)}
                     {isBug ? (
-                      <motion.span initial={{ backgroundColor: '#ffcb3d' }} animate={{ backgroundColor: fixed ? '#d9f5cd' : '#ffddd6' }} className="rounded-md px-1.5 py-0.5 font-semibold text-ink">
+                      <motion.span initial={{ backgroundColor: '#f7bf3c' }} animate={{ backgroundColor: fixed ? '#d9f5cd' : '#ffddd6' }} className="rounded-md px-1.5 py-0.5 font-semibold text-ink">
                         {(fixed || dead ? l.replace(round.bug.ko, round.bug.ok) : l).trimStart()}
                       </motion.span>
                     ) : (

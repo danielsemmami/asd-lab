@@ -12,12 +12,12 @@ import { chapterMastery } from '../lib/mastery'
 import { ACHIEVEMENTS, dayKey, totalOk, totalTries, useProgress } from '../lib/progress'
 
 const STICKER: [string, string][] = [
-  ['#ffcb3d', '#17362d'],
-  ['#ff8fab', '#17362d'],
+  ['#f7bf3c', '#15213a'],
+  ['#ee829c', '#15213a'],
   ['#1c73b3', '#fff'],
-  ['#7bd06a', '#17362d'],
+  ['#6fc27a', '#15213a'],
   ['#7550cf', '#fff'],
-  ['#ffa256', '#17362d'],
+  ['#f29c55', '#15213a'],
 ]
 
 function daysBack(n: number) {
@@ -53,8 +53,8 @@ function XpBars() {
         <desc id="xp-d">{`In tutto ${total} XP. Il giorno migliore è il ${best.d}, con ${best.xp} XP.`}</desc>
         {y.ticks(4).map((t) => (
           <g key={t}>
-            <line x1={M.l} x2={W - M.r} y1={y(t)} y2={y(t)} stroke="#cfe6da" strokeDasharray="2 4" />
-            <text x={M.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fontWeight={600} fill="#3a584d">
+            <line x1={M.l} x2={W - M.r} y1={y(t)} y2={y(t)} stroke="#dfe5ee" strokeDasharray="2 4" />
+            <text x={M.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fontWeight={600} fill="#3b4863">
               {t}
             </text>
           </g>
@@ -62,15 +62,15 @@ function XpBars() {
         {data.map((v, i) => (
           <g key={v.d} onMouseEnter={() => setHov(v.d)} onMouseLeave={() => setHov(null)}>
             <rect x={x(v.d)} y={M.t} width={x.bandwidth()} height={H - M.b - M.t} fill="transparent" />
-            <motion.rect x={x(v.d)} width={x.bandwidth()} rx={3} fill={v.d === dayKey() ? '#ff8fab' : '#1c73b3'} stroke="#17362d" strokeWidth={v.xp ? 1.5 : 0} initial={{ y: H - M.b, height: 0 }} animate={{ y: y(v.xp), height: H - M.b - y(v.xp) }} transition={{ delay: i * 0.015, type: 'spring', stiffness: 160, damping: 20 }} />
+            <motion.rect x={x(v.d)} width={x.bandwidth()} rx={3} fill={v.d === dayKey() ? '#ee829c' : '#1c73b3'} stroke="#15213a" strokeWidth={v.xp ? 1.5 : 0} initial={{ y: H - M.b, height: 0 }} animate={{ y: y(v.xp), height: H - M.b - y(v.xp) }} transition={{ delay: i * 0.015, type: 'spring', stiffness: 160, damping: 20 }} />
             {i % 5 === 4 && (
-              <text x={x(v.d)! + x.bandwidth() / 2} y={H - 8} textAnchor="middle" fontSize={10} fontWeight={600} fill="#3a584d">
+              <text x={x(v.d)! + x.bandwidth() / 2} y={H - 8} textAnchor="middle" fontSize={10} fontWeight={600} fill="#3b4863">
                 {Number(v.d.slice(8))}/{Number(v.d.slice(5, 7))}
               </text>
             )}
           </g>
         ))}
-        <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="#17362d" strokeWidth={2} />
+        <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="#15213a" strokeWidth={2} />
       </svg>
       <figcaption className="mt-1 h-5 text-sm font-medium text-ink-soft" aria-live="polite">
         {h ? `${new Date(h.d).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })}, ${h.xp} XP${p.log[h.d] ? `, ${p.log[h.d].ok} giuste su ${p.log[h.d].tries}` : ''}` : `${total} XP in 30 giorni${best.xp ? `, con un massimo di ${best.xp} in un giorno` : ''}.`}
@@ -144,12 +144,12 @@ export default function Dashboard() {
 
   return (
     <div>
-      <header className="rounded-[28px] bg-[#d6c8fc] grid grid-cols-1 items-center gap-x-9 gap-y-5 p-6 md:grid-cols-[auto_minmax(0,1fr)] md:p-8">
+      <header className="rounded-[18px] bg-[#d6cff2] grid grid-cols-1 items-center gap-x-9 gap-y-5 p-6 md:grid-cols-[auto_minmax(0,1fr)] md:p-8">
         <svg width={150} height={150} viewBox="0 0 150 150" role="img" aria-label={`Livello ${level.n}, ${pct}% verso il prossimo`}>
           <circle cx={75} cy={75} r={62} fill="white" />
-          <circle cx={75} cy={75} r={54} fill="none" stroke="#dcefe5" strokeWidth={12} />
+          <circle cx={75} cy={75} r={54} fill="none" stroke="#e4eaf2" strokeWidth={12} />
           <motion.circle cx={75} cy={75} r={54} fill="none" stroke="#57b857" strokeWidth={12} strokeLinecap="round" transform="rotate(-90 75 75)" strokeDasharray={2 * Math.PI * 54} initial={{ strokeDashoffset: 2 * Math.PI * 54 }} animate={{ strokeDashoffset: 2 * Math.PI * 54 * (1 - pct / 100) }} transition={{ duration: 1.2, ease: 'easeOut' }} />
-          <text x={75} y={75} dy="0.35em" textAnchor="middle" fontSize={54} fontWeight={600} fill="#17362d" style={{ fontFamily: "'Literata Variable'" }}>
+          <text x={75} y={75} dy="0.35em" textAnchor="middle" fontSize={54} fontWeight={600} fill="#15213a" style={{ fontFamily: "'Literata Variable'" }}>
             {level.n}
           </text>
         </svg>
@@ -239,7 +239,7 @@ export default function Dashboard() {
           <h2 className="mt-7 font-display text-2xl font-semibold">Prove d’esame</h2>
           {exams.length >= 2 ? (
             <div className="mt-3">
-              <LineChart series={[{ id: 'v', label: 'voto', color: '#ffa256', marker: 'circle', points: exams }]} title="Voti delle prove d’esame" desc={`Voti delle ${exams.length} prove consegnate. La linea rossa indica il 18.`} xLabel="simulazione" yLabel="voto" yMax={31} hline={{ y: 18, label: 'sufficienza' }} height={260} fmtX={(x) => String(Math.round(x))} />
+              <LineChart series={[{ id: 'v', label: 'voto', color: '#f29c55', marker: 'circle', points: exams }]} title="Voti delle prove d’esame" desc={`Voti delle ${exams.length} prove consegnate. La linea rossa indica il 18.`} xLabel="simulazione" yLabel="voto" yMax={31} hline={{ y: 18, label: 'sufficienza' }} height={260} fmtX={(x) => String(Math.round(x))} />
             </div>
           ) : (
             <p className="mt-3 text-ink-soft">

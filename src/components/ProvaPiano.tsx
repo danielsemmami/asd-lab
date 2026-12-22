@@ -7,7 +7,7 @@ import { dayKey, useProgress } from '../lib/progress'
 import { addDays } from '../lib/ripasso'
 
 const ICONE: Record<TaskKind, LucideIcon> = { lezione: BookOpen, esercizi: Dumbbell, prova: NotebookPen, carte: Layers, simulazione: GraduationCap }
-const colore = (t?: Task) => (!t ? ['#dcefe5', '#17362d'] : t.kind === 'simulazione' ? ['#ffcb3d', '#17362d'] : t.ch ? [chInk(t.ch), chOnInk(t.ch)] : ['#d6c8fc', '#17362d'])
+const colore = (t?: Task) => (!t ? ['#e4eaf2', '#15213a'] : t.kind === 'simulazione' ? ['#f7bf3c', '#15213a'] : t.ch ? [chInk(t.ch), chOnInk(t.ch)] : ['#d6cff2', '#15213a'])
 const titolo = (t: Task) => (t.kind === 'lezione' ? `Lezione, ${t.text}` : t.text)
 const durata = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h${m % 60 ? ` e ${m % 60} min` : ''}`)
 
@@ -26,7 +26,7 @@ export function ProvaPiano() {
   // il compito che dà il colore alla giornata è il primo che non sia il ripasso
   const guida = (ts: Task[]) => ts.find((t) => t.kind !== 'carte') ?? ts[0]
   return (
-    <section className="mt-10 rounded-[26px] bg-[#bfe6fa] p-5 sm:p-8" aria-labelledby="prova-piano">
+    <section className="mt-10 rounded-[16px] bg-[#d1e5f4] p-5 sm:p-8" aria-labelledby="prova-piano">
       <h2 id="prova-piano" className="font-display text-[clamp(26px,3.6vw,38px)] font-semibold leading-tight">
         E se l’esame fosse tra {giorni} giorni?
       </h2>
@@ -56,7 +56,7 @@ export function ProvaPiano() {
               {piano[i].tasks.map((t) => {
                 const I = ICONE[t.kind]
                 return (
-                  <li key={t.id} className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[15.5px] font-medium" style={{ background: t.kind === 'simulazione' ? '#ffdf80' : t.ch ? medio(chInk(t.ch)) : '#e8dffd' }}>
+                  <li key={t.id} className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[15.5px] font-medium" style={{ background: t.kind === 'simulazione' ? '#f7dd95' : t.ch ? medio(chInk(t.ch)) : '#e8dffd' }}>
                     <I size={16} className="shrink-0" aria-hidden /> {titolo(t)}
                   </li>
                 )

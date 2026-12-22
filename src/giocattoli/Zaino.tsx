@@ -12,15 +12,15 @@ const NOMI: Record<string, string> = { tenda: 'la tenda', torcia: 'la torcia', m
 const COSE: Record<string, JSX.Element> = {
   tenda: (
     <>
-      <path d="M4 54 L30 12 L60 54 Z" fill="#ffa256" />
-      <path d="M30 12 L44 54 H18 Z" fill="#17362d" opacity="0.75" />
-      <path d="M30 12 L18 54 H28 Z" fill="#ffc795" />
+      <path d="M4 54 L30 12 L60 54 Z" fill="#f29c55" />
+      <path d="M30 12 L44 54 H18 Z" fill="#15213a" opacity="0.75" />
+      <path d="M30 12 L18 54 H28 Z" fill="#f6d1ae" />
       <path d="M30 12 V5" stroke={T.legno} strokeWidth="3" strokeLinecap="round" />
     </>
   ),
   torcia: (
     <g transform="rotate(38 32 32)">
-      <path d="M20 4 L4 -12 H60 L44 4 Z" fill="#ffdf80" opacity="0.7" transform="translate(0 10)" />
+      <path d="M20 4 L4 -12 H60 L44 4 Z" fill="#f7dd95" opacity="0.7" transform="translate(0 10)" />
       <path d="M20 14 H44 L39 26 H25 Z" fill={T.mela} />
       <rect x="25" y="26" width="14" height="34" rx="4" fill={T.viola} />
       <rect x="29" y="33" width="6" height="9" rx="3" fill="#fff" />
@@ -63,14 +63,14 @@ const COSE: Record<string, JSX.Element> = {
   ombrello: (
     <>
       <path d="M32 30 V54 q0 7 -8 6" stroke={T.legno} strokeWidth="4" fill="none" strokeLinecap="round" />
-      <path d="M4 32 Q8 8 32 8 Q56 8 60 32 Q53 26 46 32 Q39 26 32 32 Q25 26 18 32 Q11 26 4 32 Z" fill="#ff8fab" />
-      <path d="M32 8 Q22 16 18 32 Q25 26 32 32 Q39 26 46 32 Q42 16 32 8 Z" fill="#ffb8ca" />
+      <path d="M4 32 Q8 8 32 8 Q56 8 60 32 Q53 26 46 32 Q39 26 32 32 Q25 26 18 32 Q11 26 4 32 Z" fill="#ee829c" />
+      <path d="M32 8 Q22 16 18 32 Q25 26 32 32 Q39 26 46 32 Q42 16 32 8 Z" fill="#f5c9d3" />
     </>
   ),
   borraccia: (
     <>
       <rect x="25" y="4" width="14" height="10" rx="3" fill={T.ink} />
-      <path d="M22 14 H42 q6 4 6 12 V54 q0 6 -6 6 H22 q-6 0 -6 -6 V26 q0 -8 6 -12 z" fill="#55cdbd" />
+      <path d="M22 14 H42 q6 4 6 12 V54 q0 6 -6 6 H22 q-6 0 -6 -6 V26 q0 -8 6 -12 z" fill="#4fc0b5" />
       <path d="M16 32 H48 V46 H16 Z" fill="#fff" opacity="0.6" />
       <path d="M32 33 q-6 7 0 11 q6 -4 0 -11 z" fill={T.blu} />
     </>
@@ -184,7 +184,7 @@ export default function Zaino({ seme, aiuto, dici, vinto, finito }: Partita) {
             <rect x="12" y="132" width="40" height="92" rx="18" fill="#0b5f43" />
             <rect x="228" y="132" width="40" height="92" rx="18" fill="#0b5f43" />
             <path d="M38 108 Q38 32 140 32 Q242 32 242 108 V236 Q242 262 214 262 H66 Q38 262 38 236 Z" fill={T.pino} />
-            <path d="M52 112 Q52 48 140 48 Q228 48 228 112 V172 H52 Z" fill="#17362d" opacity="0.28" />
+            <path d="M52 112 Q52 48 140 48 Q228 48 228 112 V172 H52 Z" fill="#15213a" opacity="0.28" />
             <rect x="60" y="190" width="160" height="56" rx="16" fill="#0f7a55" />
           </svg>
           <div className="absolute inset-x-[17%] bottom-[37%] top-[19%] flex flex-wrap content-end justify-center gap-x-0 gap-y-1">{dentro.map((id) => cosa(id, true))}</div>

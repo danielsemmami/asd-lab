@@ -39,7 +39,7 @@ export function Pieces() {
   return (
     <div>
       <header className="paper grid grid-cols-1 overflow-hidden lg:grid-cols-2">
-        <div className="relative aspect-[9/5] overflow-hidden border-line bg-[#8fd3f4] max-lg:border-b lg:order-last lg:aspect-auto lg:min-h-72 lg:border-l" aria-hidden>
+        <div className="relative aspect-[9/5] overflow-hidden border-line bg-[#a9d2ec] max-lg:border-b lg:order-last lg:aspect-auto lg:min-h-72 lg:border-l" aria-hidden>
           <FormatArt id="pezzi" play />
         </div>
         <div className="flex flex-col items-start justify-center gap-6 p-6 sm:p-8">

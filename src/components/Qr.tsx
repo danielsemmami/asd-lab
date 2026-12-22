@@ -21,7 +21,7 @@ export function Qr({ url, label }: { url: string; label: string }) {
   return (
     <svg viewBox={`-3 -3 ${n + 6} ${n + 6}`} className="block w-full" shapeRendering="crispEdges" role="img" aria-label={label}>
       <rect x="-3" y="-3" width={n + 6} height={n + 6} fill="#fff" />
-      <path d={d} fill="#17362d" />
+      <path d={d} fill="#15213a" />
     </svg>
   )
 }

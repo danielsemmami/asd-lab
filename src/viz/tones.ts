@@ -34,20 +34,20 @@ export const toneSvg: Record<Tone, [string, string, string]> = {
   swap: [SOFT.pink, INK.pink, INK.ink],
   pivot: [INK.violet, INK.violet, '#ffffff'],
   done: [SOFT.green, INK.green, INK.ink],
-  muted: ['#eff9f4', '#cfe6da', '#7a978a'],
+  muted: ['#f5f7fa', '#dfe5ee', '#7a978a'],
   bad: [INK.red, INK.red, '#ffffff'],
   path: [INK.blue, INK.blue, '#ffffff'],
   frontier: [SOFT.orange, INK.orange, INK.ink],
 }
 
 export const edgeColor: Record<Tone, string> = {
-  idle: '#8bb3a2',
+  idle: '#93a3bd',
   active: '#c98a00',
   compare: INK.blue,
   swap: INK.pink,
   pivot: INK.violet,
   done: INK.green,
-  muted: '#d8ebe1',
+  muted: '#dfe5ee',
   bad: INK.red,
   path: INK.blue,
   frontier: INK.orange,

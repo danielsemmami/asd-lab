@@ -2,25 +2,25 @@
 
 **Apri l'app:** https://danielsemmami.github.io/asd-lab/
 
-![La pagina iniziale di ASD Lab, un paesaggio al sole con cipressi, case, un melo e uno stagno di papere](public/schermate/pc.webp)
+![La pagina iniziale di ASD Lab, con un grafo da toccare e il cammino minimo acceso](public/schermate/pc.webp)
 
-Un posto allegro dove imparare **algoritmi e strutture dati**. Si comincia da capo, si guarda un algoritmo mentre lavora e poi si prova a farlo da soli. Ci sono 14 capitoli, 38 algoritmi animati ed esercizi con numeri sempre diversi, ognuno con la sua spiegazione.
+Un posto dove imparare **algoritmi e strutture dati**. Si comincia da capo, si guarda un algoritmo mentre lavora e poi si prova a farlo da soli. Ci sono 14 capitoli, 38 algoritmi animati ed esercizi con numeri sempre diversi, ognuno con la sua spiegazione.
 
 ## Cosa ci trovi
 
 **Gli algoritmi, da giocare e da guardare**
 
-![La pagina Algoritmi con dieci giochini, qui le papere da mettere in fila](public/schermate/algoritmi.webp)
+![La pagina Algoritmi con dieci giochini, qui le colonne da mettere in ordine](public/schermate/algoritmi.webp)
 
-- Nella pagina *Algoritmi* ci sono dieci giochini e dietro ognuno c'è un algoritmo famoso. Si mettono in fila le papere, si apre la porta giusta, si porta la papera allo stagno per la strada più corta, si sposta una torre, si riempie uno zaino, si appendono le mele a un ramo, si costruiscono ponti tra le isole, si uniscono gocce di colore, si dà il resto e si cerca il tratto che vale di più. Funzionano col mouse, col dito e con la tastiera.
-- Sotto ci sono tutti i 38 algoritmi, ognuno con una piccola anteprima che si muove. Aprendone uno parte da solo e una papera racconta ogni passo.
+- Nella pagina *Algoritmi* ci sono dieci giochini e dietro ognuno c'è un algoritmo famoso. Si mettono in ordine le colonne, si apre la porta giusta, si manda un pacchetto per la strada più corta, si sposta una torre, si riempie uno zaino, si inseriscono nodi in un albero, si cablano le città, si uniscono gocce di colore, si dà il resto e si cerca il tratto che vale di più. Funzionano col mouse, col dito e con la tastiera.
+- Sotto ci sono tutti i 38 algoritmi, ognuno con una piccola anteprima che si muove. Aprendone uno parte da solo e racconta ogni passo a parole.
 - I dati si cambiano con le mani. Le barre si trascinano, i nodi di un grafo si spostano e si collegano toccandoli, e la scena riparte subito con i numeri nuovi. Con i suoni accesi ogni numero ha la sua nota.
 
 **Per cominciare**
 
-- La pagina iniziale è un paesaggio da toccare, e dentro ci sono nascosti cinque algoritmi veri. I cipressi si mettono in fila con InsertionSort, le strade tra le case le sceglie Dijkstra, le papere sono una coda, il melo è uno heap e la sera le finestre si accendono una dopo l'altra con una visita in ampiezza.
+- La pagina iniziale si apre con un grafo vivo. Si trascinano i nodi, si sceglie l'arrivo e si passa da Dijkstra alle visite e a Kruskal, e il cammino si ricalcola mentre lo sposti.
 - *Una al volo* è una frase da giudicare vera o falsa trascinando una carta. La spiegazione arriva subito.
-- In giro per l'app c'è una paperella di gomma. Chi programma ne tiene una sulla scrivania per spiegarle il codice ad alta voce, e questa ogni tanto risponde con un consiglio.
+- Accanto agli esercizi e ai titoli c'è un piccolo segno da toccare quando serve un consiglio.
 
 **Per imparare**
 

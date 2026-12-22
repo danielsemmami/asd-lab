@@ -18,7 +18,7 @@ export function SchedaAlgo({ a }: { a: Algorithm }) {
       onMouseLeave={() => setSopra(false)}
       onFocus={() => setSopra(true)}
       onBlur={() => setSopra(false)}
-      className="salta group flex h-full flex-col rounded-[22px] p-2 sm:p-2.5"
+      className="salta group flex h-full flex-col rounded-[16px] p-2 sm:p-2.5"
       style={{ background: medio(chInk(a.chapter)) }}
     >
       <span className="block overflow-hidden rounded-[15px] bg-white px-1 py-1.5">

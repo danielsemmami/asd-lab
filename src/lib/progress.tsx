@@ -154,7 +154,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'scala15', title: 'In cima', desc: '15 funzioni a posto sulla scala di crescita.', icon: 'Mountain', goal: 15, got: (p) => (p.best.scala ?? 0) },
   { id: 'duello', title: 'Rivali', desc: 'Una partita a Testa a testa.', icon: 'Swords', goal: 1, got: (p) => (p.best.duello ?? 0) },
   { id: 'artist', title: 'Occhio da artista', desc: 'Hai fatto partire un’onda nel disegno che cresce.', icon: 'Palette', goal: 1, got: (p) => (p.flags.art ?? 0) },
-  { id: 'paesaggio', title: 'Passeggiata', desc: 'Hai trovato i cinque algoritmi nascosti nel paesaggio.', icon: 'Compass', goal: 5, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('segreto:')).length },
+  { id: 'paesaggio', title: 'Quattro strade', desc: 'Hai provato i quattro algoritmi sul grafo della pagina iniziale.', icon: 'Compass', goal: 4, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('segreto:grafo-')).length },
   { id: 'level5', title: 'A metà strada', desc: 'Sei al livello 5.', icon: 'Mountain', goal: 5, got: (p) => (p.xp > 0 ? levelFor(p.xp).n : 0) },
   { id: 'level10', title: 'Leggenda', desc: 'Sei al livello 10.', icon: 'Gem', goal: 10, got: (p) => (p.xp > 0 ? levelFor(p.xp).n : 0) },
 ]

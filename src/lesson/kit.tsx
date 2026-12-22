@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { inline } from '../components/Md'
 
-export const INKS = { a: '#1c73b3', b: '#b0244f', c: '#20702c', d: '#a34708', e: '#7550cf', ink: '#17362d', rule: '#cfe6da', lead: '#4b675c' }
+export const INKS = { a: '#1c73b3', b: '#b0244f', c: '#20702c', d: '#a34708', e: '#7550cf', ink: '#15213a', rule: '#dfe5ee', lead: '#546079' }
 export const serif = { fontFamily: "'Literata Variable', serif" }
 export const serifI = { fontFamily: "'Literata Variable', serif", fontStyle: 'italic' as const }
 

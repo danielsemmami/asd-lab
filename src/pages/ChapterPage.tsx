@@ -66,7 +66,7 @@ export default function ChapterPage() {
   return (
     <div style={chVars(num)}>
       {/* testata */}
-      <header className="overflow-hidden rounded-[28px]" style={{ background: medio(chInk(num)) }}>
+      <header className="overflow-hidden rounded-[18px]" style={{ background: medio(chInk(num)) }}>
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(300px,42%)]">
           <div className="relative z-10 p-6 sm:p-8 md:pb-24">
             <h1 className="font-display text-[clamp(34px,5.4vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">

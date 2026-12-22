@@ -185,11 +185,11 @@ function cmpPrefix(steps: SortStep[], k: number) {
   return pre[k] ?? 0
 }
 const RULES: { id: PivotRule; label: string; color: string; marker: Series['marker'] }[] = [
-  { id: 'last', label: 'ultimo', color: '#ffa256', marker: 'circle' },
+  { id: 'last', label: 'ultimo', color: '#f29c55', marker: 'circle' },
   { id: 'first', label: 'primo', color: '#7550cf', marker: 'square' },
   { id: 'middle', label: 'centrale', color: '#1c73b3', marker: 'triangle' },
-  { id: 'median3', label: 'mediana di 3', color: '#7bd06a', marker: 'diamond' },
-  { id: 'random', label: 'casuale', color: '#ff8fab', marker: 'circle' },
+  { id: 'median3', label: 'mediana di 3', color: '#6fc27a', marker: 'diamond' },
+  { id: 'random', label: 'casuale', color: '#ee829c', marker: 'circle' },
 ]
 
 export function PivotLab() {
@@ -222,7 +222,7 @@ export function PivotLab() {
         return [m, tot / runs] as [number, number]
       }),
     }))
-    out.push({ id: 'nlogn', label: 'n log₂ n', color: '#17362d', dash: '5 4', points: ns.map((m) => [m, m * Math.log2(m)]) })
+    out.push({ id: 'nlogn', label: 'n log₂ n', color: '#15213a', dash: '5 4', points: ns.map((m) => [m, m * Math.log2(m)]) })
     out.push({ id: 'n2', label: 'n²/2', color: '#d03a28', dash: '2 4', points: ns.map((m) => [m, (m * m) / 2]) })
     return out
   }, [rules, shape])
@@ -448,7 +448,7 @@ export function HashLab() {
               {sim.chains.map((c, i) => (
                 <motion.div key={i} layout className="flex min-w-[8px] flex-1 flex-col-reverse gap-[2px]" title={`slot ${i}, ${c.length} elementi`}>
                   {c.map((_, k) => (
-                    <div key={k} className="h-[10px] rounded-[2px] border border-line" style={{ background: k < 1 ? '#55cdbd' : k < 3 ? '#ffcb3d' : '#d03a28' }} />
+                    <div key={k} className="h-[10px] rounded-[2px] border border-line" style={{ background: k < 1 ? '#4fc0b5' : k < 3 ? '#f7bf3c' : '#d03a28' }} />
                   ))}
                 </motion.div>
               ))}

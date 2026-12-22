@@ -48,13 +48,10 @@ function scegli(seme: number) {
   }
 }
 
-const Mela = ({ v, matura }: { v: number; matura?: boolean }) => (
+const Nodo = ({ v, nuovo }: { v: number; nuovo?: boolean }) => (
   <>
-    <path d="M0 -19 q1 -8 7 -11" stroke={T.legno} strokeWidth="3.4" fill="none" strokeLinecap="round" />
-    <path d="M4 -25 q10 -9 17 -2 q-7 9 -17 2" fill={T.foglia} />
-    <path d="M0 -17 C-10 -24 -24 -17 -23 -1 C-22 14 -10 23 0 18 C10 23 22 14 23 -1 C24 -17 10 -24 0 -17 Z" fill={matura ? '#ff8fab' : T.mela} />
-    <path d="M-15 -4 q1 -7 7 -8" stroke="#fff" strokeWidth="3.4" fill="none" strokeLinecap="round" opacity="0.65" />
-    <text textAnchor="middle" y="8" fontSize="20" fill={matura ? T.ink : '#fff'} style={testo}>
+    <circle r="21" fill={nuovo ? T.grano : T.ink} stroke={nuovo ? T.ink : '#fff'} strokeWidth="2.5" />
+    <text textAnchor="middle" dy="0.35em" fontSize="20" fill={nuovo ? T.ink : '#fff'} style={testo}>
       {v}
     </text>
   </>
@@ -83,7 +80,7 @@ export default function Albero({ seme, aiuto, dici, vinto, finito }: Partita) {
       setMessi(messi + 1)
       bus.emit({ type: 'sound', kind: 'ok' })
       if (messi + 1 < numeri.length) dici(`Il ${nuovo} è al suo posto. Adesso tocca al ${numeri[messi + 1]}.`)
-      else if (!errori) vinto('Tutte appese senza sbagliare. Leggi le mele da sinistra a destra, sono in ordine.')
+      else if (!errori) vinto('Tutti al loro posto senza sbagliare. Leggi i nodi da sinistra a destra, sono in ordine.')
       else finito(`Tutte appese, con ${errori === 1 ? 'un ripensamento' : `${errori} ripensamenti`}. Leggile da sinistra a destra, sono in ordine.`)
       return
     }
@@ -115,23 +112,17 @@ export default function Albero({ seme, aiuto, dici, vinto, finito }: Partita) {
   const H = 74 + PASSO * 4 + 26
   return (
     <div className="flex w-full justify-center overflow-hidden">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full max-w-[820px] select-none overflow-visible" role="group" aria-label="Albero con le mele">
-        {/* il ramo da cui pende tutto */}
-        <path d="M-400 20 Q-120 4 120 17 T520 12 T1000 24" stroke={T.legno} strokeWidth="19" fill="none" strokeLinecap="round" />
-        {[-150, -60, 30, 108, 196, 402, 474, 548, 640, 730].map((x, i) => (
-          <g key={x} transform={`translate(${x} ${i % 2 ? 12 : 24}) rotate(${i % 2 ? 160 : 14})`}>
-            <path className="vento" style={{ animationDelay: `${-i * 0.7}s` }} d="M0 0 q14 -17 34 -5 q-13 17 -34 5" fill={i % 3 ? T.foglia : T.pino} />
-          </g>
-        ))}
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full max-w-[820px] select-none overflow-visible" role="group" aria-label="Albero binario di ricerca">
         {punti.map((p) => {
-          const q = p.padre ? dove[p.padre] : { x: W / 2, y: 16 }
-          return <motion.path key={`r${p.k}`} initial={false} animate={{ d: `M${q.x} ${q.y} Q${p.x} ${q.y + (p.y - q.y) * 0.35} ${p.x} ${p.y - 14}` }} transition={{ type: 'spring', stiffness: 170, damping: 22 }} stroke={p.v === undefined ? '#fff' : T.legno} strokeWidth={p.v === undefined ? 3.4 : 6} strokeDasharray={p.v === undefined ? '2 9' : undefined} fill="none" strokeLinecap="round" />
+          if (!p.padre) return null
+          const q = dove[p.padre]
+          return <motion.path key={`r${p.k}`} initial={false} animate={{ d: `M${q.x} ${q.y} L${p.x} ${p.y}` }} transition={{ type: 'spring', stiffness: 170, damping: 22 }} stroke={p.v === undefined ? '#fff' : T.ink} strokeWidth={p.v === undefined ? 3 : 4} strokeDasharray={p.v === undefined ? '2 9' : undefined} fill="none" strokeLinecap="round" />
         })}
         {punti.map((p) =>
           p.v !== undefined ? (
             <motion.g key={p.k} initial={fermo ? false : { x: 64, y: H - 60, scale: 1.3 }} animate={{ x: p.x, y: p.y, scale: 1 }} transition={{ type: 'spring', stiffness: 150, damping: 17 }}>
-              <motion.g animate={finita && !fermo ? { rotate: [0, -14, 12, -6, 0] } : { rotate: 0 }} transition={{ duration: 0.9, delay: p.x / 900 }} style={{ originY: 0 }}>
-                <Mela v={p.v} />
+              <motion.g animate={finita && !fermo ? { scale: [1, 1.2, 1] } : { scale: 1 }} transition={{ duration: 0.9, delay: p.x / 900 }}>
+                <Nodo v={p.v} />
               </motion.g>
             </motion.g>
           ) : (
@@ -153,7 +144,7 @@ export default function Albero({ seme, aiuto, dici, vinto, finito }: Partita) {
                 }}
               >
                 <rect x={-Math.min(37, W / punti.length / 2)} y="-34" width={Math.min(74, W / punti.length)} height="66" fill="transparent" />
-                <circle className="su" r="17" fill={sbagliato === p.k ? '#ffab9b' : consiglio && nuovo > p.da![0] && nuovo < p.da![1] ? T.grano : '#fff'} stroke={sbagliato === p.k ? T.mela : T.pino} strokeWidth="3" strokeDasharray="6 5" />
+                <circle className="su" r="17" fill={sbagliato === p.k ? '#f4bfb3' : consiglio && nuovo > p.da![0] && nuovo < p.da![1] ? T.grano : '#fff'} stroke={sbagliato === p.k ? T.mela : T.pino} strokeWidth="3" strokeDasharray="6 5" />
                 <circle className="anello" r="24" fill="none" stroke={T.blu} strokeWidth="4" />
               </motion.g>
             )
@@ -161,9 +152,8 @@ export default function Albero({ seme, aiuto, dici, vinto, finito }: Partita) {
         )}
         {!finita && (
           <g transform={`translate(64 ${H - 60})`} aria-hidden>
-            <ellipse cy="34" rx="46" ry="11" fill="#17362d" opacity="0.12" />
-            <motion.g key={nuovo} initial={fermo ? false : { scale: 0 }} animate={{ scale: 1.5 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
-              <Mela v={nuovo} matura />
+            <motion.g key={nuovo} initial={fermo ? false : { scale: 0 }} animate={{ scale: 1.4 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
+              <Nodo v={nuovo} nuovo />
             </motion.g>
           </g>
         )}

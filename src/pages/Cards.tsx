@@ -55,7 +55,7 @@ function Decks() {
                     <span>
                       <span className="flex gap-[3px]" aria-hidden>
                         {all.map((x) => (
-                          <span key={x.id} className="h-3.5 flex-1 rounded-[3px] border-[1.5px] border-line" style={{ background: (p.carte[x.id]?.b ?? 0) >= KNOWN ? '#17362d' : p.carte[x.id] ? '#ffcb3d' : '#fff' }} />
+                          <span key={x.id} className="h-3.5 flex-1 rounded-[3px] border-[1.5px] border-line" style={{ background: (p.carte[x.id]?.b ?? 0) >= KNOWN ? '#15213a' : p.carte[x.id] ? '#f7bf3c' : '#fff' }} />
                         ))}
                       </span>
                       <span className="mt-1.5 block text-[14px] font-semibold leading-snug">{d ? `${d} da ripassare` : fresh === all.length ? `${all.length} carte nuove` : ok === all.length ? 'Tutte imparate' : `${ok} su ${all.length} imparate`}</span>
@@ -69,8 +69,8 @@ function Decks() {
       </ul>
       <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-soft">
         {[
-          ['#17362d', 'imparata'],
-          ['#ffcb3d', 'in ripasso'],
+          ['#15213a', 'imparata'],
+          ['#f7bf3c', 'in ripasso'],
           ['#fff', 'mai vista'],
         ].map(([c, t]) => (
           <span key={t} className="inline-flex items-center gap-2">
@@ -85,8 +85,8 @@ function Decks() {
 /* -------------------------------------------------------------- la seduta */
 const GRADES: { g: Grade; label: string; key: string; bg: string; fg: string }[] = [
   { g: 0, label: 'Non la sapevo', key: '1', bg: '#d03a28', fg: '#fff' },
-  { g: 1, label: 'Così così', key: '2', bg: '#ffcb3d', fg: '#17362d' },
-  { g: 2, label: 'La sapevo', key: '3', bg: '#7bd06a', fg: '#17362d' },
+  { g: 1, label: 'Così così', key: '2', bg: '#f7bf3c', fg: '#15213a' },
+  { g: 2, label: 'La sapevo', key: '3', bg: '#6fc27a', fg: '#15213a' },
 ]
 
 function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; onClose: () => void }) {

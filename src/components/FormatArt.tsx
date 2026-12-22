@@ -6,9 +6,9 @@ import type { FormatId } from '../lib/arena'
   materiale dei capitoli. Stanno ferme ("rest") e si muovono quando il
   contenitore passa a "hover" (mouse o fuoco da tastiera).
 */
-const INK = '#17362d'
+const INK = '#15213a'
 const W = '#ffffff'
-const L = 'rgb(23 54 45 / 0.3)' // contorno appena accennato
+const L = 'rgb(21 33 58 / 0.3)' // contorno appena accennato
 const mono = { fontFamily: "'Atkinson Hyperlegible Mono Variable', monospace" }
 const disp = { fontFamily: "'Literata Variable', sans-serif", fontWeight: 600 }
 const spring = { type: 'spring' as const, stiffness: 260, damping: 18 }
@@ -31,11 +31,11 @@ function Bug() {
           {l}
         </text>
       ))}
-      <motion.path d="M90 173 q5 -5 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" stroke="#ffa256" strokeWidth="3" fill="none" strokeLinecap="round" variants={{ rest: { opacity: 0.9 }, hover: { opacity: [0.2, 1, 0.2, 1], transition: { duration: 0.8 } } }} />
+      <motion.path d="M90 173 q5 -5 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" stroke="#f29c55" strokeWidth="3" fill="none" strokeLinecap="round" variants={{ rest: { opacity: 0.9 }, hover: { opacity: [0.2, 1, 0.2, 1], transition: { duration: 0.8 } } }} />
       <motion.g variants={{ rest: { x: 236, y: 156, rotate: -90 }, hover: { x: [236, 200, 214, 178], y: [156, 160, 150, 160], rotate: [-90, -100, -76, -90], transition: { duration: 1.6 } } }}>
         <g stroke={INK} strokeWidth="2.2" strokeLinecap="round">
           {[-1, 1].map((s) => [-9, 0, 9].map((y) => <path key={`${s}${y}`} d={`M${s * 8} ${y} l${s * 13} ${y < 0 ? -6 : y > 0 ? 6 : 0}`} />))}
-          <ellipse rx="13" ry="18" fill="#ffcb3d" />
+          <ellipse rx="13" ry="18" fill="#f7bf3c" />
           <circle cy="-19" r="8" fill={INK} />
           <path d="M0 -12 V17" />
         </g>
@@ -48,9 +48,9 @@ function Bug() {
 
 function Pezzi() {
   const rows: [string, number, number, number, string][] = [
-    ['if p < r then', 0, 62, -7, '#ffcb3d'],
+    ['if p < r then', 0, 62, -7, '#f7bf3c'],
     ['q = Partition(A, p, r)', 1, -26, 4, '#ffffff'],
-    ['QuickSort(A, p, q − 1)', 1, 48, 6, '#ffe0e8'],
+    ['QuickSort(A, p, q − 1)', 1, 48, 6, '#fbe6eb'],
     ['QuickSort(A, q + 1, r)', 1, -8, -5, '#d9f5cd'],
   ]
   return (
@@ -68,7 +68,7 @@ function Pezzi() {
 }
 
 function Pila() {
-  const cs = ['#ffcb3d', '#ff8fab', '#d9f5cd', '#ffa256', '#d3ecfc', '#ffffff', '#ffcb3d']
+  const cs = ['#f7bf3c', '#ee829c', '#d9f5cd', '#f29c55', '#d3ecfc', '#ffffff', '#f7bf3c']
   const sheet = (y: number, c: string, sk: number) => (
     <path d={`M${92 + sk} ${y} l88 -24 l88 24 l-88 24 z`} fill={c} stroke={L} strokeWidth="1.4" strokeLinejoin="round" />
   )
@@ -78,7 +78,7 @@ function Pila() {
         <g key={i}>{sheet(170 - i * 15, c, i % 2 ? 4 : -3)}</g>
       ))}
       <motion.g variants={{ rest: { y: -34, rotate: -6, opacity: 1 }, hover: { y: 0, rotate: 0, transition: { type: 'spring', stiffness: 300, damping: 13 } } }} style={{ transformOrigin: '180px 80px' }}>
-        {sheet(80, '#ff8fab', 0)}
+        {sheet(80, '#ee829c', 0)}
         <text x="180" y="86" textAnchor="middle" fontSize="16" fill={INK} style={disp}>
           push
         </text>
@@ -111,7 +111,7 @@ function Fantasma() {
       </motion.g>
       <motion.g variants={{ rest: { x: 128, y: 140 }, hover: { x: [128, 200, 286], y: [140, 134, 140], transition: { duration: 1.1, ease: 'easeIn' } } }}>
         <path d="M-58 -8 h26 M-66 4 h30 M-54 15 h22" stroke={W} strokeWidth="4" strokeLinecap="round" />
-        <path d={ghost} fill="#ffcb3d" stroke={L} strokeWidth="1.4" />
+        <path d={ghost} fill="#f7bf3c" stroke={L} strokeWidth="1.4" />
         <circle cx="4" cy="-4" r="3" fill={INK} />
         <circle cx="13" cy="-4" r="3" fill={INK} />
       </motion.g>
@@ -123,11 +123,11 @@ function Mistero() {
   const ws = [220, 176, 238, 150, 196]
   return (
     <Svg>
-      <text x="286" y="172" textAnchor="middle" fontSize="190" fill="#ff8fab" style={disp}>
+      <text x="286" y="172" textAnchor="middle" fontSize="190" fill="#ee829c" style={disp}>
         ?
       </text>
       {ws.map((w, i) => (
-        <motion.rect key={i} x="28" y={26 + i * 31} height="20" rx="5" fill={i === 0 ? '#ffcb3d' : '#ffffff'} fillOpacity={i === 0 ? 1 : 0.9 - i * 0.14} width={w} variants={i < 2 ? { rest: { scaleX: 1 }, hover: { scaleX: [1, 0.06, 1], transition: { duration: 0.9, delay: i * 0.15 } } } : undefined} style={{ transformOrigin: '28px 0px' }} />
+        <motion.rect key={i} x="28" y={26 + i * 31} height="20" rx="5" fill={i === 0 ? '#f7bf3c' : '#ffffff'} fillOpacity={i === 0 ? 1 : 0.9 - i * 0.14} width={w} variants={i < 2 ? { rest: { scaleX: 1 }, hover: { scaleX: [1, 0.06, 1], transition: { duration: 0.9, delay: i * 0.15 } } } : undefined} style={{ transformOrigin: '28px 0px' }} />
       ))}
       <text x="38" y="41" fontSize="13" fontWeight="600" fill={INK} style={mono}>
         costo O(m log n)
@@ -140,7 +140,7 @@ function Lampo() {
   const cards: [string, string, number, number][] = [
     ['Θ(n²)', '#d3ecfc', -13, 20],
     ['O(log n)', '#ffffff', 1, 126],
-    ['Θ(n log n)', '#ffcb3d', 12, 232],
+    ['Θ(n log n)', '#f7bf3c', 12, 232],
   ]
   return (
     <Svg>
@@ -158,7 +158,7 @@ function Lampo() {
 
 function Indovina() {
   const v = [5, 2, 8, 3, 9, 1, 7, 4, 6]
-  const cs = ['#ffcb3d', '#ffffff', '#d3ecfc']
+  const cs = ['#f7bf3c', '#ffffff', '#d3ecfc']
   return (
     <Svg>
       {v.map((x, i) => (
@@ -182,7 +182,7 @@ function VeroFalso() {
   return (
     <Svg>
       <motion.g variants={v(112, -11, 90, -20)}>{card('falso', '#ffddd6')}</motion.g>
-      <motion.g variants={v(246, 9, 268, 19)}>{card('vero', '#ffcb3d')}</motion.g>
+      <motion.g variants={v(246, 9, 268, 19)}>{card('vero', '#f7bf3c')}</motion.g>
     </Svg>
   )
 }
@@ -192,7 +192,7 @@ function Settimana() {
     <Svg fit="meet">
       {['L', 'M', 'M', 'G', 'V', 'S', 'D'].map((d, i) => (
         <motion.g key={i} variants={{ rest: { y: [0, 14, 4, 20, 8, 24, 12][i] }, hover: { y: 6, transition: { ...spring, delay: i * 0.04 } } }}>
-          <rect x={22 + i * 46} y="30" width="40" height="126" rx="10" fill={i > 4 ? '#ffcb3d' : W} stroke={L} strokeWidth="1.4" />
+          <rect x={22 + i * 46} y="30" width="40" height="126" rx="10" fill={i > 4 ? '#f7bf3c' : W} stroke={L} strokeWidth="1.4" />
           <text x={42 + i * 46} y="62" textAnchor="middle" fontSize="21" fill={INK} style={disp}>
             {d}
           </text>
@@ -218,7 +218,7 @@ function Duello() {
   )
   return (
     <Svg>
-      <rect y="100" width="360" height="110" fill="#8fd3f4" />
+      <rect y="100" width="360" height="110" fill="#a9d2ec" />
       <rect x="112" y="12" width="136" height="176" rx="20" fill={INK} />
       <rect x="120" y="22" width="120" height="78" fill="#ff9db8" />
       <rect x="120" y="100" width="120" height="78" fill="#63b6e4" />
@@ -226,7 +226,7 @@ function Duello() {
       {face(180, W, true)}
       <motion.g variants={{ rest: { y: 0 }, hover: { y: [0, -9, 12, -4, 0], transition: { duration: 1 } } }}>
         <rect x="120" y="94" width="120" height="12" fill={W} stroke={L} strokeWidth="1.4" />
-        <circle cx="192" cy="100" r="11" fill="#ffcb3d" stroke={L} strokeWidth="1.4" />
+        <circle cx="192" cy="100" r="11" fill="#f7bf3c" stroke={L} strokeWidth="1.4" />
       </motion.g>
       <motion.path variants={{ rest: { x: 44, y: 156, rotate: 30 }, hover: { x: [44, 70, 60], y: [156, 142, 148], rotate: 30, transition: { duration: 0.5 } } }} d="M0 0 c0 -9 13 -9 13 0 v-30 c0 -9 13 -9 13 0 v26 c10 -5 26 0 26 12 v22 c0 14 -9 24 -24 24 h-8 c-14 0 -20 -10 -20 -22 z" fill={W} stroke={L} strokeWidth="1.4" strokeLinejoin="round" />
       <motion.path variants={{ rest: { x: 316, y: 44, rotate: 210 }, hover: { x: [316, 290, 300], y: [44, 58, 52], rotate: 210, transition: { duration: 0.5, delay: 0.12 } } }} d="M0 0 c0 -9 13 -9 13 0 v-30 c0 -9 13 -9 13 0 v26 c10 -5 26 0 26 12 v22 c0 14 -9 24 -24 24 h-8 c-14 0 -20 -10 -20 -22 z" fill={W} stroke={L} strokeWidth="1.4" strokeLinejoin="round" />
@@ -248,7 +248,7 @@ function TombolaArt() {
           const y = 36 + Math.floor(i / 4) * 45
           return (
             <g key={c}>
-              <rect x={x} y={y} width="60" height="39" rx="7" fill={i % 2 ? '#fff7da' : '#eff9f4'} stroke={L} strokeWidth="1.4" />
+              <rect x={x} y={y} width="60" height="39" rx="7" fill={i % 2 ? '#fff7da' : '#f5f7fa'} stroke={L} strokeWidth="1.4" />
               <text x={x + 30} y={y + 25} textAnchor="middle" fontSize="15" fill={INK} style={read}>
                 {c}
               </text>
@@ -259,7 +259,7 @@ function TombolaArt() {
           const x = 80 + (i % 4) * 66
           const y = 55 + Math.floor(i / 4) * 45
           return (
-            <motion.path key={i} d="M-20 -8 C-12 -17 10 -15 15 -4 C19 7 10 16 2 14 C-5 12 -2 6 -8 5 C-19 5 -26 0 -20 -8 Z" fill="#ff8fab" stroke={L} strokeWidth="1.4" style={{ mixBlendMode: 'multiply' }} variants={{ rest: { x, y, rotate: k * 50 }, hover: { x, y: [y - 60, y], rotate: [k * 50 - 120, k * 50], transition: { duration: 0.35, delay: k * 0.12 } } }} />
+            <motion.path key={i} d="M-20 -8 C-12 -17 10 -15 15 -4 C19 7 10 16 2 14 C-5 12 -2 6 -8 5 C-19 5 -26 0 -20 -8 Z" fill="#ee829c" stroke={L} strokeWidth="1.4" style={{ mixBlendMode: 'multiply' }} variants={{ rest: { x, y, rotate: k * 50 }, hover: { x, y: [y - 60, y], rotate: [k * 50 - 120, k * 50], transition: { duration: 0.35, delay: k * 0.12 } } }} />
           )
         })}
       </g>
@@ -273,7 +273,7 @@ function ScalaArt() {
     <Svg>
       {steps.map((t, i) => (
         <motion.g key={t} variants={{ rest: { y: 0 }, hover: { y: [0, -10, 0], transition: { delay: i * 0.08, duration: 0.35 } } }}>
-          <rect x={14 + i * 56} y={156 - i * 25} width="54" height={60 + i * 25} rx="7" fill={i === 3 ? '#ffcb3d' : W} stroke={L} strokeWidth="1.4" />
+          <rect x={14 + i * 56} y={156 - i * 25} width="54" height={60 + i * 25} rx="7" fill={i === 3 ? '#f7bf3c' : W} stroke={L} strokeWidth="1.4" />
           <text x={41 + i * 56} y={178 - i * 25} textAnchor="middle" fontSize="14.5" fill={INK} style={read}>
             {t}
           </text>
@@ -292,7 +292,7 @@ function ScalaArt() {
 function DimostraArt() {
   const rows: [string, number, number, string][] = [
     ['Supponi per assurdo…', -14, -4, W],
-    ['w(e) ≤ w(f)', 34, 5, '#ffcb3d'],
+    ['w(e) ≤ w(f)', 34, 5, '#f7bf3c'],
     ['Togli f, metti e.', -4, -6, W],
   ]
   return (

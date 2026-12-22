@@ -2,7 +2,7 @@ import { T } from '../components/Tex'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, ChevronFirst, ChevronLast, Eye, Lightbulb, Pause, Play, RotateCcw, StepBack, StepForward, Volume2, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { DisegnoPapera } from '../components/Paperella'
+import { SegnoGuida } from '../components/Guida'
 import { useProgress } from '../lib/progress'
 import type { Ask, Frame, View } from '../lib/types'
 import { PickCtx } from './PickContext'
@@ -228,10 +228,10 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
       <div className="min-w-0">
         <div className="paper overflow-hidden">
-          {/* la papera racconta quello che succede */}
+          {/* il racconto di quello che succede */}
           <div className="flex items-end gap-2.5 bg-[var(--accent-soft,#fff1c4)] px-3 pt-3 sm:gap-3.5 sm:px-5">
-            <motion.span className="block w-[62px] shrink-0 -scale-x-100 sm:w-[84px]" animate={fermo ? undefined : { y: feedback?.ok || atEnd ? [0, -18, 0] : 0 }} transition={{ duration: 0.45 }}>
-              <DisegnoPapera umore={feedback ? (feedback.ok ? 'felice' : 'triste') : atEnd ? 'felice' : 'calma'} className="block w-full" />
+            <motion.span className="block mb-3.5 w-[44px] shrink-0 self-start sm:w-[54px]" animate={fermo ? undefined : { scale: feedback?.ok || atEnd ? [1, 1.12, 1] : 1 }} transition={{ duration: 0.35 }}>
+              <SegnoGuida umore={feedback ? (feedback.ok ? 'felice' : 'triste') : atEnd ? 'felice' : 'calma'} className="block w-full" />
             </motion.span>
             <div className="mb-3.5 flex min-h-[58px] min-w-0 flex-1 items-center rounded-2xl rounded-bl-sm bg-white px-4 py-2.5">
             <motion.p key={idx + (pendingAsk ? 'a' : '')} initial={{ opacity: 0.35, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.14 }} className="text-[16px] font-medium leading-snug sm:text-[17px]" aria-live="polite">
@@ -298,7 +298,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
 
           {/* barra dei passi con le domande segnate */}
           <div className="relative h-2.5 border-t border-line bg-paper">
-            <motion.div className="absolute inset-y-0 left-0 bg-[var(--accent,#ff8fab)]" animate={{ width: `${(idx / Math.max(1, frames.length - 1)) * 100}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} />
+            <motion.div className="absolute inset-y-0 left-0 bg-[var(--accent,#ee829c)]" animate={{ width: `${(idx / Math.max(1, frames.length - 1)) * 100}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} />
             {mode === 'try' &&
               askIdx.map((k) => (
                 <span key={k} className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-line ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} style={{ left: `${(k / Math.max(1, frames.length - 1)) * 100}%` }} aria-hidden />

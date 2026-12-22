@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import { Paperella, type Oggetto } from './Paperella'
+import { Guida, type Oggetto } from './Guida'
 
-/** Titolo di una pagina, con la paperella di turno accanto. */
+/** Titolo di una pagina, con un consiglio a portata di mano. */
 export function Testata({ titolo, oggetto, frasi, children, className = '' }: { titolo: ReactNode; oggetto?: Oggetto; frasi?: string[]; children?: ReactNode; className?: string }) {
   return (
     <div className={`flex items-end justify-between gap-4 sm:gap-8 ${className}`}>
@@ -9,7 +9,7 @@ export function Testata({ titolo, oggetto, frasi, children, className = '' }: { 
         <h1 className="font-display text-[clamp(36px,7vw,58px)] font-semibold leading-[1.08] [overflow-wrap:anywhere]">{titolo}</h1>
         {children && <div className="mt-3 max-w-[58ch] text-[17px] leading-relaxed">{children}</div>}
       </div>
-      {frasi && <Paperella oggetto={oggetto} frasi={frasi} className="w-[86px] self-end sm:w-[136px]" />}
+      {frasi && <Guida oggetto={oggetto} frasi={frasi} className="mb-1 w-[56px] self-end sm:w-[76px]" />}
     </div>
   )
 }

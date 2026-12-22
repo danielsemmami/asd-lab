@@ -14,7 +14,7 @@ import { useClock } from '../lib/useClock'
 
 const N = 8
 const PENALTY = 15
-const TEAL = '#55cdbd'
+const TEAL = '#4fc0b5'
 /** Prima corsa: un passo tranquillo, 45 secondi a esercizio. */
 const PACER = Array.from({ length: N }, (_, i) => (i + 1) * 45)
 const SHAPE = 'M-13 13 V-3 a13 13 0 0 1 26 0 V13 l-4.5 -4.5 l-4.3 4.5 l-4.2 -4.5 l-4.2 4.5 l-4.3 -4.5 z'
@@ -33,27 +33,27 @@ function Track({ me, ghost, hasGhost }: { me: number; ghost: number; hasGhost: b
   const X = (v: number) => 26 + (v / N) * 548
   const eyes = (
     <>
-      <circle cx="2" cy="-3" r="2" fill="#17362d" />
-      <circle cx="8" cy="-3" r="2" fill="#17362d" />
+      <circle cx="2" cy="-3" r="2" fill="#15213a" />
+      <circle cx="8" cy="-3" r="2" fill="#15213a" />
     </>
   )
   return (
     <svg viewBox="0 0 620 104" className="block w-full" role="img" aria-label={`Tu sei a ${me} esercizi su ${N}, ${hasGhost ? 'il fantasma' : 'il battistrada'} a ${Math.floor(ghost)}.`}>
       {[44, 92].map((y) => (
         <g key={y}>
-          <path d={`M10 ${y} H610`} stroke="#17362d" strokeWidth="2.5" />
+          <path d={`M10 ${y} H610`} stroke="#15213a" strokeWidth="2.5" />
           {Array.from({ length: N + 1 }, (_, i) => (
-            <path key={i} d={`M${X(i)} ${y} v6`} stroke="#17362d" strokeWidth="2" />
+            <path key={i} d={`M${X(i)} ${y} v6`} stroke="#15213a" strokeWidth="2" />
           ))}
         </g>
       ))}
-      <path d={`M${X(N)} 8 V92`} stroke="#17362d" strokeWidth="7" strokeDasharray="7 7" />
+      <path d={`M${X(N)} 8 V92`} stroke="#15213a" strokeWidth="7" strokeDasharray="7 7" />
       <g transform={`translate(${X(ghost)} 29)`}>
-        <path d={SHAPE} fill="#fff" stroke="#17362d" strokeWidth="2" strokeDasharray="4 3" />
+        <path d={SHAPE} fill="#fff" stroke="#15213a" strokeWidth="2" strokeDasharray="4 3" />
         {eyes}
       </g>
       <motion.g initial={false} animate={{ x: X(me), y: 77 }} transition={{ type: 'spring', stiffness: 120, damping: 15 }}>
-        <path d={SHAPE} fill="#ffcb3d" stroke="#17362d" strokeWidth="2" />
+        <path d={SHAPE} fill="#f7bf3c" stroke="#15213a" strokeWidth="2" />
         {eyes}
       </motion.g>
     </svg>

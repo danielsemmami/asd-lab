@@ -40,9 +40,9 @@ export function StackView({ sheets }: { sheets: Sheet[] }) {
       <AnimatePresence>
         {top.map((s, i) => (
           <motion.svg key={s.id} viewBox="0 0 200 72" className="absolute bottom-3 left-1/2 w-[200px]" style={{ zIndex: i }} initial={{ y: -300, x: '-50%', rotate: -10, opacity: 0 }} animate={{ y: -i * gap, x: '-50%', rotate: (s.id % 5) - 2, opacity: 1 }} exit={{ x: '60%', y: -i * gap - 40, rotate: 35, opacity: 0, transition: { duration: 0.45 } }} transition={{ type: 'spring', stiffness: 240, damping: 20 }}>
-            <path d="M8 36 L100 8 L192 36 L100 64 Z" fill={s.color} stroke="#17362d" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M8 36 L100 8 L192 36 L100 64 Z" fill={s.color} stroke="#15213a" strokeWidth="2.5" strokeLinejoin="round" />
             {i === top.length - 1 && (
-              <text x="100" y="41" textAnchor="middle" fontSize="15" fontWeight="600" fill="#17362d" stroke="#fff" strokeWidth="4" paintOrder="stroke" style={{ fontFamily: "'Literata Variable'" }}>
+              <text x="100" y="41" textAnchor="middle" fontSize="15" fontWeight="600" fill="#15213a" stroke="#fff" strokeWidth="4" paintOrder="stroke" style={{ fontFamily: "'Literata Variable'" }}>
                 {s.label}
               </text>
             )}

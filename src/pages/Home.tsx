@@ -3,7 +3,7 @@ import { Check, X } from 'lucide-react'
 import { Suspense, lazy, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { InstallStrip } from '../components/AppStrips'
-import { Paesaggio } from '../components/Colline'
+import { GrafoVivo } from '../components/GrafoVivo'
 import { Md } from '../components/Md'
 import { Missions } from '../components/Missions'
 import { PlanBand } from '../components/PlanToday'
@@ -25,10 +25,10 @@ function Hero() {
   const lastId = Object.keys(p.seen).at(-1)
   const last = lastId ? algoById[lastId] : undefined
   return (
-    <Paesaggio>
-      <h1 className="max-w-[13ch] font-display text-[clamp(38px,6vw,68px)] font-semibold leading-[1.03] max-sm:pr-14 sm:max-w-[15ch]">Gli algoritmi si imparano toccandoli</h1>
-      <p className="mt-4 max-w-[46ch] text-[18px] leading-relaxed">
-        Guardali lavorare un passo alla volta, fermali quando vuoi e poi prova tu a fare la mossa dopo. Si parte dalle basi.
+    <GrafoVivo>
+      <h1 className="max-w-[12ch] font-display text-[clamp(38px,5vw,62px)] font-semibold leading-[1.05]">Gli algoritmi si imparano toccandoli</h1>
+      <p className="mt-4 max-w-[40ch] text-[18px] leading-relaxed text-[#cdd7ec]">
+        Guardali lavorare un passo alla volta, cambia i dati e poi prova tu a fare la mossa dopo. Questo grafo è già vivo, sposta un nodo.
       </p>
       <div className="relative z-10 mt-6 flex w-fit flex-wrap gap-3">
         {last ? (
@@ -44,7 +44,7 @@ function Hero() {
           Gioca con un algoritmo
         </button>
       </div>
-    </Paesaggio>
+    </GrafoVivo>
   )
 }
 
@@ -56,7 +56,7 @@ function Indovinello({ day }: { day: string }) {
   const [n, setN] = useState(1)
   const tutti = mystery.clues.length
   return (
-    <div className="rounded-[26px] bg-[#d6c8fc] p-5 sm:p-6">
+    <div className="rounded-[16px] bg-[#d6cff2] p-5 sm:p-6">
       <h3 className="font-display text-2xl font-semibold leading-tight">Chi sono?</h3>
       {solved ? (
         <p className="mt-2 text-[17px]">{solved > 1 ? `Era ${algoById[mystery.algo].name}, e lo hai capito con ${7 - solved} ${7 - solved === 1 ? 'indizio' : 'indizi'}.` : `Era ${algoById[mystery.algo].name}. Domani ne arriva un altro.`}</p>
@@ -98,7 +98,7 @@ function Today() {
         {date}
       </h2>
       <div className="mt-5 grid grid-cols-1 gap-x-10 gap-y-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <div className="self-start rounded-[26px] bg-[#ffdf80] p-5 sm:p-7">
+        <div className="self-start rounded-[16px] bg-[#f7dd95] p-5 sm:p-7">
           <h3 className="font-display text-2xl font-semibold leading-tight">Sei esercizi per oggi</h3>
           <p className="mt-1 text-[16.5px]">
             {done ? `Li hai finiti tutti, e ${res.filter(Boolean).length} su ${DAILY_COUNT} erano giusti.` : res.length ? `Ne hai fatti ${res.length}, te ne restano ${DAILY_COUNT - res.length}.` : 'Ognuno viene da un argomento diverso. Domani ne trovi altri sei.'}
@@ -108,7 +108,7 @@ function Today() {
               const fatto = res[i] !== undefined
               return (
                 <motion.li key={i} animate={i === res.length && !fermo ? { y: [0, -7, 0] } : { y: 0 }} transition={i === res.length ? { duration: 1.5, repeat: Infinity, ease: 'easeInOut' } : undefined}>
-                  <Link to="/sfida" tabIndex={-1} className="btn relative flex w-full !flex-col !gap-0.5 !whitespace-normal !px-1.5 !py-3 text-center" style={{ ['--btn-bg' as string]: fatto ? '#ffffff' : chInk(q.gen.chapter), ['--btn-fg' as string]: fatto ? INK.ink : chOnInk(q.gen.chapter), ['--btn-line' as string]: fatto ? '#eecb60' : chInk(q.gen.chapter) }}>
+                  <Link to="/sfida" tabIndex={-1} className="btn relative flex w-full !flex-col !gap-0.5 !whitespace-normal !px-1.5 !py-3 text-center" style={{ ['--btn-bg' as string]: fatto ? '#ffffff' : chInk(q.gen.chapter), ['--btn-fg' as string]: fatto ? INK.ink : chOnInk(q.gen.chapter), ['--btn-line' as string]: fatto ? '#dcb95a' : chInk(q.gen.chapter) }}>
                     <span className="grid h-8 place-items-center font-display text-[26px] font-semibold leading-none">{res[i] === 1 ? <Check size={26} strokeWidth={3.4} className="text-pine" /> : res[i] === 0 ? <X size={26} strokeWidth={3.4} className="text-red" /> : i + 1}</span>
                     <span className="text-[13.5px] font-semibold leading-tight">{chapters[q.gen.chapter - 1].short}</span>
                   </Link>
@@ -170,7 +170,7 @@ function Algoritmi() {
         <h2 id="mani" className="scroll-mt-20 font-display text-[clamp(28px,4vw,40px)] font-semibold">
           Prova con le tue mani
         </h2>
-        <p className="mb-3 mt-1 max-w-[62ch] text-[17px] text-ink-soft">Dietro ognuno di questi giochini c’è un algoritmo famoso. Trascina, tocca e guarda se riesci a fare come lui.</p>
+        <p className="mb-3 mt-1 max-w-[62ch] text-[17px] text-ink-soft">Dieci problemi da risolvere a mano, e dietro ognuno c’è un algoritmo famoso. Vedi se riesci a fare bene come lui.</p>
         <Suspense fallback={<div className="min-h-[640px]" />}>
           <Banco />
         </Suspense>
@@ -216,7 +216,7 @@ export default function Home() {
       </section>
       <Formats />
       <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 text-[15px] text-ink-soft">
-        <span>Qui sotto c’è un prato. Dove tocchi, nasce un fiore.</span>
+        <span>14 capitoli, {algorithms.length} algoritmi, esercizi sempre diversi.</span>
         <Link to="/arte" className="link !text-ink">
           Disegna con un algoritmo
         </Link>

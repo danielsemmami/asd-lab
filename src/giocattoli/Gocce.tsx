@@ -10,7 +10,7 @@ interface Goccia {
   v: number
   c: string
 }
-const TINTE = ['#ff8fab', '#ffcb3d', '#55cdbd', '#8fd3f4', '#c9b6f7', '#ffa256']
+const TINTE = ['#ee829c', '#f7bf3c', '#4fc0b5', '#a9d2ec', '#c9b6f7', '#f29c55']
 
 export default function Gocce({ seme, aiuto, dici, vinto, finito }: Partita) {
   const [pesi] = useState(() => nuovePalline(makeRng(seme)))
@@ -90,7 +90,7 @@ export default function Gocce({ seme, aiuto, dici, vinto, finito }: Partita) {
                 exit={{ scale: 0, opacity: 0, transition: { duration: 0.16 } }}
                 transition={{ type: 'spring', stiffness: 330, damping: 17 }}
                 className="relative grid shrink-0 cursor-grab touch-none place-items-center font-display text-[24px] font-semibold active:cursor-grabbing"
-                style={{ width: lato, height: lato, background: g.c, boxShadow: `inset -${lato * 0.07}px -${lato * 0.09}px 0 rgb(23 54 45 / 0.13)${su ? ', 0 0 0 5px #fff, 0 0 0 9px #7550cf' : ''}` }}
+                style={{ width: lato, height: lato, background: g.c, boxShadow: `inset -${lato * 0.07}px -${lato * 0.09}px 0 rgb(21 33 58 / 0.13)${su ? ', 0 0 0 5px #fff, 0 0 0 9px #7550cf' : ''}` }}
                 aria-pressed={presa === g.id}
                 aria-label={`Goccia da ${g.v}`}
               >

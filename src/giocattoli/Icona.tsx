@@ -1,14 +1,11 @@
-import { DisegnoPapera } from '../components/Paperella'
 import { T } from '../components/disegno'
 import type { GiocoId } from './tipi'
 
 /* Un disegnino per ogni giochino, in un quadrato di 48. */
 const SEGNI: Record<GiocoId, JSX.Element> = {
-  papere: (
+  fila: (
     <>
-      <DisegnoPapera box={{ x: 0, y: 18, width: 21, height: 18.5 }} />
-      <DisegnoPapera box={{ x: 15, y: 6, width: 35, height: 31 }} />
-      <path d="M1 37 q6 -4 11.5 0 t11.5 0 t11.5 0 t11.5 0 V44 H1 Z" fill="#2f96c9" />
+      {[[3, 30], [14, 15], [25, 36], [36, 22]].map(([x, h], i) => <rect key={x} x={x} y={43 - h} width="9" height={h} rx="2.5" fill={i === 2 ? T.grano : T.ink} />)}
     </>
   ),
   porte: (
@@ -21,17 +18,16 @@ const SEGNI: Record<GiocoId, JSX.Element> = {
   ),
   strada: (
     <>
-      <path d="M8 42 Q10 25 24 27 T40 8" stroke={T.muro} strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d="M8 42 Q10 25 24 27 T40 8" stroke={T.grano} strokeWidth="3" fill="none" strokeDasharray="1 6.5" strokeLinecap="round" />
-      <circle cx="8" cy="41" r="5" fill={T.blu} />
-      <path d="M40 16 C32 8 33 1 40 1 C47 1 48 8 40 16 Z" fill={T.mela} />
-      <circle cx="40" cy="7" r="2.4" fill="#fff" />
+      <path d="M8 38 L22 30 L18 12 L40 9 M22 30 L40 34 L40 9" stroke="#fff" strokeWidth="3.4" fill="none" />
+      <path d="M8 38 L22 30 L40 34" stroke={T.ink} strokeWidth="5" fill="none" strokeLinecap="round" />
+      {[[8, 38], [22, 30], [18, 12], [40, 9]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="4.6" fill={T.ink} />)}
+      <circle cx="40" cy="34" r="6.4" fill={T.grano} stroke={T.ink} strokeWidth="2.4" />
     </>
   ),
   dischi: (
     <>
       <rect x="21.5" y="5" width="5" height="36" rx="2.5" fill={T.legno} />
-      <rect x="14" y="13" width="20" height="8.5" rx="4.2" fill="#ff8fab" />
+      <rect x="14" y="13" width="20" height="8.5" rx="4.2" fill="#ee829c" />
       <rect x="9" y="22.5" width="30" height="8.5" rx="4.2" fill={T.grano} />
       <rect x="4" y="32" width="40" height="8.5" rx="4.2" fill={T.viola} />
     </>
@@ -46,20 +42,18 @@ const SEGNI: Record<GiocoId, JSX.Element> = {
   ),
   albero: (
     <>
-      <path d="M2 6 H46" stroke={T.legno} strokeWidth="6" strokeLinecap="round" />
-      <path d="M24 8 V16 M24 20 Q12 22 12 32 M24 20 Q36 22 36 32" stroke={T.legno} strokeWidth="3" fill="none" />
-      <circle cx="24" cy="19" r="7" fill={T.mela} />
-      <circle cx="12" cy="36" r="7" fill={T.foglia} />
-      <circle cx="36" cy="36" r="7" fill={T.grano} />
+      <path d="M24 10 L11 26 M24 10 L37 26 M11 26 L18 41" stroke={T.ink} strokeWidth="3" />
+      <circle cx="24" cy="10" r="6.6" fill={T.ink} />
+      <circle cx="11" cy="26" r="6.6" fill={T.ink} />
+      <circle cx="37" cy="26" r="6.6" fill={T.ink} />
+      <circle cx="19" cy="41" r="6" fill={T.grano} stroke={T.ink} strokeWidth="2.2" />
     </>
   ),
   ponti: (
     <>
-      <ellipse cx="11" cy="33" rx="11" ry="7" fill={T.foglia} />
-      <ellipse cx="38" cy="33" rx="10" ry="7" fill={T.foglia} />
-      <path d="M9 31 Q24 9 40 31" stroke="#8a5a34" strokeWidth="6" fill="none" />
-      <path d="M16 23 V32 M24 20 V32 M32 23 V32" stroke="#8a5a34" strokeWidth="2.6" />
-      <path d="M4 43 q5 -4 10 0 t10 0 t10 0 t10 0" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <path d="M10 12 L38 10 M38 10 L36 38" stroke="#fff" strokeWidth="3" strokeDasharray="3 4" />
+      <path d="M10 12 L12 37 L36 38 M10 12 L25 24" stroke={T.ink} strokeWidth="4" fill="none" />
+      {[[10, 12, T.grano], [38, 10, T.mela], [12, 37, T.grano], [36, 38, T.grano], [25, 24, T.grano]].map(([x, y, c]) => <circle key={`${x}${y}`} cx={x as number} cy={y as number} r="5.6" fill={c as string} stroke={T.ink} strokeWidth="2.2" />)}
     </>
   ),
   gocce: (

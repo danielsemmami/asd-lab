@@ -12,7 +12,7 @@ function Soldo({ v, strana, grande }: { v: number; strana: boolean; grande?: boo
   const k = grande ? 1.2 : 1
   if (!strana && BANCONOTE[v])
     return (
-      <span className="relative grid place-items-center overflow-hidden rounded-lg font-display font-semibold" style={{ width: (74 + v * 0.36) * k, height: (42 + v * 0.12) * k, background: BANCONOTE[v], fontSize: 21 * k, boxShadow: 'inset 0 -3px 0 rgb(23 54 45 / 0.14)' }}>
+      <span className="relative grid place-items-center overflow-hidden rounded-lg font-display font-semibold" style={{ width: (74 + v * 0.36) * k, height: (42 + v * 0.12) * k, background: BANCONOTE[v], fontSize: 21 * k, boxShadow: 'inset 0 -3px 0 rgb(21 33 58 / 0.14)' }}>
         <span className="absolute -left-2 top-1/2 h-[70%] w-[34%] -translate-y-1/2 rounded-full bg-white/35" />
         <span className="absolute inset-1 rounded-md border-[1.5px] border-white/60" />
         <span className="relative">{v}</span>
@@ -82,7 +82,7 @@ export default function Resto({ seme, aiuto, dici, vinto, finito }: Partita) {
           </motion.span>
         )}
       </div>
-      <motion.div animate={scossa} className="relative flex min-h-[132px] w-full max-w-[620px] flex-wrap items-center justify-center gap-2 rounded-[50%/42%] bg-white px-[13%] py-6" style={{ boxShadow: 'inset 0 0 0 9px #e4f6f2, 0 8px 0 rgb(23 54 45 / 0.1)' }}>
+      <motion.div animate={scossa} className="relative flex min-h-[132px] w-full max-w-[620px] flex-wrap items-center justify-center gap-2 rounded-[50%/42%] bg-white px-[13%] py-6" style={{ boxShadow: 'inset 0 0 0 9px #e4f6f2, 0 8px 0 rgb(21 33 58 / 0.1)' }}>
         {!dati.length && <span className="text-ink-soft">Tocca i soldi qui sotto</span>}
         <AnimatePresence mode="popLayout">
           {dati.map((d) => (

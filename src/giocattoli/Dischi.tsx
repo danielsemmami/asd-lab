@@ -4,7 +4,7 @@ import { bus } from '../lib/bus'
 import { mossaDischi, pioliIniziali, sposta } from './logica'
 import type { Partita } from './tipi'
 
-const TINTE = ['#ff8fab', '#ffcb3d', '#55cdbd', '#1c73b3', '#d03a28']
+const TINTE = ['#ee829c', '#f7bf3c', '#4fc0b5', '#1c73b3', '#d03a28']
 const ALTO = 34
 const MOSSE = ['', 'Prima mossa fatta.']
 const NOMI = ['primo', 'secondo', 'terzo']
@@ -107,7 +107,7 @@ export default function Dischi({ aiuto, dici, vinto, finito }: Partita) {
                 animate={{ left: `${(p * 100) / 3 + 100 / 6 - largo / 2}%`, bottom: 28 + k * ALTO + (su ? 26 : 0), rotate: fatta && !fermo ? [0, -3, 3, 0] : 0 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 24, rotate: { duration: 0.5, delay: k * 0.08 } }}
                 className={`absolute grid place-items-center rounded-full text-[15px] font-bold ${cima ? 'cursor-grab touch-none active:cursor-grabbing' : ''} ${d > 3 ? 'text-white' : ''}`}
-                style={{ width: `${largo}%`, height: ALTO - 3, background: TINTE[d - 1], boxShadow: 'inset 0 -5px 0 rgb(23 54 45 / 0.16), inset 0 4px 0 rgb(255 255 255 / 0.4)' }}
+                style={{ width: `${largo}%`, height: ALTO - 3, background: TINTE[d - 1], boxShadow: 'inset 0 -5px 0 rgb(21 33 58 / 0.16), inset 0 4px 0 rgb(255 255 255 / 0.4)' }}
                 aria-hidden
               >
                 {d}

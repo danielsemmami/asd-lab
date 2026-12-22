@@ -19,8 +19,8 @@ export function Missions({ className = '' }: { className?: string }) {
           <li key={m.id} className="flex min-h-[62px] items-center gap-3 border-b border-rule py-2.5 last:border-0">
             <span className="relative grid h-11 w-11 shrink-0 place-items-center" role="img" aria-label={`${m.value} su ${m.goal}`}>
               <svg viewBox="0 0 44 44" className="absolute inset-0" aria-hidden>
-                <circle cx="22" cy="22" r="18" fill={claimed ? '#ffcb3d' : '#fff'} stroke="#cfe6da" strokeWidth="5" />
-                <motion.circle cx="22" cy="22" r="18" fill="none" stroke="#17362d" strokeWidth="5" transform="rotate(-90 22 22)" strokeDasharray={113.1} initial={false} animate={{ strokeDashoffset: 113.1 * (1 - m.value / m.goal) }} />
+                <circle cx="22" cy="22" r="18" fill={claimed ? '#f7bf3c' : '#fff'} stroke="#dfe5ee" strokeWidth="5" />
+                <motion.circle cx="22" cy="22" r="18" fill="none" stroke="#15213a" strokeWidth="5" transform="rotate(-90 22 22)" strokeDasharray={113.1} initial={false} animate={{ strokeDashoffset: 113.1 * (1 - m.value / m.goal) }} />
               </svg>
               <span className="relative text-[13px] font-bold">{claimed ? <Check size={18} strokeWidth={3} /> : `${m.value}/${m.goal}`}</span>
             </span>

@@ -5,24 +5,23 @@
 @import '@fontsource-variable/literata/wght-italic.css';
 
 /*
-  Lo stesso paesaggio di collina in una giornata di sole. La pagina è il cielo
-  che scende sul prato. Chi ha uno spessore sotto si può premere, chi non ce
+  Carta chiara, inchiostro blu notte e pochi colori accesi. Chi ha uno spessore sotto si può premere, chi non ce
   l'ha è solo da leggere.
 */
 @theme {
-  --color-paper: #eff9f4;
-  --color-paper-deep: #dcefe5;
-  --color-ink: #17362d;
-  --color-ink-soft: #3a584d;
-  --color-lead: #4b675c;
-  --color-rule: #cfe6da;
-  --color-line: #bcdccd; /* bordi di schede e divisori */
-  --color-edge: #6f9484; /* bordi di campi e bottoni, 3:1 sul bianco */
+  --color-paper: #f5f7fa;
+  --color-paper-deep: #e4eaf2;
+  --color-ink: #15213a;
+  --color-ink-soft: #3b4863;
+  --color-lead: #546079;
+  --color-rule: #dfe5ee;
+  --color-line: #cfd8e5; /* bordi di schede e divisori */
+  --color-edge: #72809b; /* bordi di campi e bottoni, 3:1 sul bianco */
   --color-pine: #0f7a55; /* azioni principali */
-  --color-sky: #cdebfb;
+  --color-sky: #e4edf8;
 
-  --color-pink: #ff8fab;
-  --color-pink-soft: #ffe0e8;
+  --color-pink: #ee829c;
+  --color-pink-soft: #fbe6eb;
   /* versioni scure per il testo piccolo (contrasto AA su carta) */
   --color-pink-deep: #b0244f;
   --color-green-deep: #20702c;
@@ -30,15 +29,15 @@
   --color-teal-deep: #0b6b64;
   --color-blue: #1c73b3;
   --color-blue-soft: #d3ecfc;
-  --color-yellow: #ffcb3d;
+  --color-yellow: #f7bf3c;
   --color-yellow-soft: #fff1c4;
-  --color-green: #7bd06a;
+  --color-green: #6fc27a;
   --color-green-soft: #d9f5cd;
-  --color-orange: #ffa256;
+  --color-orange: #f29c55;
   --color-orange-soft: #ffe6d1;
   --color-violet: #7550cf;
   --color-violet-soft: #e8dffd;
-  --color-teal: #55cdbd;
+  --color-teal: #4fc0b5;
   --color-teal-soft: #cdf3ec;
   --color-red: #d03a28;
   --color-red-soft: #ffddd6;
@@ -64,7 +63,7 @@
   }
   body {
     min-height: 100dvh;
-    background: linear-gradient(180deg, #cdebfb 0, #e3f5fb 260px, var(--color-paper) 620px) no-repeat;
+    background: linear-gradient(180deg, #e4edf8 0, #eef3fa 260px, var(--color-paper) 620px) no-repeat;
   }
   /* al tocco: niente riquadro grigio, niente zoom col doppio tocco */
   html {
@@ -122,7 +121,7 @@
   .paper {
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 22px;
+    border-radius: 16px;
   }
   .paper-flat {
     background: #fff;
@@ -136,12 +135,12 @@
   }
   /* solo per ciò che sta sopra la pagina: avvisi, finestre, suggerimenti */
   .sopra {
-    box-shadow: 0 14px 34px -18px rgb(23 54 45 / 0.55);
+    box-shadow: 0 14px 34px -18px rgb(21 33 58 / 0.55);
   }
 
   /* il bordo sotto è lo spessore del tasto: premendo, il tasto scende */
   .btn {
-    --alto: 4px;
+    --alto: 3px;
     --btn-sotto: color-mix(in srgb, var(--btn-line, var(--color-line)) 78%, var(--color-ink));
     display: inline-flex;
     align-items: center;
@@ -502,16 +501,7 @@ input[type='checkbox'] {
   box-shadow: none;
 }
 
-/* ------------------------------------------- il vento, l'acqua, la papera */
-/* le papere del prato attraversano la pagina, partendo già a metà strada */
-.passeggio {
-  transform: translateX(640px);
-  animation: passeggio 80s linear -34s infinite;
-}
-@keyframes passeggio {
-  from { transform: translateX(1230px); }
-  to { transform: translateX(-140px); }
-}
+/* ------------------------------------------- i movimenti di fondo */
 @keyframes vento {
   0%, 100% { transform: rotate(-1.3deg); }
   50% { transform: rotate(1.6deg); }
@@ -912,4 +902,27 @@ input[type='range']:active::-webkit-slider-thumb {
     max-width: 100%;
     white-space: normal;
   }
+}
+
+/* il grafo della home e il marchio */
+.eco {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eco 0.7s ease-out both;
+}
+@keyframes eco {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+.cammino {
+  stroke-dasharray: 40;
+  animation: cammino 5s ease-in-out infinite;
+}
+@keyframes cammino {
+  0%, 12% { stroke-dashoffset: 40; }
+  45%, 100% { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eco { display: none; }
+  .cammino { animation: none; }
 }

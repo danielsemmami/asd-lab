@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#eff9f4",
-  "theme_color": "#eff9f4",
+  "background_color": "#f5f7fa",
+  "theme_color": "#f5f7fa",
   "categories": [
     "education",
     "games"
@@ -85,7 +85,7 @@
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "La pagina iniziale, con il paesaggio da esplorare"
+      "label": "La pagina iniziale, con il grafo da toccare"
     },
     {
       "src": "schermate/studio.webp",

@@ -5,7 +5,7 @@ import { makeRng } from './lib/rng'
 const semi = Array.from({ length: 60 }, (_, i) => i * 7919 + 3)
 
 describe('giocattoli', () => {
-  it('papere: seguendo gli aiuti si arriva in fondo con gli scambi minimi', () => {
+  it('fila: seguendo gli aiuti si arriva in fondo con gli scambi minimi', () => {
     for (const s of semi) {
       const a = L.nuovaFila(makeRng(s))
       expect(L.inOrdine(a)).toBe(false)

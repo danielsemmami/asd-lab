@@ -66,13 +66,13 @@ export function NomeBst({ nome, className = '' }: { nome: string; className?: st
             const su = nodi[c].su ?? c
             return (
               <motion.g key={c} initial={{ x: x(su), y: y(su), scale: 0 }} animate={{ x: x(c), y: y(c), scale: 1 }} exit={{ scale: 0 }} transition={molla}>
-                <circle r={R} fill={c === ultimo && !vuoto ? '#ffcb3d' : '#86cf66'} />
-                <text textAnchor="middle" dy="0.34em" fontSize="22" fontWeight="600" fill="#17362d" style={{ fontFamily: 'Atkinson Hyperlegible Next Variable' }}>
+                <circle r={R} fill={c === ultimo && !vuoto ? '#f7bf3c' : '#86cf66'} />
+                <text textAnchor="middle" dy="0.34em" fontSize="22" fontWeight="600" fill="#15213a" style={{ fontFamily: 'Atkinson Hyperlegible Next Variable' }}>
                   {c}
                 </text>
                 {nodi[c].n > 1 && (
                   <g transform={`translate(${R - 3} ${-R + 3})`}>
-                    <circle r="11" fill="#17362d" />
+                    <circle r="11" fill="#15213a" />
                     <text textAnchor="middle" dy="0.36em" fontSize="13" fontWeight="600" fill="#fff" style={{ fontFamily: 'Atkinson Hyperlegible Next Variable' }}>
                       {nodi[c].n}
                     </text>

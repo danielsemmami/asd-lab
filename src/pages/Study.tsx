@@ -91,7 +91,7 @@ function LessonView({ num }: { num: number }) {
       {lesson.sections.map((s, i) => (
         <li key={i}>
           <button onClick={() => go(i)} aria-current={cur === i ? 'true' : undefined} className={`flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-[15px] leading-snug transition hover:bg-white ${cur === i ? 'font-semibold' : 'text-ink-soft'}`}>
-            <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-[1.5px] ${cur === i ? 'border-ink' : 'border-lead'}`} style={{ background: read[i] ? 'var(--accent)' : cur === i ? '#ffcb3d' : '#fff', color: 'var(--on-accent)' }}>
+            <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-[1.5px] ${cur === i ? 'border-ink' : 'border-lead'}`} style={{ background: read[i] ? 'var(--accent)' : cur === i ? '#f7bf3c' : '#fff', color: 'var(--on-accent)' }}>
               {read[i] && <Check size={11} strokeWidth={4} aria-label="letta" />}
             </span>
             <span className="min-w-0">{inline(s.title, '', false)}</span>
@@ -126,7 +126,7 @@ function LessonView({ num }: { num: number }) {
         <ArrowLeft size={17} /> {ch.short}, pagina del capitolo
       </Link>
 
-      <header className="mt-4 grid grid-cols-1 overflow-hidden rounded-[28px] md:grid-cols-[minmax(0,1fr)_minmax(260px,36%)]" style={{ background: medio(chInk(num)) }}>
+      <header className="mt-4 grid grid-cols-1 overflow-hidden rounded-[18px] md:grid-cols-[minmax(0,1fr)_minmax(260px,36%)]" style={{ background: medio(chInk(num)) }}>
         <div className="relative z-10 p-6 sm:p-9 md:pb-24">
           <h1 className="font-display text-[clamp(36px,6vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">
             {ch.title}

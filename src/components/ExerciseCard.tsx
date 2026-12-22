@@ -10,7 +10,7 @@ import type { View } from '../lib/types'
 import { PickCtx, type PickState } from '../viz/PickContext'
 import { ViewRender } from '../viz/Views'
 import { Md } from './Md'
-import { Paperella } from './Paperella'
+import { Guida } from './Guida'
 
 const CONSIGLI = [
   'Prova a spiegarmi il problema ad alta voce. Sembra una sciocchezza, ma funziona.',
@@ -81,7 +81,7 @@ export function labelFor(v: View, id: string): string | null {
 function OrderItem({ item, idx, total, move, disabled, tone }: { item: string; idx: number; total: number; move: (from: number, to: number) => void; disabled: boolean; tone?: 'ok' | 'ko' }) {
   const controls = useDragControls()
   return (
-    <Reorder.Item value={item} dragListener={false} dragControls={controls} className={`flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white px-2 py-2 ${tone === 'ok' ? '!bg-green-soft' : tone === 'ko' ? '!bg-red-soft' : ''}`} whileDrag={{ scale: 1.03, rotate: -1, boxShadow: '0 16px 26px -14px rgb(23 54 45 / 0.5)' }}>
+    <Reorder.Item value={item} dragListener={false} dragControls={controls} className={`flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white px-2 py-2 ${tone === 'ok' ? '!bg-green-soft' : tone === 'ko' ? '!bg-red-soft' : ''}`} whileDrag={{ scale: 1.03, rotate: -1, boxShadow: '0 16px 26px -14px rgb(21 33 58 / 0.5)' }}>
       <button type="button" disabled={disabled} onPointerDown={(e) => controls.start(e)} className="grid h-8 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-md text-lead hover:bg-paper active:cursor-grabbing" aria-label="Trascina">
         <GripVertical size={18} />
       </button>
@@ -210,11 +210,11 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
   const correctOrder = ex.kind === 'order' ? (ex.answer as string[]) : []
 
   return (
-    <div className={examMode ? '' : 'relative pt-[74px]'}>
-      {/* la papera guarda da sopra la scheda e reagisce alle risposte */}
+    <div className={examMode ? '' : 'relative pt-[60px]'}>
+      {/* il segno sta sopra la scheda e reagisce alle risposte */}
       {!examMode && (
-        <div className="absolute right-5 top-0 z-10 w-[104px]">
-          <Paperella frasi={state === 'ko' ? CONSIGLI_KO : CONSIGLI} umore={state === 'ok' ? 'felice' : state === 'ko' ? 'triste' : 'calma'} className="w-full" />
+        <div className="absolute right-5 top-0 z-10 w-12">
+          <Guida frasi={state === 'ko' ? CONSIGLI_KO : CONSIGLI} umore={state === 'ok' ? 'felice' : state === 'ko' ? 'triste' : 'calma'} className="w-full" />
         </div>
       )}
     <motion.div ref={cardRef} layout className="paper overflow-hidden" style={chVars(gen.chapter)}>

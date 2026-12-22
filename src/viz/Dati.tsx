@@ -206,7 +206,7 @@ function Grafo({ input, cambia, pesato, orientabile, sorgente }: { input: Input;
         />
         <defs>
           <marker id="dati-freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#4b675c" />
+            <path d="M0,0 L10,5 L0,10 z" fill="#546079" />
           </marker>
         </defs>
         {g.edges.map((e, i) => {
@@ -222,11 +222,11 @@ function Grafo({ input, cambia, pesato, orientabile, sorgente }: { input: Input;
             <g key={`${e.u}-${e.v}`} className="tocca" role="button" tabIndex={0} aria-label={`Strada tra ${e.u} e ${e.v}${pesato ? `, pesa ${e.w}` : ''}`} onClick={scegli} onKeyDown={(k) => (k.key === 'Enter' || k.key === ' ') && (k.preventDefault(), k.stopPropagation(), scegli())}>
               <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="transparent" strokeWidth="9" />
               <line className="anello" x1={x1} y1={y1} x2={x2} y2={y2} stroke="#1c73b3" strokeWidth="4" strokeLinecap="round" />
-              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={si ? '#ff8fab' : '#8bb3a2'} strokeWidth={si ? 2.2 : 1.3} strokeLinecap="round" markerEnd={g.directed ? 'url(#dati-freccia)' : undefined} />
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={si ? '#ee829c' : '#93a3bd'} strokeWidth={si ? 2.2 : 1.3} strokeLinecap="round" markerEnd={g.directed ? 'url(#dati-freccia)' : undefined} />
               {pesato && (
                 <g transform={`translate(${(x1 + x2) / 2} ${(y1 + y2) / 2})`}>
-                  <rect x="-4.6" y="-3.6" width="9.2" height="7.2" rx="3" fill={si ? '#ff8fab' : '#fff'} />
-                  <text textAnchor="middle" dy="0.36em" fontSize="5" fontWeight="700" fill="#17362d">{e.w}</text>
+                  <rect x="-4.6" y="-3.6" width="9.2" height="7.2" rx="3" fill={si ? '#ee829c' : '#fff'} />
+                  <text textAnchor="middle" dy="0.36em" fontSize="5" fontWeight="700" fill="#15213a">{e.w}</text>
                 </g>
               )}
             </g>
@@ -252,8 +252,8 @@ function Grafo({ input, cambia, pesato, orientabile, sorgente }: { input: Input;
             >
               <circle r="9" fill="transparent" />
               <circle className="anello" r="8" fill="none" stroke="#1c73b3" strokeWidth="1.6" />
-              <motion.circle r="6" initial={{ scale: 0 }} animate={{ scale: scelto === v ? 1.18 : 1 }} fill={scelto === v ? '#ff8fab' : sorgente && s === v ? '#ffcb3d' : 'var(--accent)'} />
-              <text textAnchor="middle" dy="0.36em" fontSize="6" fontWeight="700" fill={scelto === v || (sorgente && s === v) ? '#17362d' : 'var(--on-accent)'} pointerEvents="none">
+              <motion.circle r="6" initial={{ scale: 0 }} animate={{ scale: scelto === v ? 1.18 : 1 }} fill={scelto === v ? '#ee829c' : sorgente && s === v ? '#f7bf3c' : 'var(--accent)'} />
+              <text textAnchor="middle" dy="0.36em" fontSize="6" fontWeight="700" fill={scelto === v || (sorgente && s === v) ? '#15213a' : 'var(--on-accent)'} pointerEvents="none">
                 {v}
               </text>
             </g>
@@ -297,7 +297,7 @@ function Griglia({ v, cambia }: { v: string; cambia: (v: string) => void }) {
     <div className="grid w-fit gap-1" style={{ gridTemplateColumns: `repeat(${E[0].length}, 42px)` }}>
       {E.flatMap((r, i) =>
         r.map((x, j) => (
-          <button key={`${i},${j}`} type="button" onClick={() => cambia(E.map((q, a) => q.map((y, b) => (a === i && b === j ? (y + 1) % 10 : y)).join(' ')).join('; '))} className="h-[38px] rounded-lg font-mono text-[16px] font-bold transition active:scale-90" style={{ background: `color-mix(in oklab, var(--accent) ${x * 9}%, #eff9f4)` }} aria-label={`Riga ${i + 1}, colonna ${j + 1}, vale ${x}. Tocca per aumentare`}>
+          <button key={`${i},${j}`} type="button" onClick={() => cambia(E.map((q, a) => q.map((y, b) => (a === i && b === j ? (y + 1) % 10 : y)).join(' ')).join('; '))} className="h-[38px] rounded-lg font-mono text-[16px] font-bold transition active:scale-90" style={{ background: `color-mix(in oklab, var(--accent) ${x * 9}%, #f5f7fa)` }} aria-label={`Riga ${i + 1}, colonna ${j + 1}, vale ${x}. Tocca per aumentare`}>
             {x}
           </button>
         )),

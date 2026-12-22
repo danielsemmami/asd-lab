@@ -7,7 +7,7 @@ import { INK } from '../lib/palette'
 */
 const K = INK.ink
 const W = '#ffffff'
-const L = 'rgb(23 54 45 / 0.35)'
+const L = 'rgb(21 33 58 / 0.35)'
 const Y = INK.yellow
 const mono = { fontFamily: "'Atkinson Hyperlegible Mono Variable', monospace", fontWeight: 600 }
 const spring = { type: 'spring' as const, stiffness: 240, damping: 19 }
@@ -42,7 +42,7 @@ function Grafi() {
   return (
     <Svg>
       {E.map(([a, b]) => (
-        <path key={`${a}${b}`} d={`M${P[a]} L${P[b]}`} stroke="#4b675c" strokeWidth="2.6" />
+        <path key={`${a}${b}`} d={`M${P[a]} L${P[b]}`} stroke="#546079" strokeWidth="2.6" />
       ))}
       {E.map(([a, b, l]) => (
         <motion.path key={`v${a}${b}`} d={`M${P[a]} L${P[b]}`} stroke={Y} strokeWidth="6" strokeLinecap="round" variants={{ rest: { pathLength: a === 0 ? 1 : 0, opacity: a === 0 ? 1 : 0 }, hover: { pathLength: [0, 1], opacity: 1, transition: { delay: l * 0.28, duration: 0.3 } } }} />
@@ -78,9 +78,9 @@ function Strutture() {
         [1, 4],
         [2, 5],
       ].map(([a, b]) => (
-        <path key={`${a}${b}`} d={`M${N[a][1]} ${N[a][2]} L${N[b][1]} ${N[b][2]}`} stroke="#4b675c" strokeWidth="2.6" />
+        <path key={`${a}${b}`} d={`M${N[a][1]} ${N[a][2]} L${N[b][1]} ${N[b][2]}`} stroke="#546079" strokeWidth="2.6" />
       ))}
-      <motion.path d={`M${N[2][1]} ${N[2][2]} L300 134`} stroke="#4b675c" strokeWidth="2.6" strokeDasharray="6 6" variants={{ rest: { opacity: 0 }, hover: { opacity: 1, transition: { delay: 0.75 } } }} />
+      <motion.path d={`M${N[2][1]} ${N[2][2]} L300 134`} stroke="#546079" strokeWidth="2.6" strokeDasharray="6 6" variants={{ rest: { opacity: 0 }, hover: { opacity: 1, transition: { delay: 0.75 } } }} />
       {N.map(([v, x, y]) => (
         <g key={v}>
           <circle cx={x} cy={y} r="19" fill={W} stroke={L} strokeWidth="1.5" />

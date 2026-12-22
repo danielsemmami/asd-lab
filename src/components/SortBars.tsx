@@ -12,8 +12,8 @@ export function SortBars({ step, max, height = 220, label = 'Barre che si stanno
     <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={label}>
       {step.a.map((v, i) => {
         const h = Math.max(3, (v / max) * (H - 6))
-        const fill = step.write?.includes(i) ? '#ff8fab' : step.cmp?.includes(i) ? '#ffcb3d' : step.pivot === i ? '#7550cf' : sorted.has(i) ? '#7bd06a' : '#1c73b3'
-        return <rect key={i} x={i * bw + gap} y={H - h} width={Math.max(1, bw - gap * 2)} height={h} rx={n > 60 ? 1 : 3} fill={fill} stroke="#17362d" strokeWidth={n > 60 ? 0.6 : 1.5} />
+        const fill = step.write?.includes(i) ? '#ee829c' : step.cmp?.includes(i) ? '#f7bf3c' : step.pivot === i ? '#7550cf' : sorted.has(i) ? '#6fc27a' : '#1c73b3'
+        return <rect key={i} x={i * bw + gap} y={H - h} width={Math.max(1, bw - gap * 2)} height={h} rx={n > 60 ? 1 : 3} fill={fill} stroke="#15213a" strokeWidth={n > 60 ? 0.6 : 1.5} />
       })}
     </svg>
   )
@@ -21,10 +21,10 @@ export function SortBars({ step, max, height = 220, label = 'Barre che si stanno
 
 export function SortLegend() {
   const items: [string, string][] = [
-    ['#ffcb3d', 'confronto'],
-    ['#ff8fab', 'scrittura'],
+    ['#f7bf3c', 'confronto'],
+    ['#ee829c', 'scrittura'],
     ['#7550cf', 'pivot'],
-    ['#7bd06a', 'al suo posto'],
+    ['#6fc27a', 'al suo posto'],
   ]
   return (
     <div className="flex flex-wrap gap-3 text-xs font-semibold">

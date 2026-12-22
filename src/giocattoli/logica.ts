@@ -5,7 +5,7 @@ import type { Rng } from '../lib/types'
   risultato migliore possibile, così alla fine il confronto è sempre onesto.
 */
 
-/* ------------------------------------------------------------ papere in fila */
+/* ------------------------------------------------------------ colonne in ordine */
 /** Scambi minimi per ordinare una permutazione di 1..n: elementi meno cicli. */
 export function scambiMinimi(a: number[]): number {
   const visto = a.map(() => false)

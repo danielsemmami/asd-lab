@@ -31,10 +31,10 @@ const SLIDERS: { key: keyof P; label: string; min: number; max: number; step: nu
 ]
 
 const PALETTES: { name: string; inks: string[]; paper: string; ink: string }[] = [
-  { name: 'Risograph', inks: ['#ff8fab', '#1c73b3', '#ffcb3d', '#7bd06a', '#ffa256', '#7550cf', '#55cdbd'], paper: '#eff9f4', ink: '#17362d' },
-  { name: 'Due passaggi', inks: ['#ff8fab', '#1c73b3'], paper: '#fbf7f2', ink: '#17362d' },
-  { name: 'Laguna', inks: ['#55cdbd', '#1c73b3', '#7bd06a', '#7550cf'], paper: '#eef5f0', ink: '#0d2b3a' },
-  { name: 'Brace', inks: ['#d03a28', '#ffa256', '#ffcb3d'], paper: '#fff6ec', ink: '#3a1420' },
+  { name: 'Risograph', inks: ['#ee829c', '#1c73b3', '#f7bf3c', '#6fc27a', '#f29c55', '#7550cf', '#4fc0b5'], paper: '#f5f7fa', ink: '#15213a' },
+  { name: 'Due passaggi', inks: ['#ee829c', '#1c73b3'], paper: '#fbf7f2', ink: '#15213a' },
+  { name: 'Laguna', inks: ['#4fc0b5', '#1c73b3', '#6fc27a', '#7550cf'], paper: '#eef5f0', ink: '#0d2b3a' },
+  { name: 'Brace', inks: ['#d03a28', '#f29c55', '#f7bf3c'], paper: '#fff6ec', ink: '#3a1420' },
 ]
 
 export default function Art() {

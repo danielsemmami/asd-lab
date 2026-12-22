@@ -11,14 +11,14 @@ import { Testata } from '../components/Testata'
 import { mastery, useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 
-function Ring({ pct, size = 86, color = '#7bd06a', label }: { pct: number; size?: number; color?: string; label: string }) {
+function Ring({ pct, size = 86, color = '#6fc27a', label }: { pct: number; size?: number; color?: string; label: string }) {
   const R = size / 2 - 7
   const C = 2 * Math.PI * R
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label}>
-      <circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke="#dcefe5" strokeWidth={9} />
+      <circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke="#e4eaf2" strokeWidth={9} />
       <motion.circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke={color} strokeWidth={9} strokeLinecap="round" transform={`rotate(-90 ${size / 2} ${size / 2})`} strokeDasharray={C} initial={false} animate={{ strokeDashoffset: C * (1 - pct) }} transition={{ type: 'spring', stiffness: 90, damping: 18 }} />
-      <text x="50%" y="50%" dy="0.35em" textAnchor="middle" fontSize={size / 4.2} fontWeight={600} fill="#17362d" style={{ fontFamily: "'Literata Variable'" }}>
+      <text x="50%" y="50%" dy="0.35em" textAnchor="middle" fontSize={size / 4.2} fontWeight={600} fill="#15213a" style={{ fontFamily: "'Literata Variable'" }}>
         {Math.round(pct * 100)}%
       </text>
     </svg>

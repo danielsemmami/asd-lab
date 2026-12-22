@@ -11,11 +11,11 @@ import { giocoById, type GiocoId } from '../giocattoli/tipi'
 import { chInk, medio } from '../lib/palette'
 
 const LABORATORI = [
-  { id: 'grafi', nome: 'Disegna un grafo', c: '#9be6da' },
-  { id: 'strutture', nome: 'Costruisci un albero', c: '#b3e79c' },
-  { id: 'gara', nome: 'Fai correre gli ordinamenti', c: '#ffc795' },
-  { id: 'pivot', nome: 'Scegli il pivot', c: '#d6c8fc' },
-  { id: 'hash', nome: 'Riempi una tabella hash', c: '#ffdf80' },
+  { id: 'grafi', nome: 'Disegna un grafo', c: '#b1e0da' },
+  { id: 'strutture', nome: 'Costruisci un albero', c: '#c2e3bd' },
+  { id: 'gara', nome: 'Fai correre gli ordinamenti', c: '#f6d1ae' },
+  { id: 'pivot', nome: 'Scegli il pivot', c: '#d6cff2' },
+  { id: 'hash', nome: 'Riempi una tabella hash', c: '#f7dd95' },
 ]
 const semplice = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
@@ -33,7 +33,7 @@ export default function Algorithms() {
       </Testata>
 
       <section className="mt-7" aria-label="Giochini">
-        <Banco scelto={gioco && giocoById[gioco] ? gioco : 'papere'} scegli={(id) => setParams({ gioco: id }, { replace: true })} titolo="h2" />
+        <Banco scelto={gioco && giocoById[gioco] ? gioco : 'fila'} scegli={(id) => setParams({ gioco: id }, { replace: true })} titolo="h2" />
       </section>
 
       <section className="mt-16" aria-labelledby="tutti">
@@ -74,7 +74,7 @@ export default function Algorithms() {
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5">
           {LABORATORI.map((l, i) => (
             <motion.li key={l.id} initial="rest" animate="rest" whileHover="hover" whileFocus="hover" className={i === 4 ? 'max-lg:col-span-2' : ''}>
-              <Link to={`/laboratorio/${l.id}`} className="salta flex h-full flex-col overflow-hidden rounded-[22px]" style={{ background: l.c }}>
+              <Link to={`/laboratorio/${l.id}`} className="salta flex h-full flex-col overflow-hidden rounded-[16px]" style={{ background: l.c }}>
                 <span className={`relative block ${i === 4 ? 'aspect-[2/1] max-lg:aspect-[4/1]' : 'aspect-[2/1]'}`}>
                   <LabArt id={l.id} />
                 </span>

@@ -10,12 +10,12 @@ import { chInk, chOnInk, chVars } from '../lib/palette'
 // classe di crescita di una stringa di costo → colore (il testo resta la codifica principale)
 const CLASSES: { re: RegExp; label: string; bg: string; fg: string }[] = [
   { re: /n\s*!|\dⁿ|2\^|[23]ⁿ|exp/i, label: 'esponenziale', bg: '#d03a28', fg: '#fff' },
-  { re: /n³|n\^3/, label: 'cubico', bg: '#ffa256', fg: '#17362d' },
-  { re: /n²|n\^2|nm|n\s*·\s*m/, label: 'quadratico', bg: '#ffcb3d', fg: '#17362d' },
+  { re: /n³|n\^3/, label: 'cubico', bg: '#f29c55', fg: '#15213a' },
+  { re: /n²|n\^2|nm|n\s*·\s*m/, label: 'quadratico', bg: '#f7bf3c', fg: '#15213a' },
   { re: /n\s*log|m\s*log|n\^1\.|n\^log/, label: 'quasi lineare', bg: '#7550cf', fg: '#fff' },
   { re: /n\s*\+\s*m|n\s*\+\s*k|d\(n|\bn\b|\bm\b|\bk\b/, label: 'lineare', bg: '#1c73b3', fg: '#fff' },
-  { re: /log/, label: 'logaritmico', bg: '#55cdbd', fg: '#17362d' },
-  { re: /1|α/, label: 'costante', bg: '#7bd06a', fg: '#17362d' },
+  { re: /log/, label: 'logaritmico', bg: '#4fc0b5', fg: '#15213a' },
+  { re: /1|α/, label: 'costante', bg: '#6fc27a', fg: '#15213a' },
 ]
 const classOf = (s?: string) => (s ? (CLASSES.find((c) => c.re.test(s)) ?? null) : null)
 

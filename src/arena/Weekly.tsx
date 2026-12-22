@@ -115,7 +115,7 @@ export function Weekly() {
   const cells = (
     <ol className="flex gap-1.5" aria-label={`${ok} giuste su ${WEEK_COUNT}`}>
       {set.map((q, k) => (
-        <li key={k} className={`h-6 flex-1 rounded-md border-[1.5px] border-line ${res[k] === false ? 'hatch text-red' : ''}`} style={{ backgroundColor: res[k] ? chInk(q.gen.chapter) : phase === 'play' && k === i ? '#ffcb3d' : '#fff' }}>
+        <li key={k} className={`h-6 flex-1 rounded-md border-[1.5px] border-line ${res[k] === false ? 'hatch text-red' : ''}`} style={{ backgroundColor: res[k] ? chInk(q.gen.chapter) : phase === 'play' && k === i ? '#f7bf3c' : '#fff' }}>
           <span className="sr-only">{res[k] === undefined ? 'da fare' : res[k] ? 'giusto' : 'sbagliato'}</span>
         </li>
       ))}

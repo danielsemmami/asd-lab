@@ -10,10 +10,10 @@ import { medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 
 export const LABS = [
-  { id: 'grafi', name: 'Disegna un grafo', ink: '#55cdbd', icon: Network, ch: '11–14', desc: 'Metti dei punti sul foglio, collegali con il dito o con il mouse e scegli un algoritmo da far partire. Lo guardi mentre esplora il tuo disegno, oppure indovini tu la prossima mossa.', el: <GraphLab /> },
+  { id: 'grafi', name: 'Disegna un grafo', ink: '#4fc0b5', icon: Network, ch: '11–14', desc: 'Metti dei punti sul foglio, collegali con il dito o con il mouse e scegli un algoritmo da far partire. Lo guardi mentre esplora il tuo disegno, oppure indovini tu la prossima mossa.', el: <GraphLab /> },
   { id: 'strutture', name: 'Costruisci un albero', ink: '#7550cf', icon: Binary, ch: '5, 6, 8, 9', desc: 'Aggiungi un numero, cercalo, toglilo e guarda come si riorganizza l’albero. Ci sono i BST, gli AVL, gli heap e gli insiemi di Union-Find, e ogni passo è spiegato.', el: <StructLab /> },
-  { id: 'gara', name: 'Gara degli ordinamenti', ink: '#ff8fab', icon: Timer, ch: '3', desc: 'Sei algoritmi partono insieme con gli stessi numeri da ordinare. Guarda chi arriva prima, poi cambia i numeri e scopri che a volte vince un altro.', el: <SortRace /> },
-  { id: 'pivot', name: 'Il pivot di QuickSort', ink: '#ffa256', icon: Shuffle, ch: '3', desc: 'QuickSort divide i numeri intorno a uno di loro, il pivot. Prova a sceglierlo in modi diversi e guarda quanto lavoro si risparmia, o quanto se ne aggiunge.', el: <PivotLab /> },
+  { id: 'gara', name: 'Gara degli ordinamenti', ink: '#ee829c', icon: Timer, ch: '3', desc: 'Sei algoritmi partono insieme con gli stessi numeri da ordinare. Guarda chi arriva prima, poi cambia i numeri e scopri che a volte vince un altro.', el: <SortRace /> },
+  { id: 'pivot', name: 'Il pivot di QuickSort', ink: '#f29c55', icon: Shuffle, ch: '3', desc: 'QuickSort divide i numeri intorno a uno di loro, il pivot. Prova a sceglierlo in modi diversi e guarda quanto lavoro si risparmia, o quanto se ne aggiunge.', el: <PivotLab /> },
   { id: 'hash', name: 'Riempi una tabella hash', ink: '#d03a28', icon: Hash, ch: '7', desc: 'Finché c’è spazio ogni chiave trova subito il suo posto. Aggiungine ancora e guarda dove cominciano ad accumularsi e quanto si allunga la ricerca.', el: <HashLab /> },
 ]
 

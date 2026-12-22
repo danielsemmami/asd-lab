@@ -81,7 +81,7 @@ export default function Exam() {
     const last = p.exams.slice(-6).reverse()
     return (
       <div className="mx-auto max-w-4xl">
-        <header className="rounded-[28px] bg-[#b3e79c] p-6 sm:p-8">
+        <header className="rounded-[18px] bg-[#c2e3bd] p-6 sm:p-8">
           <Testata titolo="Prova d’esame" oggetto="tocco" frasi={['Leggi tutte le domande prima di cominciare. Parti da quella più facile.', 'Se ti blocchi per cinque minuti, passa oltre e torna dopo.', 'Tieni gli ultimi minuti per ricontrollare i conti.']}>
         Un po’ di esercizi da tutti i capitoli, con un orologio che scorre come in un esame vero. Alla fine trovi le soluzioni, un voto e gli argomenti da rivedere. Conviene arrivarci dopo aver studiato con calma.
       </Testata>
