@@ -93,7 +93,7 @@ export function Weekly() {
               <ListChecks size={19} /> {WEEK_COUNT} esercizi
             </li>
             <li className="flex items-center gap-2">
-              <Clock size={19} /> {theme.minutes} minuti, fermi sulle spiegazioni
+              <Clock size={19} /> {theme.minutes} minuti, che si fermano mentre leggi le spiegazioni
             </li>
             <li className="flex items-center gap-2">
               <Heart size={19} /> {theme.lives - 1 === 1 ? 'un errore ammesso' : `${theme.lives - 1} errori ammessi`}

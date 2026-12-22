@@ -113,7 +113,7 @@ describe('libretto', () => {
   })
 })
 
-describe('mappa del corso', () => {
+describe('mappa dei capitoli', () => {
   it('ogni capitolo ha una posizione e i prerequisiti vengono sempre prima', () => {
     expect(Object.keys(MAP_POS)).toHaveLength(14)
     for (const [a, b] of MAP_EDGES) expect(a).toBeLessThan(b)

@@ -70,7 +70,7 @@ export default function Art() {
           <h1 className="font-display text-[clamp(34px,4.6vw,52px)] font-black leading-none" style={{ fontStretch: '118%' }}>
             Rilassamento
           </h1>
-          <p className="mt-2 max-w-[64ch] text-[17px] text-ink-soft">Una tavola generativa fatta di cammini minimi. Ogni onda è Dijkstra che parte da un vertice: il fronte avanza nell'ordine in cui la coda di priorità estrae i vertici, gli archi dell'albero dei predecessori compaiono quando vengono raggiunti, il retino si assottiglia con la distanza. Tocca per far partire un'onda.</p>
+          <p className="mt-2 max-w-[64ch] text-[17px] text-ink-soft">Questo disegno è fatto di cammini minimi. Ogni onda è un Dijkstra che parte da un vertice e avanza nell’ordine in cui la coda di priorità estrae gli altri. Gli archi dell’albero dei predecessori compaiono quando vengono raggiunti, e i punti si rimpiccioliscono con la distanza. Tocca il foglio per far partire un’onda.</p>
         </div>
         <a href="./arte/rilassamento.html" target="_blank" rel="noopener" className="btn btn-sm">
           <ExternalLink size={14} /> Versione a schermo intero
@@ -179,7 +179,7 @@ export default function Art() {
       <section className="paper-flat mt-8 grid grid-cols-1 gap-5 p-6 md:grid-cols-3">
         <div>
           <h2 className="font-display text-lg font-black">Il grafo</h2>
-          <p className="mt-1 text-sm text-ink-soft">Punti campionati in modo stratificato, ognuno collegato ai suoi vicini più prossimi. Il peso di un arco è la sua lunghezza moltiplicata per un terreno di rumore: per questo i fronti non sono cerchi.</p>
+          <p className="mt-1 text-sm text-ink-soft">I punti sono messi a caso, ma distribuiti in modo uniforme sul foglio, e ognuno è collegato ai più vicini. Il peso di un arco è la sua lunghezza moltiplicata per un rumore che cambia da zona a zona, quindi le onde non sono cerchi.</p>
         </div>
         <div>
           <h2 className="font-display text-lg font-black">L'onda</h2>

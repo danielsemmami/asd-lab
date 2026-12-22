@@ -133,7 +133,7 @@ function LessonView({ num }: { num: number }) {
           </h1>
           <p className="lettura mt-5 !text-[1.25rem] !leading-[1.6]">{inline(lesson.intro, '', false)}</p>
           <p className="mt-4 text-[15.5px] font-semibold text-ink-soft">
-            Circa {readingMinutes(lesson)} minuti, con le figure da muovere. {doneCount > 0 && `Hai letto ${doneCount} sezioni su ${lesson.sections.length}.`}
+            Ci vogliono circa {readingMinutes(lesson)} minuti. Le figure si possono muovere. {doneCount > 0 && `Hai letto ${doneCount} sezioni su ${lesson.sections.length}.`}
           </p>
         </div>
         <div className="relative hidden h-52 overflow-hidden rounded-2xl border-2 border-ink md:block" style={{ background: 'var(--accent-soft)' }}>
@@ -157,8 +157,8 @@ function LessonView({ num }: { num: number }) {
           ))}
 
           <section className="mt-16 rounded-2xl border-2 border-ink p-6 sm:p-8" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
-            <h2 className="font-display text-[clamp(26px,3.6vw,36px)] font-black leading-tight">Adesso senza guardare</h2>
-            <p className="mt-2 max-w-[52ch] text-[17px] font-semibold">Ricordare aiuta più che rileggere. Prova le {lesson.cards.length} carte di questo capitolo, poi gli esercizi.</p>
+            <h2 className="font-display text-[clamp(26px,3.6vw,36px)] font-black leading-tight">Ripassa il capitolo</h2>
+            <p className="mt-2 max-w-[52ch] text-[17px] font-semibold">Prova a rispondere alle {lesson.cards.length} carte senza riguardare la lezione, poi passa agli esercizi.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link to={`/carte?cap=${num}`} className="btn btn-ink">
                 <Layers size={18} /> Carte del capitolo

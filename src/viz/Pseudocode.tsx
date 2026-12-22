@@ -7,7 +7,7 @@ export function Pseudocode({ lines, active }: { lines: string[]; active?: number
         <span className="h-2.5 w-2.5 rounded-full bg-pink" />
         <span className="h-2.5 w-2.5 rounded-full bg-yellow" />
         <span className="h-2.5 w-2.5 rounded-full bg-green" />
-        <span className="ml-2 text-[11px] font-bold text-white/50">pseudocodice del corso</span>
+        <span className="ml-2 text-[11px] font-bold text-white/50">pseudocodice</span>
       </div>
       <ol className="overflow-x-auto py-2 font-mono text-[12.5px] leading-[1.75]" aria-label="Pseudocodice">
         {lines.map((l, i) => {

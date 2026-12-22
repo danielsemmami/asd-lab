@@ -203,7 +203,7 @@ Usa una **coda**: visita per livelli, da sinistra a destra.
 ## Costo
 \`T(n) = T(k) + T(n−k−1) + Θ(1)\` → \`Θ(n)\` per tutte le visite.
 
-## All'esame
+## Negli esercizi
 - Domanda classica: data una visita (es. pre-ordine) e l'in-ordine, **ricostruisci l'albero**. Il primo elemento del pre-ordine è la radice; nell'in-ordine separa i due sottoalberi.
 - Per alberi non binari (primo figlio / fratello successivo) la pre-ordine scorre i figli con un ciclo.`,
 }
@@ -278,8 +278,8 @@ Si scende dalla radice come in una ricerca, ricordando il padre \`prev\`. Quando
 ## Costo
 \`O(h)\`. Ma \`h\` dipende dall'ordine di inserimento: inserendo 1, 2, 3, …, n l'albero degenera in una lista (\`h = n − 1\`). Ecco perché servono gli **alberi AVL**.
 
-## All'esame
-Esercizio tipico: data una sequenza di inserimenti, disegna il BST e scrivi la visita in pre-ordine.`,
+## Negli esercizi
+Di solito ti danno una sequenza di inserimenti. Devi disegnare il BST e scrivere la visita in pre-ordine.`,
 }
 
 /* ------------------------------ BST search ------------------------------- */
@@ -446,7 +446,7 @@ export const bstDelete: Algorithm = {
 2. **Un figlio**: il figlio prende il posto del nodo (\`disconnect\`).
 3. **Due figli**: si trova il **predecessore** \`u\` (massimo del sottoalbero sinistro), si **scambiano** chiavi e dati tra \`v\` e \`u\`, e si rimuove \`u\`, che ha **al più un figlio** (il sinistro), quindi si ricade nei casi 1–2.
 
-Nel corso si usa il **predecessore**; con il successore (minimo del sottoalbero destro) funziona in modo simmetrico.
+Qui si usa il **predecessore**. Con il successore (minimo del sottoalbero destro) funziona in modo simmetrico.
 
 ## Costo
 \`O(h)\`: una ricerca, un predecessore, un disconnect in \`O(1)\`.`,

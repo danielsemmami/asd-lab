@@ -2,7 +2,7 @@ import { algo, def, ex, f, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l07: Lesson = {
   n: 7,
-  intro: r`E se invece di cercare una chiave potessimo calcolare dove sta? È l’idea delle tabelle hash: tempo medio costante, a patto di gestire bene il fatto che ogni tanto due chiavi finiscono nello stesso posto.`,
+  intro: r`Una tabella hash calcola la posizione di una chiave a partire dal suo valore, senza doverla cercare. In media le operazioni costano tempo costante, ma bisogna decidere cosa fare quando due chiavi finiscono nello stesso posto.`,
   sections: [
     {
       title: 'Dalla chiave alla posizione',

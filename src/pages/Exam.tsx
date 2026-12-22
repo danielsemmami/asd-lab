@@ -85,7 +85,7 @@ export default function Exam() {
           <h1 className="relative font-display text-[clamp(34px,5vw,56px)] font-black leading-none" style={{ fontStretch: '118%' }}>
             Simulazione d'esame
           </h1>
-          <p className="relative mt-3 max-w-[60ch] text-[17px] text-ink-soft">Esercizi misti da tutto il programma, a tempo, senza correzione immediata. Alla fine trovi il voto, le soluzioni e dove ripassare. Usala quando hai già studiato: serve a misurarti, non a imparare.</p>
+          <p className="relative mt-3 max-w-[60ch] text-[17px] text-ink-soft">Esercizi misti da tutti i capitoli, a tempo. La correzione arriva alla fine, insieme al voto e agli argomenti da ripassare. Conviene farla quando hai già studiato, per capire a che punto sei.</p>
         </header>
         <div className="paper-flat mt-6 flex flex-col gap-6 p-6">
           <fieldset>
@@ -105,7 +105,7 @@ export default function Exam() {
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-2 font-display text-lg font-black">Capitoli <span className="text-sm font-semibold text-lead">(nessuno = tutto il programma)</span></legend>
+            <legend className="mb-2 font-display text-lg font-black">Capitoli <span className="text-sm font-semibold text-lead">(se non ne scegli, ci sono tutti)</span></legend>
             <div className="flex flex-wrap gap-1.5">
               {chapters.map((c) => (
                 <button key={c.n} onClick={() => setChs((s) => (s.includes(c.n) ? s.filter((x) => x !== c.n) : [...s, c.n]))} aria-pressed={chs.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(chs.includes(c.n) ? { color: chOnInk(c.n) } : {}) }}>
@@ -163,7 +163,7 @@ export default function Exam() {
             <div className="mt-1 text-sm font-semibold text-ink-soft">{score} giuste su {qs.length}</div>
           </div>
           <div>
-            <p className="text-[17px] font-medium">{vote >= 27 ? 'Ottimo risultato. Ripassa solo gli errori qui sotto.' : vote >= 18 ? 'Sufficiente. Guarda dove hai perso punti e allenati su quei capitoli.' : 'Non ancora. Riparti dai capitoli con più errori, con le animazioni in modalità Prova tu.'}</p>
+            <p className="text-[17px] font-medium">{vote >= 27 ? 'Molto bene. Ti restano da ripassare solo gli errori qui sotto.' : vote >= 18 ? 'Sufficiente. Guarda dove hai perso punti e allenati su quei capitoli.' : 'Per ora non basta. Riparti dai capitoli con più errori e rifai le loro animazioni con Prova tu.'}</p>
             <h2 className="mt-4 text-sm font-extrabold text-lead">Giuste per capitolo</h2>
             <div className="mt-2 flex flex-col gap-1.5" role="table" aria-label="Risultati per capitolo">
               {rows.map(([c, r]) => (

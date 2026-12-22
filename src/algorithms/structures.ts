@@ -111,8 +111,8 @@ Last In, First Out. Con un array statico basta l'indice \`top\`: \`push\` e \`po
 ## Coda (FIFO)
 First In, First Out. Con un array **circolare** si tengono \`head\` (prossimo da estrarre) e \`tail\` (prossima posizione libera): gli indici avanzano con il modulo, così non serve spostare elementi. Con una **lista** servono i puntatori a testa e coda.
 
-## All'esame
-Esercizi tipici: data una sequenza di operazioni, scrivi lo stato finale o i valori restituiti.`,
+## Negli esercizi
+Di solito ti danno una sequenza di operazioni e devi scrivere lo stato finale o i valori restituiti.`,
 }
 
 export const dynArray: Algorithm = {

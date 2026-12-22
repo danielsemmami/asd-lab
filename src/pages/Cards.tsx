@@ -32,7 +32,7 @@ function Decks() {
             Carte
           </h1>
           <p className="mt-3 max-w-[56ch] text-[17px] text-ink-soft">
-            {CARDS.length} domande sulla teoria. Quelle che sai tornano dopo giorni, poi dopo settimane; quelle che sbagli tornano subito.{k > 0 && ` Ne sai già ${k}.`}
+            Ci sono {CARDS.length} domande di teoria. Quelle che sai tornano dopo qualche giorno, poi dopo qualche settimana; quelle che sbagli tornano subito.{k > 0 && ` Ne sai già ${k}.`}
           </p>
         </div>
         <Link to="/carte?oggi=1" className="btn btn-ink !px-6 !py-3 text-[17px]">

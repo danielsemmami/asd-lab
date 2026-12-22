@@ -93,7 +93,7 @@ export default function Accesso() {
               <motion.form key="modulo" noValidate onSubmit={invia} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.16 }}>
                 <h1 className="font-display text-[clamp(32px,5.4vw,50px)] font-black leading-[0.95]">{TITOLO[modo]}</h1>
                 <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
-                  {modo === 'crea' && 'Serve per usare ASD Lab. Ritrovi progressi, carte e piano d’esame sul PC e sul telefono.'}
+                  {modo === 'crea' && 'ASD Lab serve a studiare gli algoritmi con animazioni, esercizi e giochi. Con un account ritrovi i progressi, le carte e il piano d’esame sul PC e sul telefono.'}
                   {modo === 'entra' && 'Con il tuo account, su qualunque dispositivo.'}
                   {modo === 'recupera' && 'Scrivi il codice di recupero che hai salvato e scegli una password nuova.'}
                 </p>

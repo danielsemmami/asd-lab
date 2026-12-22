@@ -15,7 +15,7 @@ import { Pseudocode } from '../viz/Pseudocode'
 const LEVELS = [
   { n: 1, name: 'Per scaldarsi', note: 'righe giuste, da mettere in ordine' },
   { n: 2, name: 'Con un’intrusa', note: 'una riga è sbagliata e va lasciata fuori' },
-  { n: 3, name: 'Da esame', note: 'codice lungo, due intruse' },
+  { n: 3, name: 'Difficile', note: 'codice lungo, due intruse' },
 ] as const
 
 /* ------------------------------------------------------------- catalogo */
@@ -48,7 +48,7 @@ export function Pieces() {
               Codice a pezzi
             </h1>
             <p className="mt-3 max-w-[56ch] text-[16.5px] text-ink-soft">
-              Rimonta lo pseudocodice del corso, riga per riga. I rientri sono già segnati sul foglio, l’ordine lo devi trovare tu. Ne hai risolti {solved} su {PUZZLES.length}.
+              Rimetti in ordine le righe di un algoritmo. Sul foglio vedi già di quanto rientra ognuna. Ne hai risolti {solved} su {PUZZLES.length}.
             </p>
           </div>
           <button onClick={surprise} className="btn btn-ink">

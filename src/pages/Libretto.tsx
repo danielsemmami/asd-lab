@@ -74,7 +74,7 @@ function Booklet() {
             Libretto
           </h1>
           <p className="mt-3 max-w-[54ch] text-[17px] text-ink-soft">
-            Quattordici prove, una per capitolo: {PROVA_COUNT} esercizi in {PROVA_MINUTES} minuti, senza correzione fino alla consegna. Se il voto non ti piace, rifiuti e torni al prossimo appello.
+            Per ogni capitolo c’è una prova di {PROVA_COUNT} esercizi in {PROVA_MINUTES} minuti, e la correzione arriva solo dopo la consegna. Se il voto non ti piace puoi rifiutarlo e riprovare quando vuoi.
           </p>
         </div>
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
@@ -88,7 +88,7 @@ function Booklet() {
           </div>
           {s.n > 0 && (
             <div>
-              <dt className="text-sm font-bold text-ink-soft">Con questa media partiresti da</dt>
+              <dt className="text-sm font-bold text-ink-soft">Voto di partenza per la laurea</dt>
               <dd className="font-display text-4xl font-black">{s.base}/110</dd>
             </div>
           )}
@@ -108,7 +108,7 @@ function Booklet() {
         </div>
       </div>
       <p className="mt-6 text-ink-soft">
-        Per una prova su tutto il programma c’è la{' '}
+        Per una prova su tutti i capitoli insieme c’è la{' '}
         <Link to="/esame" className="font-bold text-ink underline decoration-pink decoration-2 underline-offset-4">
           simulazione d’esame
         </Link>
@@ -200,7 +200,7 @@ function Prova({ n }: { n: number }) {
           <ul className="mt-5 flex max-w-[60ch] flex-col gap-2 text-[17px] text-ink-soft">
             <li>{PROVA_COUNT} esercizi, cinque punti l’uno. Si passa con 20, cioè con quattro giusti.</li>
             <li>{PROVA_MINUTES} minuti in tutto. Puoi saltare un esercizio e tornarci.</li>
-            <li>La lode richiede sei su sei entro la metà del tempo.</li>
+            <li>Per la lode servono sei esercizi giusti su sei, consegnati entro metà del tempo.</li>
           </ul>
           {old && <p className="mt-4 font-bold">Sul libretto hai già {voteText(old.v, old.lode)}. Cambia solo se accetti un voto nuovo.</p>}
           <div className="mt-7 flex flex-wrap gap-3">

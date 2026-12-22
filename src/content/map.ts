@@ -1,4 +1,4 @@
-// Il programma come grafo orientato aciclico: un arco a → b significa
+// I capitoli come grafo orientato aciclico: un arco a → b significa
 // "per il capitolo b serve il capitolo a". Coordinate in un riquadro 1000 × 640.
 export const MAP_POS: Record<number, [number, number]> = {
   1: [70, 300],

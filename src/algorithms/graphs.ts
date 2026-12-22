@@ -195,7 +195,7 @@ Come un sasso nel lago: prima tutti i vertici a distanza 1 da \`s\`, poi quelli 
 ## Costo
 Ogni vertice entra in coda al più una volta, ogni lista di adiacenza si scorre una volta: \`O(n + m)\` con liste, \`O(n²)\` con matrice.
 
-## All'esame
+## Negli esercizi
 Convenzione: i vicini si esaminano in ordine crescente (o alfabetico). Scrivi l'ordine di visita e disegna l'albero.`,
 }
 
@@ -205,7 +205,7 @@ export const dfs: Algorithm = {
   name: 'Visita in profondità (DFS)',
   chapter: 12,
   important: true,
-  blurb: 'Scappa il più lontano possibile, poi torna indietro. Tempi di scoperta e fine.',
+  blurb: 'Va avanti finché trova vertici nuovi, poi torna indietro. Di ogni vertice segna il tempo di scoperta e quello di fine.',
   pseudo: ['global time = 0', 'function DFS(Graph G)', '  for each u ∈ V do u.mark = White; u.parent = Nil', '  for each u ∈ V do', '    if u.mark == White then DFS-Visit(u)', 'function DFS-Visit(Vertex u)', '  u.mark = Gray', '  time = time + 1; u.dt = time', '  for each v adiacente a u do', '    if v.mark == White then', '      v.parent = u', '      DFS-Visit(v)', '    end if', '  end for', '  Visit(u)', '  time = time + 1; u.ft = time', '  u.mark = Black'],
   fields: graphFields(false, true, false),
   defaults: { ...DEMO, directed: 'yes', edges: '1-2 1-3 2-4 3-2 4-3 5-4 5-6 6-6 6-7 7-5', pos: DEMO.pos },
@@ -273,7 +273,7 @@ export const connectedComponents: Algorithm = {
   id: 'cc',
   name: 'Componenti connesse',
   chapter: 12,
-  blurb: 'Una DFS per ogni vertice non ancora etichettato: ogni DFS colora una componente.',
+  blurb: 'Fa partire una DFS da ogni vertice ancora senza etichetta, e ogni DFS colora una componente.',
   pseudo: ['function CC(Graph G)', '  for each u ∈ V do u.cc = −1; u.parent = NIL', '  k = 0', '  for each u ∈ V do', '    if u.cc < 0 then', '      CC-visit(u, k)', '      k = k + 1', 'function CC-visit(Node u, Int k)', '  u.cc = k', '  for each v adiacente a u do', '    if v.cc < 0 then v.parent = u; CC-visit(v, k)'],
   fields: graphFields(false, false, false),
   defaults: { n: 9, edges: '1-2 2-3 1-3 4-5 6-7 7-8 6-8 8-9', directed: 'no', pos: [[12, 20], [35, 15], [22, 45], [60, 20], [85, 25], [15, 80], [40, 70], [65, 80], [88, 65]] },
@@ -319,7 +319,7 @@ export const connectedComponents: Algorithm = {
     R.push(view(), `${k} componenti connesse. Costo Θ(n + m).`, 7, { k })
     return R.frames
   },
-  costs: [{ op: 'CC', worst: 'Θ(n + m)' }, { op: 'SCC (metodo del corso, per ogni vertice)', worst: 'O(n(n + m))', note: 'Tarjan: O(n + m)' }],
+  costs: [{ op: 'CC', worst: 'Θ(n + m)' }, { op: 'SCC (due visite per ogni vertice)', worst: 'O(n(n + m))', note: 'Tarjan: O(n + m)' }],
   explain: `## Componenti connesse (grafi non orientati)
 \`u\` e \`v\` sono connessi se esiste un cammino tra loro: è una **relazione di equivalenza**, le classi sono le componenti connesse. Basta lanciare una visita da ogni vertice non ancora etichettato.
 
@@ -334,7 +334,7 @@ export const kruskal: Algorithm = {
   name: 'Kruskal (MST)',
   chapter: 13,
   important: true,
-  blurb: 'Archi in ordine di peso: aggiungi se non chiude un ciclo (Union-Find).',
+  blurb: 'Prende gli archi dal più leggero al più pesante e tiene quelli che non chiudono un ciclo. Per saperlo usa Union-Find.',
   pseudo: ['function Kruskal-MST(Graph G = (V, E, w)) → Tree', '  UnionFind UF', '  T = ∅', '  for i = 1 to G.numNodi() do UF.makeSet(i)', '  Sort(E, w)', '  for each {u, v} ∈ E do', '    Tu = UF.find(u)', '    Tv = UF.find(v)', '    if Tu ≠ Tv then', '      T = T ∪ {{u, v}}', '      UF.union(Tu, Tv)', '    end if', '  end for', '  return T'],
   fields: graphFields(false, false),
   defaults: { ...DEMO },
@@ -467,7 +467,7 @@ export const dijkstra: Algorithm = {
   name: 'Dijkstra',
   chapter: 14,
   important: true,
-  blurb: 'Cammini minimi da sorgente con pesi ≥ 0: estrai sempre il vertice con D minima.',
+  blurb: 'Trova i cammini minimi da una sorgente quando i pesi sono ≥ 0, estraendo ogni volta il vertice con D minima.',
   pseudo: ['function Dijkstra(Graph G = (V, E, w), Int s) → Double[1..n]', '  for v = 1 to n do D[v] = +∞; pred[v] = −1', '  D[s] = 0', '  Q = PriorityQueue; Insert(Q, s, D[s])', '  while ¬ Q.isEmpty() do', '    u = FindMin(Q); DeleteMin(Q)', '    for each v ∈ u.adj do', '      if D[v] == +∞ then', '        D[v] = D[u] + w(u, v); Insert(Q, v, D[v]); pred[v] = u', '      else if D[u] + w(u, v) < D[v] then', '        DecreaseKey(Q, v, D[u] + w(u, v))', '        D[v] = D[u] + w(u, v); pred[v] = u', '      end if', '  end while', '  return D'],
   fields: graphFields(true, true),
   defaults: { ...DEMO },
@@ -548,8 +548,8 @@ Mantiene stime \`D[v]\` e un insieme di vertici "definitivi". A ogni passo estra
 ## Costo
 \`n\` FindMin/DeleteMin + al più \`m\` Insert/DecreaseKey: \`O(m log n)\` con heap binario, \`O(n²)\` con un semplice array (meglio per grafi densi).
 
-## All'esame
-Tipico: tabella con i valori di \`D\` dopo ogni estrazione e l'ordine di estrazione.`,
+## Negli esercizi
+Di solito si compila una tabella con i valori di \`D\` dopo ogni estrazione e si scrive l'ordine di estrazione.`,
 }
 
 /* ------------------------------ Bellman-Ford ----------------------------- */
@@ -558,7 +558,7 @@ export const bellmanFord: Algorithm = {
   name: 'Bellman-Ford',
   chapter: 14,
   important: true,
-  blurb: 'n−1 passate di rilassamento su tutti gli archi; funziona anche con pesi negativi.',
+  blurb: 'Rilassa tutti gli archi per n−1 volte. Funziona anche con pesi negativi.',
   pseudo: ['function BellmanFord(Graph G = (V, E, w), Int s) → Double[1..n]', '  for v = 1 to n do D[v] = +∞; pred[v] = −1', '  D[s] = 0', '  for i = 1 to n − 1 do', '    modificato = false', '    for each (u, v) ∈ E do', '      if D[u] + w(u, v) < D[v] then', '        D[v] = D[u] + w(u, v); pred[v] = u', '        modificato = true', '      end if', '    if ¬ modificato then break      ▷ terminazione anticipata', '  for each (u, v) ∈ E do', '    if D[u] + w(u, v) < D[v] then error "ciclo negativo"', '  return D'],
   fields: graphFields(true, false),
   defaults: { n: 5, edges: '1-2:6 1-4:7 2-3:5 2-4:8 2-5:-4 3-2:-2 4-3:-3 4-5:9 5-1:2 5-3:7', directed: 'yes', s: 1, pos: [[10, 50], [40, 15], [80, 15], [40, 85], [80, 85]] },

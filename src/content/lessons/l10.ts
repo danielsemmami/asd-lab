@@ -2,7 +2,7 @@ import { algo, def, ex, f, lemma, p, q, r, thm, trap, w, type Lesson } from './t
 
 export const l10: Lesson = {
   n: 10,
-  intro: r`Tre modi di progettare un algoritmo: dividere, scegliere subito, ricordarsi le risposte. Riconoscere quale serve è metà dell’esercizio d’esame; l’altra metà è scrivere bene i sottoproblemi.`,
+  intro: r`Davanti a un problema nuovo puoi provare a dividerlo in parti, a fare ogni volta la scelta che sembra migliore, oppure a salvare le risposte già calcolate. Sono le tre tecniche di questo capitolo. Qui impari a capire quale serve e, per la programmazione dinamica, a scrivere bene i sottoproblemi.`,
   sections: [
     {
       title: 'Tre tecniche a confronto',
@@ -55,7 +55,7 @@ export const l10: Lesson = {
           ['b', 'd_T(c)', r`La sua profondità nell’albero, cioè la lunghezza del suo codice.`],
         ]),
         p(r`L’algoritmo: metti tutti i caratteri in una coda di priorità, estrai i **due meno frequenti**, uniscili sotto un nodo con la somma delle frequenze, rimetti il nodo in coda. Dopo $n - 1$ fusioni resta la radice. Costo $\Theta(n \log n)$.`),
-        ex('L’esempio del corso', r`Frequenze: a 45, b 13, c 12, d 16, e 9, f 5.`, [
+        ex('Un esempio con sei caratteri', r`Frequenze: a 45, b 13, c 12, d 16, e 9, f 5.`, [
           [r`f_5 + e_9 = 14`, r`I due più rari.`],
           [r`c_{12} + b_{13} = 25`],
           [r`14 + d_{16} = 30`],
@@ -74,7 +74,7 @@ export const l10: Lesson = {
     {
       title: 'Programmazione dinamica, il metodo',
       blocks: [
-        p(r`Cinque passi, da scrivere anche all’esame:
+        p(r`Si procede in cinque passi, e conviene scriverli tutti:
 1. **sottoproblemi**: definisci a parole che cosa vuol dire $P(i)$ o $P(i, j)$;
 2. **soluzioni**: dai un nome al valore, per esempio $V[i, j]$;
 3. **casi base**;

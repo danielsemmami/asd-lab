@@ -2,7 +2,7 @@ import { algo, def, ex, f, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l04: Lesson = {
   n: 4,
-  intro: r`Una struttura dati è un compromesso: rende veloce un’operazione e lenta un’altra. Qui vedi i mattoni di base, e il ragionamento per dire che un’operazione ogni tanto lentissima costa comunque poco.`,
+  intro: r`Ogni struttura dati rende veloci alcune operazioni e lente altre. Qui vedi quelle di base, cioè dizionari, liste, pile, code e array dinamici, e impari a calcolare il costo di un’operazione che è lenta solo ogni tanto.`,
   sections: [
     {
       title: 'Il dizionario, un problema e tante soluzioni',

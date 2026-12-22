@@ -24,7 +24,7 @@ export interface ArrayView {
   cells: Cell[]
   tones?: Record<number, Tone>
   pointers?: { i: number; label: string }[]
-  indexBase?: number // 1 di default (pseudocodice 1-based come nel corso)
+  indexBase?: number // 1 di default (pseudocodice con indici da 1)
   bars?: boolean // visualizza come barre
   showIndex?: boolean
   pickable?: boolean

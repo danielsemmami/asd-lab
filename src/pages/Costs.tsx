@@ -58,7 +58,7 @@ export default function Costs() {
           <h1 className="font-display text-[clamp(34px,4.6vw,52px)] font-black leading-none" style={{ fontStretch: '118%' }}>
             Tabella dei costi
           </h1>
-          <p className="mt-2 max-w-[60ch] text-[17px] text-ink-soft">Tutti i costi del corso in una pagina. Con "Copri i costi" li nascondi e li scopri uno a uno, come con le flashcard.</p>
+          <p className="mt-2 max-w-[60ch] text-[17px] text-ink-soft">Qui trovi quanto costano tutti gli algoritmi e le strutture dati dell’app. Se vuoi ripassarli, premi “Copri i costi”: li nascondi e poi li scopri uno alla volta.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative">

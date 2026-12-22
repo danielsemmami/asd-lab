@@ -204,7 +204,7 @@ export function BlockView({ b, chapter }: { b: Block; chapter: number }) {
       return (
         <section className="trap">
           <h3 className="flex items-center gap-2 font-display text-[1.1rem] font-black">
-            <TriangleAlert size={20} /> Errore tipico all’esame
+            <TriangleAlert size={20} /> Errore tipico
           </h3>
           <Txt t={b.t} className="mt-1" />
         </section>

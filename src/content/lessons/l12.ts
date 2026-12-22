@@ -2,7 +2,7 @@ import { algo, ex, f, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l12: Lesson = {
   n: 12,
-  intro: r`Due modi di esplorare un grafo. La BFS si allarga come un’onda e misura le distanze. La DFS corre fino in fondo e torna sui suoi passi, e i suoi tempi di arrivo e partenza raccontano la struttura del grafo.`,
+  intro: r`Un grafo si può esplorare in due modi. La BFS si allarga da un vertice un arco alla volta, quindi misura anche le distanze. La DFS va fino in fondo a una strada prima di tornare indietro, e dai tempi di inizio e di fine di ogni vertice si capisce, per esempio, se c’è un ciclo.`,
   sections: [
     {
       title: 'BFS, la visita in ampiezza',

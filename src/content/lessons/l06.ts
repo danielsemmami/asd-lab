@@ -2,7 +2,7 @@ import { algo, def, ex, f, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l06: Lesson = {
   n: 6,
-  intro: r`Un BST può degenerare in una lista. Un AVL se ne accorge in tempo e si raddrizza con una o due rotazioni, ognuna in tempo costante. Così l’altezza resta logaritmica, sempre.`,
+  intro: r`Un BST può degenerare in una lista. Un AVL controlla le altezze a ogni inserimento e a ogni cancellazione, e quando un nodo si sbilancia lo sistema con una o due rotazioni, ognuna in tempo costante. L’altezza resta così sempre logaritmica.`,
   sections: [
     {
       title: 'Il fattore di bilanciamento',
@@ -70,7 +70,7 @@ Il nome del caso dice dove si trova il peso di troppo: **S**inistra o **D**estra
           [r`\text{radice } 20,\ \text{figli } 10 \text{ e } 30`, r`Tutti i fattori sono zero.`],
         ]),
         trap(r`Con la **cancellazione** il teorema non vale. La rotazione può abbassare il sottoalbero di un livello e sbilanciare un antenato: si continua fino alla radice, con $O(\log n)$ rotazioni nel caso pessimo.`),
-        p(r`Search, Insert e Delete costano tutte $O(\log n)$ nel caso pessimo: è la prima struttura del corso che garantisce tempo logaritmico su tutte e tre.`),
+        p(r`Search, Insert e Delete costano tutte $O(\log n)$ nel caso pessimo: è la prima struttura vista finora che garantisce tempo logaritmico su tutte e tre.`),
         algo('avl'),
       ],
     },

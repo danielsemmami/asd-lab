@@ -2,7 +2,7 @@ import { algo, def, ex, f, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l03: Lesson = {
   n: 3,
-  intro: r`Sette algoritmi per lo stesso problema. All’esame servono tre cose: saper eseguire a mano ogni passaggio, conoscere i costi nei vari casi e sapere quali sono stabili e quali in place.`,
+  intro: r`Qui trovi sette algoritmi. Di ognuno conviene saper fare i passaggi a mano, conoscere il costo nei vari casi e ricordarsi se è stabile e se lavora in place.`,
   sections: [
     {
       title: 'Che cosa vuol dire ordinare bene',
@@ -48,7 +48,7 @@ Qualunque algoritmo si può rendere stabile usando come chiave la coppia $(\text
     {
       title: 'QuickSort',
       blocks: [
-        p(r`Anche questo è divide-et-impera, ma il lavoro sta prima delle chiamate. ~Partition~ sceglie un **pivot** (nel corso l’ultimo elemento, $A[r]$) e sposta a sinistra gli elementi $\le$ del pivot. Alla fine il pivot è al suo posto definitivo e si ordinano le due parti senza di lui.`),
+        p(r`Anche questo è divide-et-impera, ma il lavoro sta prima delle chiamate. ~Partition~ sceglie un **pivot** (qui l’ultimo elemento, $A[r]$) e sposta a sinistra gli elementi $\le$ del pivot. Alla fine il pivot è al suo posto definitivo e si ordinano le due parti senza di lui.`),
         p(r`Per seguire ~Partition~ a mano bastano due indici. $j$ scorre da $p$ a $r-1$; $i$ segna la fine della zona dei piccoli. Quando $A[j] \le x$, scambia $A[i+1]$ con $A[j]$ e avanza $i$. In fondo scambia il pivot con $A[i+1]$.`),
         ex('Caso ottimo e caso pessimo', r`Il costo dipende da come cade il pivot.`, [
           [r`T(n) = 2T(n/2) + \Theta(n) = \Theta(n \log n)`, r`Ottimo: il pivot cade sempre a metà.`],
@@ -113,7 +113,7 @@ HeapSort è nel capitolo 8.`),
   ],
   cards: [
     [r`Quando un ordinamento è stabile?`, r`Quando elementi con la stessa chiave mantengono l’ordine che avevano nell’input.`],
-    [r`Quali ordinamenti per confronti del corso sono stabili?`, r`InsertionSort e MergeSort. SelectionSort, QuickSort e HeapSort no.`],
+    [r`Quali ordinamenti per confronti sono stabili?`, r`InsertionSort e MergeSort. SelectionSort, QuickSort e HeapSort no.`],
     [r`Caso ottimo di InsertionSort: quando e quanto?`, r`Array già ordinato, $\Theta(n)$: un confronto per elemento.`],
     [r`Quando QuickSort costa $\Theta(n^2)$?`, r`Quando ~Partition~ lascia sempre una parte vuota. Con il pivot in ultima posizione succede su array già ordinati.`],
     [r`Perché un ordinamento per confronti è $\Omega(n \log n)$?`, r`Il suo albero di decisione ha almeno $n!$ foglie, quindi altezza $\ge \log_2(n!) = \Omega(n \log n)$.`],

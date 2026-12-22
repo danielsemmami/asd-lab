@@ -2,7 +2,7 @@ import { def, ex, f, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l11: Lesson = {
   n: 11,
-  intro: r`Città e strade, pagine e link, esami e propedeuticità: un grafo è tutto ciò che ha elementi e relazioni tra coppie. Prima di visitarlo bisogna saperlo descrivere, e decidere come tenerlo in memoria.`,
+  intro: r`Un grafo serve quando hai degli elementi e delle relazioni tra coppie, come le città con le strade o le pagine web con i link. Prima di visitarlo bisogna saperlo descrivere e decidere come tenerlo in memoria.`,
   sections: [
     {
       title: 'Vertici e archi',

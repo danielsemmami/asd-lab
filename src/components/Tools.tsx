@@ -57,7 +57,7 @@ export function GrowthChart() {
       .x((n) => x(n))
       .y((n) => y(Math.max(logScale ? 1 : 0, f(n))))(Array.from({ length: 90 }, (_, i) => 1 + (i / 89) * (N - 1))) ?? ''
   return (
-    <ToolCard title="Quanto crescono davvero?" sub="Accendi le funzioni e allarga n. In scala logaritmica le polinomiali diventano quasi rette, mentre 2ⁿ e n! continuano a impennarsi." color={INK.pink}>
+    <ToolCard title="Crescita delle funzioni" sub="Scegli quali funzioni confrontare e aumenta n. In scala logaritmica le polinomiali si appiattiscono, 2ⁿ diventa una retta e n! continua a salire sempre più in fretta." color={INK.pink}>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Funzioni da mostrare">
         {FUNCS.map((f) => (
           <button key={f.id} onClick={() => setOn((o) => ({ ...o, [f.id]: !o[f.id] }))} aria-pressed={!!on[f.id]} className="chip font-mono" style={{ ['--chip' as string]: f.color, borderColor: f.color, ...(on[f.id] ? { color: onHex(f.color) } : {}) }}>
@@ -150,7 +150,7 @@ export function MasterCalc() {
   const maxL = Math.max(...levels)
   const col = caseN === 1 ? INK.pink : caseN === 2 ? INK.blue : INK.green
   return (
-    <ToolCard title="Master Theorem, a mano libera" sub="T(n) = a·T(n/b) + n^β. Ogni barra è il costo totale di un livello dell'albero di ricorsione: guarda dove si concentra il lavoro." color={INK.blue}>
+    <ToolCard title="Master Theorem, livello per livello" sub="La ricorrenza è T(n) = a·T(n/b) + n^β. Ogni barra è il costo totale di un livello dell’albero di ricorsione, così vedi dove si concentra il lavoro." color={INK.blue}>
       <div className="flex flex-wrap gap-5">
         {[
           { l: 'a', d: 'sottoproblemi', v: a, s: setA, min: 1, max: 9, step: 1 },
@@ -209,7 +209,7 @@ export function GraphRepr() {
   const mat = Array.from({ length: g.n }, (_, i) => Array.from({ length: g.n }, (_, j) => (A[i + 1].some((x) => x.v === j + 1) ? 1 : 0)))
   const view = graphView(g, { weighted: false, nodeTones: hover ? { [hover]: 'active', ...Object.fromEntries(A[hover].map((x) => [x.v, 'compare' as const])) } : {} })
   return (
-    <ToolCard title="Matrice o liste di adiacenza?" sub="Passa sopra un vertice, una riga della matrice o una lista: i vicini si accendono in tutte e tre le viste." color={INK.green}>
+    <ToolCard title="Matrice e liste di adiacenza" sub="Scegli un vertice, una riga della matrice o una lista. I vicini si accendono in tutte e tre le viste." color={INK.green}>
       <div className="mb-3 flex flex-wrap gap-2">
         <button onClick={() => setDirected((d) => !d)} aria-pressed={directed} className="btn btn-sm">
           {directed ? 'Orientato' : 'Non orientato'}
@@ -277,7 +277,7 @@ export function CircularQueue() {
   const [size, setSize] = useState(0)
   const [msg, setMsg] = useState('Coda vuota: head = tail = 1, size = 0.')
   const [err, setErr] = useState(false)
-  const next = (i: number) => (i % LEN) + 1 // come negli appunti: (i % length) + 1
+  const next = (i: number) => (i % LEN) + 1 // (i % length) + 1, indici da 1
   const enqueue = () => {
     if (size === LEN) {
       setErr(true)
@@ -310,7 +310,7 @@ export function CircularQueue() {
   }
   const R = 108
   return (
-    <ToolCard title="La coda su array circolare" sub="L'ultima cella è attaccata alla prima. Aggiungi e togli elementi finché tail fa il giro: nessuno spostamento, tutto O(1)." color={INK.green}>
+    <ToolCard title="La coda su array circolare" sub="Dopo l’ultima cella si ricomincia dalla prima. Aggiungi e togli elementi finché tail fa il giro: non si sposta niente, quindi ogni operazione costa O(1)." color={INK.green}>
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[auto_1fr]">
         <svg viewBox="-150 -150 300 300" className="mx-auto w-full max-w-[300px]" role="img" aria-label={`Array circolare di ${LEN} celle, ${size} elementi, head ${head}, tail ${tail}`}>
           {buf.map((v, k) => {
@@ -399,7 +399,7 @@ export function FibTrees() {
   }
   const full = 2 ** (h + 1) - 1
   return (
-    <ToolCard title="Alberi di Fibonacci: l'AVL più sbilanciato possibile" sub="Tₕ ha come figli Tₕ₋₁ e Tₕ₋₂: ogni nodo interno ha |β| = 1. È l'AVL di altezza h col minimo numero di nodi, quindi h = Θ(log n)." color={INK.teal}>
+    <ToolCard title="Alberi di Fibonacci" sub="Sono gli AVL più sbilanciati che si possono fare. Tₕ ha come figli Tₕ₋₁ e Tₕ₋₂, quindi ogni nodo interno ha |β| = 1. A parità di altezza h è quello con meno nodi, e da qui si ricava che h = Θ(log n)." color={INK.teal}>
       <label className="flex items-center gap-3 text-[16px] font-semibold">
         <span>
           Altezza <M>h</M>
@@ -527,7 +527,7 @@ export function MstRules() {
   const total = g.edges.reduce((s, e, i) => s + (col[i] === 'blue' ? e.w : 0), 0)
 
   return (
-    <ToolCard title="Regola del taglio e regola del ciclo" sub="Il metodo generico degli appunti: colora di blu l'arco leggero di un taglio che rispetta i blu, o di rosso l'arco più pesante di un ciclo senza rossi. Quando hai n − 1 archi blu, hai un MST." color={INK.violet}>
+    <ToolCard title="Regola del taglio e regola del ciclo" sub="Colora di blu l’arco leggero di un taglio che nessun arco blu attraversa, oppure di rosso l’arco più pesante di un ciclo senza archi rossi. Quando gli archi blu sono n − 1 hai un MST." color={INK.violet}>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="rounded-2xl border-2 border-dashed border-rule bg-paper/50 p-2">
           <PickCtx.Provider

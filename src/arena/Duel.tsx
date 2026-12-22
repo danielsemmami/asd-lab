@@ -17,7 +17,7 @@ import type { Rng } from '../lib/types'
 const PINK = '#ff3d9a'
 const BLUE = '#0a6fd6'
 const TOPICS = [
-  { name: 'Tutto il corso', ch: [1, 14] },
+  { name: 'Tutti i capitoli', ch: [1, 14] },
   { name: 'Costi e ordinamenti', ch: [1, 3] },
   { name: 'Strutture dati', ch: [4, 9] },
   { name: 'Tecniche e grafi', ch: [10, 14] },

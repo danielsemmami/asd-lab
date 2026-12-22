@@ -2,7 +2,7 @@
 
 **Apri l'app:** https://danielsemmami.github.io/asd-lab/
 
-Laboratorio interattivo per il corso di **Algoritmi e Strutture Dati** (Università di Bologna, 37635): i 14 capitoli del programma, gli algoritmi animati passo passo sullo pseudocodice del corso e una palestra di esercizi generati all'infinito con soluzione spiegata.
+App per studiare **algoritmi e strutture dati**. Ci sono 14 capitoli con le lezioni, 38 algoritmi animati passo passo sullo pseudocodice ed esercizi con dati sempre diversi e la soluzione spiegata.
 
 ## Cosa c'è dentro
 
@@ -11,10 +11,10 @@ Laboratorio interattivo per il corso di **Algoritmi e Strutture Dati** (Universi
 - **Piano d'esame**: data dell'esame, poi lezioni, esercizi, prove e simulazioni divisi nei giorni che restano. Si ricalcola ogni mattina.
 - **38 algoritmi animati**: ordinamento (Selection, Insertion, Merge, Quick, Counting, Radix, ricerca binaria), pile/code e array dinamici, visite di alberi, BST, AVL, hash (lineare, quadratica, doppio hashing, liste), heap, HeapSort, d-heap, Union-Find, Hanoi, greedy, programmazione dinamica (zaino, Levenshtein, seam carving, sottovettore massimo, Fibonacci), Huffman, SJF, Karatsuba, BFS, DFS, componenti connesse, Kruskal, Prim, Dijkstra, Bellman-Ford, Floyd-Warshall.
 - **Tre modalità per ogni algoritmo**: spiegazione, animazione con pseudocodice evidenziato, e "Prova tu", in cui l'animazione si ferma e chiede a te il passo successivo (cliccando sulla figura).
-- **92 tipi di esercizio** generati con dati casuali e soluzione calcolata, divisi per capitolo. Le risposte a sequenza si possono costruire cliccando nodi, celle e archi; alcuni esercizi si risolvono trascinando gli elementi nell'ordine giusto. C'è la modalità "punti deboli".
+- **92 tipi di esercizio** generati con dati casuali e soluzione calcolata, divisi per capitolo. Le risposte a sequenza si possono costruire cliccando nodi, celle e archi; alcuni esercizi si risolvono trascinando gli elementi nell'ordine giusto. Si può chiedere di insistere su quelli che si sbagliano.
 - **Sfida del giorno**: sei esercizi da capitoli diversi, uguali per tutti nello stesso giorno, con calendario, serie di giorni consecutivi e recupero degli ultimi 60 giorni. Ogni giorno ci sono anche tre missioni con XP da riscuotere.
 - **Sfida della settimana**: dieci esercizi a tempo su un tema che cambia ogni lunedì.
-- **Arena**, dodici formati di gioco sul programma d'esame:
+- **Arena**, dodici giochi per ripassare:
   - *Testa a testa*: due giocatori sullo stesso telefono, uno di fronte all'altro (sul PC, due mani sulla stessa tastiera).
   - *Tombola dei costi*: il banco chiama un'operazione, tu segni il costo sulla cartella.
   - *Scala di crescita*: ogni funzione va infilata al gradino giusto.
@@ -22,13 +22,13 @@ Laboratorio interattivo per il corso di **Algoritmi e Strutture Dati** (Universi
   - *Caccia al bug*: una riga dello pseudocodice è sbagliata, va trovata e corretta.
   - *Codice a pezzi*: le righe di un algoritmo sono in disordine, con qualche intrusa, e vanno rimontate.
   - *La pila*: ogni risposta giusta fa push, ogni errore fa pop di tre fogli.
-  - *Contro il fantasma*: otto esercizi di corsa contro la propria prova migliore.
+  - *Contro il fantasma*: otto esercizi per battere il proprio tempo migliore.
   - *Algoritmo misterioso*: cinque indizi, uno nuovo ogni giorno.
   - *Complessità lampo*, *Indovina l'ordinamento* e *Vero o falso a raffica*.
 - **Libretto**: una prova a tempo per ognuno dei 14 capitoli, voto in trentesimi da accettare o rifiutare, media e voto di partenza su 110.
 - **Simulazione d'esame** a tempo, con voto in trentesimi, correzione e risultati per capitolo.
-- **Laboratori**: editor di grafi su cui far girare tutti gli algoritmi del corso, playground di BST/AVL/heap/Union-Find, gara degli ordinamenti con grafico delle operazioni, esperimento sul pivot di QuickSort, collisioni hash misurate contro i limiti teorici.
-- **Mappa del programma**: i 14 capitoli come grafo dei prerequisiti, con la padronanza raggiunta e il prossimo capitolo consigliato.
+- **Laboratori**: editor di grafi su cui far girare gli algoritmi sui grafi, playground di BST/AVL/heap/Union-Find, gara degli ordinamenti con grafico delle operazioni, esperimento sul pivot di QuickSort, collisioni hash misurate contro i limiti teorici.
+- **Mappa dei capitoli**: i 14 capitoli come grafo dei prerequisiti, con la padronanza raggiunta e il prossimo capitolo consigliato.
 - **Ricerca rapida**: `Ctrl K` (o `/`) apre algoritmi, esercizi, capitoli, giochi e laboratori.
 - **Strumenti nei capitoli**: crescita delle funzioni, Master Theorem, coda circolare, alberi di Fibonacci, rappresentazioni dei grafi, regole del taglio e del ciclo; tabella dei costi con modalità ripasso.
 - **Rilassamento**: tavola generativa (p5.js) fatta di onde di Dijkstra, con parametri, semi e download PNG. La filosofia è in [`arte/RILASSAMENTO.md`](arte/RILASSAMENTO.md); `public/arte/rilassamento.html` è la versione autonoma, generata da `npm run art`.

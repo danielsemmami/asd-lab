@@ -11,7 +11,6 @@ import { PlanBand } from '../components/PlanToday'
 import { Poster } from '../components/Poster'
 import { ProgramMap } from '../components/ProgramMap'
 import { algoById, algorithms, chapters } from '../content/chapters'
-import { generators } from '../exercises'
 import { FORMATS, dailyMystery, formatById, mysteryKey, type FormatId } from '../lib/arena'
 import { DAILY_COUNT, dailyResults, hashStr, dailySet, dailyStreak } from '../lib/daily'
 import { chInk, chOnInk } from '../lib/palette'
@@ -38,7 +37,7 @@ function Hero() {
             </span>
           </h1>
           <p className="max-w-[46ch] text-[18px] leading-relaxed text-ink-soft">
-            {algorithms.length} algoritmi animati sullo pseudocodice del corso. L’animazione si ferma e la mossa giusta la trovi tu. Poi {generators.length} tipi di esercizio con dati sempre nuovi, sfide ogni giorno e un libretto da riempire.
+            Guardi come lavora un algoritmo, un passo alla volta, e poi provi a farlo tu. Dentro ci sono ordinamenti, alberi, grafi e programmazione dinamica, con le spiegazioni, gli esercizi risolti e qualche gioco per quando non hai voglia di studiare.
           </p>
           <div className="flex flex-wrap gap-3">
             {last ? (
@@ -75,7 +74,7 @@ function Hero() {
           <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
             <p className="max-w-[300px] rounded-xl border-2 border-ink bg-white/95 px-3 py-2 text-[13px] font-semibold leading-snug shadow-[3px_3px_0_#1d1b4b]">
               <MousePointerClick size={15} className="mr-1 inline text-pink-deep" />
-              Questa tavola è Dijkstra. Tocca per lanciare un’onda<span className="[@media(hover:none)]:hidden">, passa sopra un punto per vedere il suo cammino minimo</span>.
+              Questo disegno lo fa l’algoritmo di Dijkstra. Tocca un punto per far partire un’onda<span className="[@media(hover:none)]:hidden">, o passaci sopra per vedere il suo cammino minimo</span>.
             </p>
             <Link to="/arte" className="pointer-events-auto rounded-full border-2 border-ink bg-yellow px-3 py-1 text-xs font-bold shadow-[2px_2px_0_#1d1b4b] hover:-translate-y-0.5">
               {waves > 3 ? `${waves} onde: apri la tavola` : 'Apri la tavola completa'}
@@ -180,10 +179,10 @@ function Important() {
   return (
     <section className="mt-20" aria-labelledby="esame-top">
       <h2 id="esame-top" className="font-display text-[clamp(28px,4vw,40px)] font-black" style={{ fontStretch: '125%' }}>
-        Quelli che tornano sempre all’esame
+        Gli algoritmi da sapere bene
       </h2>
       <p className="mt-2 text-[17px] text-ink-soft">
-        {seen} su {list.length} già provati. Un tocco e parti dalla prova guidata.
+        Ne hai già provati {seen} su {list.length}. Toccane uno per cominciare dalla prova guidata.
       </p>
       <ul className="mt-5 flex flex-wrap gap-2.5">
         {list.map((a) => {
@@ -215,17 +214,17 @@ export default function Home() {
       <Today />
       <section className="mt-20" aria-labelledby="mappa">
         <h2 id="mappa" className="font-display text-[clamp(28px,4vw,40px)] font-black" style={{ fontStretch: '125%' }}>
-          Il programma è un grafo
+          Mappa dei capitoli
         </h2>
-        <p className="mb-6 mt-2 max-w-[62ch] text-[17px] text-ink-soft">Ogni strada collega un capitolo a quelli che apre. Passa su un nodo per vedere cosa ti serve prima; l’anello scuro è la tua padronanza.</p>
+        <p className="mb-6 mt-2 max-w-[62ch] text-[17px] text-ink-soft">Le strade collegano ogni capitolo a quelli che vengono dopo. Scegline uno per sapere cosa conviene studiare prima. L’anello scuro mostra quanto lo sai già.</p>
         <ProgramMap />
       </section>
       <Formats />
       <Important />
       <footer className="mt-24 flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/15 pt-5 text-sm text-lead">
-        <span>Basato sugli appunti del corso 37635 Algoritmi e Strutture Dati, Università di Bologna, A.A. 2025/2026. Progetto di studio non ufficiale.</span>
+        <span>ASD Lab, un’app per studiare algoritmi e strutture dati.</span>
         <a href="./arte/rilassamento.html" className="font-bold text-ink underline decoration-pink decoration-2 underline-offset-4">
-          Viewer autonomo della tavola generativa
+          Il disegno in alto, a tutto schermo
         </a>
       </footer>
     </div>

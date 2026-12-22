@@ -2,7 +2,7 @@ import { algo, def, ex, f, lemma, p, q, r, thm, trap, w, type Lesson } from './t
 
 export const l13: Lesson = {
   n: 13,
-  intro: r`Collegare tutte le case spendendo meno cavo possibile. È il problema dell’albero ricoprente minimo, e un greedy lo risolve in modo esatto. Qui la parte bella è capire perché non si sbaglia mai.`,
+  intro: r`Devi collegare tutte le case usando meno cavo possibile. È il problema dell’albero ricoprente minimo, e un algoritmo greedy trova sempre la soluzione ottima. In questo capitolo vedi come funziona e perché non sbaglia.`,
   sections: [
     {
       title: 'Il problema',

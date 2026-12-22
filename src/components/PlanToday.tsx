@@ -87,7 +87,7 @@ export function PlanBand() {
           <h2 className="flex items-center gap-3 font-display text-2xl font-black sm:text-3xl">
             <CalendarDays size={28} className="shrink-0" /> Quando hai l’esame?
           </h2>
-          <p className="mt-2 max-w-[56ch] text-[16.5px] text-ink-soft">Metti la data e il programma si divide nei giorni che restano: lezioni, esercizi, carte e simulazioni.</p>
+          <p className="mt-2 max-w-[56ch] text-[16.5px] text-ink-soft">Metti la data e l’app divide lezioni, esercizi, carte e simulazioni tra i giorni che restano.</p>
         </div>
         <ExamDate />
       </section>

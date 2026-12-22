@@ -91,11 +91,11 @@ export default function Practice() {
         <h1 className="font-display text-[clamp(34px,4.6vw,52px)] font-black leading-none" style={{ fontStretch: '118%' }}>
           Palestra
         </h1>
-        <p className="mt-2 max-w-[62ch] text-[17px] text-ink-soft">Ogni esercizio nasce adesso, con dati nuovi e la soluzione calcolata. Non finiscono mai, e sbagliare qui non costa niente.</p>
+        <p className="mt-2 max-w-[62ch] text-[17px] text-ink-soft">Ogni volta i dati cambiano, quindi puoi rifare lo stesso tipo di esercizio finché ti viene. Se ti blocchi apri la soluzione, che è spiegata, e passa al prossimo.</p>
 
         <div className="mt-5 flex flex-wrap gap-1.5" role="group" aria-label="Filtra per capitolo">
           <button onClick={() => setFilters([], null)} aria-pressed={!selCh.length && !genId} className="chip">
-            Tutto il programma
+            Tutti i capitoli
           </button>
           {chapters.map((c) => (
             <button key={c.n} onClick={() => toggleCh(c.n)} aria-pressed={selCh.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(selCh.includes(c.n) ? { color: chOnInk(c.n) } : {}) }} title={c.title}>
@@ -106,7 +106,7 @@ export default function Practice() {
         <div className="mt-3 flex flex-wrap items-center gap-3 text-sm font-semibold">
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-ink bg-white px-3 py-1">
             <input type="checkbox" checked={weak} onChange={(e) => setWeak(e.target.checked)} />
-            <Target size={15} className="text-pink" /> Punta sui miei punti deboli
+            <Target size={15} className="text-pink" /> Insisti su quelli che sbaglio
           </label>
           {genId && (
             <button onClick={() => setGenId(null)} className="chip" aria-pressed>

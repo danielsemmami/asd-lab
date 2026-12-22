@@ -223,7 +223,7 @@ export function HashLoad() {
   const order = useMemo(() => [13, 4, 19, 8, 1, 16, 10, 6, 14, 3, 18, 0, 11, 7, 15, 2, 9, 17, 5, 12], [])
   const full = new Set(order.slice(0, Math.round(a * 20)))
   return (
-    <Fig title="Quando la tabella si riempie" hint="In orizzontale il fattore di carico $\\alpha$, in verticale il numero medio di celle da guardare." say={a > 0.75 ? `Con $\\alpha = ${a.toFixed(2).replace('.', '{,}')}$ una ricerca a vuoto guarda in media fino a $${fail(a).toFixed(1).replace('.', '{,}')}$ celle. Il corso consiglia di ridimensionare la tabella oltre $0{,}75$.` : undefined}>
+    <Fig title="Quando la tabella si riempie" hint="In orizzontale il fattore di carico $\\alpha$, in verticale il numero medio di celle da guardare." say={a > 0.75 ? `Con $\\alpha = ${a.toFixed(2).replace('.', '{,}')}$ una ricerca a vuoto guarda in media fino a $${fail(a).toFixed(1).replace('.', '{,}')}$ celle. Di solito oltre $0{,}75$ si passa a una tabella più grande.` : undefined}>
       <div className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]" aria-hidden>
         {Array.from({ length: 20 }, (_, i) => <motion.span key={i} className="h-7 rounded-[5px] border-[1.5px] border-ink" animate={{ backgroundColor: full.has(i) ? '#1d1b4b' : '#ffffff' }} />)}
       </div>

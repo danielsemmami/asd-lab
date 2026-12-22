@@ -42,10 +42,10 @@ export default function Plan() {
           <p className="mt-4 max-w-[56ch] text-[17.5px] text-ink-soft">
             {active
               ? `L’esame è ${dt(p.esame, { weekday: 'long', day: 'numeric', month: 'long' })}. ${left > 0 ? `Con questo ritmo sono circa ${hours(avg)} al giorno.` : ''}`
-              : 'Scegli la data e il programma si divide nei giorni che restano: lezioni, esercizi, prove, carte e simulazioni verso la fine.'}{' '}
-            {active && left > 0 && 'Se salti un giorno, il piano si ridistribuisce da solo.'}
+              : 'Scegli la data dell’esame. Lezioni, esercizi, prove e carte vengono divisi tra i giorni che restano, con le simulazioni verso la fine.'}{' '}
+            {active && left > 0 && 'Se salti un giorno, quello che manca viene spostato sui giorni dopo.'}
           </p>
-          {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È tanto. Se non ci sta tutto, parti dagli algoritmi segnati “esame” e dalle simulazioni.</p>}
+          {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È tanto. Se non ci sta tutto, parti dagli algoritmi segnati come importanti e dalle simulazioni.</p>}
         </div>
         <div className="flex flex-wrap items-end gap-3">
           <ExamDate key={p.esame} />

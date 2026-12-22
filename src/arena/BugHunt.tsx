@@ -17,7 +17,7 @@ const ROUNDS = 8
 const LIVES = 3
 const RED = '#dc2434'
 const AREAS: { id: string; name: string; ch: number[] }[] = [
-  { id: 'tutto', name: 'Tutto il programma', ch: [] },
+  { id: 'tutto', name: 'Tutti i capitoli', ch: [] },
   { id: 'ordine', name: 'Ricerca e ordinamento', ch: [2, 3] },
   { id: 'strutture', name: 'Alberi, hash, heap', ch: [5, 6, 7, 8, 9] },
   { id: 'tecniche', name: 'Tecniche', ch: [10] },
@@ -124,7 +124,7 @@ export function BugHunt() {
   if (phase === 'intro')
     return (
       <Intro title="Caccia al bug" ink={RED} art={<FormatArt id="bug" play />} onStart={start} cta="Inizia la caccia">
-        <p>Otto pseudocodici del corso, ognuno con una riga sbagliata. Tocca la riga, poi scegli come correggerla. Hai tre vite: ogni riga sbagliata ne costa una.</p>
+        <p>Vedrai otto algoritmi, ognuno con una riga sbagliata. Tocca la riga e poi scegli come correggerla. Hai tre vite, e ogni errore te ne toglie una.</p>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Argomento">
           {AREAS.map((a) => (
             <button key={a.id} className="chip" aria-pressed={area === a.id} onClick={() => setArea(a.id)}>

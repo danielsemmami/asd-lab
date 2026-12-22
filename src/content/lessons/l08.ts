@@ -2,7 +2,7 @@ import { algo, def, ex, f, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l08: Lesson = {
   n: 8,
-  intro: r`Spesso non serve avere tutto in ordine: basta sapere sempre chi è il primo. Lo heap fa solo questo, ma lo fa in un array senza puntatori, ed è il motore di HeapSort, Prim e Dijkstra.`,
+  intro: r`A volte basta sapere qual è l’elemento più grande, o il più piccolo, senza ordinare tutti gli altri. Lo heap serve a questo. Sta in un array, senza puntatori, e lo usano HeapSort, Prim e Dijkstra.`,
   sections: [
     {
       title: 'Che cos’è uno heap',

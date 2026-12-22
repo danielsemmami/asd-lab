@@ -3,7 +3,7 @@ import type { FormatId } from '../lib/arena'
 
 /*
   Locandine dei formati: ognuna mette in scena la propria meccanica con il
-  materiale del corso. Stanno ferme ("rest") e si muovono quando il
+  materiale dei capitoli. Stanno ferme ("rest") e si muovono quando il
   contenitore passa a "hover" (mouse o fuoco da tastiera).
 */
 const INK = '#1d1b4b'

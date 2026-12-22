@@ -2,7 +2,7 @@ import { algo, def, ex, f, lemma, p, q, r, thm, trap, w, type Lesson } from './t
 
 export const l14: Lesson = {
   n: 14,
-  intro: r`La strada più corta da un posto a un altro, o da un posto a tutti gli altri, o tra tutte le coppie. Tre algoritmi, una sola idea di fondo: un pezzo di un cammino minimo è a sua volta un cammino minimo.`,
+  intro: r`Qui si cerca la strada più corta da un posto a un altro, da un posto a tutti gli altri o tra tutte le coppie. I tre algoritmi del capitolo partono dalla stessa osservazione: un pezzo di un cammino minimo è a sua volta un cammino minimo.`,
   sections: [
     {
       title: 'Quando un cammino minimo esiste',

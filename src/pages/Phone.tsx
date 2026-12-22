@@ -116,7 +116,7 @@ function InstallHere({ kind }: { kind: 'android' | 'ios' }) {
   return (
     <section ref={box} className="paper mt-6 overflow-hidden" style={{ ['--shadow' as string]: '#ff3d9a' }}>
       <div className="p-5 sm:p-7">
-        <p className="text-[17.5px] leading-snug">A schermo intero, con la sua icona e senza connessione: in treno, in aula studio, dove vuoi.</p>
+        <p className="text-[17.5px] leading-snug">Si apre a schermo intero dalla sua icona e funziona anche senza connessione, per esempio in treno.</p>
         {can ? (
           <button onClick={async () => (await install()) && celebrate(box.current)} className="btn btn-pink mt-5 w-full !py-3.5 text-[19px]">
             <Download size={21} /> Installa ASD Lab

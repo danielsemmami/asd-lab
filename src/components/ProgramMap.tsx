@@ -63,8 +63,8 @@ function Detail({ n, m, next, onPick }: { n: number; m: number; next: boolean; o
           </h3>
           <p className="mt-1.5 text-[15px] leading-snug text-ink-soft">{c.hook}</p>
         </div>
-        <Links title="Serve prima" ns={directPrereqs(n)} onPick={onPick} />
-        <Links title="Apre la strada a" ns={unlocks(n)} onPick={onPick} />
+        <Links title="Da fare prima" ns={directPrereqs(n)} onPick={onPick} />
+        <Links title="Serve per" ns={unlocks(n)} onPick={onPick} />
         <p className="text-[14px] font-semibold">
           Padronanza {m}%. {algs.length ? `${algs.length} ${algs.length === 1 ? 'animazione' : 'animazioni'} e ` : ''}
           {gensForChapter(n).length} tipi di esercizio.

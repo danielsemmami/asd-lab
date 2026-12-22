@@ -2,7 +2,7 @@ import { algoById } from './chapters'
 import { BUGS } from './bugs'
 import type { Rng } from '../lib/types'
 
-/* Pseudocodice del corso senza commenti ▷ e senza righe vuote. */
+/* Pseudocodice senza commenti ▷ e senza righe vuote. */
 export function codeOf(algo: string): string[] {
   const a = algoById[algo]
   const p = typeof a.pseudo === 'function' ? a.pseudo(a.defaults) : a.pseudo

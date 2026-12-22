@@ -163,7 +163,7 @@ export function SortRace() {
             <input type="checkbox" checked={logY} onChange={(e) => setLogY(e.target.checked)} /> scala logaritmica
           </label>
         </div>
-        <p className="mt-1 max-w-[70ch] text-sm text-ink-soft">Confronti + scritture contati davvero, input "{SHAPES.find((s) => s.id === shape)?.label}". Le curve quadratiche si staccano presto; con l'input già ordinato InsertionSort diventa lineare, QuickSort quadratico.</p>
+        <p className="mt-1 max-w-[70ch] text-sm text-ink-soft">Sono i confronti e le scritture contati facendo girare gli algoritmi, con input “{SHAPES.find((s) => s.id === shape)?.label}”. Le curve quadratiche si staccano presto. Con l’input già ordinato InsertionSort diventa lineare e QuickSort quadratico.</p>
         <div className="mt-3">
           <LineChart series={chart} title="Operazioni al crescere di n" desc={`Numero di operazioni elementari degli ordinamenti scelti per n da 8 a 128, input ${shape}.`} xLabel="n (elementi)" yLabel="operazioni" logY={logY} />
         </div>
@@ -185,7 +185,7 @@ function cmpPrefix(steps: SortStep[], k: number) {
   return pre[k] ?? 0
 }
 const RULES: { id: PivotRule; label: string; color: string; marker: Series['marker'] }[] = [
-  { id: 'last', label: 'ultimo (corso)', color: '#ff6a2b', marker: 'circle' },
+  { id: 'last', label: 'ultimo', color: '#ff6a2b', marker: 'circle' },
   { id: 'first', label: 'primo', color: '#7445e8', marker: 'square' },
   { id: 'middle', label: 'centrale', color: '#0a6fd6', marker: 'triangle' },
   { id: 'median3', label: 'mediana di 3', color: '#00a35c', marker: 'diamond' },
@@ -271,7 +271,7 @@ export function PivotLab() {
             ? 'Con input ordinato il pivot "ultimo" (o "primo") è sempre un estremo: ogni partizione lascia n − 1 elementi da una parte e la curva segue n²/2. Mediana di 3 e pivot casuale tornano vicino a n log n.'
             : shape === 'few'
               ? 'Con tanti valori uguali la Partition di Lomuto mette tutti gli uguali dalla stessa parte: anche un buon pivot non salva dal comportamento quadratico.'
-              : 'Su input casuale tutte le regole stanno vicino a n log n: il caso medio di QuickSort è Θ(n log n).'}
+              : 'Su input casuale tutte le regole stanno vicino a n log n, perché il caso medio di QuickSort è Θ(n log n).'}
         </p>
         <div className="mt-3">
           <LineChart series={series} title="Confronti di QuickSort per regola del pivot" desc={`Confronti medi di QuickSort con diverse regole di scelta del pivot su input ${shape}, confrontati con n log n e n²/2.`} xLabel="n (elementi)" yLabel="confronti" />
@@ -489,7 +489,7 @@ export function HashLab() {
 
         <section className="paper p-5" style={{ ['--shadow' as string]: '#dc2434' }}>
           <h3 className="font-display text-xl font-black">Ispezioni medie al crescere di α</h3>
-          <p className="mt-1 text-sm text-ink-soft">Misurate su tabelle da 211 celle (linee piene) e confronto con i limiti degli appunti (tratteggio){method === 'chain' ? ': Θ(1 + α).' : ': con successo (1/α)·ln(1/(1−α)), senza successo 1/(1−α), validi con hashing uniforme.'}</p>
+          <p className="mt-1 text-sm text-ink-soft">Le linee piene sono misurate su tabelle da 211 celle, quelle tratteggiate sono i limiti teorici{method === 'chain' ? ': Θ(1 + α).' : ': con successo (1/α)·ln(1/(1−α)), senza successo 1/(1−α), validi con hashing uniforme.'}</p>
           <div className="mt-2">
             <LineChart series={chart} height={300} title="Ispezioni medie in funzione del fattore di carico" desc="Numero medio di ispezioni misurato per ricerche con e senza successo al variare di alfa, con le curve teoriche." xLabel="fattore di carico α" yLabel="ispezioni" yMax={method === 'chain' ? undefined : 12} fmtX={(x) => x.toFixed(1)} />
           </div>

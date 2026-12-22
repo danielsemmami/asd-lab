@@ -2,7 +2,7 @@
   "id": "./",
   "name": "ASD Lab",
   "short_name": "ASD Lab",
-  "description": "Algoritmi e Strutture Dati da studiare e da giocare: lezioni, animazioni, esercizi, carte e sfide.",
+  "description": "Per studiare algoritmi e strutture dati con lezioni, animazioni, esercizi, carte e giochi.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "./",
@@ -92,7 +92,7 @@
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Dodici formati di gioco"
+      "label": "I giochi dell’arena"
     },
     {
       "src": "schermate/carte.webp",
@@ -106,7 +106,7 @@
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Algoritmi animati in cui la mossa la fai tu"
+      "label": "Un algoritmo animato che ti chiede il passo successivo"
     },
     {
       "src": "schermate/pc.webp",

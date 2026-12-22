@@ -38,7 +38,7 @@ export function Proofs() {
               Dimostrazioni a pezzi
             </h1>
             <p className="mt-3 max-w-[56ch] text-[16.5px] text-ink-soft">
-              Tocca i passi nell’ordine giusto fino al quadratino nero. Occhio ai passi falsi: sembrano veri, ma contengono l’errore che si fa più spesso. Ne hai chiuse {solved} su {PROOFS.length}.
+              Tocca i passi nell’ordine giusto, fino al quadratino nero che chiude la dimostrazione. Alcuni passi sembrano veri ma sono falsi, perché contengono un errore che si fa spesso. Ne hai chiuse {solved} su {PROOFS.length}.
             </p>
           </div>
           <button onClick={() => open(makeRng().pick(solved < PROOFS.length ? PROOFS.filter((x) => !done(x.id)) : PROOFS).id)} className="btn btn-ink">

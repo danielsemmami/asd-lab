@@ -90,7 +90,7 @@ Invariante: dopo l'iterazione \`i\`, \`A[1..i]\` contiene gli \`i\` elementi pi�
 - Il costo **non dipende** dall'input: caso ottimo, medio e pessimo sono tutti \`Θ(n²)\`.
 - Fa al massimo \`n−1\` scambi: utile quando scrivere in memoria costa molto.
 
-## All'esame
+## Proprietà
 - **Non è stabile**: lo scambio può portare un elemento oltre un altro con la stessa chiave (es. [2a, 2b, 1] → [1, 2b, 2a]).
 - È **in place**: usa memoria aggiuntiva \`O(1)\`.`,
 }
@@ -162,7 +162,7 @@ Qui \`A[1..i]\` è **ordinato ma non definitivo**: un elemento più piccolo che 
 - **Caso pessimo** (ordinato al contrario): l'elemento i fa \`i−1\` scambi → \`Σ(i−1) = Θ(n²)\`.
 - **Caso medio**: \`Θ(n²)\`.
 
-## All'esame
+## Proprietà
 - **Stabile**: la condizione è \`A[j] < A[j−1]\` (stretta), quindi gli uguali non si scavalcano.
 - **In place** e **adattivo**: ottimo su array quasi ordinati.`,
 }
@@ -263,7 +263,7 @@ export const mergeSort: Algorithm = {
 ## Ricorrenza
 \`T(n) = 2T(n/2) + Θ(n)\`. Con il Master Theorem: \`a = 2, b = 2, α = log₂2 = 1 = β\` → \`Θ(n log n)\`.
 
-## All'esame
+## Proprietà
 - Il costo è \`Θ(n log n)\` **in ogni caso**: la divisione non dipende dai valori.
 - **Stabile** grazie a \`A[i] ≤ A[j]\` nel Merge (a parità vince la metà sinistra).
 - **Non in place**: serve l'array \`B\` di dimensione \`Θ(n)\`.
@@ -370,7 +370,7 @@ Scegli un **pivot** (qui l'ultimo elemento \`A[r]\`), **partiziona** l'array cos
 - **Pessimo**: partizioni sbilanciate (array **già ordinato** o ordinato al contrario!) → \`T(n) = T(n−1) + Θ(n) = Θ(n²)\`.
 - **Medio**: \`O(n log n)\`. Con \`RPartition\` (pivot casuale) il caso pessimo diventa improbabilissimo.
 
-## All'esame
+## Proprietà
 - Non stabile, in place.
 - Ogni algoritmo per confronti richiede \`Ω(n log n)\` confronti nel caso pessimo (albero di decisione).`,
 }
@@ -381,7 +381,7 @@ export const countingSort: Algorithm = {
   name: 'CountingSort',
   chapter: 3,
   important: true,
-  blurb: 'Conta le occorrenze di ogni valore in [a, b] e riscrive l’array: niente confronti.',
+  blurb: 'Conta quante volte compare ogni valore in [a, b] e riscrive l’array, senza fare confronti.',
   pseudo: [
     'function CountingSort(Int A[1…n])',
     '  a = Min(A), b = Max(A), k = b − a + 1',
@@ -476,7 +476,7 @@ Per ordinare record (chiave + dati) e in modo **stabile**:
 
 Scorrere da destra è ciò che garantisce la stabilità, ed è ciò che serve a RadixSort.
 
-## All'esame
+## Quando non conviene
 - Inadatto se \`k ≫ n\` (es. chiavi fino a 10⁹).
 - Spazio aggiuntivo \`Θ(k)\` (versione semplice) o \`Θ(n + k)\` (per chiavi).`,
 }
@@ -528,8 +528,8 @@ Dopo la passata sulla cifra \`i\`, le chiavi sono ordinate rispetto alle ultime 
 ## Costo
 \`d\` passate da \`Θ(n + k)\` → \`Θ(d(n + k))\`. Con \`d\` costante e \`k = O(n)\` è lineare.
 
-## All'esame
-Tipico esercizio: dato un array, scrivi lo stato dopo ogni passata. Attenzione ai numeri con meno cifre: si completano con zeri a sinistra.`,
+## Negli esercizi
+Di solito parti da un array e scrivi come diventa dopo ogni passata. I numeri con meno cifre si completano con zeri a sinistra.`,
 }
 
 /* ------------------------------ BinarySearch ----------------------------- */
@@ -609,7 +609,7 @@ In un array **ordinato** confronta \`x\` con l'elemento centrale: se è più pic
 ## Ricorrenza
 \`T(n) = T(n/2) + 1\` (caso pessimo: \`x\` non c'è). Master Theorem semplificato: \`a = 1, b = 2, α = log₂1 = 0 = β\` → \`Θ(n⁰ log n) = Θ(log n)\`.
 
-## All'esame
+## Da ricordare
 - Caso ottimo \`O(1)\` (x proprio al centro).
 - La base del logaritmo non conta: \`Θ(log₂n) = Θ(log₁₀n)\`.
 - Funziona solo su array **ordinati** con accesso diretto (non sulle liste concatenate).`,

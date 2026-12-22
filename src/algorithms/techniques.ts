@@ -7,7 +7,7 @@ export const hanoi: Algorithm = {
   id: 'hanoi',
   name: 'Torre di Hanoi',
   chapter: 10,
-  blurb: 'Divide-et-impera puro: sposta n−1 dischi, poi il più grande, poi di nuovo n−1.',
+  blurb: 'Sposta n−1 dischi, poi il più grande, poi di nuovo gli altri n−1. È divide-et-impera.',
   pseudo: ['function Hanoi(Stack p1, Stack p2, Stack p3, Int n)', '  if n = 1 then', '    p3.Push(p1.Pop())', '  else', '    Hanoi(p1, p3, p2, n − 1)', '    p3.Push(p1.Pop())', '    Hanoi(p2, p1, p3, n − 1)', '  end if'],
   fields: [{ key: 'n', label: 'Numero di dischi', type: 'number', min: 1, max: 6 }],
   defaults: { n: 4 },
@@ -59,7 +59,7 @@ export const restoGreedy: Algorithm = {
   id: 'resto',
   name: 'Problema del resto (greedy)',
   chapter: 10,
-  blurb: 'Prendi sempre la moneta più grande possibile: ottimo solo per sistemi canonici.',
+  blurb: 'Prende sempre la moneta più grande possibile. Dà il resto migliore solo con i sistemi canonici.',
   pseudo: ['function RestoGreedy(Int R, Int T[1…n]) → Integer', '  OrdinaDecrescente(T)', '  nm = 0, i = 1', '  while R > 0 and i ≤ n do', '    if R ≥ T[i] then', '      R = R − T[i]', '      nm = nm + 1', '    else', '      i = i + 1', '    end if', '  end while', '  if R > 0 then Error("resto non erogabile")', '  else return nm'],
   fields: [
     { key: 'R', label: 'Resto R (centesimi)', type: 'number', min: 1, max: 999 },
@@ -323,7 +323,7 @@ export const maxSubarray: Algorithm = {
   explain: `## Problema
 Dato \`V[1..n]\` (anche negativi), trova il sottovettore **non vuoto** di elementi contigui con somma massima.
 
-## Quattro soluzioni (tipico all'esame!)
+## Quattro soluzioni
 1. **Θ(n³)**: per ogni \`(i, j)\` ricalcola la somma.
 2. **Θ(n²)**: per ogni \`i\` accumula la somma mentre \`j\` avanza.
 3. **Θ(n log n)** divide-et-impera: la soluzione sta tutta a sinistra di \`m\`, tutta a destra, oppure **attraversa** \`m\` (si calcola con due scansioni lineari).
@@ -337,7 +337,7 @@ export const fibonacci: Algorithm = {
   id: 'fibonacci',
   name: 'Fibonacci: ricorsione vs memoization',
   chapter: 10,
-  blurb: 'Lo stesso problema in Θ(φⁿ) o in Θ(n): guarda l’albero delle chiamate esplodere o sgonfiarsi.',
+  blurb: 'Con la ricorsione semplice costa Θ(φⁿ). Se salvi i risultati già calcolati scende a Θ(n).',
   pseudo: (inp) =>
     inp.mode === 'memo'
       ? ['function FibMem(Int n) → Int', '  if cache[n] ≠ −1 then return cache[n]', '  if n = 1 or n = 2 then', '    cache[n] = 1', '  else', '    cache[n] = FibMem(n − 1) + FibMem(n − 2)', '  end if', '  return cache[n]']
@@ -404,8 +404,8 @@ Si salva ogni risultato in \`cache[]\`: ogni \`F(k)\` viene calcolato **una sola
 ## Iterativa (bottom-up)
 Riempie \`f[1..n]\` da sinistra. Poiché servono solo gli ultimi due valori, bastano **3 variabili**: spazio \`O(1)\`.
 
-## La lezione
-Sottoproblemi **sovrapposti** + sottostruttura ottima = programmazione dinamica.`,
+## Quando si usa la programmazione dinamica
+Quando gli stessi sottoproblemi tornano più volte, come qui. Se il problema chiede un massimo o un minimo serve anche la **sottostruttura ottima**.`,
 }
 
 /* ------------------------------ Seam Carving ----------------------------- */
@@ -599,7 +599,7 @@ export const huffman: Algorithm = {
   name: 'Codifica di Huffman',
   chapter: 10,
   important: true,
-  blurb: 'Greedy: fondi sempre i due alberi di frequenza minima. Codici prefissi ottimi.',
+  blurb: 'Fonde ogni volta i due alberi di frequenza minima, e ottiene un codice prefisso ottimo.',
   pseudo: ['function Huffman(Real f[1..n], Char c[1..n]) → Tree', '  Q = MinPriorityQueue', '  for i = 1, …, n do Q.Insert(f[i], new TreeNode(f[i], c[i]))', '  for i = 1, …, n − 1 do', '    z1 = Q.FindMin(); Q.DeleteMin()', '    z2 = Q.FindMin(); Q.DeleteMin()', '    z = new TreeNode(z1.f + z2.f, "")', '    z.left = z1; z.right = z2', '    Q.Insert(z1.f + z2.f, z)', '  end for', '  return Q.FindMin()'],
   fields: [
     { key: 'c', label: 'Caratteri', type: 'text', maxLen: 8 },
@@ -659,7 +659,7 @@ export const sjf: Algorithm = {
   id: 'sjf',
   name: 'Scheduling: Shortest Job First',
   chapter: 10,
-  blurb: 'Greedy: eseguire prima i lavori più brevi minimizza il tempo medio di attesa.',
+  blurb: 'Esegue prima i lavori più brevi, così il tempo medio di attesa è il minimo possibile.',
   pseudo: ['function ShortestJobFirst(Int t[1..n]) → Int[1..n]', '  π = OrdinaIndiciCrescente(t)', '  att = 0', '  tot = 0', '  for k = 1, …, n do', '    tot = tot + att', '    att = att + t[π[k]]', '  end for', '  return π'],
   fields: [{ key: 't', label: 'Durate t[]', type: 'numbers', maxLen: 8 }],
   defaults: { t: [6, 2, 8, 3, 5] },

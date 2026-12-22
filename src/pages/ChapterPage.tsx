@@ -98,7 +98,7 @@ export default function ChapterPage() {
         </div>
       </header>
       <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-ink-soft">
-        {before.length > 0 && <Near title="Serve prima" ns={before} />}
+        {before.length > 0 && <Near title="Da fare prima" ns={before} />}
         {after.length > 0 && <Near title="Poi puoi passare a" ns={after} />}
       </div>
 
@@ -147,8 +147,8 @@ export default function ChapterPage() {
                       </Link>
                     </h3>
                     {a.important && (
-                      <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-md bg-yellow px-1.5 py-0.5 text-[12.5px] font-bold" title="Molto frequente all'esame">
-                        <Star size={12} className="fill-ink" /> esame
+                      <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-md bg-yellow px-1.5 py-0.5 text-[12.5px] font-bold" title="Tra i più importanti">
+                        <Star size={12} className="fill-ink" /> importante
                       </span>
                     )}
                   </div>

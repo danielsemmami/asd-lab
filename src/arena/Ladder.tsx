@@ -40,7 +40,7 @@ export function Ladder() {
   if (phase === 'intro')
     return (
       <Intro title="Scala di crescita" ink={INK} on="#1d1b4b" art={<FormatArt id="scala" play />} onStart={() => setPhase('play')} cta="Comincia a salire">
-        <p>È un InsertionSort fatto da te. Ogni funzione va infilata tra una più lenta e una più veloce. Se ha lo stesso ordine di una che c’è già, mettila sul suo stesso gradino. Hai tre vite.</p>
+        <p>Le funzioni arrivano una alla volta. Metti ognuna tra una che cresce più piano e una che cresce più in fretta, come fa InsertionSort con i numeri. Se ha lo stesso ordine di una che c’è già, mettila sullo stesso gradino. Hai tre vite.</p>
       </Intro>
     )
 
@@ -53,13 +53,13 @@ export function Ladder() {
         unit={s.score === 1 ? 'funzione a posto' : 'funzioni a posto'}
         ink={INK}
         title={cur ? undefined : 'Scala completa'}
-        detail={cur ? `La scala ha ${s.rungs.length} gradini.` : 'Le hai messe tutte: l’ordine di crescita non ha più segreti.'}
+        detail={cur ? `La scala ha ${s.rungs.length} gradini.` : 'Le hai messe tutte.'}
         xp={s.score * 4}
         onAgain={() => setS(setup())}
       >
         {s.wrong.length > 0 && (
           <div className="mx-auto mt-7 max-w-lg text-left">
-            <h2 className="font-display text-xl font-black">Queste erano altrove</h2>
+            <h2 className="font-display text-xl font-black">Queste andavano altrove</h2>
             <ul className="mt-2 border-t-2 border-ink">
               {s.wrong.map((f) => (
                 <li key={f.tex} className="border-b border-rule py-2.5">

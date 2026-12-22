@@ -128,7 +128,7 @@ export function GhostRace() {
     return (
       <Intro title="Contro il fantasma" ink={TEAL} art={<FormatArt id="fantasma" play />} onStart={start} cta="In pista">
         <p>
-          Otto esercizi facili o medi, il più in fretta possibile. {p.ghost.length === N ? <>Il fantasma è la tua corsa migliore: <strong>{mmss(p.ghost[N - 1])}</strong>.</> : 'La prima volta corri contro un battistrada da 45 secondi a esercizio; dalla seconda il fantasma sei tu.'}
+          Devi fare otto esercizi facili o medi il più in fretta possibile. {p.ghost.length === N ? <>Il fantasma è la tua corsa migliore: <strong>{mmss(p.ghost[N - 1])}</strong>.</> : 'La prima volta l’avversario è un battistrada che ci mette 45 secondi a esercizio. Dalla seconda corri contro il tuo tempo migliore.'}
         </p>
         <p className="mt-2">Ogni errore aggiunge {PENALTY} secondi. Il cronometro si ferma mentre leggi le spiegazioni.</p>
       </Intro>

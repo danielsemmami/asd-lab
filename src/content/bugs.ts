@@ -1,5 +1,5 @@
 /*
-  Errori plausibili nello pseudocodice del corso, uno per volta.
+  Errori plausibili nello pseudocodice, uno per volta.
   `ok` è un frammento della riga originale (commenti esclusi) che compare una
   volta sola nell'algoritmo; `ko` è la versione sbagliata; `alt` sono altre due
   correzioni che sembrano sensate ma non funzionano.

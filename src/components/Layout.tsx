@@ -121,7 +121,7 @@ function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </ol>
       <p className="mt-1.5 h-5 truncate text-[13.5px] font-semibold text-ink-soft" aria-hidden>
-        {shown ? chapters[shown - 1].title : 'I 14 capitoli del corso'}
+        {shown ? chapters[shown - 1].title : 'I 14 capitoli'}
       </p>
     </div>
   )

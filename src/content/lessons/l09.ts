@@ -2,7 +2,7 @@ import { algo, def, ex, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l09: Lesson = {
   n: 9,
-  intro: r`Tanti gruppi che si fondono, e una sola domanda: questi due stanno nello stesso gruppo? È il problema degli insiemi disgiunti. Lo risolvi con foreste di alberi e con un’idea semplice: attacca sempre il piccolo al grande.`,
+  intro: r`Hai tanti gruppi che ogni tanto si fondono, e vuoi sapere se due elementi stanno nello stesso. È il problema degli insiemi disgiunti. Si risolve con una foresta di alberi, attaccando sempre l’albero più piccolo a quello più grande.`,
   sections: [
     {
       title: 'Tre operazioni su insiemi disgiunti',

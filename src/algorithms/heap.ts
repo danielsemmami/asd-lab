@@ -107,8 +107,8 @@ Se la radice viola la proprietà ma i due sottoalberi sono heap, la si fa **scen
 Ricorsiva: prima rende heap i due sottoalberi, poi chiama FixHeap sulla radice.
 \`T(n) = 2T(n/2) + O(log n)\` → Master Theorem: \`α = 1 > β\` (log n cresce meno di n^ε) → **\`Θ(n)\`**, non \`n log n\`!
 
-## All'esame
-Esercizio classico: applica Heapify a un array e scrivi l'array risultante. Procedi dai nodi interni più in basso (da \`⌊n/2⌋\` a 1) facendo FixHeap: è lo stesso ordine della versione ricorsiva in post-ordine sui sottoalberi.`,
+## Negli esercizi
+Quando devi applicare Heapify a mano, procedi dai nodi interni più in basso (da \`⌊n/2⌋\` a 1) facendo FixHeap: è lo stesso ordine della versione ricorsiva in post-ordine sui sottoalberi.`,
 }
 
 /* ------------------------------- HeapSort ------------------------------- */
@@ -185,7 +185,7 @@ export const heapSort: Algorithm = {
 ## Costo
 \`Θ(n) + (n−1)·O(log n) = O(n log n)\`, **in place** come SelectionSort ma con la ricerca del massimo in \`O(log n)\` invece di \`O(n)\`.
 
-## All'esame
+## Proprietà
 - Non stabile.
 - La parte finale dell'array (verde) è ordinata e definitiva, come nel SelectionSort al contrario.`,
 }

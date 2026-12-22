@@ -50,12 +50,12 @@ $f$ e $g$ hanno lo **stesso ordine di crescita**.`),
           r`Viceversa, da $f = O(g)$ prendi $c_2$ e $n_0'$, da $f = \Omega(g)$ prendi $c_1$ e $n_0''$.`,
           r`Con $n_0 = \max(n_0', n_0'')$ valgono tutte e due le disuguaglianze insieme, cioè $f = \Theta(g)$.`,
         ]),
-        ex('Una dimostrazione da esame', r`Dimostra che $n^3 + 2n^2 = \Theta(n^3)$ usando la definizione.`, [
+        ex('Una dimostrazione con la definizione', r`Dimostra che $n^3 + 2n^2 = \Theta(n^3)$ usando la definizione.`, [
           [r`n^3 + 2n^2 \;\ge\; \ink{b}{1}\cdot n^3`, r`Per ogni $n \ge 0$, perché $2n^2$ non è negativo. Quindi $c_1 = 1$.`],
           [r`2n^2 \;\le\; 2n^3 \qquad \text{per } n \ge \ink{d}{1}`, r`Trucco standard: si alza ogni termine fino alla potenza più grande.`],
           [r`n^3 + 2n^2 \;\le\; n^3 + 2n^3 = \ink{b}{3}\cdot n^3`, r`Quindi $c_2 = 3$.`],
           [r`c_1 = 1,\quad c_2 = 3,\quad n_0 = 1`, r`Le tre costanti esibite sono la dimostrazione.`],
-        ], r`All’esame scrivi sempre le costanti che hai trovato: “basta prendere $c$ grande” non è una risposta.`),
+        ], r`Scrivi sempre le costanti che hai trovato: “basta prendere $c$ grande” non è una risposta.`),
         p(r`Se ti perdi tra i simboli, leggili come confronti tra numeri:
 
 | Notazione | Si comporta come | In parole |
@@ -107,7 +107,7 @@ $$1 \prec \log n \prec \sqrt n \prec n \prec n\log n \br \prec n^2 \prec n^3 \pr
     {
       title: 'Leggere il costo dal codice',
       blocks: [
-        p(r`Quasi tutto lo pseudocodice del corso si valuta con quattro regole.
+        p(r`Per calcolare il costo di quasi tutto lo pseudocodice bastano quattro regole.
 
 | Costrutto | Costo |
 |---|---|

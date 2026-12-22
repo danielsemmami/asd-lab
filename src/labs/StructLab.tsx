@@ -138,7 +138,7 @@ function TreeLab({ avl, ink }: { avl: boolean; ink: string }) {
 
   const insert = (k: number) => {
     if (T.current.search(k)) {
-      push(`${k} c'è già: nel corso le chiavi sono distinte.`, 'warn')
+      push(`${k} c’è già. Le chiavi devono essere tutte diverse.`, 'warn')
       return
     }
     if (avl) {

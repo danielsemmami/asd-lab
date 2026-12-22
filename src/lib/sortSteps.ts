@@ -85,7 +85,7 @@ function* merge(a0: number[]): Generator<SortStep> {
   yield { a, sorted: a.map((_, i) => i) }
 }
 
-/** QuickSort con Partition di Lomuto (pivot = ultimo elemento, come nel corso). */
+/** QuickSort con Partition di Lomuto (pivot = ultimo elemento). */
 function* quick(a0: number[], pivotRule: PivotRule = 'last'): Generator<SortStep> {
   const a = [...a0]
   const done: number[] = []

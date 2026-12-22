@@ -1,5 +1,5 @@
 /*
-  Operazioni del corso con il loro costo, per la tombola e il testa a testa.
+  Operazioni con il loro costo, per la tombola e il testa a testa.
   Le classi sono in ordine di crescita quando sono confrontabili.
 */
 export type CostId = '1' | 'logn' | 'logd' | 'dlogd' | 'n' | 'nlogn' | 'kar' | 'n2' | 'n3' | '2n' | 'nm' | 'mlogn' | 'nxm' | 'nk' | 'nP'

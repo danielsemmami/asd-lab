@@ -9,11 +9,11 @@ import { onHex } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 
 export const LABS = [
-  { id: 'grafi', name: 'Editor di grafi', ink: '#009aa1', icon: Network, ch: '11–14', desc: 'Disegna il tuo grafo con il mouse o il dito e fai girare BFS, DFS, Kruskal, Prim, Dijkstra, Bellman-Ford e Floyd-Warshall, guardando o rispondendo tu.', el: <GraphLab /> },
-  { id: 'strutture', name: 'Playground delle strutture', ink: '#7445e8', icon: Binary, ch: '5, 6, 8, 9', desc: 'BST, AVL, max-heap e Union-Find vivi: inserisci, cancella, cerca e guarda cosa succede, con ogni passo spiegato.', el: <StructLab /> },
-  { id: 'gara', name: 'Gara degli ordinamenti', ink: '#ff3d9a', icon: Timer, ch: '3', desc: 'Sei ordinamenti sullo stesso input, fianco a fianco, operazione per operazione. Poi il grafico di come crescono con n.', el: <SortRace /> },
-  { id: 'pivot', name: 'Il pivot di QuickSort', ink: '#ff6a2b', icon: Shuffle, ch: '3', desc: 'Ultimo, primo, centrale, mediana di 3, casuale: misura quanto conta la scelta del pivot su input ordinati, casuali e con ripetizioni.', el: <PivotLab /> },
-  { id: 'hash', name: 'Collisioni e fattore di carico', ink: '#dc2434', icon: Hash, ch: '7', desc: 'Riempi una tabella hash e guarda nascere i cluster. Ispezioni misurate contro i limiti teorici al crescere di α.', el: <HashLab /> },
+  { id: 'grafi', name: 'Editor di grafi', ink: '#009aa1', icon: Network, ch: '11–14', desc: 'Disegna un grafo con il mouse o con il dito e facci girare sopra BFS, DFS, Kruskal, Prim, Dijkstra, Bellman-Ford o Floyd-Warshall. Puoi stare a guardare o rispondere tu.', el: <GraphLab /> },
+  { id: 'strutture', name: 'Playground delle strutture', ink: '#7445e8', icon: Binary, ch: '5, 6, 8, 9', desc: 'Inserisci, cerca e cancella in un BST, in un AVL o in un max-heap, oppure unisci insiemi con Union-Find. Ogni passo è spiegato.', el: <StructLab /> },
+  { id: 'gara', name: 'Gara degli ordinamenti', ink: '#ff3d9a', icon: Timer, ch: '3', desc: 'Sei ordinamenti partono insieme sullo stesso input e vedi chi finisce prima. Sotto c’è il grafico di come crescono le operazioni con n.', el: <SortRace /> },
+  { id: 'pivot', name: 'Il pivot di QuickSort', ink: '#ff6a2b', icon: Shuffle, ch: '3', desc: 'Prova a prendere come pivot l’ultimo elemento, il primo, il centrale, la mediana di 3 o uno a caso, e misura quanto cambia su input ordinati, casuali e con ripetizioni.', el: <PivotLab /> },
+  { id: 'hash', name: 'Collisioni e fattore di carico', ink: '#dc2434', icon: Hash, ch: '7', desc: 'Riempi una tabella hash e guarda dove si formano i blocchi di celle occupate. Un grafico confronta le ispezioni misurate con i limiti teorici al crescere di α.', el: <HashLab /> },
 ]
 
 export default function Labs() {
@@ -49,7 +49,7 @@ export default function Labs() {
       <h1 className="font-display text-[clamp(40px,7vw,72px)] font-black leading-[0.9]" style={{ fontStretch: '122%' }}>
         Laboratori
       </h1>
-      <p className="mt-3 max-w-[60ch] text-[17px] text-ink-soft">Cinque banchi di prova senza domande: metti i tuoi dati, cambia un parametro e guarda come cambiano passi, confronti e ispezioni.</p>
+      <p className="mt-3 max-w-[60ch] text-[17px] text-ink-soft">Qui non ci sono domande. Metti i tuoi dati, cambia un parametro e guarda che effetto fa su passi, confronti e ispezioni.</p>
       <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
         {LABS.map((l, i) => {
           const visited = (p.flags[`lab:${l.id}`] ?? 0) > 0

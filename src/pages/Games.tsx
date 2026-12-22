@@ -101,7 +101,7 @@ function Lampo() {
   if (phase === 'intro')
     return (
       <Intro title="Complessità lampo" ink={ink} art={<FormatArt id="lampo" play />} onStart={start}>
-        Ti mostro un algoritmo e un caso, tu scegli il costo giusto. Tasti 1–4 per rispondere al volo. Ogni risposta giusta di fila aggiunge 20 punti alla successiva.
+        Leggi il nome di un algoritmo e un caso, per esempio quello pessimo, e scegli il costo giusto. Da tastiera puoi usare i tasti da 1 a 4. Ogni risposta giusta di fila aggiunge 20 punti alla successiva.
       </Intro>
     )
   if (phase === 'over') return <GameOver game="lampo" unit="punti" score={score} ink={ink} onAgain={start} detail={`${stats.ok} giuste su ${stats.n}`} />
@@ -195,7 +195,7 @@ function Indovina() {
   if (phase === 'intro')
     return (
       <Intro title="Indovina l’ordinamento" ink={ink} art={<FormatArt id="indovina" play />} onStart={start}>
-        Cinque manche. Giallo = confronto, rosa = scrittura, verde = posizione definitiva, viola = pivot. SelectionSort fissa un elemento alla volta da sinistra, MergeSort lavora a blocchi, HeapSort fissa da destra…
+        Si gioca in cinque manche. Il giallo indica un confronto, il rosa una scrittura, il verde un elemento già al suo posto e il viola il pivot. Per orientarti ricorda che SelectionSort sistema un elemento alla volta da sinistra, HeapSort da destra, e MergeSort lavora a blocchi.
       </Intro>
     )
   if (phase === 'over')
@@ -330,7 +330,7 @@ function VeroFalso() {
   if (phase === 'intro')
     return (
       <Intro title="Vero o falso a raffica" ink={ink} art={<FormatArt id="verofalso" play />} onStart={start}>
-        Trascina la carta: a destra se è vera, a sinistra se è falsa. Da tastiera usa le frecce ← e →. Alla fine trovi la spiegazione di ogni errore.
+        Trascina la carta a destra se la frase è vera, a sinistra se è falsa. Da tastiera ci sono le frecce ← e →. Alla fine trovi la spiegazione di ogni errore.
       </Intro>
     )
   if (phase === 'over')

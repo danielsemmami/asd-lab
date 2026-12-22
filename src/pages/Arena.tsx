@@ -69,7 +69,7 @@ function ArenaIndex() {
           <h1 className="font-display text-[clamp(40px,7vw,76px)] font-black leading-[0.9]" style={{ fontStretch: '125%' }}>
             Arena
           </h1>
-          <p className="mt-3 max-w-[52ch] text-[17px] text-ink-soft">Lo stesso programma d’esame, in formati che si giocano. Ogni partita conta per XP, padronanza e missioni.</p>
+          <p className="mt-3 max-w-[52ch] text-[17px] text-ink-soft">Qui si ripassa giocando. Ogni partita ti dà XP e conta per la padronanza dei capitoli e per le missioni.</p>
         </div>
       </div>
 
@@ -101,7 +101,7 @@ function ArenaIndex() {
             <span className="flex items-center gap-2.5 font-display text-[30px] font-black leading-none">
               <GraduationCap size={32} /> Il libretto
             </span>
-            <span className="mt-3 block text-[16px] text-ink-soft">Una prova per capitolo, a tempo e senza aiuti. Il voto è in trentesimi: lo accetti o lo rifiuti.</span>
+            <span className="mt-3 block text-[16px] text-ink-soft">Per ogni capitolo c’è una prova a tempo, senza aiuti. Prendi un voto in trentesimi e, come all’università, puoi rifiutarlo.</span>
           </span>
           <span className="flex items-end justify-between gap-4">
             <span className="grid grid-cols-7 gap-1.5" role="img" aria-label={`${lib.n} prove registrate su 14`}>

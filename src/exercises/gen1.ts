@@ -246,7 +246,7 @@ const partitionEx: Generator = {
     const a = ints(r, r.int(7, 9), 1, 30)
     const { b, q } = partition(a, 0, a.length - 1)
     return {
-      prompt: `Applica \`Partition(A, 1, ${a.length})\` (pivot = ultimo elemento, schema del corso) e scrivi l'array risultante.`,
+      prompt: `Applica \`Partition(A, 1, ${a.length})\` (pivot = ultimo elemento, schema di Lomuto) e scrivi l'array risultante.`,
       view: arrView(a, 'A'),
       kind: 'sequence',
       answer: b,
@@ -540,7 +540,7 @@ const bstDeleteEx: Generator = {
     else if (p.left === target) p.left = c
     else p.right = c
     const ans = preorderKeys(T.root)
-    return { prompt: `Cancella **${k}** dal BST (se ha due figli usa il **predecessore**, come nel corso) e scrivi la visita in pre-ordine del risultato.`, view, kind: 'sequence', answer: ans, explain: `${twoKids.includes(v) ? `${k} ha due figli: lo sostituisce il predecessore (massimo del sottoalbero sinistro), che viene poi staccato.` : `${k} ha al più un figlio: il figlio prende il suo posto.`} Pre-ordine: ${seq(ans)}.` }
+    return { prompt: `Cancella **${k}** dal BST (se ha due figli usa il **predecessore**) e scrivi la visita in pre-ordine del risultato.`, view, kind: 'sequence', answer: ans, explain: `${twoKids.includes(v) ? `${k} ha due figli: lo sostituisce il predecessore (massimo del sottoalbero sinistro), che viene poi staccato.` : `${k} ha al più un figlio: il figlio prende il suo posto.`} Pre-ordine: ${seq(ans)}.` }
   },
 }
 

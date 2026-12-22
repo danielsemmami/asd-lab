@@ -129,7 +129,7 @@ export default function AlgorithmPage() {
         <div className="min-w-0">
           <h1 className="font-display text-[clamp(32px,4.6vw,54px)] font-black leading-[0.95]" style={{ fontStretch: '115%' }}>
             {algo.name}
-            {algo.important && <Star size={28} className="ml-2 inline -translate-y-1 fill-yellow text-ink" aria-label="Frequente all'esame" />}
+            {algo.important && <Star size={28} className="ml-2 inline -translate-y-1 fill-yellow text-ink" aria-label="Tra i più importanti" />}
           </h1>
           <p className="mt-2 max-w-[70ch] text-[17px] text-ink-soft">{algo.blurb}</p>
         </div>
@@ -158,7 +158,7 @@ export default function AlgorithmPage() {
             <Md text={algo.explain} />
             <div className="mt-7 flex flex-wrap gap-3">
               <button onClick={() => setTab('guarda')} className="btn btn-ink">
-                <Play size={17} /> Guardalo all'opera
+                <Play size={17} /> Guarda l’animazione
               </button>
               <button onClick={() => setTab('prova')} className="btn" style={{ ['--btn-bg' as string]: chInk(ch.n), ['--btn-fg' as string]: chOnInk(ch.n) }}>
                 <Hand size={17} /> Provalo tu
@@ -205,7 +205,7 @@ export default function AlgorithmPage() {
           {mode === 'try' && (
             <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className={`mb-4 flex max-w-[80ch] items-start gap-2 rounded-2xl border-2 border-ink bg-yellow-soft px-4 py-2.5 text-[15px] font-medium ${tried ? 'max-md:hidden' : ''}`}>
               <Hand size={18} className="mt-0.5 shrink-0" />
-              <span>L'animazione si ferma {asks ? `${asks} volte` : 'nei punti chiave'} e chiede a te il passo successivo: tocca l’elemento giusto o scrivi la risposta. Ogni risposta giusta al primo colpo vale XP, e una serie di risposte giuste ne vale di più.</span>
+              <span>L'animazione si ferma {asks ? `${asks} volte` : 'nei punti chiave'} e ti chiede il passo successivo. Tocca l’elemento giusto o scrivi la risposta: se la prendi al primo colpo guadagni XP, e con più risposte giuste di fila ne guadagni di più.</span>
             </motion.p>
           )}
           <Player key={`${algo.id}-${mode}`} frames={frames} pseudo={pseudo} mode={mode} onAnswer={(ok, first) => record(`algo:${algo.id}`, ok && first, 6, algo.chapter)} />

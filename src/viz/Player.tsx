@@ -314,7 +314,7 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
                 <span key={k} className={`h-2.5 flex-1 rounded-full border-[1.5px] border-ink ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} />
               ))}
             </div>
-            {atEnd && <p className="mt-2 text-sm font-medium">{stats.firstTry === stats.total ? 'Percorso netto! Prova con un input casuale più lungo.' : 'Cambia input e rifallo: alla seconda volta i passi ti sembreranno ovvi.'}</p>}
+            {atEnd && <p className="mt-2 text-sm font-medium">{stats.firstTry === stats.total ? 'Tutte giuste al primo colpo. Prova con un input casuale più lungo.' : 'Rifallo con un altro input, di solito la seconda volta va meglio.'}</p>}
           </div>
         )}
         <Pseudocode lines={pseudo} active={frame.line} />

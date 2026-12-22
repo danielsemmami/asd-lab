@@ -1,4 +1,4 @@
-// Terza batteria di generatori: argomenti nuovi presi dagli appunti
+// Terza batteria di generatori: argomenti nuovi
 // (array circolare, liste, alberi di Fibonacci, DELETED nell'indirizzamento aperto,
 // d-heap, SCC, regola del taglio, cicli negativi, ...) e varianti cliccabili.
 import { adj, graphView, randomGraph, toGraph, type G } from '../algorithms/graphs'
@@ -206,7 +206,7 @@ const quickCalls: Generator = {
       qs(i + 2, q, d + 1)
     }
     qs(0, a.length - 1, 1)
-    return { prompt: `QuickSort del corso (Partition di Lomuto, pivot = ultimo elemento). Quante volte viene chiamata **Partition** su questo array? (Le chiamate con p ≥ r non la invocano.)`, view: { kind: 'array', cells: toCells(a) }, kind: 'number', answer: calls, explain: `Simulando le chiamate ricorsive, Partition viene eseguita **${calls}** volte (profondità massima ${depth}).${[...a].sort((x, y) => x - y).join() === a.join() ? ' L’array è già ordinato: il pivot finisce sempre in fondo e le partizioni sono sbilanciate, è il caso pessimo Θ(n²).' : ''}` }
+    return { prompt: `QuickSort con Partition di Lomuto (pivot = ultimo elemento). Quante volte viene chiamata **Partition** su questo array? (Le chiamate con p ≥ r non la invocano.)`, view: { kind: 'array', cells: toCells(a) }, kind: 'number', answer: calls, explain: `Simulando le chiamate ricorsive, Partition viene eseguita **${calls}** volte (profondità massima ${depth}).${[...a].sort((x, y) => x - y).join() === a.join() ? ' L’array è già ordinato: il pivot finisce sempre in fondo e le partizioni sono sbilanciate, è il caso pessimo Θ(n²).' : ''}` }
   },
 }
 
@@ -232,7 +232,7 @@ const stableInPlace: Generator = {
     const correct = r.pick(wantNo ? no : yes)
     const distract = r.sample(wantNo ? yes : no, 3)
     const what = askStable ? 'stabile' : 'in loco (in place)'
-    return choice(r, correct, distract, `Quale di questi algoritmi ${wantNo ? '**non** è' : 'è'} ${what}?`, `Dagli appunti: stabili InsertionSort, MergeSort, RadixSort (CountingSort base no: è CountingSort per chiavi a esserlo); in loco SelectionSort, InsertionSort, QuickSort, HeapSort. Risposta: **${correct}**.`)
+    return choice(r, correct, distract, `Quale di questi algoritmi ${wantNo ? '**non** è' : 'è'} ${what}?`, `Sono stabili InsertionSort, MergeSort e RadixSort (tra i CountingSort lo è quello per chiavi, non la versione base). Lavorano in loco SelectionSort, InsertionSort, QuickSort e HeapSort. Risposta: **${correct}**.`)
   },
 }
 
@@ -281,7 +281,7 @@ const listCosts: Generator = {
   level: 1,
   gen(r) {
     const [op, c] = r.pick(LIST_COSTS)
-    return choice(r, c, ['Θ(n)', 'O(1)', 'Θ(log n)', 'Θ(n²)'], `Qual è il costo (caso pessimo) di **${op}**?`, `Dalla tabella degli appunti: search e delete sono sempre Θ(n) perché bisogna cercare il nodo; insert in testa è O(1); append è O(1) solo se si raggiunge la coda in tempo costante (lista circolare o puntatore alla coda). Risposta: **${c}**.`)
+    return choice(r, c, ['Θ(n)', 'O(1)', 'Θ(log n)', 'Θ(n²)'], `Qual è il costo (caso pessimo) di **${op}**?`, `Search e delete costano sempre Θ(n), perché prima bisogna trovare il nodo. Insert in testa costa O(1). Append costa O(1) solo se si raggiunge la coda in tempo costante, cioè con una lista circolare o con un puntatore alla coda. Risposta: **${c}**.`)
   },
 }
 
@@ -700,7 +700,7 @@ const sccOf: Generator = {
       if (comp.length >= 2) break
       g = toGraph(randomGraph(r, { directed: true, weighted: false, n: r.int(5, 7), extra: 5 }))
     }
-    return { prompt: `Scrivi in ordine crescente i vertici della **componente fortemente connessa** che contiene **${x}**.`, view: graphView(g, { weighted: false, nodeTones: { [x]: 'active' } }), kind: 'sequence', answer: comp, explain: `Come negli appunti: vertici raggiungibili da ${x} (visita su G) ∩ vertici che raggiungono ${x} (visita sul trasposto Gᵀ). Risultato: ${seq(comp)}.` }
+    return { prompt: `Scrivi in ordine crescente i vertici della **componente fortemente connessa** che contiene **${x}**.`, view: graphView(g, { weighted: false, nodeTones: { [x]: 'active' } }), kind: 'sequence', answer: comp, explain: `Sono i vertici raggiungibili da ${x} (visita su G) che a loro volta raggiungono ${x} (visita sul trasposto Gᵀ). Risultato: ${seq(comp)}.` }
   },
 }
 

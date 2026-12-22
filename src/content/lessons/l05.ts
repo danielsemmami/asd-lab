@@ -2,7 +2,7 @@ import { algo, def, ex, f, lemma, p, q, r, thm, trap, w, type Lesson } from './t
 
 export const l05: Lesson = {
   n: 5,
-  intro: r`Un albero binario di ricerca mette insieme la velocità della ricerca binaria e la flessibilità di una lista. Funziona bene finché resta basso, e questo capitolo ti fa vedere quando succede e quando no.`,
+  intro: r`In un albero binario di ricerca si cerca in fretta, come con la ricerca binaria, e si inserisce senza spostare tutto, come in una lista. Funziona finché l’albero resta basso, e in questo capitolo vedi quando succede e quando no.`,
   sections: [
     {
       title: 'Il vocabolario degli alberi',
@@ -20,7 +20,7 @@ export const l05: Lesson = {
           r`Ogni nodo tranne la radice ha uno e un solo padre.`,
           r`Associa a ogni nodo diverso dalla radice l’arco che lo collega al padre: è una corrispondenza uno a uno tra gli archi e gli $n - 1$ nodi che non sono la radice.`,
         ]),
-        trap(r`Conta gli **archi**, non i nodi. Un albero con la sola radice ha altezza $0$, non $1$. All’esame quasi tutti gli errori sui fattori di bilanciamento nascono da qui.`),
+        trap(r`Conta gli **archi**, non i nodi. Un albero con la sola radice ha altezza $0$, non $1$. Molti errori sui fattori di bilanciamento nascono da qui.`),
       ],
     },
     {
@@ -68,14 +68,14 @@ La ricerca è una ricerca binaria su puntatori: a ogni nodo butti via un intero 
           r`Il predecessore $u$ è il massimo del sottoalbero sinistro di $v$. Se avesse un figlio destro, quello avrebbe una chiave più grande (o uguale) e il massimo sarebbe più in basso. Quindi $u$ non ha figlio destro, e cancellarlo ricade nei casi 1 o 2.`,
           r`Nell’in-ordine $u$ viene subito prima di $v$. Mettere $u$ al posto di $v$ e togliere l’originale lascia la sequenza ordinata: cambia solo che manca $v$.`,
         ]),
-        trap(r`Nel corso si usa il **predecessore**. Con il successore l’albero sarebbe corretto lo stesso, ma diverso da quello atteso nella soluzione. Se il testo non dice quale, scrivi quale hai scelto.`),
+        trap(r`Qui si usa il **predecessore**. Con il successore l’albero sarebbe corretto lo stesso, ma diverso da quello delle soluzioni. Se un esercizio non dice quale usare, scrivi quale hai scelto.`),
         algo('bst-delete'),
       ],
     },
     {
       title: 'Tutto dipende dall’altezza',
       blocks: [
-        p(r`Search, Insert, Delete, Min, Max, predecessore e successore scendono o risalgono un cammino: costano $O(h)$. Quindi la domanda vera è quanto vale $h$.`),
+        p(r`Search, Insert, Delete, Min, Max, predecessore e successore scendono o risalgono un cammino: costano $O(h)$. Resta da capire quanto vale $h$.`),
         w('altezza'),
         p(r`Se inserisci chiavi in ordine casuale, in media $h = \Theta(\log n)$. Se le inserisci **già ordinate** ogni nuovo nodo va a destra del precedente e l’albero diventa una lista: $h = n - 1$.`),
         q(r`Costruisci un BST inserendo una alla volta $n$ chiavi già ordinate. Quanto costa in tutto?`, [r`$\Theta(n)$`, r`$\Theta(n \log n)$`, r`$\Theta(n^2)$`, r`$\Theta(\log n)$`], 2, r`La $i$-esima chiave attraversa le $i - 1$ precedenti: $\sum (i-1) = \Theta(n^2)$. Gli AVL, nel prossimo capitolo, servono a impedirlo.`),
