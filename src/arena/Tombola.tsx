@@ -1,3 +1,4 @@
+import { medio } from '../lib/palette'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -10,7 +11,7 @@ import { bus, celebrate } from '../lib/bus'
 import { makeRng } from '../lib/rng'
 import { COLS, MAX_CALLS, PRIZES, draw, level, newCartella, stamp, type Cartella } from '../lib/tombola'
 
-const INK = '#ffd60a'
+const INK = '#f0cb69'
 const PACES = [
   { s: 15, name: 'Tranquillo', k: 1 },
   { s: 8, name: 'Vivace', k: 1.5 },
@@ -35,10 +36,10 @@ export function Tombola() {
   const [game, setGame] = useState(0)
   if (phase === 'intro')
     return (
-      <Intro title="Tombola dei costi" ink={INK} on="#1d1b4b" art={<FormatArt id="tombola" play />} onStart={() => setPhase('play')} cta="Dammi la cartella">
-        <p>Il banco chiama un’operazione. Tocca il suo costo sulla tua cartella oppure, se non c’è, “Non ce l’ho”. Anche il banco ha una cartella: il premio va a chi ci arriva prima.</p>
+      <Intro title="Tombola dei costi" ink={INK} art={<FormatArt id="tombola" play />} onStart={() => setPhase('play')} cta="Prendi la cartella">
+        <p>Il banco chiama un’operazione e tu cerchi il suo costo sulla cartella. Se non c’è, tocca “Non ce l’ho”. Anche il banco ha la sua cartella, e i premi vanno a chi ci arriva prima.</p>
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Ritmo">
-          <span className="font-bold text-ink">Ritmo</span>
+          <span className="font-semibold text-ink">Ritmo</span>
           {PACES.map((x, i) => (
             <button key={x.name} aria-pressed={pace === i} onClick={() => setPace(i)} className="chip !px-3.5 !py-1.5 text-[15px]">
               {x.name}, {x.s} secondi
@@ -127,11 +128,11 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
   if (g.over) {
     const mine = g.prizes.filter((o) => o === 'io').length
     return (
-      <GameOver game="tombola" score={g.pts} unit="punti" ink={INK} onAgain={onAgain} title={g.prizes[3] === 'io' ? 'Tombola!' : g.prizes[3] === 'banco' ? 'Tombola del banco' : 'Le chiamate sono finite'} detail={`${g.right} costi giusti su ${g.n}, ${mine === 1 ? 'un premio' : `${mine} premi`} su 4.`} xp={Math.round(g.pts / 12)}>
+      <GameOver game="tombola" score={g.pts} unit="punti" onAgain={onAgain} title={g.prizes[3] === 'io' ? 'Tombola!' : g.prizes[3] === 'banco' ? 'Tombola del banco' : 'Le chiamate sono finite'} detail={`${g.right} costi giusti su ${g.n}, ${mine === 1 ? 'un premio' : `${mine} premi`} su 4.`} xp={Math.round(g.pts / 12)}>
         {g.misses.length > 0 && (
           <div className="mx-auto mt-7 max-w-lg text-left">
-            <h2 className="font-display text-xl font-black">Da rivedere</h2>
-            <ul className="mt-2 border-t-2 border-ink">
+            <h2 className="font-display text-xl font-semibold">Da rivedere</h2>
+            <ul className="mt-2 border-t border-line">
               {[...new Map(g.misses.map((o) => [o.t, o])).values()].map((o) => (
                 <li key={o.t} className="flex items-baseline justify-between gap-4 border-b border-rule py-2 text-[16px]">
                   <span>{inline(o.t, '', false)}</span>
@@ -149,8 +150,8 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
       <div ref={card}>
-        <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-ink px-5 pb-6 pt-4 text-white sm:px-7">
-          <div className="flex items-center justify-between text-[15px] font-semibold">
+        <div className="relative overflow-hidden rounded-2xl border-[1.5px] border-line bg-white px-5 pb-6 pt-4 sm:px-7">
+          <div className="flex items-center justify-between text-[15px] font-medium">
             <span>
               Chiamata {g.n} di {MAX_CALLS}
             </span>
@@ -158,23 +159,23 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
           </div>
           <div className="mt-3 flex min-h-[84px] items-center" aria-live="polite">
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.p key={g.n} initial={{ y: 40, opacity: 0, rotate: -2 }} animate={{ y: 0, opacity: 1, rotate: 0 }} exit={{ y: -30, opacity: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 28 }} className="text-[clamp(21px,3.4vw,30px)] font-semibold leading-snug [&_code]:text-yellow" style={{ fontFamily: 'var(--font-read)' }}>
+              <motion.p key={g.n} initial={{ y: 40, opacity: 0, }} animate={{ y: 0, opacity: 1 }} exit={{ y: -30, opacity: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 28 }} className="text-[clamp(21px,3.4vw,30px)] font-medium leading-snug " style={{ fontFamily: 'var(--font-read)' }}>
                 {inline(g.op.t, '', false)}
               </motion.p>
             </AnimatePresence>
           </div>
-          <div className="absolute inset-x-0 bottom-0 h-2 bg-white/20">
-            <div className="h-full" style={{ width: `${(g.res ? 0 : left) * 100}%`, background: left < 0.3 ? '#ff6a2b' : INK }} />
+          <div className="absolute inset-x-0 bottom-0 h-2 bg-paper-deep">
+            <div className="h-full" style={{ width: `${(g.res ? 0 : left) * 100}%`, background: left < 0.3 ? '#eaa673' : INK }} />
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border-2 border-ink p-2.5 sm:p-3.5" style={{ background: INK }}>
+        <div className="mt-4 rounded-2xl border-[1.5px] border-line p-2.5 sm:p-3.5" style={{ background: medio(INK) }}>
           <div className="grid gap-2 sm:gap-2.5" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
             {g.me.cells.map((c, i) => {
               const right = g.res && c === g.op.c
               const bad = g.res && !g.res.ok && g.res.pick === c
               return (
-                <button key={c} onClick={() => answer(c)} aria-label={`Costo ${COST_TEX[c]}${g.me.on[i] ? ', segnato' : ''}`} className={`relative grid aspect-[5/4] place-items-center overflow-hidden rounded-xl border-2 border-ink transition active:scale-95 ${bad ? 'shake bg-red-soft' : right ? 'bg-green-soft' : 'bg-white hover:bg-paper'}`}>
+                <button key={c} onClick={() => answer(c)} aria-label={`Costo ${COST_TEX[c]}${g.me.on[i] ? ', segnato' : ''}`} className={`relative grid aspect-[5/4] place-items-center overflow-hidden rounded-xl border-[1.5px] border-line transition active:scale-95 ${bad ? 'shake bg-red-soft' : right ? 'bg-green-soft' : 'bg-white hover:bg-paper'}`}>
                   <M className="relative z-[1] text-[clamp(15px,2.6vw,23px)]">{COST_TEX[c]}</M>
                   {g.me.on[i] && <Bean seed={i} />}
                 </button>
@@ -187,8 +188,8 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
         </div>
         <div className="mt-3 min-h-[64px]" role="status">
           {g.res && (
-            <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 text-[16.5px] font-semibold">
-              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-ink ${g.res.ok ? 'bg-green' : 'bg-red text-white'}`}>{g.res.ok ? <Check size={18} strokeWidth={3} /> : <X size={18} strokeWidth={3} />}</span>
+            <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 text-[16.5px] font-medium">
+              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] border-line ${g.res.ok ? 'bg-green' : 'bg-red text-white'}`}>{g.res.ok ? <Check size={18} strokeWidth={3} /> : <X size={18} strokeWidth={3} />}</span>
               <span>
                 {g.res.won.length > 0 ? (
                   <b className="font-display text-xl">{PRIZES[g.res.won[g.res.won.length - 1]].name}!</b>
@@ -196,7 +197,7 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
                   has ? 'Segnato.' : 'Giusto, non era sulla cartella.'
                 ) : (
                   <>
-                    {g.res.pick === null ? 'Tempo scaduto. ' : ''}Il costo è <M>{`\\Theta(${COST_TEX[g.op.c]})`}</M>
+                    {g.res.pick === null ? 'Non hai fatto in tempo. ' : ''}Il costo è <M>{`\\Theta(${COST_TEX[g.op.c]})`}</M>
                     {!has && ', che non hai'}.
                   </>
                 )}
@@ -214,8 +215,8 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
 
       <aside className="flex flex-col gap-6 max-lg:order-last sm:max-lg:flex-row">
         <div className="flex-1">
-          <h2 className="font-display text-xl font-black">Premi</h2>
-          <ul className="mt-2 border-t-2 border-ink">
+          <h2 className="font-display text-xl font-semibold">Premi</h2>
+          <ul className="mt-2 border-t border-line">
             {PRIZES.map((z, i) => {
               const o = g.prizes[i]
               return (
@@ -225,11 +226,11 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
                     <span className="block text-[13.5px] text-ink-soft">{z.how}</span>
                   </span>
                   {o ? (
-                    <motion.span initial={{ scale: 2, rotate: -20 }} animate={{ scale: 1, rotate: -5 }} className={`rounded-md border-2 px-1.5 text-[14px] font-black ${o === 'io' ? 'border-pink text-pink-deep' : 'border-lead'}`}>
+                    <motion.span initial={{ scale: 2, rotate: -20 }} animate={{ scale: 1, rotate: -5 }} className={`rounded-md border-[1.5px] px-1.5 text-[14px] font-bold ${o === 'io' ? 'border-pink text-pink-deep' : 'border-lead'}`}>
                       {o === 'io' ? 'tuo' : 'banco'}
                     </motion.span>
                   ) : (
-                    <span className="text-[14px] font-bold">{Math.round(z.pts * pace.k)}</span>
+                    <span className="text-[14px] font-semibold">{Math.round(z.pts * pace.k)}</span>
                   )}
                 </li>
               )
@@ -237,8 +238,8 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
           </ul>
         </div>
         <div className="flex-1">
-          <h2 className="font-display text-xl font-black">Cartella del banco</h2>
-          <div className="mt-2 grid grid-cols-4 gap-1.5 rounded-xl border-2 border-ink bg-white p-2">
+          <h2 className="font-display text-xl font-semibold">Cartella del banco</h2>
+          <div className="mt-2 grid grid-cols-4 gap-1.5 rounded-xl border-[1.5px] border-line bg-white p-2">
             {g.rival.cells.map((c, i) => (
               <span key={c} className="relative grid h-9 place-items-center overflow-hidden rounded-md bg-paper-deep text-[11.5px]">
                 <M>{COST_TEX[c]}</M>
@@ -257,7 +258,7 @@ function Bean({ seed }: { seed: number }) {
   const rot = ((seed * 47) % 80) - 40
   return (
     <motion.svg viewBox="0 0 60 48" className="absolute inset-0 m-auto h-[82%] w-[82%]" initial={{ y: -60, rotate: rot + 90 }} animate={{ y: 0, rotate: rot }} transition={{ type: 'spring', stiffness: 420, damping: 20 }} style={{ mixBlendMode: 'multiply' }} aria-hidden>
-      <path d="M12 12 C22 2 46 4 52 18 C57 32 46 44 36 41 C28 39 32 31 24 30 C12 30 3 22 12 12 Z" fill="#ff3d9a" fillOpacity="0.82" />
+      <path d="M12 12 C22 2 46 4 52 18 C57 32 46 44 36 41 C28 39 32 31 24 30 C12 30 3 22 12 12 Z" fill="#e79cae" fillOpacity="0.82" />
       <path d="M18 13 C24 8 34 8 40 12" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" opacity="0.75" />
     </motion.svg>
   )

@@ -28,15 +28,15 @@ function Decks() {
     <div>
       <header className="grid grid-cols-1 items-end gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <h1 className="font-display text-[clamp(40px,7vw,76px)] font-black leading-[0.9]" style={{ fontStretch: '125%' }}>
+          <h1 className="font-display text-[clamp(36px,7vw,54px)] font-semibold leading-[1.12]">
             Carte
           </h1>
           <p className="mt-3 max-w-[56ch] text-[17px] text-ink-soft">
-            Ci sono {CARDS.length} domande di teoria. Quelle che sai tornano dopo qualche giorno, poi dopo qualche settimana; quelle che sbagli tornano subito.{k > 0 && ` Ne sai già ${k}.`}
+            Ci sono {CARDS.length} domande brevi da ripassare quando hai cinque minuti. Quelle che sai tornano dopo qualche giorno e poi dopo qualche settimana, mentre quelle che non ricordi tornano subito.{k > 0 && ` Ne sai già ${k}.`}
           </p>
         </div>
         <Link to="/carte?oggi=1" className="btn btn-ink !px-6 !py-3 text-[17px]">
-          <Layers size={19} /> {due ? `Ripassa oggi, ${due} in scadenza` : 'Ripasso di oggi'}
+          <Layers size={19} /> {due ? `Ripassa oggi, ${due} da rivedere` : 'Ripasso di oggi'}
         </Link>
       </header>
       <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
@@ -47,20 +47,20 @@ function Decks() {
           const fresh = newCards(p, c.n).length
           return (
             <li key={c.n}>
-              <Link to={`/carte?cap=${c.n}`} className="group block" aria-label={`Mazzo ${c.title}: ${ok} carte imparate su ${all.length}`}>
+              <Link to={`/carte?cap=${c.n}`} className="group block" aria-label={`Mazzo ${c.title}, ${ok} carte imparate su ${all.length}`}>
                 <span className="relative block aspect-[5/6] [container-type:inline-size]">
                   {[2, 1].map((i) => (
-                    <span key={i} className="absolute inset-0 rounded-2xl border-2 border-ink bg-white transition-transform duration-200 group-hover:[transform:var(--open)]" style={{ transform: `translate(${i * 4}px, ${i * 4}px)`, ['--open' as string]: `translate(${i * 9}px, ${i * 5}px) rotate(${i * 4}deg)` }} />
+                    <span key={i} className="absolute inset-0 rounded-2xl border-[1.5px] border-line bg-white transition-transform duration-200 group-hover:[transform:var(--open)]" style={{ transform: `translate(${i * 4}px, ${i * 4}px)`, ['--open' as string]: `translate(${i * 9}px, ${i * 5}px) rotate(${i * 4}deg)` }} />
                   ))}
-                  <span className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-ink p-3.5 transition-transform duration-200 group-hover:-translate-x-1 group-hover:-rotate-2 sm:p-4" style={{ background: chInk(c.n), color: chOnInk(c.n) }}>
-                    <span className="font-display text-[clamp(14px,10.6cqw,23px)] font-black leading-[1.08]">{c.short}</span>
+                  <span className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border-[1.5px] border-line p-3.5 transition-transform duration-200 group-hover:-translate-x-1 group-hover:-rotate-2 sm:p-4" style={{ background: chInk(c.n), color: chOnInk(c.n) }}>
+                    <span className="font-display text-[clamp(14px,10.6cqw,23px)] font-semibold leading-[1.12]">{c.short}</span>
                     <span>
                       <span className="flex gap-[3px]" aria-hidden>
                         {all.map((x) => (
-                          <span key={x.id} className="h-3.5 flex-1 rounded-[3px] border-[1.5px] border-ink" style={{ background: (p.carte[x.id]?.b ?? 0) >= KNOWN ? '#1d1b4b' : p.carte[x.id] ? '#ffd60a' : '#fff' }} />
+                          <span key={x.id} className="h-3.5 flex-1 rounded-[3px] border-[1.5px] border-line" style={{ background: (p.carte[x.id]?.b ?? 0) >= KNOWN ? '#21372f' : p.carte[x.id] ? '#f0cb69' : '#fff' }} />
                         ))}
                       </span>
-                      <span className="mt-1.5 block text-[14px] font-bold leading-snug">{d ? `${d} da ripassare` : fresh === all.length ? `${all.length} carte nuove` : ok === all.length ? 'Tutte imparate' : `${ok} su ${all.length} imparate`}</span>
+                      <span className="mt-1.5 block text-[14px] font-semibold leading-snug">{d ? `${d} da ripassare` : fresh === all.length ? `${all.length} carte nuove` : ok === all.length ? 'Tutte imparate' : `${ok} su ${all.length} imparate`}</span>
                     </span>
                   </span>
                 </span>
@@ -71,12 +71,12 @@ function Decks() {
       </ul>
       <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-soft">
         {[
-          ['#1d1b4b', 'imparata'],
-          ['#ffd60a', 'in ripasso'],
+          ['#21372f', 'imparata'],
+          ['#f0cb69', 'in ripasso'],
           ['#fff', 'mai vista'],
         ].map(([c, t]) => (
           <span key={t} className="inline-flex items-center gap-2">
-            <span className="h-3.5 w-5 rounded-[3px] border-[1.5px] border-ink" style={{ background: c }} /> {t}
+            <span className="h-3.5 w-5 rounded-[3px] border-[1.5px] border-line" style={{ background: c }} /> {t}
           </span>
         ))}
       </p>
@@ -86,9 +86,9 @@ function Decks() {
 
 /* -------------------------------------------------------------- la seduta */
 const GRADES: { g: Grade; label: string; key: string; bg: string; fg: string }[] = [
-  { g: 0, label: 'Non la sapevo', key: '1', bg: '#dc2434', fg: '#fff' },
-  { g: 1, label: 'Così così', key: '2', bg: '#ffd60a', fg: '#1d1b4b' },
-  { g: 2, label: 'La sapevo', key: '3', bg: '#00a35c', fg: '#1d1b4b' },
+  { g: 0, label: 'Non la sapevo', key: '1', bg: '#b34d3c', fg: '#fff' },
+  { g: 1, label: 'Così così', key: '2', bg: '#f0cb69', fg: '#21372f' },
+  { g: 2, label: 'La sapevo', key: '3', bg: '#93bd83', fg: '#21372f' },
 ]
 
 function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; onClose: () => void }) {
@@ -149,8 +149,8 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
     const good = Object.values(done).filter((g) => g === 2).length
     const back = Object.keys(done).filter((id) => p.carte[id]?.due === addDays(day, 1)).length
     return (
-      <div ref={end} className="paper mx-auto max-w-2xl p-6 text-center sm:p-10" style={ch ? chVars(ch) : { ['--shadow' as string]: '#ffd60a' }}>
-        <h1 className="font-display text-[clamp(30px,6vw,46px)] font-black leading-tight">Mazzo finito</h1>
+      <div ref={end} className="paper mx-auto max-w-2xl p-6 text-center sm:p-10" style={ch ? chVars(ch) : { }}>
+        <h1 className="font-display text-[clamp(30px,6vw,46px)] font-semibold leading-tight">Mazzo finito</h1>
         <p className="mt-3 text-[18px]">
           {good} {good === 1 ? 'carta saputa' : 'carte sapute'} al primo colpo su {seen}. {back === 0 ? 'Domani non ne torna nessuna.' : back === 1 ? 'Una torna domani.' : `${back} tornano domani.`}
         </p>
@@ -177,17 +177,17 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
         <button onClick={onClose} aria-label="Torna ai mazzi" className="btn btn-sm">
           <ArrowLeft size={18} />
         </button>
-        <h1 className="min-w-0 truncate font-display text-xl font-black">{title}</h1>
-        <span className="ml-auto shrink-0 text-[15px] font-bold tabular-nums text-ink-soft">
+        <h1 className="min-w-0 truncate font-display text-xl font-semibold">{title}</h1>
+        <span className="ml-auto shrink-0 text-[15px] font-semibold tabular-nums text-ink-soft">
           {Math.min(seen + 1, first.length)} di {first.length}
         </span>
       </div>
-      <div className="mt-3 h-3 overflow-hidden rounded-full border-2 border-ink bg-white" role="progressbar" aria-label="Avanzamento" aria-valuenow={first.length - queue.length} aria-valuemin={0} aria-valuemax={first.length}>
+      <div className="mt-3 h-3 overflow-hidden rounded-full border-[1.5px] border-line bg-white" role="progressbar" aria-label="Avanzamento" aria-valuenow={first.length - queue.length} aria-valuemin={0} aria-valuemax={first.length}>
         <motion.div className="h-full" style={{ background: 'var(--accent)' }} initial={false} animate={{ width: `${((first.length - queue.length) / first.length) * 100}%` }} />
       </div>
       <div className="relative mt-6 h-[min(54dvh,460px)] min-h-[330px]">
         {/* le prossime, sotto */}
-        {[2, 1].map((i) => queue.length > i && <span key={i} aria-hidden className="absolute inset-0 rounded-3xl border-2 border-ink" style={{ background: chSoft(queue[i].ch), transform: `translateY(${i * 9}px) scale(${1 - i * 0.03})` }} />)}
+        {[2, 1].map((i) => queue.length > i && <span key={i} aria-hidden className="absolute inset-0 rounded-3xl border-[1.5px] border-line" style={{ background: chSoft(queue[i].ch), transform: `translateY(${i * 9}px) scale(${1 - i * 0.03})` }} />)}
         <AnimatePresence initial={false} custom={out}>
           <FlipCard key={`${cur.id}-${turn}`} c={cur} flip={flip} onFlip={() => setFlip((f) => !f)} onSwipe={vote} />
         </AnimatePresence>
@@ -205,7 +205,7 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
           </button>
         )}
       </div>
-      <p className="mt-4 text-center text-[15px] text-ink-soft">{flip ? 'Puoi anche trascinarla: a destra se la sapevi, a sinistra se no.' : 'Prima prova a rispondere, anche a voce.'}</p>
+      <p className="mt-4 text-center text-[15px] text-ink-soft">{flip ? 'Puoi anche trascinarla, a destra se la sapevi e a sinistra se no.' : 'Prova prima a rispondere da te, anche a voce.'}</p>
     </div>
   )
 }
@@ -236,21 +236,21 @@ function FlipCard({ c, flip, onFlip, onSwipe }: { c: Card; flip: boolean; onFlip
       exit="exit"
     >
       <motion.button data-carta type="button" onClick={() => !moved.current && onFlip()} aria-label={flip ? 'Risposta. Tocca per rivedere la domanda' : 'Domanda. Tocca per girare la carta'} className="relative block h-full w-full text-left [transform-style:preserve-3d]" initial={false} animate={{ rotateY: flip ? 180 : 0 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
-        <span className="absolute inset-0 flex flex-col justify-between overflow-y-auto rounded-3xl border-2 border-ink bg-white p-6 [backface-visibility:hidden] sm:p-9" aria-hidden={flip}>
-          <span className="block h-3 w-16 rounded-full border-2 border-ink" style={{ background: 'var(--accent)' }} />
+        <span className="absolute inset-0 flex flex-col justify-between overflow-y-auto rounded-3xl border-[1.5px] border-line bg-white p-6 [backface-visibility:hidden] sm:p-9" aria-hidden={flip}>
+          <span className="block h-3 w-16 rounded-full border-[1.5px] border-line" style={{ background: 'var(--accent)' }} />
           <span className="my-auto block">
-            <Md text={c.front} auto={false} className="lettura !text-[clamp(21px,3.4vw,29px)] !leading-[1.4] !font-semibold" />
+            <Md text={c.front} auto={false} className="lettura !text-[clamp(21px,3.4vw,29px)] !leading-[1.4] !font-medium" />
           </span>
-          <span className="block text-[15px] font-semibold text-ink-soft">{chapters[c.ch - 1].short}</span>
+          <span className="block text-[15px] font-medium text-ink-soft">{chapters[c.ch - 1].short}</span>
         </span>
-        <span className="absolute inset-0 flex flex-col justify-center overflow-y-auto rounded-3xl border-2 border-ink p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-9" style={{ background: 'var(--accent-soft)' }} aria-hidden={!flip}>
+        <span className="absolute inset-0 flex flex-col justify-center overflow-y-auto rounded-3xl border-[1.5px] border-line p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-9" style={{ background: 'var(--accent-soft)' }} aria-hidden={!flip}>
           <Md text={c.back} auto={false} className="lettura !text-[clamp(19px,2.8vw,25px)] !leading-[1.5]" />
         </span>
       </motion.button>
-      <motion.span style={{ opacity: yes }} className="pointer-events-none absolute left-6 top-6 -rotate-12 rounded-lg border-[3px] border-green-deep bg-white px-3 py-1 font-display text-xl font-black text-green-deep" aria-hidden>
+      <motion.span style={{ opacity: yes }} className="pointer-events-none absolute left-6 top-6 -rotate-12 rounded-lg border-[3px] border-green-deep bg-white px-3 py-1 font-display text-xl font-semibold text-green-deep" aria-hidden>
         La sapevo
       </motion.span>
-      <motion.span style={{ opacity: no }} className="pointer-events-none absolute right-6 top-6 rotate-12 rounded-lg border-[3px] border-red bg-white px-3 py-1 font-display text-xl font-black text-red" aria-hidden>
+      <motion.span style={{ opacity: no }} className="pointer-events-none absolute right-6 top-6 rotate-12 rounded-lg border-[3px] border-red bg-white px-3 py-1 font-display text-xl font-semibold text-red" aria-hidden>
         Non la sapevo
       </motion.span>
     </motion.div>

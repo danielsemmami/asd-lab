@@ -14,7 +14,7 @@ import { useClock } from '../lib/useClock'
 
 const N = 8
 const PENALTY = 15
-const TEAL = '#009aa1'
+const TEAL = '#86bfb6'
 /** Prima corsa: un passo tranquillo, 45 secondi a esercizio. */
 const PACER = Array.from({ length: N }, (_, i) => (i + 1) * 45)
 const SHAPE = 'M-13 13 V-3 a13 13 0 0 1 26 0 V13 l-4.5 -4.5 l-4.3 4.5 l-4.2 -4.5 l-4.2 4.5 l-4.3 -4.5 z'
@@ -33,27 +33,27 @@ function Track({ me, ghost, hasGhost }: { me: number; ghost: number; hasGhost: b
   const X = (v: number) => 26 + (v / N) * 548
   const eyes = (
     <>
-      <circle cx="2" cy="-3" r="2" fill="#1d1b4b" />
-      <circle cx="8" cy="-3" r="2" fill="#1d1b4b" />
+      <circle cx="2" cy="-3" r="2" fill="#21372f" />
+      <circle cx="8" cy="-3" r="2" fill="#21372f" />
     </>
   )
   return (
-    <svg viewBox="0 0 620 104" className="block w-full" role="img" aria-label={`Tu: ${me} esercizi su ${N}. ${hasGhost ? 'Fantasma' : 'Battistrada'}: ${Math.floor(ghost)}.`}>
+    <svg viewBox="0 0 620 104" className="block w-full" role="img" aria-label={`Tu sei a ${me} esercizi su ${N}, ${hasGhost ? 'il fantasma' : 'il battistrada'} a ${Math.floor(ghost)}.`}>
       {[44, 92].map((y) => (
         <g key={y}>
-          <path d={`M10 ${y} H610`} stroke="#1d1b4b" strokeWidth="2.5" />
+          <path d={`M10 ${y} H610`} stroke="#21372f" strokeWidth="2.5" />
           {Array.from({ length: N + 1 }, (_, i) => (
-            <path key={i} d={`M${X(i)} ${y} v6`} stroke="#1d1b4b" strokeWidth="2" />
+            <path key={i} d={`M${X(i)} ${y} v6`} stroke="#21372f" strokeWidth="2" />
           ))}
         </g>
       ))}
-      <path d={`M${X(N)} 8 V92`} stroke="#1d1b4b" strokeWidth="7" strokeDasharray="7 7" />
+      <path d={`M${X(N)} 8 V92`} stroke="#21372f" strokeWidth="7" strokeDasharray="7 7" />
       <g transform={`translate(${X(ghost)} 29)`}>
-        <path d={SHAPE} fill="#fff" stroke="#1d1b4b" strokeWidth="2" strokeDasharray="4 3" />
+        <path d={SHAPE} fill="#fff" stroke="#21372f" strokeWidth="2" strokeDasharray="4 3" />
         {eyes}
       </g>
       <motion.g initial={false} animate={{ x: X(me), y: 77 }} transition={{ type: 'spring', stiffness: 120, damping: 15 }}>
-        <path d={SHAPE} fill="#ffd60a" stroke="#1d1b4b" strokeWidth="2" />
+        <path d={SHAPE} fill="#f0cb69" stroke="#21372f" strokeWidth="2" />
         {eyes}
       </motion.g>
     </svg>
@@ -126,9 +126,9 @@ export function GhostRace() {
 
   if (phase === 'intro')
     return (
-      <Intro title="Contro il fantasma" ink={TEAL} art={<FormatArt id="fantasma" play />} onStart={start} cta="In pista">
+      <Intro title="Contro il fantasma" ink={TEAL} art={<FormatArt id="fantasma" play />} onStart={start} cta="Parti">
         <p>
-          Devi fare otto esercizi facili o medi il più in fretta possibile. {p.ghost.length === N ? <>Il fantasma è la tua corsa migliore: <strong>{mmss(p.ghost[N - 1])}</strong>.</> : 'La prima volta l’avversario è un battistrada che ci mette 45 secondi a esercizio. Dalla seconda corri contro il tuo tempo migliore.'}
+          Otto esercizi facili o medi, da fare un po’ più in fretta dell’ultima volta. {p.ghost.length === N ? <>Il fantasma accanto a te è la tua corsa migliore, <strong>{mmss(p.ghost[N - 1])}</strong>.</> : 'La prima volta l’avversario è un battistrada che ci mette 45 secondi a esercizio. Dalla seconda corri contro il tuo tempo migliore.'}
         </p>
         <p className="mt-2">Ogni errore aggiunge {PENALTY} secondi. Il cronometro si ferma mentre leggi le spiegazioni.</p>
       </Intro>
@@ -140,21 +140,21 @@ export function GhostRace() {
     const win = diff > 0
     const max = Math.max(total, rival[N - 1])
     return (
-      <div ref={endRef} className="paper p-6 sm:p-8" style={{ ['--shadow' as string]: TEAL }}>
-        <h1 className="font-display text-[clamp(32px,7vw,52px)] font-black leading-none" style={{ fontStretch: '118%' }}>
+      <div ref={endRef} className="paper p-6 sm:p-8">
+        <h1 className="font-display text-[clamp(32px,7vw,52px)] font-semibold leading-[1.12]">
           {hadGhost ? (win ? 'Fantasma battuto' : 'Ha vinto il fantasma') : win ? 'Battistrada battuto' : 'Ha vinto il battistrada'}
         </h1>
         <p className="mt-3 text-lg text-ink-soft">
           Hai chiuso in <strong className="text-ink">{mmss(total)}</strong>, {mmss(Math.abs(diff))} {win ? 'meno' : 'più'} {hadGhost ? 'della tua corsa migliore' : 'del battistrada'}.{win || !hadGhost ? ' Da adesso il fantasma corre con questo tempo.' : ''}
         </p>
-        <h2 className="mt-6 font-display text-lg font-black">Tempo a ogni esercizio</h2>
+        <h2 className="mt-6 font-display text-lg font-semibold">Tempo a ogni esercizio</h2>
         <table className="mt-2 w-full border-collapse text-sm">
           <thead>
             <tr className="text-left text-ink-soft">
-              <th className="py-1 pr-2 font-bold">Esercizio</th>
-              <th className="w-1/2 py-1 font-bold max-sm:hidden">Tu (pieno), {hadGhost ? 'fantasma' : 'battistrada'} (tratteggiato)</th>
-              <th className="py-1 text-right font-bold">Tu</th>
-              <th className="py-1 pl-3 text-right font-bold">{hadGhost ? 'Fantasma' : 'Battistrada'}</th>
+              <th className="py-1 pr-2 font-semibold">Esercizio</th>
+              <th className="w-1/2 py-1 font-semibold max-sm:hidden">Tu (pieno), {hadGhost ? 'fantasma' : 'battistrada'} (tratteggiato)</th>
+              <th className="py-1 text-right font-semibold">Tu</th>
+              <th className="py-1 pl-3 text-right font-semibold">{hadGhost ? 'Fantasma' : 'Battistrada'}</th>
             </tr>
           </thead>
           <tbody>
@@ -163,11 +163,11 @@ export function GhostRace() {
                 <td className="py-1.5 pr-2 font-semibold">{qs[k].gen.name}</td>
                 <td className="py-1.5 max-sm:hidden">
                   <span className="relative block h-4">
-                    <span className="absolute inset-y-0 left-0 rounded-r border-2 border-dashed border-ink/50" style={{ width: `${(rival[k] / max) * 100}%` }} />
+                    <span className="absolute inset-y-0 left-0 rounded-r border-[1.5px] border-dashed border-ink/50" style={{ width: `${(rival[k] / max) * 100}%` }} />
                     <motion.span className="absolute inset-y-1 left-0 rounded-r bg-teal" initial={{ width: 0 }} animate={{ width: `${(s / max) * 100}%` }} transition={{ delay: 0.2 + k * 0.05, duration: 0.5 }} />
                   </span>
                 </td>
-                <td className="py-1.5 text-right font-bold tabular-nums">{mmss(s)}</td>
+                <td className="py-1.5 text-right font-semibold tabular-nums">{mmss(s)}</td>
                 <td className="py-1.5 pl-3 text-right tabular-nums text-ink-soft">{mmss(rival[k])}</td>
               </tr>
             ))}
@@ -178,7 +178,7 @@ export function GhostRace() {
             <RotateCcw size={16} /> Corri ancora
           </button>
           <Link to="/arena" className="btn">
-            Torna all’arena
+            Torna ai giochi
           </Link>
         </div>
       </div>
@@ -190,16 +190,16 @@ export function GhostRace() {
   return (
     <div>
       <h1 className="sr-only">Contro il fantasma</h1>
-      <div className="paper mb-5 p-4" style={{ ['--shadow' as string]: TEAL }}>
+      <div className="paper mb-5 p-4">
         <div className="mb-1 flex items-baseline justify-between gap-3">
-          <span className="font-bold">{me > g ? 'Sei davanti' : `${hadGhost ? 'Il fantasma' : 'Il battistrada'} è davanti`}</span>
+          <span className="font-semibold">{me > g ? 'Sei davanti' : `${hadGhost ? 'Il fantasma' : 'Il battistrada'} è davanti`}</span>
           <span className="flex items-baseline gap-2">
             {flash > 0 && (
-              <motion.span key={flash} initial={{ opacity: 1, y: 0, scale: 1.3 }} animate={{ opacity: 0, y: -14, scale: 1 }} transition={{ duration: 1.4 }} className="font-display text-lg font-black text-red">
+              <motion.span key={flash} initial={{ opacity: 1, y: 0, scale: 1.3 }} animate={{ opacity: 0, y: -14, scale: 1 }} transition={{ duration: 1.4 }} className="font-display text-lg font-semibold text-red">
                 +{PENALTY} s
               </motion.span>
             )}
-            <span className="font-display text-3xl font-black tabular-nums" role="timer">
+            <span className="font-display text-3xl font-semibold tabular-nums" role="timer">
               {mmss(t)}
             </span>
           </span>

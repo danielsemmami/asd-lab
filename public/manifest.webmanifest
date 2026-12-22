@@ -2,15 +2,15 @@
   "id": "./",
   "name": "ASD Lab",
   "short_name": "ASD Lab",
-  "description": "Per studiare algoritmi e strutture dati con lezioni, animazioni, esercizi, carte e giochi.",
+  "description": "Un posto tranquillo per imparare come funzionano gli algoritmi, guardandoli lavorare e provando a rifarli.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f1fb",
-  "theme_color": "#f3f1fb",
+  "background_color": "#f2f6f3",
+  "theme_color": "#f2f6f3",
   "categories": [
     "education",
     "games"
@@ -57,8 +57,8 @@
       ]
     },
     {
-      "name": "Sfida del giorno",
-      "short_name": "Sfida",
+      "name": "Esercizi di oggi",
+      "short_name": "Oggi",
       "url": "./#/sfida",
       "icons": [
         {
@@ -68,8 +68,8 @@
       ]
     },
     {
-      "name": "Arena",
-      "short_name": "Arena",
+      "name": "Giochi",
+      "short_name": "Giochi",
       "url": "./#/arena",
       "icons": [
         {
@@ -85,35 +85,35 @@
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Lezioni con le formule scritte bene"
+      "label": "Una lezione da leggere con calma"
     },
     {
       "src": "schermate/arena.webp",
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "I giochi dell’arena"
+      "label": "I giochi per ripassare"
     },
     {
       "src": "schermate/carte.webp",
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Carte che tornano quando stai per dimenticarle"
+      "label": "Le carte da ripassare"
     },
     {
       "src": "schermate/algoritmo.webp",
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Un algoritmo animato che ti chiede il passo successivo"
+      "label": "Un algoritmo che lavora un passo alla volta"
     },
     {
       "src": "schermate/pc.webp",
       "sizes": "1280x800",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "Lezione sul computer"
+      "label": "La pagina iniziale sul computer"
     }
   ]
 }

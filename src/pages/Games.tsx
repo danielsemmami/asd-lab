@@ -45,11 +45,11 @@ function makeLampo(r = makeRng()): LampoQ {
   for (const v of [...near, ...far]) if (others.length < 3 && !others.some((o) => norm(o) === norm(v))) others.push(v)
   const options = r.shuffle([q.v, ...others])
   const caso = q.k === 'best' ? 'caso ottimo' : q.k === 'avg' ? 'caso medio' : 'caso pessimo'
-  return { text: q.c.op === q.a.name || (q.a.costs?.length ?? 0) === 1 ? q.a.name : `${q.a.name}: ${q.c.op}`, sub: caso, options, answer: options.indexOf(q.v), chapter: q.a.chapter }
+  return { text: q.c.op === q.a.name || (q.a.costs?.length ?? 0) === 1 ? q.a.name : `${q.a.name}, ${q.c.op}`, sub: caso, options, answer: options.indexOf(q.v), chapter: q.a.chapter }
 }
 
 function Lampo() {
-  const ink = '#ff3d9a'
+  const ink = '#e79cae'
   const [phase, setPhase] = useState<'intro' | 'play' | 'over'>('intro')
   const [q, setQ] = useState<LampoQ>(() => makeLampo())
   const [score, setScore] = useState(0)
@@ -101,19 +101,19 @@ function Lampo() {
   if (phase === 'intro')
     return (
       <Intro title="Complessità lampo" ink={ink} art={<FormatArt id="lampo" play />} onStart={start}>
-        Leggi il nome di un algoritmo e un caso, per esempio quello pessimo, e scegli il costo giusto. Da tastiera puoi usare i tasti da 1 a 4. Ogni risposta giusta di fila aggiunge 20 punti alla successiva.
+        Compare il nome di un algoritmo, con il caso ottimo, medio o pessimo, e tu scegli quanto costa. Hai un minuto. Da tastiera puoi usare i tasti da 1 a 4, e se ne indovini tante di fila valgono di più.
       </Intro>
     )
-  if (phase === 'over') return <GameOver game="lampo" unit="punti" score={score} ink={ink} onAgain={start} detail={`${stats.ok} giuste su ${stats.n}`} />
+  if (phase === 'over') return <GameOver game="lampo" unit="punti" score={score} onAgain={start} detail={`${stats.ok} giuste su ${stats.n}`} />
   return (
     <div>
       <Hud left={left} total={60} score={score} combo={combo} ink={ink} />
       <AnimatePresence mode="wait">
-        <motion.div key={q.text + q.sub + q.options.join()} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.15 }} className="paper p-6" style={{ ['--shadow' as string]: chInk(q.chapter) }}>
-          <div className="inline-block rounded-full border-2 border-ink px-2.5 py-0.5 text-sm font-black" style={{ background: chInk(q.chapter), color: chOnInk(q.chapter) }}>
+        <motion.div key={q.text + q.sub + q.options.join()} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.15 }} className="paper p-6">
+          <div className="inline-block rounded-full border-[1.5px] border-line px-2.5 py-0.5 text-sm font-semibold" style={{ background: chInk(q.chapter), color: chOnInk(q.chapter) }}>
             {q.sub}
           </div>
-          <h2 className="mt-3 font-display text-[clamp(24px,4vw,36px)] font-black leading-tight">{q.text}</h2>
+          <h2 className="mt-3 font-display text-[clamp(24px,4vw,36px)] font-semibold leading-tight">{q.text}</h2>
           <div className="mt-5 grid grid-cols-2 gap-3">
             {q.options.map((o, i) => {
               const st = flash && (i === q.answer ? '!bg-green !text-ink' : flash.i === i ? '!bg-red !text-white' : 'opacity-50')
@@ -135,7 +135,7 @@ const ROUNDS = 5
 const Bars = SortBars
 
 function Indovina() {
-  const ink = '#ff6a2b'
+  const ink = '#eaa673'
   const [phase, setPhase] = useState<'intro' | 'play' | 'over'>('intro')
   const [round, setRound] = useState(0)
   const [score, setScore] = useState(0)
@@ -195,16 +195,16 @@ function Indovina() {
   if (phase === 'intro')
     return (
       <Intro title="Indovina l’ordinamento" ink={ink} art={<FormatArt id="indovina" play />} onStart={start}>
-        Si gioca in cinque manche. Il giallo indica un confronto, il rosa una scrittura, il verde un elemento già al suo posto e il viola il pivot. Per orientarti ricorda che SelectionSort sistema un elemento alla volta da sinistra, HeapSort da destra, e MergeSort lavora a blocchi.
+        Guarda le barre che si spostano e prova a capire chi le sta ordinando. Il giallo è un confronto, il rosa una scrittura, il verde un elemento già al suo posto e il viola il pivot. Un aiuto per cominciare. SelectionSort sistema un elemento alla volta da sinistra, HeapSort da destra e MergeSort lavora a blocchi.
       </Intro>
     )
   if (phase === 'over')
     return (
-      <GameOver game="indovina" unit="punti" score={score} ink={ink} onAgain={start} detail={`${log.filter((x) => x.ok).length} riconosciuti su ${ROUNDS}`}>
+      <GameOver game="indovina" unit="punti" score={score} onAgain={start} detail={`${log.filter((x) => x.ok).length} riconosciuti su ${ROUNDS}`}>
         <ul className="mx-auto mt-5 flex max-w-sm flex-col gap-1 text-left text-sm">
           {log.map((l, i) => (
             <li key={i} className="flex items-center gap-2">
-              {l.ok ? <Check size={16} className="text-green" /> : <X size={16} className="text-red" />} <span className="font-semibold">{l.name}</span>
+              {l.ok ? <Check size={16} className="text-green" /> : <X size={16} className="text-red" />} <span className="font-medium">{l.name}</span>
               <span className="ml-auto font-mono">+{l.pts}</span>
             </li>
           ))}
@@ -215,14 +215,14 @@ function Indovina() {
   return (
     <div>
       <Hud score={score} combo={combo} ink={ink} />
-      <div className="paper p-5" style={{ ['--shadow' as string]: ink }}>
-        <div className="mb-2 flex items-center justify-between text-sm font-bold">
+      <div className="paper p-5">
+        <div className="mb-2 flex items-center justify-between text-sm font-semibold">
           <span>
             Manche {round + 1} di {ROUNDS}
           </span>
           <span className="text-ink-soft">{answered === null ? `vale ancora ${Math.round(40 + 160 * (1 - progress)) + combo * 15} punti` : setup.sort.name}</span>
         </div>
-        <div className="rounded-xl border-2 border-ink bg-paper p-2">
+        <div className="rounded-xl border-[1.5px] border-line bg-paper p-2">
           <Bars step={setup.steps[k]} max={setup.max} />
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper-deep">
@@ -260,21 +260,21 @@ const SwipeCard = forwardRef<HTMLDivElement, { fact: Fact; onAnswer: (v: boolean
     else if (info.offset.x < -110) onAnswer(false)
   }
   return (
-    <motion.div ref={ref} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.9} onDragEnd={end} style={{ x, rotate: rot, ['--shadow' as string]: chInk(fact[0]) }} initial={{ scale: 0.8, opacity: 0, y: 30 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} className="paper relative cursor-grab touch-pan-y select-none p-7 active:cursor-grabbing">
-      <motion.span style={{ opacity: okOp }} className="absolute right-4 top-4 rotate-12 rounded-lg border-[3px] border-green px-2 py-0.5 font-display text-xl font-black text-green">
+    <motion.div ref={ref} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.9} onDragEnd={end} style={{ x, rotate: rot }} initial={{ scale: 0.8, opacity: 0, y: 30 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} className="paper relative cursor-grab touch-pan-y select-none p-7 active:cursor-grabbing">
+      <motion.span style={{ opacity: okOp }} className="absolute right-4 top-4 rotate-12 rounded-lg border-[3px] border-green px-2 py-0.5 font-display text-xl font-semibold text-green">
         VERO
       </motion.span>
-      <motion.span style={{ opacity: koOp }} className="absolute left-4 top-4 -rotate-12 rounded-lg border-[3px] border-red px-2 py-0.5 font-display text-xl font-black text-red">
+      <motion.span style={{ opacity: koOp }} className="absolute left-4 top-4 -rotate-12 rounded-lg border-[3px] border-red px-2 py-0.5 font-display text-xl font-semibold text-red">
         FALSO
       </motion.span>
-      <div className="text-sm font-bold text-lead">capitolo {fact[0]}</div>
-      <p className="mt-3 min-h-[4.5em] font-display text-[clamp(22px,3.6vw,30px)] font-black leading-snug"><T s={fact[1]} /></p>
+      <div className="text-sm font-semibold text-lead">capitolo {fact[0]}</div>
+      <p className="mt-3 min-h-[4.5em] font-display text-[clamp(22px,3.6vw,30px)] font-semibold leading-snug"><T s={fact[1]} /></p>
     </motion.div>
   )
 })
 
 function VeroFalso() {
-  const ink = '#00a35c'
+  const ink = '#93bd83'
   const [phase, setPhase] = useState<'intro' | 'play' | 'over'>('intro')
   const [deck, setDeck] = useState<Fact[]>([])
   const [i, setI] = useState(0)
@@ -330,20 +330,20 @@ function VeroFalso() {
   if (phase === 'intro')
     return (
       <Intro title="Vero o falso a raffica" ink={ink} art={<FormatArt id="verofalso" play />} onStart={start}>
-        Trascina la carta a destra se la frase è vera, a sinistra se è falsa. Da tastiera ci sono le frecce ← e →. Alla fine trovi la spiegazione di ogni errore.
+        Leggi la frase sulla carta e trascinala a destra se è vera, a sinistra se è falsa. Da tastiera usa le frecce ← e →. Hai 45 secondi, e alla fine trovi la spiegazione di quelle sbagliate.
       </Intro>
     )
   if (phase === 'over')
     return (
-      <GameOver game="verofalso" unit="punti" score={score} ink={ink} onAgain={start} detail={`${okN} giuste, ${wrong.length} sbagliate`}>
+      <GameOver game="verofalso" unit="punti" score={score} onAgain={start} detail={`${okN} giuste, ${wrong.length} sbagliate`}>
         {wrong.length > 0 && (
           <div className="mt-6 text-left">
-            <h2 className="font-display text-xl font-black">Da ripassare</h2>
+            <h2 className="font-display text-xl font-semibold">Da ripassare</h2>
             <ul className="mt-2 flex flex-col gap-2">
               {wrong.map((f, k) => (
-                <li key={k} className="rounded-xl border-2 border-ink bg-white p-3 text-sm">
+                <li key={k} className="rounded-xl border-[1.5px] border-line bg-white p-3 text-sm">
                   <span className={`mr-2 rounded-md px-1.5 py-0.5 text-xs font-black text-white ${f[2] ? 'bg-green' : 'bg-red'}`}>{f[2] ? 'VERO' : 'FALSO'}</span>
-                  <span className="font-bold"><T s={f[1]} /></span>
+                  <span className="font-semibold"><T s={f[1]} /></span>
                   <p className="mt-1 text-ink-soft"><T s={f[3]} /></p>
                 </li>
               ))}
@@ -360,7 +360,7 @@ function VeroFalso() {
         <AnimatePresence mode="popLayout">{deck[i] && <SwipeCard key={i} fact={deck[i]} onAnswer={answer} />}</AnimatePresence>
         <AnimatePresence>
           {fb !== null && (
-            <motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} className={`pointer-events-none absolute -top-3 left-1/2 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full border-2 border-ink text-white ${fb ? 'bg-green' : 'bg-red'}`}>
+            <motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} className={`pointer-events-none absolute -top-3 left-1/2 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full border-[1.5px] border-line text-white ${fb ? 'bg-green' : 'bg-red'}`}>
               {fb ? <Check size={30} /> : <X size={30} />}
             </motion.div>
           )}

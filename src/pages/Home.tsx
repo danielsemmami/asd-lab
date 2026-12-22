@@ -1,10 +1,8 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Hand, MousePointerClick, Play, Sun } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { RelaxCanvas } from '../art/RelaxCanvas'
-import type { RelaxHover } from '../art/relaxCore'
 import { InstallStrip } from '../components/AppStrips'
+import { Colline } from '../components/Colline'
 import { Md } from '../components/Md'
 import { Missions } from '../components/Missions'
 import { PlanBand } from '../components/PlanToday'
@@ -18,70 +16,32 @@ import { dayKey, useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 
 function Hero() {
-  const [hover, setHover] = useState<RelaxHover | null>(null)
-  const [waves, setWaves] = useState(0)
-  const { p, flag } = useProgress()
+  const { p } = useProgress()
   const lastId = Object.keys(p.seen).at(-1)
   const last = lastId ? algoById[lastId] : undefined
   return (
-    <section className="paper relative overflow-hidden" style={{ ['--shadow' as string]: '#ff3d9a' }}>
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="relative z-10 flex flex-col justify-center gap-5 border-b-2 border-ink p-6 sm:p-9 xl:border-b-0 xl:border-r-2">
-          <h1 className="font-display text-[clamp(40px,7.4vw,74px)] font-black leading-[0.92] xl:text-[clamp(44px,4.3vw,72px)]" style={{ fontStretch: '118%' }}>
-            <span className="overprint" data-text="Fai girare" style={{ ['--op-a' as string]: '#1d1b4b', ['--op-b' as string]: '#ff3d9a' }}>
-              Fai girare
-            </span>
-            <br />
-            <span className="overprint" data-text="gli algoritmi." style={{ ['--op-a' as string]: '#0a6fd6', ['--op-b' as string]: '#ffd60a', ['--op-x' as string]: '-4px' }}>
-              gli algoritmi.
-            </span>
-          </h1>
-          <p className="max-w-[46ch] text-[18px] leading-relaxed text-ink-soft">
-            Guardi come lavora un algoritmo, un passo alla volta, e poi provi a farlo tu. Dentro ci sono ordinamenti, alberi, grafi e programmazione dinamica, con le spiegazioni, gli esercizi risolti e qualche gioco per quando non hai voglia di studiare.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            {last ? (
-              <Link to={`/algoritmo/${last.id}?vista=prova`} className="btn btn-pink !whitespace-normal text-[17px]">
-                <Hand size={18} className="shrink-0" /> Riprendi {last.name}
-              </Link>
-            ) : (
-              <Link to="/studia/1" className="btn btn-pink text-[17px]">
-                <Play size={18} /> Inizia dal capitolo 1
-              </Link>
-            )}
-            <Link to="/sfida" className="btn btn-yellow text-[17px]">
-              <Sun size={18} /> Sfida del giorno
+    <section className="overflow-hidden rounded-[26px] border border-line bg-sky">
+      <div className="px-6 pt-8 sm:px-10 sm:pt-11">
+        <h1 className="font-display text-[clamp(36px,5.4vw,58px)] font-semibold leading-[1.08]">Gli algoritmi, con calma</h1>
+        <p className="mt-3 max-w-[54ch] text-[18px] leading-relaxed">
+          Un algoritmo è un po’ come una ricetta, cioè una fila di passi da seguire in ordine. Qui lo guardi lavorare piano, ti fermi quando vuoi e poi provi tu a fare il passo dopo. Non serve sapere già qualcosa, si parte dalle basi.
+        </p>
+        <div className="relative z-10 mt-6 flex flex-wrap gap-3">
+          {last ? (
+            <Link to={`/algoritmo/${last.id}?vista=prova`} className="btn btn-pink !whitespace-normal text-[17px]">
+              Riprendi da {last.name}
             </Link>
-          </div>
-        </div>
-        <div className="relative min-h-[340px] xl:min-h-[560px]">
-          <RelaxCanvas
-            className="absolute inset-0 cursor-crosshair"
-            onHover={setHover}
-            onSpawn={(n) => {
-              setWaves(n)
-              if (n > 3) flag('art')
-            }}
-          />
-          <AnimatePresence>
-            {hover && (
-              <motion.div key="tip" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border-2 border-ink bg-white px-2 py-1 font-mono text-xs font-bold shadow-[2px_2px_0_#1d1b4b]" style={{ left: hover.x + 14, top: hover.y - 34 }}>
-                <span className="mr-1 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: hover.ink }} />
-                distanza {hover.d}, {hover.hops} archi
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
-            <p className="max-w-[300px] rounded-xl border-2 border-ink bg-white/95 px-3 py-2 text-[13px] font-semibold leading-snug shadow-[3px_3px_0_#1d1b4b]">
-              <MousePointerClick size={15} className="mr-1 inline text-pink-deep" />
-              Questo disegno lo fa l’algoritmo di Dijkstra. Tocca un punto per far partire un’onda<span className="[@media(hover:none)]:hidden">, o passaci sopra per vedere il suo cammino minimo</span>.
-            </p>
-            <Link to="/arte" className="pointer-events-auto rounded-full border-2 border-ink bg-yellow px-3 py-1 text-xs font-bold shadow-[2px_2px_0_#1d1b4b] hover:-translate-y-0.5">
-              {waves > 3 ? `${waves} onde: apri la tavola` : 'Apri la tavola completa'}
+          ) : (
+            <Link to="/studia/1" className="btn btn-pink text-[17px]">
+              Comincia dal primo capitolo
             </Link>
-          </div>
+          )}
+          <Link to="/sfida" className="btn text-[17px]">
+            Esercizi di oggi
+          </Link>
         </div>
       </div>
+      <Colline />
     </section>
   )
 }
@@ -99,47 +59,51 @@ function Today() {
   const date = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
     <section className="mt-14" aria-labelledby="oggi">
-      <h2 id="oggi" className="font-display text-[clamp(28px,4vw,40px)] font-black first-letter:uppercase" style={{ fontStretch: '125%' }}>
+      <h2 id="oggi" className="font-display text-[clamp(28px,4vw,40px)] font-semibold first-letter:uppercase">
         {date}
       </h2>
-      <div className="paper mt-5 grid grid-cols-1 overflow-hidden md:grid-cols-2 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1.15fr)_minmax(0,1fr)]" style={{ ['--shadow' as string]: '#ffd60a' }}>
-        <Link to="/sfida" className="group flex flex-col bg-yellow p-5 transition-colors hover:bg-[#ffe14a] sm:p-6">
-          <span className="font-display text-2xl font-black leading-tight">Sfida del giorno</span>
-          <span className="mt-1 text-[15px] font-medium">{done ? `Fatta: ${res.filter(Boolean).length} giuste su ${DAILY_COUNT}.` : res.length ? `Te ne mancano ${DAILY_COUNT - res.length}.` : 'Sei esercizi da sei capitoli, gli stessi per tutti.'}</span>
-          <span className="mt-5 grid grid-cols-3 gap-2" aria-hidden>
+      <div className="mt-5 grid grid-cols-1 gap-x-10 gap-y-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <div className="paper p-5 sm:p-7">
+          <h3 className="font-display text-2xl font-semibold leading-tight">Sei esercizi per oggi</h3>
+          <p className="mt-1 text-[16.5px] text-ink-soft">
+            {done ? `Li hai finiti tutti, e ${res.filter(Boolean).length} su ${DAILY_COUNT} erano giusti.` : res.length ? `Ne hai fatti ${res.length}, te ne restano ${DAILY_COUNT - res.length}.` : 'Ognuno viene da un argomento diverso. Domani ne trovi altri sei.'}
+          </p>
+          <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3" aria-hidden>
             {set.map((q, i) => (
-              <span key={i} className="grid h-14 place-items-center rounded-xl border-2 border-ink px-1 text-center text-[13px] font-bold leading-tight transition-transform duration-200 group-hover:-translate-y-0.5" style={res[i] === 0 ? { background: '#fff' } : { background: chInk(q.gen.chapter), color: chOnInk(q.gen.chapter), transitionDelay: `${i * 25}ms` }}>
-                {res[i] === 1 ? <Check size={20} strokeWidth={3.5} /> : chapters[q.gen.chapter - 1].short}
-              </span>
+              <li key={i} className="flex items-center gap-2 text-[15px] leading-tight">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={res[i] === 0 ? { border: '1.5px solid #83968b' } : { background: chInk(q.gen.chapter), color: chOnInk(q.gen.chapter) }}>
+                  {res[i] === 1 && <Check size={16} strokeWidth={3} />}
+                </span>
+                {chapters[q.gen.chapter - 1].short}
+              </li>
             ))}
-          </span>
-          <span className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-            <span className="btn">{done ? 'Rivedi' : res.length ? 'Continua' : 'Inizia'}</span>
-            {streak > 0 && <span className="text-[15px] font-bold">{streak === 1 ? 'Un giorno di fila' : `${streak} giorni di fila`}</span>}
-          </span>
-        </Link>
-        <div className="border-ink p-5 max-xl:order-last max-xl:border-t-2 sm:p-6 md:max-xl:col-span-2 xl:border-l-2">
-          <h3 className="font-display text-2xl font-black leading-tight">Missioni</h3>
-          <Missions className="mt-2" />
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/sfida" className="btn btn-pink">
+              {done ? 'Rivedi le risposte' : res.length ? 'Continua' : 'Comincia'}
+            </Link>
+            {streak > 1 && <span className="text-[15px] text-ink-soft">Sei a {streak} giorni di fila</span>}
+          </div>
         </div>
-        <Link to="/arena/mistero" className="group flex flex-col border-ink bg-ink p-5 text-white max-md:border-t-2 sm:p-6 md:border-l-2">
-          <span className="font-display text-2xl font-black leading-tight">Algoritmo misterioso</span>
-          {solved ? (
-            <span className="mt-4 text-[17px]">{solved > 1 ? `Era ${algoById[mystery.algo].name}, preso con ${7 - solved} ${7 - solved === 1 ? 'indizio' : 'indizi'}.` : `Era ${algoById[mystery.algo].name}. Domani ne arriva un altro.`}</span>
-          ) : (
-            <span className="mt-4 block text-[19px] font-medium leading-snug">
-              <Md text={`«${mystery.clues[0]}»`} className="[&_code]:!bg-white/15 [&_code]:!text-white [&_p]:!m-0" />
-            </span>
-          )}
-          <span className="mt-5 flex flex-col gap-2" aria-hidden>
-            {[72, 88, 54].map((w, i) => (
-              <span key={i} className="block h-3 rounded bg-white/20 transition-all duration-500 group-hover:bg-pink" style={{ width: `${w}%`, transitionDelay: `${i * 60}ms` }} />
-            ))}
-          </span>
-          <span className="mt-auto pt-5">
-            <span className="btn btn-pink">{solved ? 'Allenati con un altro' : 'Indovina chi è'}</span>
-          </span>
-        </Link>
+        <div className="flex flex-col gap-8">
+          <div>
+            <h3 className="font-display text-2xl font-semibold leading-tight">Piccoli obiettivi</h3>
+            <Missions className="mt-2" />
+          </div>
+          <div className="border-t border-line pt-6">
+            <h3 className="font-display text-2xl font-semibold leading-tight">Chi sono?</h3>
+            {solved ? (
+              <p className="mt-2 text-[17px]">{solved > 1 ? `Era ${algoById[mystery.algo].name}, e lo hai capito con ${7 - solved} ${7 - solved === 1 ? 'indizio' : 'indizi'}.` : `Era ${algoById[mystery.algo].name}. Domani ne arriva un altro.`}</p>
+            ) : (
+              <div className="mt-2 text-[18px] [font-family:var(--font-read)] leading-relaxed">
+                <Md text={`«${mystery.clues[0]}»`} className="[&_p]:!m-0" />
+              </div>
+            )}
+            <Link to="/arena/mistero" className="link mt-3 inline-block">
+              {solved ? 'Provane un altro' : 'Indovina di quale algoritmo si parla'}
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -153,11 +117,11 @@ function Formats() {
   return (
     <section className="mt-20" aria-labelledby="formati">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="formati" className="font-display text-[clamp(28px,4vw,40px)] font-black" style={{ fontStretch: '125%' }}>
-          Se oggi non hai voglia di esercizi
+        <h2 id="formati" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
+          Per imparare giocando
         </h2>
         <Link to="/arena" className="btn">
-          Tutta l’arena
+          Vedi tutti i giochi
         </Link>
       </div>
       <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -178,11 +142,11 @@ function Important() {
   const seen = list.filter((a) => (p.topics[`algo:${a.id}`]?.correct ?? 0) > 0).length
   return (
     <section className="mt-20" aria-labelledby="esame-top">
-      <h2 id="esame-top" className="font-display text-[clamp(28px,4vw,40px)] font-black" style={{ fontStretch: '125%' }}>
-        Gli algoritmi da sapere bene
+      <h2 id="esame-top" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
+        Quelli che conviene conoscere bene
       </h2>
       <p className="mt-2 text-[17px] text-ink-soft">
-        Ne hai già provati {seen} su {list.length}. Toccane uno per cominciare dalla prova guidata.
+        {seen ? `Finora ne hai provati ${seen} su ${list.length}.` : 'Li ritrovi in tantissimi programmi che usi ogni giorno.'} Scegline uno e ti guidiamo passo dopo passo.
       </p>
       <ul className="mt-5 flex flex-wrap gap-2.5">
         {list.map((a) => {
@@ -191,10 +155,10 @@ function Important() {
             <li key={a.id}>
               <Link
                 to={`/algoritmo/${a.id}?vista=prova`}
-                className="exam-chip inline-flex items-center gap-2 rounded-xl border-2 border-ink px-3 py-1.5 text-[16px] font-bold"
+                className="exam-chip inline-flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white px-3 py-1.5 text-[16px] font-medium"
                 style={{ ['--c' as string]: chInk(a.chapter), ['--on' as string]: chOnInk(a.chapter), ...(ok ? { background: chInk(a.chapter), color: chOnInk(a.chapter) } : {}) }}
               >
-                {ok ? <Check size={16} strokeWidth={3} aria-label="provato" /> : <span className="h-3 w-3 rounded-full border-2 border-ink" style={{ background: chInk(a.chapter) }} aria-hidden />}
+                {ok ? <Check size={16} strokeWidth={3} aria-label="provato" /> : <span className="h-3 w-3 rounded-full" style={{ background: chInk(a.chapter) }} aria-hidden />}
                 {a.name}
               </Link>
             </li>
@@ -213,19 +177,19 @@ export default function Home() {
       <PlanBand />
       <Today />
       <section className="mt-20" aria-labelledby="mappa">
-        <h2 id="mappa" className="font-display text-[clamp(28px,4vw,40px)] font-black" style={{ fontStretch: '125%' }}>
-          Mappa dei capitoli
+        <h2 id="mappa" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
+          Da dove si passa
         </h2>
-        <p className="mb-6 mt-2 max-w-[62ch] text-[17px] text-ink-soft">Le strade collegano ogni capitolo a quelli che vengono dopo. Scegline uno per sapere cosa conviene studiare prima. L’anello scuro mostra quanto lo sai già.</p>
+        <p className="mb-6 mt-2 max-w-[62ch] text-[17px] text-ink-soft">Ogni strada porta da un argomento a quelli che si capiscono meglio dopo. Tocca un numero per vedere di cosa parla. L’anello intorno cresce man mano che lo impari.</p>
         <ProgramMap />
       </section>
       <Formats />
       <Important />
-      <footer className="mt-24 flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/15 pt-5 text-sm text-lead">
-        <span>ASD Lab, un’app per studiare algoritmi e strutture dati.</span>
-        <a href="./arte/rilassamento.html" className="font-bold text-ink underline decoration-pink decoration-2 underline-offset-4">
-          Il disegno in alto, a tutto schermo
-        </a>
+      <footer className="mt-24 flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 pt-5 text-sm text-lead">
+        <span>ASD Lab è un posto tranquillo per imparare come ragionano i programmi.</span>
+        <Link to="/arte" className="link">
+          Disegna con un algoritmo
+        </Link>
       </footer>
     </div>
   )

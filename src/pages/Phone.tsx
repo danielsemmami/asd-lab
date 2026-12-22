@@ -12,17 +12,17 @@ export default function Phone() {
   const kind = device()
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="font-display text-[clamp(34px,6.4vw,70px)] font-black leading-[0.93]" style={{ fontStretch: '118%' }}>
-        {kind === 'desktop' ? 'Portala sul telefono' : 'ASD Lab come app'}
+      <h1 className="font-display text-[clamp(34px,6.4vw,54px)] font-semibold leading-[1.12]">
+        {kind === 'desktop' ? 'Portala sul telefono' : 'Mettila sul telefono'}
       </h1>
       {kind === 'desktop' ? <FromDesktop /> : <InstallHere kind={kind} />}
-      <section className="mt-12 border-t-2 border-ink pt-6" aria-labelledby="ovunque">
-        <h2 id="ovunque" className="font-display text-[clamp(24px,3.6vw,36px)] font-black">
+      <section className="mt-12 border-t border-line pt-6" aria-labelledby="ovunque">
+        <h2 id="ovunque" className="font-display text-[clamp(24px,3.6vw,36px)] font-semibold">
           Riprendi da dove eri
         </h2>
         <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-ink-soft">
-          Sull’altro dispositivo entra come <strong className="text-ink">{conto?.nome}</strong>: XP, carte, voti e piano d’esame sono già lì. Senza connessione puoi studiare lo stesso, e quando torna tutto si riunisce. Lo stato del salvataggio è nella pagina{' '}
-          <Link to="/account" className="font-bold text-ink underline decoration-2 underline-offset-2">
+          Sull’altro dispositivo entra come <strong className="text-ink">{conto?.nome}</strong> e ritrovi tutto come l’avevi lasciato. Puoi studiare anche senza connessione, i progressi si aggiornano appena torna. Se vuoi controllare che sia tutto salvato, guarda la pagina{' '}
+          <Link to="/account" className="font-semibold text-ink underline decoration-2 underline-offset-2">
             Account
           </Link>
           .
@@ -44,15 +44,15 @@ function FromDesktop() {
   }, [big])
   const label = 'Codice QR con il link all’app'
   return (
-    <section className="paper mt-8 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" style={{ ['--shadow' as string]: '#0a6fd6' }}>
-      <div className="grid content-center justify-items-center border-ink bg-yellow px-6 py-8 max-md:border-b-2 md:border-r-2">
-        <div className="w-full max-w-[330px] rounded-[34px] border-[3px] border-ink bg-ink p-3 pt-7">
+    <section className="paper mt-8 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div className="grid content-center justify-items-center border-line bg-sky px-6 py-8 max-md:border-b md:border-r">
+        <div className="w-full max-w-[330px] rounded-[34px] border-[1.5px] border-line bg-ink p-3 pt-7">
           <button onClick={() => setBig(true)} aria-label="Ingrandisci il codice" className="block w-full cursor-zoom-in overflow-hidden rounded-[18px] bg-white p-1.5">
             <Qr url={appUrl()} label={label} />
           </button>
           <div className="mx-auto mt-3 h-1.5 w-24 rounded-full bg-white/40" />
         </div>
-        <p className="mt-3 text-[15px] font-semibold">Toccalo per ingrandirlo.</p>
+        <p className="mt-3 text-[15px] font-medium">Toccalo per ingrandirlo.</p>
         {big &&
           createPortal(
             <div role="dialog" aria-modal="true" aria-label="Codice QR ingrandito" onClick={() => setBig(false)} className="fixed inset-0 z-[99] grid cursor-zoom-out place-items-center bg-white p-4">
@@ -68,12 +68,12 @@ function FromDesktop() {
       </div>
       <div className="flex flex-col justify-center gap-6 p-6 sm:p-9">
         {isLocal() && (
-          <p className="rounded-xl border-2 border-ink bg-red-soft px-4 py-3 text-[15.5px] font-semibold leading-snug">Stai usando la copia che gira sul tuo computer, e il telefono non la vede. Il codice funziona quando apri questa pagina dal sito pubblicato.</p>
+          <p className="rounded-xl border-[1.5px] border-line bg-red-soft px-4 py-3 text-[15.5px] font-medium leading-snug">Stai usando la copia che gira sul tuo computer, e il telefono non la vede. Il codice funziona quando apri questa pagina dal sito pubblicato.</p>
         )}
         <ol className="flex flex-col gap-4 text-[18px] leading-snug">
           {['Inquadra il codice con la fotocamera del telefono.', 'Entra con il tuo account e tocca Installa.', 'ASD Lab compare tra le tue app, a schermo intero e anche senza connessione.'].map((t, i) => (
             <li key={t} className="grid grid-cols-[38px_minmax(0,1fr)] items-start gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-ink bg-white font-display text-lg font-black">{i + 1}</span>
+              <span className="grid h-9 w-9 place-items-center rounded-full border-[1.5px] border-line bg-white font-display text-lg font-semibold">{i + 1}</span>
               <span className="pt-1.5">{t}</span>
             </li>
           ))}
@@ -97,8 +97,8 @@ function InstallHere({ kind }: { kind: 'android' | 'ios' }) {
   const box = useRef<HTMLDivElement>(null)
   if (installed || isApp())
     return (
-      <p className="mt-6 flex items-center gap-3 rounded-2xl border-2 border-ink bg-green-soft px-5 py-4 text-[17px] font-semibold">
-        <Check size={24} strokeWidth={3} className="shrink-0" /> {isApp() ? 'La stai usando come app: funziona anche senza connessione.' : 'Installata. Cerca ASD Lab tra le tue app.'}
+      <p className="mt-6 flex items-center gap-3 rounded-2xl border-[1.5px] border-line bg-green-soft px-5 py-4 text-[17px] font-medium">
+        <Check size={24} strokeWidth={3} className="shrink-0" /> {isApp() ? 'La stai già usando come app. Funziona anche senza connessione.' : 'Installata. Cerca ASD Lab tra le tue app.'}
       </p>
     )
   const steps =
@@ -114,9 +114,9 @@ function InstallHere({ kind }: { kind: 'android' | 'ios' }) {
           { icon: Smartphone, t: 'Apri ASD Lab dalla nuova icona.' },
         ]
   return (
-    <section ref={box} className="paper mt-6 overflow-hidden" style={{ ['--shadow' as string]: '#ff3d9a' }}>
+    <section ref={box} className="paper mt-6 overflow-hidden">
       <div className="p-5 sm:p-7">
-        <p className="text-[17.5px] leading-snug">Si apre a schermo intero dalla sua icona e funziona anche senza connessione, per esempio in treno.</p>
+        <p className="text-[17.5px] leading-snug">Avrà la sua icona tra le altre app e potrai aprirla anche in treno, quando non c’è rete.</p>
         {can ? (
           <button onClick={async () => (await install()) && celebrate(box.current)} className="btn btn-pink mt-5 w-full !py-3.5 text-[19px]">
             <Download size={21} /> Installa ASD Lab
@@ -124,8 +124,8 @@ function InstallHere({ kind }: { kind: 'android' | 'ios' }) {
         ) : (
           <ol className="mt-5 flex flex-col gap-3.5">
             {steps.map((s) => (
-              <li key={s.t} className="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-3 text-[17px] font-semibold leading-snug">
-                <span className="grid h-11 w-11 place-items-center rounded-xl border-2 border-ink bg-yellow">
+              <li key={s.t} className="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-3 text-[17px] font-medium leading-snug">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-green-soft">
                   <s.icon size={21} />
                 </span>
                 {s.t}

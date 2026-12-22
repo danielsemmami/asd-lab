@@ -114,7 +114,7 @@ export function graphView(g: G, opts: { nodeTones?: Record<number, Tone>; edgeTo
 
 const graphFields = (withSource: boolean, allowDirected: boolean, weighted = true): Field[] => [
   { key: 'n', label: 'Numero di vertici (1..n)', type: 'number', min: 2, max: 10 },
-  { key: 'edges', label: weighted ? 'Archi u-v:peso' : 'Archi u-v', type: 'text' },
+  { key: 'edges', label: weighted ? 'Archi, nella forma u-v:peso' : 'Archi u-v', type: 'text' },
   ...(allowDirected ? [{ key: 'directed', label: 'Grafo', type: 'select' as const, options: [{ value: 'no', label: 'Non orientato' }, { value: 'yes', label: 'Orientato' }] }] : []),
   ...(withSource ? [{ key: 's', label: 'Sorgente s', type: 'number' as const, min: 1, max: 10 }] : []),
 ]
@@ -133,7 +133,7 @@ export const bfs: Algorithm = {
   name: 'Visita in ampiezza (BFS)',
   chapter: 12,
   important: true,
-  blurb: 'Esplora per livelli con una coda; calcola le distanze in numero di archi.',
+  blurb: 'Esplora il grafo allargandosi un passo alla volta, come le onde nell’acqua, e intanto conta quanti archi servono per arrivare a ogni vertice.',
   pseudo: ['function BFS(Graph G, Vertex s) → Tree', '  for each v ∈ V do v.mark = false', '  T = {s}', '  F = Queue', '  Enqueue(F, s); s.mark = true; s.dist = 0', '  while F ≠ ∅ do', '    u = Dequeue(F)', '    Visit(u)', '    for each v adiacente a u do', '      if ¬ v.mark then', '        v.mark = true; T = T ∪ {v}', '        Enqueue(F, v)', '        v.parent = u; v.dist = u.dist + 1', '      end if', '    end for', '  end while', '  return T'],
   fields: graphFields(true, true, false),
   defaults: { ...DEMO },
@@ -158,11 +158,11 @@ export const bfs: Algorithm = {
     })
     mark[s] = true
     dist[s] = 0
-    R.push(view(), `Sorgente ${s}: marcata, distanza 0, in coda. I vicini si esaminano in ordine crescente.`, 5)
+    R.push(view(), `Si parte da ${s}. Lo marco, gli do distanza 0 e lo metto in coda. I vicini si guardano in ordine crescente.`, 5)
     let asks = 0
     while (Q.length) {
       const u = Q[0]
-      if (asks++ < 6 && order.length > 0) R.push(view(), 'Prossima estrazione dalla coda.', 7, undefined, { type: 'pick', target: 'node', prompt: 'Quale vertice viene estratto (Dequeue) adesso?', answer: [`v${u}`], hint: 'FIFO: il primo entrato in coda.' })
+      if (asks++ < 6 && order.length > 0) R.push(view(), 'Prossima estrazione dalla coda.', 7, undefined, { type: 'pick', target: 'node', prompt: 'Quale vertice viene estratto (Dequeue) adesso?', answer: [`v${u}`], hint: 'È una coda, quindi esce il primo che è entrato.' })
       Q.shift()
       order.push(u)
       nt[u] = 'active'
@@ -173,12 +173,12 @@ export const bfs: Algorithm = {
           dist[v] = dist[u] + 1
           Q.push(v)
           et[e] = 'path'
-          R.push(view(), `${v} non marcato: lo marco, parent = ${u}, dist = ${dist[v]}, in coda.`, 12, { u, v })
-        } else R.push(view(), `${v} già marcato: ignoro.`, 10, { u, v })
+          R.push(view(), `${v} non è marcato. Lo marco con parent = ${u} e dist = ${dist[v]}, poi lo metto in coda.`, 12, { u, v })
+        } else R.push(view(), `${v} è già marcato, lo salto.`, 10, { u, v })
       }
       nt[u] = 'done'
     }
-    R.push(view(), `Ordine di visita: ${order.join(', ')}. Gli archi blu formano l'albero BFS (cammini minimi in numero di archi).`, 17)
+    R.push(view(), `L’ordine di visita è ${order.join(', ')}. Gli archi blu formano l'albero BFS (cammini minimi in numero di archi).`, 17)
     return R.frames
   },
   costs: [
@@ -186,17 +186,17 @@ export const bfs: Algorithm = {
     { op: 'BFS con matrice di adiacenza', worst: 'O(n²)' },
   ],
   explain: `## Idea
-Come un sasso nel lago: prima tutti i vertici a distanza 1 da \`s\`, poi quelli a distanza 2, e così via. Usa una **coda** e marca i vertici quando vengono **scoperti** (non quando vengono visitati), così ognuno entra in coda una sola volta.
+È come lanciare un sasso in un lago. Prima si raggiungono tutti i vertici a distanza 1 da \`s\`, poi quelli a distanza 2, e così via. Usa una **coda** e marca i vertici quando vengono **scoperti** (non quando vengono visitati), così ognuno entra in coda una sola volta.
 
 ## Cosa produce
 - Un **albero BFS** (\`parent\`), che contiene un **cammino minimo** (in numero di archi) da \`s\` a ogni vertice raggiungibile.
-- \`v.dist\` = distanza in archi. \`PrintPath\` ricostruisce il cammino risalendo i \`parent\`.
+- In \`v.dist\` c'è la distanza in archi. \`PrintPath\` ricostruisce il cammino risalendo i \`parent\`.
 
 ## Costo
-Ogni vertice entra in coda al più una volta, ogni lista di adiacenza si scorre una volta: \`O(n + m)\` con liste, \`O(n²)\` con matrice.
+Ogni vertice entra in coda al più una volta, ogni lista di adiacenza si scorre una volta. In tutto \`O(n + m)\` con le liste e \`O(n²)\` con la matrice.
 
 ## Negli esercizi
-Convenzione: i vicini si esaminano in ordine crescente (o alfabetico). Scrivi l'ordine di visita e disegna l'albero.`,
+Di solito i vicini si guardano in ordine crescente (o alfabetico). Scrivi l'ordine di visita e disegna l'albero.`,
 }
 
 /* ---------------------------------- DFS ---------------------------------- */
@@ -222,13 +222,13 @@ export const dfs: Algorithm = {
     const stack: number[] = []
     const badges = () => Object.fromEntries(Array.from({ length: g.n }, (_, i) => [i + 1, dt[i + 1] ? `${dt[i + 1]}/${ft[i + 1] || '·'}` : '']))
     const view = (): View => ({ kind: 'stack', views: [graphView(g, { nodeTones: Object.fromEntries(color.map((c, i) => [i, c])), edgeTones: et, badges: badges(), weighted: false }), { kind: 'array', title: 'Pila delle chiamate ricorsive', key: 'S', cells: stack.map((x, i) => ({ id: `s${i}`, v: x })) }] })
-    R.push(view(), 'Tutti bianchi. Etichetta su ogni vertice: dt/ft (scoperta/fine).', 3)
+    R.push(view(), 'All’inizio sono tutti bianchi. Accanto a ogni vertice c’è dt/ft, cioè il tempo di scoperta e quello di fine.', 3)
     let asks = 0
     const visit = (u: number) => {
       color[u] = 'active'
       dt[u] = ++time
       stack.push(u)
-      R.push(view(), `DFS-Visit(${u}): grigio, dt = ${time}.`, 8, { time, u })
+      R.push(view(), `Entro in ${u} con DFS-Visit(${u}). Diventa grigio e dt = ${time}.`, 8, { time, u })
       for (const { v, e } of A[u]) {
         if (color[v] === 'idle') {
           const nextWhite = v
@@ -236,15 +236,15 @@ export const dfs: Algorithm = {
           et[e] = 'path'
           visit(v)
           color[u] = 'active'
-        } else R.push(view(), `${v} non è bianco (${color[v] === 'active' ? 'grigio: arco all’indietro' : 'nero'}): ignoro.`, 10, { u, v })
+        } else R.push(view(), `${v} ${color[v] === 'active' ? 'è grigio, quindi questo è un arco all’indietro' : 'è nero'}. Non ci entro.`, 10, { u, v })
       }
       color[u] = 'done'
       ft[u] = ++time
       stack.pop()
-      R.push(view(), `${u} terminato: nero, ft = ${time}.`, 16, { time, u })
+      R.push(view(), `Con ${u} ho finito. Diventa nero e ft = ${time}.`, 16, { time, u })
     }
     for (let u = 1; u <= g.n; u++) if (color[u] === 'idle') {
-      R.push(view(), `${u} è bianco: nuovo albero della foresta DF.`, 5, { u })
+      R.push(view(), `${u} è ancora bianco, comincia un nuovo albero della foresta DF.`, 5, { u })
       visit(u)
     }
     R.push(view(), 'Foresta DF completa (archi blu). Ogni intervallo [dt, ft] è annidato o disgiunto (teorema delle parentesi).', 17)
@@ -252,17 +252,17 @@ export const dfs: Algorithm = {
   },
   costs: [{ op: 'DFS con liste di adiacenza', worst: 'Θ(n + m)' }],
   explain: `## Idea
-Dal vertice corrente vai al primo vicino non ancora scoperto e continua da lì; quando non ci sono più vicini bianchi, **torna indietro** (backtracking). Ricorsiva, oppure iterativa con una **pila**.
+Dal vertice corrente vai al primo vicino non ancora scoperto e continua da lì, come in un labirinto. Quando non ci sono più vicini bianchi **torna indietro** (backtracking). Si scrive in modo ricorsivo, oppure con una **pila**.
 
 ## Colori e tempi
-- **Bianco**: non scoperto. **Grigio**: scoperto, chiamata ancora aperta. **Nero**: terminato.
+- Un vertice **bianco** non è ancora stato scoperto, uno **grigio** è scoperto ma la sua chiamata è ancora aperta, uno **nero** è finito.
 - \`dt\` (discovery time) e \`ft\` (finish time) usano un unico contatore globale.
-- Teorema delle parentesi: per due vertici gli intervalli \`[dt, ft]\` sono **disgiunti** o **uno contenuto nell'altro**.
+- Per il teorema delle parentesi, presi due vertici, gli intervalli \`[dt, ft]\` sono **disgiunti** o **uno contenuto nell'altro**.
 
 ## Classificazione degli archi (grafi orientati)
-- **dell'albero**: verso un vertice bianco;
-- **all'indietro**: verso un vertice grigio → c'è un **ciclo**;
-- **in avanti / di attraversamento**: verso un vertice nero.
+- Un arco **dell'albero** va verso un vertice bianco.
+- Un arco **all'indietro** va verso un vertice grigio, e vuol dire che c'è un **ciclo**.
+- Un arco **in avanti** o **di attraversamento** va verso un vertice nero.
 
 ## Costo
 \`Θ(n + m)\`. A differenza della BFS copre **tutto** il grafo e restituisce una **foresta**.`,
@@ -312,20 +312,20 @@ export const connectedComponents: Algorithm = {
       }
     }
     for (let u = 1; u <= g.n; u++) if (cc[u] < 0) {
-      R.push(view(), `${u} non ha etichetta: inizia la componente ${k}.`, 6, { k })
+      R.push(view(), `${u} non ha ancora un’etichetta, quindi comincia la componente ${k}.`, 6, { k })
       visit(u)
       k++
     }
     R.push(view(), `${k} componenti connesse. Costo Θ(n + m).`, 7, { k })
     return R.frames
   },
-  costs: [{ op: 'CC', worst: 'Θ(n + m)' }, { op: 'SCC (due visite per ogni vertice)', worst: 'O(n(n + m))', note: 'Tarjan: O(n + m)' }],
+  costs: [{ op: 'CC', worst: 'Θ(n + m)' }, { op: 'SCC (due visite per ogni vertice)', worst: 'O(n(n + m))', note: 'con Tarjan O(n + m)' }],
   explain: `## Componenti connesse (grafi non orientati)
-\`u\` e \`v\` sono connessi se esiste un cammino tra loro: è una **relazione di equivalenza**, le classi sono le componenti connesse. Basta lanciare una visita da ogni vertice non ancora etichettato.
+\`u\` e \`v\` sono connessi se esiste un cammino tra loro. È una **relazione di equivalenza**, e le sue classi sono le componenti connesse. Basta lanciare una visita da ogni vertice non ancora etichettato.
 
 ## Componenti fortemente connesse (orientati)
 \`u\` e \`v\` fortemente connessi se c'è un cammino \`u → v\` **e** uno \`v → u\`.
-\`SCC(x) = D(x) ∩ A(x)\`: i discendenti di \`x\` (visita su \`G\`) intersecati con gli antenati (visita sul **grafo trasposto** \`Gᵀ\`).`,
+\`SCC(x) = D(x) ∩ A(x)\`, cioè i discendenti di \`x\`, trovati con una visita su \`G\`, che sono anche suoi antenati, trovati con una visita sul **grafo trasposto** \`Gᵀ\`.`,
 }
 
 /* -------------------------------- Kruskal -------------------------------- */
@@ -363,22 +363,22 @@ export const kruskal: Algorithm = {
         R.push(view(k), `Aggiunto. Peso parziale ${total}.`, 10, { peso: total })
       } else {
         et[i] = 'muted'
-        R.push(view(k), `Scartato: ${e.u} e ${e.v} sono già connessi.`, 9)
+        R.push(view(k), `Questo lo scarto, ${e.u} e ${e.v} sono già connessi.`, 9)
       }
     })
     R.push(view(), `MST di peso ${total}.`, 14, { peso: total })
     return R.frames
   },
-  costs: [{ op: 'Kruskal', worst: 'O(m log n)', note: 'domina l’ordinamento degli archi; m find/union' }],
+  costs: [{ op: 'Kruskal', worst: 'O(m log n)', note: 'pesa soprattutto l’ordinamento degli archi, poi ci sono m find/union' }],
   explain: `## MST
 Dato un grafo non orientato, connesso e pesato, un **albero di copertura minimo** è un sottoinsieme di \`n−1\` archi che connette tutti i vertici con peso totale minimo.
 
 ## Regole generiche
-- **Regola del taglio**: dato un taglio che nessun arco blu attraversa, l'arco di peso **minimo** che lo attraversa può essere colorato di blu (sta in un MST).
-- **Regola del ciclo**: in un ciclo senza archi rossi, l'arco di peso **massimo** può essere colorato di rosso (escluso).
+- Per la **regola del taglio**, dato un taglio che nessun arco blu attraversa, l'arco di peso **minimo** che lo attraversa può essere colorato di blu (sta in un MST).
+- Per la **regola del ciclo**, in un ciclo senza archi rossi, l'arco di peso **massimo** può essere colorato di rosso (escluso).
 
 ## Kruskal
-Considera gli archi in ordine di peso crescente e aggiunge ciascuno se **non crea un ciclo**, cioè se collega due alberi diversi della foresta. Per verificarlo in fretta usa una struttura **Union-Find**.
+Kruskal guarda gli archi dal più leggero al più pesante e aggiunge ciascuno se **non crea un ciclo**, cioè se collega due alberi diversi della foresta. Per verificarlo in fretta usa una struttura **Union-Find**.
 
 ## Costo
 Ordinamento \`O(m log m) = O(m log n)\` + \`m\` operazioni find/union.`,
@@ -417,7 +417,7 @@ export const prim: Algorithm = {
       if (cur) nt[cur] = 'active'
       return graphView(g, { nodeTones: nt, edgeTones: et, badges: Object.fromEntries(dist.map((d, i) => [i, fmt(d)]).slice(1)) })
     }
-    R.push(view(), `Partiamo da ${s}. L'etichetta è v.dist: il peso dell'arco più leggero che collega v all'albero.`, 4)
+    R.push(view(), `Partiamo da ${s}. L’etichetta è v.dist, cioè il peso dell’arco più leggero che collega v all’albero.`, 4)
     let total = 0
     let asks = 0
     while (inQ.size) {
@@ -427,7 +427,7 @@ export const prim: Algorithm = {
       inQ.delete(u)
       inM[u] = true
       total += dist[u]
-      R.push(view(u), `Estraggo ${u} (dist ${dist[u]})${par[u] ? `: aggiungo l'arco {${par[u]}, ${u}}` : ''}.`, 7, { u, peso: total })
+      R.push(view(u), `Estraggo ${u} (dist ${dist[u]})${par[u] ? ` e aggiungo l’arco {${par[u]}, ${u}}` : ''}.`, 7, { u, peso: total })
       for (const { v, w, e } of A[u]) {
         if (inM[v]) continue
         if (dist[v] === INF) {
@@ -435,12 +435,12 @@ export const prim: Algorithm = {
           par[v] = u
           parE[v] = e
           inQ.add(v)
-          R.push(view(u), `${v}: Insert con chiave ${w}.`, 11, { u, v })
+          R.push(view(u), `Insert di ${v} con chiave ${w}.`, 11, { u, v })
         } else if (w < dist[v]) {
           dist[v] = w
           par[v] = u
           parE[v] = e
-          R.push(view(u), `${v}: DecreaseKey a ${w} (arco {${u}, ${v}} più leggero).`, 13, { u, v })
+          R.push(view(u), `DecreaseKey di ${v} a ${w}, perché l’arco {${u}, ${v}} è più leggero.`, 13, { u, v })
         }
       }
     }
@@ -452,13 +452,13 @@ export const prim: Algorithm = {
     { op: 'Prim con array (senza heap)', worst: 'O(n²)', note: 'meglio su grafi densi' },
   ],
   explain: `## Idea
-Parti da un vertice \`s\` e fai crescere **un solo albero**: a ogni passo aggiungi l'arco di peso minimo che collega un vertice dell'albero a uno fuori. È la **regola del taglio** applicata al taglio (albero, resto).
+Parti da un vertice \`s\` e fai crescere **un solo albero**. A ogni passo aggiungi l'arco di peso minimo che collega un vertice dell'albero a uno fuori. È la **regola del taglio** applicata al taglio (albero, resto).
 
 ## Implementazione
-Una **coda di priorità** contiene i vertici fuori dall'albero con chiave \`v.dist\` = peso del miglior arco verso l'albero. Quando un vertice entra, si aggiornano i vicini (\`Insert\` o \`DecreaseKey\`).
+Una **coda di priorità** contiene i vertici fuori dall'albero e la chiave \`v.dist\` è il peso del miglior arco verso l'albero. Quando un vertice entra, si aggiornano i vicini (\`Insert\` o \`DecreaseKey\`).
 
 ## Costo
-\`n\` estrazioni + al più \`m\` decreaseKey: \`O(m log n)\` con heap binario. Struttura identica a **Dijkstra**: cambia solo la chiave (\`w(u,v)\` invece di \`D[u] + w(u,v)\`).`,
+Ci sono \`n\` estrazioni e al più \`m\` decreaseKey, quindi \`O(m log n)\` con heap binario. La struttura è la stessa di **Dijkstra**, cambia solo la chiave (\`w(u,v)\` invece di \`D[u] + w(u,v)\`).`,
 }
 
 /* -------------------------------- Dijkstra ------------------------------- */
@@ -511,7 +511,7 @@ export const dijkstra: Algorithm = {
       }
       Q.delete(u)
       done[u] = true
-      R.push(view(u), `Estraggo ${u}: D[${u}] = ${fmt(D[u])} è definitiva.`, 6, { u })
+      R.push(view(u), `Estraggo ${u}. Da ora D[${u}] = ${fmt(D[u])} è definitiva.`, 6, { u })
       for (const { v, w, e } of A[u]) {
         if (done[v]) continue
         const nd = D[u] + w
@@ -519,16 +519,16 @@ export const dijkstra: Algorithm = {
           D[v] = nd
           predE[v] = e
           Q.add(v)
-          R.push(view(u, e), `${v}: D era ∞ → ${nd}. Insert.`, 9, { u, v })
+          R.push(view(u, e), `D di ${v} era ∞ e diventa ${nd}. Insert.`, 9, { u, v })
         } else if (nd < D[v]) {
           const old = D[v]
           D[v] = nd
           predE[v] = e
-          R.push(view(u, e), `${v}: ${D[u]} + ${w} = ${nd} < ${old} → DecreaseKey.`, 11, { u, v })
-        } else R.push(view(u, e), `${v}: ${D[u]} + ${w} = ${nd} ≥ ${D[v]}, nessun miglioramento.`, 10, { u, v })
+          R.push(view(u, e), `Per ${v} si ha ${D[u]} + ${w} = ${nd} < ${old}, quindi DecreaseKey.`, 11, { u, v })
+        } else R.push(view(u, e), `Per ${v} si ha ${D[u]} + ${w} = ${nd} ≥ ${D[v]}, nessun miglioramento.`, 10, { u, v })
       }
     }
-    R.push(view(), `Distanze finali da ${s}: ${D.slice(1).map((d, i) => `${i + 1}:${fmt(d)}`).join('  ')}. Gli archi blu formano l'albero dei cammini minimi.`, 15)
+    R.push(view(), `Le distanze finali da ${s} sono ${D.slice(1).map((d, i) => `${fmt(d)} per ${i + 1}`).join(', ')}. Gli archi blu formano l'albero dei cammini minimi.`, 15)
     return R.frames
   },
   costs: [
@@ -537,16 +537,16 @@ export const dijkstra: Algorithm = {
     { op: 'Dijkstra con d-heap (d = m/n)', worst: 'O(m log_{m/n} n)' },
   ],
   explain: `## Ipotesi
-Tutti gli archi hanno peso **≥ 0**. Con pesi negativi Dijkstra può sbagliare: usa Bellman-Ford.
+Tutti gli archi hanno peso **≥ 0**. Con pesi negativi Dijkstra può sbagliare, e allora si usa Bellman-Ford.
 
 ## Idea (greedy)
-Mantiene stime \`D[v]\` e un insieme di vertici "definitivi". A ogni passo estrae dalla coda il vertice con \`D\` **minima**: per il **Lemma di Dijkstra** la sua stima è esatta. Poi rilassa gli archi uscenti.
+Mantiene stime \`D[v]\` e un insieme di vertici "definitivi". A ogni passo estrae dalla coda il vertice con \`D\` **minima**. Per il **Lemma di Dijkstra** la sua stima è esatta. Poi rilassa gli archi uscenti.
 
 ## Rilassamento
 \`if D[u] + w(u, v) < D[v] then D[v] = D[u] + w(u, v)\`.
 
 ## Costo
-\`n\` FindMin/DeleteMin + al più \`m\` Insert/DecreaseKey: \`O(m log n)\` con heap binario, \`O(n²)\` con un semplice array (meglio per grafi densi).
+Ci sono \`n\` FindMin/DeleteMin e al più \`m\` Insert/DecreaseKey. Fanno \`O(m log n)\` con heap binario e \`O(n²)\` con un semplice array, che è meglio per grafi densi.
 
 ## Negli esercizi
 Di solito si compila una tabella con i valori di \`D\` dopo ogni estrazione e si scrive l'ordine di estrazione.`,
@@ -598,7 +598,7 @@ export const bellmanFord: Algorithm = {
       const changed = sim.findIndex((x, k) => k > 0 && x !== snapshotD[k])
       if (asks < 3 && changed > 0) {
         asks++
-        R.push(view(-1, i), `Inizio iterazione ${i}.`, 4, { i }, { type: 'number', prompt: `Quanto varrà D[${changed}] alla fine dell'iterazione ${i}?`, answer: sim[changed], hint: 'Rilassa gli archi uno alla volta nell’ordine dato: i miglioramenti si propagano già dentro la stessa iterazione.' })
+        R.push(view(-1, i), `Inizio iterazione ${i}.`, 4, { i }, { type: 'number', prompt: `Quanto varrà D[${changed}] alla fine dell'iterazione ${i}?`, answer: sim[changed], hint: 'Rilassa gli archi uno alla volta nell’ordine dato. I miglioramenti si propagano già dentro la stessa iterazione.' })
       }
       g.edges.forEach((e, k) => {
         const better = D[e.u] + e.w < D[e.v]
@@ -607,28 +607,28 @@ export const bellmanFord: Algorithm = {
           D[e.v] = D[e.u] + e.w
           predE[e.v] = k
           mod = true
-          R.push(view(k, i), `(${e.u},${e.v}): ${fmt(D[e.u])} + ${e.w} = ${D[e.v]} < ${fmt(old)} → aggiorno.`, 8, { i })
+          R.push(view(k, i), `Con l’arco (${e.u},${e.v}) si ha ${fmt(D[e.u])} + ${e.w} = ${D[e.v]} < ${fmt(old)}, quindi aggiorno.`, 8, { i })
         } else if (D[e.u] !== INF) R.push(view(k, i), `(${e.u},${e.v}): ${fmt(D[e.u])} + ${e.w} ≥ ${fmt(D[e.v])}.`, 7, { i })
       })
       if (!mod) {
-        R.push(view(-1, i), `Nessuna modifica nell'iterazione ${i}: termino in anticipo.`, 11, { i })
+        R.push(view(-1, i), `Nell’iterazione ${i} non è cambiato niente, quindi mi fermo prima.`, 11, { i })
         break
       }
     }
     const neg = g.edges.some((e) => D[e.u] + e.w < D[e.v])
-    R.push(view(-1, it), neg ? 'Un arco si rilassa ancora: c’è un ciclo di costo negativo raggiungibile da s!' : `Distanze finali: ${D.slice(1).map((d, i) => `${i + 1}:${fmt(d)}`).join('  ')}.`, neg ? 13 : 14)
+    R.push(view(-1, it), neg ? 'Un arco si rilassa ancora, quindi c’è un ciclo di costo negativo raggiungibile da s.' : `Le distanze finali sono ${D.slice(1).map((d, i) => `${fmt(d)} per ${i + 1}`).join(', ')}.`, neg ? 13 : 14)
     return R.frames
   },
   costs: [{ op: 'Bellman-Ford', worst: 'O(n · m)', note: 'rileva i cicli negativi' }],
   explain: `## Idea
-Ripete per \`n−1\` volte il rilassamento di **tutti** gli archi. Teorema: dopo \`k\` iterazioni \`D[v]\` è al più il costo del miglior cammino da \`s\` a \`v\` con al più \`k\` archi. Un cammino minimo semplice ha al più \`n−1\` archi, quindi \`n−1\` iterazioni bastano.
+Ripete per \`n−1\` volte il rilassamento di **tutti** gli archi. Si dimostra che dopo \`k\` iterazioni \`D[v]\` è al più il costo del miglior cammino da \`s\` a \`v\` con al più \`k\` archi. Un cammino minimo semplice ha al più \`n−1\` archi, quindi \`n−1\` iterazioni bastano.
 
 ## Pesi negativi e cicli negativi
 Funziona con pesi negativi. Se dopo \`n−1\` iterazioni un arco si rilassa ancora, esiste un **ciclo di costo negativo** raggiungibile da \`s\` e le distanze non sono definite.
 
 ## Ottimizzazioni
-- **Terminazione anticipata**: se un'iterazione non modifica nulla, ci si ferma.
-- L'**ordine** dei rilassamenti conta: con l'ordine giusto basta un'iterazione.
+- Se un'iterazione non modifica nulla ci si può fermare. È la **terminazione anticipata**.
+- L'**ordine** dei rilassamenti conta, e con quello giusto basta un'iterazione.
 
 ## Costo
 \`O(nm)\`.`,
@@ -655,7 +655,7 @@ export const floydWarshall: Algorithm = {
   name: 'Floyd-Warshall',
   chapter: 14,
   important: true,
-  blurb: 'Cammini minimi tra tutte le coppie: D[x, y] = min(D[x, y], D[x, k] + D[k, y]).',
+  blurb: 'Trova i cammini minimi tra tutte le coppie, con D[x, y] = min(D[x, y], D[x, k] + D[k, y]).',
   pseudo: ['function FloydWarshall2(Graph G = (V, E, w)) → Double[1..n, 1..n]', '  for x = 1 to n do for y = 1 to n do', '    if x == y then D[x, y] = 0', '    else if (x, y) ∈ E then D[x, y] = w(x, y)', '    else D[x, y] = +∞', '  for k = 1 to n do', '    for x = 1 to n do', '      for y = 1 to n do', '        if D[x, k] + D[k, y] < D[x, y] then', '          D[x, y] = D[x, k] + D[k, y]', '          next[x, y] = next[x, k]', '  return D'],
   fields: graphFields(false, true),
   defaults: { n: 4, edges: '1-2:3 1-4:7 2-1:8 2-3:2 3-1:5 3-4:1 4-1:2', directed: 'yes', pos: [[20, 20], [80, 20], [80, 80], [20, 80]] },
@@ -671,7 +671,7 @@ export const floydWarshall: Algorithm = {
     const heads = Array.from({ length: n }, (_, i) => i + 1)
     const R = new Rec()
     const mv = (tn: Record<string, Tone> = {}, k = 0): View => ({ kind: 'stack', row: true, views: [graphView(g, { nodeTones: k ? { [k]: 'active' } : {} }), { kind: 'matrix', title: k ? `D dopo k = ${k}` : 'D⁽⁰⁾ (solo archi diretti)', cells: D.map((r) => r.map(fmt)), rowHeads: heads, colHeads: heads, tones: tn, corner: 'x \\ y' }] })
-    R.push(mv(), 'Inizializzazione: 0 sulla diagonale, w(x, y) per gli archi, ∞ altrove.', 5)
+    R.push(mv(), 'Si comincia con 0 sulla diagonale, w(x, y) per gli archi e ∞ altrove.', 5)
     let asks = 0
     for (let k = 0; k < n; k++) {
       const tn: Record<string, Tone> = {}
@@ -685,7 +685,7 @@ export const floydWarshall: Algorithm = {
       let cx = -1
       let cy = -1
       for (let x = 0; x < n && cx < 0; x++) for (let y = 0; y < n; y++) if (nd[x][y] !== D[x][y]) { cx = x; cy = y; break }
-      R.push(mv(tn, k + 1), `k = ${k + 1}: ora i cammini possono passare per il vertice ${k + 1}. Riga e colonna ${k + 1} non cambiano.`, 6, { k: k + 1 }, cx >= 0 && asks++ < 4 ? { type: 'number', prompt: `Quanto varrà D[${cx + 1}, ${cy + 1}] dopo k = ${k + 1}?`, answer: nd[cx][cy], hint: `min(D[${cx + 1},${cy + 1}], D[${cx + 1},${k + 1}] + D[${k + 1},${cy + 1}]) = min(${fmt(D[cx][cy])}, ${fmt(D[cx][k])} + ${fmt(D[k][cy])})` } : undefined)
+      R.push(mv(tn, k + 1), `Con k = ${k + 1} i cammini possono passare per il vertice ${k + 1}. Riga e colonna ${k + 1} non cambiano.`, 6, { k: k + 1 }, cx >= 0 && asks++ < 4 ? { type: 'number', prompt: `Quanto varrà D[${cx + 1}, ${cy + 1}] dopo k = ${k + 1}?`, answer: nd[cx][cy], hint: `min(D[${cx + 1},${cy + 1}], D[${cx + 1},${k + 1}] + D[${k + 1},${cy + 1}]) = min(${fmt(D[cx][cy])}, ${fmt(D[cx][k])} + ${fmt(D[k][cy])})` } : undefined)
       const changed: Record<string, Tone> = {}
       for (let x = 0; x < n; x++)
         for (let y = 0; y < n; y++)
@@ -696,7 +696,7 @@ export const floydWarshall: Algorithm = {
       R.push(mv({ ...tn, ...changed }, k + 1), Object.keys(changed).length ? `Migliorate ${Object.keys(changed).length} celle (in verde).` : 'Nessun miglioramento con questo k.', 10, { k: k + 1 })
     }
     const neg = D.some((r, i) => r[i] < 0)
-    R.push(mv(), neg ? 'Un elemento della diagonale è negativo: ciclo negativo!' : 'Matrice finale delle distanze tra tutte le coppie.', 12)
+    R.push(mv(), neg ? 'Un elemento della diagonale è negativo, quindi c’è un ciclo negativo.' : 'Matrice finale delle distanze tra tutte le coppie.', 12)
     return R.frames
   },
   costs: [{ op: 'Floyd-Warshall', worst: 'Θ(n³)', note: 'spazio Θ(n²) con la versione ottimizzata' }],
@@ -704,18 +704,18 @@ export const floydWarshall: Algorithm = {
 Cammini minimi tra **tutte le coppie** di vertici, anche con pesi negativi (senza cicli negativi).
 
 ## Programmazione dinamica
-\`D[x, y, k]\` = costo del cammino minimo da \`x\` a \`y\` che usa come vertici **intermedi** solo \`{1, …, k}\`.
-- \`D[x, y, 0]\` = 0 se \`x = y\`, \`w(x, y)\` se c'è l'arco, \`∞\` altrimenti.
-- \`D[x, y, k] = min(D[x, y, k−1], D[x, k, k−1] + D[k, y, k−1])\`: o non passo da \`k\`, o ci passo una volta.
+\`D[x, y, k]\` è il costo del cammino minimo da \`x\` a \`y\` che usa come vertici **intermedi** solo \`{1, …, k}\`.
+- \`D[x, y, 0]\` vale 0 se \`x = y\`, \`w(x, y)\` se c'è l'arco, \`∞\` altrimenti.
+- \`D[x, y, k] = min(D[x, y, k−1], D[x, k, k−1] + D[k, y, k−1])\`, perché o non passo da \`k\`, o ci passo una volta.
 
 ## Ottimizzazione dello spazio
-Si può usare una sola matrice: con \`k\` fissato riga \`k\` e colonna \`k\` non cambiano. Spazio \`Θ(n²)\`.
+Si può usare una sola matrice, perché con \`k\` fissato la riga \`k\` e la colonna \`k\` non cambiano. Lo spazio è \`Θ(n²)\`.
 
 ## Cammini
-\`next[x, y]\` = primo vertice dopo \`x\` sul cammino minimo verso \`y\`; quando si migliora tramite \`k\`, \`next[x, y] = next[x, k]\`.
+\`next[x, y]\` è il primo vertice dopo \`x\` sul cammino minimo verso \`y\`. Quando si migliora passando da \`k\`, \`next[x, y] = next[x, k]\`.
 
 ## Cicli negativi
-Se alla fine \`D[x, x] < 0\` per qualche \`x\`.
+Ce n'è uno se alla fine \`D[x, x] < 0\` per qualche \`x\`.
 
 ## Costo
 \`Θ(n³)\`. Conviene su grafi densi rispetto a \`n\` esecuzioni di Dijkstra/Bellman-Ford.`,

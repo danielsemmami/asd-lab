@@ -9,7 +9,7 @@ import { FNS, type Fn } from '../content/crescita'
 import { bus } from '../lib/bus'
 import { makeRng } from '../lib/rng'
 
-const INK = '#00a35c'
+const INK = '#93bd83'
 const LIVES = 3
 interface Rung {
   rank: number
@@ -39,8 +39,8 @@ export function Ladder() {
 
   if (phase === 'intro')
     return (
-      <Intro title="Scala di crescita" ink={INK} on="#1d1b4b" art={<FormatArt id="scala" play />} onStart={() => setPhase('play')} cta="Comincia a salire">
-        <p>Le funzioni arrivano una alla volta. Metti ognuna tra una che cresce più piano e una che cresce più in fretta, come fa InsertionSort con i numeri. Se ha lo stesso ordine di una che c’è già, mettila sullo stesso gradino. Hai tre vite.</p>
+      <Intro title="Scala di crescita" ink={INK} art={<FormatArt id="scala" play />} onStart={() => setPhase('play')} cta="Comincia">
+        <p>Le funzioni arrivano una alla volta e tu trovi il gradino giusto, tra una che cresce più piano e una che cresce più in fretta. Se due crescono allo stesso modo stanno sullo stesso gradino. Puoi sbagliare tre volte.</p>
       </Intro>
     )
 
@@ -51,16 +51,15 @@ export function Ladder() {
         game="scala"
         score={s.score}
         unit={s.score === 1 ? 'funzione a posto' : 'funzioni a posto'}
-        ink={INK}
-        title={cur ? undefined : 'Scala completa'}
+                title={cur ? undefined : 'Scala completa'}
         detail={cur ? `La scala ha ${s.rungs.length} gradini.` : 'Le hai messe tutte.'}
         xp={s.score * 4}
         onAgain={() => setS(setup())}
       >
         {s.wrong.length > 0 && (
           <div className="mx-auto mt-7 max-w-lg text-left">
-            <h2 className="font-display text-xl font-black">Queste andavano altrove</h2>
-            <ul className="mt-2 border-t-2 border-ink">
+            <h2 className="font-display text-xl font-semibold">Queste andavano altrove</h2>
+            <ul className="mt-2 border-t border-line">
               {s.wrong.map((f) => (
                 <li key={f.tex} className="border-b border-rule py-2.5">
                   <M className="text-[19px]">{f.tex}</M>
@@ -92,12 +91,12 @@ export function Ladder() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
       <div ref={top} className="sticky top-[64px] z-20 self-start lg:top-6">
-        <div className="rounded-2xl border-2 border-ink bg-ink p-4 text-white shadow-[0_10px_24px_-14px_#1d1b4b] sm:p-5">
+        <div className="rounded-2xl border-[1.5px] border-line bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between">
-            <span className="rounded-lg bg-white px-2 py-1 text-ink">
+            <span>
               <Lives left={s.lives} total={LIVES} />
             </span>
-            <span className="font-display text-2xl font-black tabular-nums" aria-label={`${s.score} giuste`}>
+            <span className="font-display text-2xl font-semibold tabular-nums" aria-label={`${s.score} giuste`}>
               {s.score}
             </span>
           </div>
@@ -112,10 +111,10 @@ export function Ladder() {
         <div className="mt-2 min-h-[52px] rounded-xl bg-paper/95 px-1 py-1.5 text-[15.5px] leading-snug" role="status">
           {s.last ? (
             <p className="flex items-start gap-2">
-              <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-ink ${s.last.ok ? 'bg-green' : 'bg-red text-white'}`}>{s.last.ok ? <Check size={14} strokeWidth={3.5} /> : <X size={14} strokeWidth={3.5} />}</span>
+              <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border-[1.5px] border-line ${s.last.ok ? 'bg-green' : 'bg-red text-white'}`}>{s.last.ok ? <Check size={14} strokeWidth={3.5} /> : <X size={14} strokeWidth={3.5} />}</span>
               <span>
                 <M>{s.last.tex}</M>
-                {s.last.text ? <>: {inline(s.last.text, '', false)}</> : ': giusto.'}
+                {s.last.text ? <>. {inline(s.last.text, '', false)}</> : ' è al posto giusto.'}
               </span>
             </p>
           ) : (
@@ -132,12 +131,12 @@ export function Ladder() {
               <button
                 onClick={() => place('rung', i)}
                 aria-label={`Stesso ordine del gradino ${i + 1}`}
-                className="flex min-h-[54px] w-full flex-wrap items-center gap-x-5 gap-y-1 rounded-xl border-2 border-ink px-4 py-2 text-left transition hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#1d1b4b]"
+                className="flex min-h-[54px] w-full flex-wrap items-center gap-x-5 gap-y-1 rounded-xl border-[1.5px] border-line px-4 py-2 text-left transition"
                 style={{ background: `linear-gradient(90deg, color-mix(in srgb, ${INK} 34%, white) ${((i + 1) / n) * 100}%, #fff 0)` }}
               >
                 {g.items.map((f, j) => (
-                  <motion.span key={f.tex} initial={s.last && s.last.tex === f.tex ? { scale: 1.7, color: s.last.ok ? '#007a45' : '#dc2434' } : false} animate={{ scale: 1, color: '#1d1b4b' }} transition={{ duration: 0.6 }} className="inline-flex items-center gap-5">
-                    {j > 0 && <span className="text-[15px] font-bold text-ink-soft">=</span>}
+                  <motion.span key={f.tex} initial={s.last && s.last.tex === f.tex ? { scale: 1.7, color: s.last.ok ? '#3a6b3c' : '#b34d3c' } : false} animate={{ scale: 1, color: '#21372f' }} transition={{ duration: 0.6 }} className="inline-flex items-center gap-5">
+                    {j > 0 && <span className="text-[15px] font-semibold text-ink-soft">=</span>}
                     <M className="text-[19px]">{f.tex}</M>
                   </motion.span>
                 ))}

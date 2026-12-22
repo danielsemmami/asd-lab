@@ -14,8 +14,8 @@ import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 import type { Rng } from '../lib/types'
 
-const PINK = '#ff3d9a'
-const BLUE = '#0a6fd6'
+const PINK = '#e79cae'
+const BLUE = '#3a7396'
 const TOPICS = [
   { name: 'Tutti i capitoli', ch: [1, 14] },
   { name: 'Costi e ordinamenti', ch: [1, 3] },
@@ -60,9 +60,9 @@ export function Duel() {
   const [on, setOn] = useState(false)
   return (
     <>
-      <Intro title="Testa a testa" ink={PINK} on="#1d1b4b" art={<FormatArt id="duello" play />} onStart={() => setOn(true)} cta="Si comincia">
-        <p className="lg:hidden">Mettete il telefono sul tavolo, uno di fronte all’altro. Vedete la stessa domanda: chi tocca per primo la risposta giusta prende il punto. Chi sbaglia resta fermo un turno.</p>
-        <p className="max-lg:hidden">Due giocatori sulla stessa tastiera: il rosa usa i tasti A, S, D, il blu J, K, L. Chi risponde giusto per primo prende il punto, chi sbaglia resta fermo un turno. Su un telefono lo schermo si divide in due.</p>
+      <Intro title="Testa a testa" ink={PINK} art={<FormatArt id="duello" play />} onStart={() => setOn(true)} cta="Cominciate">
+        <p className="lg:hidden">Mettete il telefono sul tavolo e sedetevi uno di fronte all’altro. La domanda è la stessa per tutti e due, e il punto va a chi tocca per primo la risposta giusta. Chi sbaglia resta fermo un turno.</p>
+        <p className="max-lg:hidden">Si gioca in due sulla stessa tastiera. Il rosa usa i tasti A, S, D e il blu J, K, L. Prende il punto chi risponde giusto per primo, e chi sbaglia resta fermo un turno. Sul telefono lo schermo si divide a metà.</p>
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Argomenti">
           {TOPICS.map((t, i) => (
             <button key={t.name} aria-pressed={topic === i} onClick={() => setTopic(i)} className="chip !px-3.5 !py-1.5 text-[15px]">
@@ -71,7 +71,7 @@ export function Duel() {
           ))}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Punti per vincere">
-          <span className="font-bold text-ink">Si vince a</span>
+          <span className="font-semibold text-ink">Si vince a</span>
           {GOALS.map((g) => (
             <button key={g} aria-pressed={goal === g} onClick={() => setGoal(g)} className="chip !px-3.5 !py-1.5 text-[15px]">
               {g} punti
@@ -183,20 +183,20 @@ function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: num
   const half = (who: 0 | 1) => {
     const mine = s.locked[who]
     return (
-      <section className={`relative flex min-h-0 flex-1 flex-col justify-between gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 ${!desk && who === 0 ? 'rotate-180' : ''}`} style={{ background: who === 0 ? PINK : BLUE, color: who === 0 ? '#1d1b4b' : '#fff' }} aria-label={who === 0 ? 'Giocatore rosa' : 'Giocatore blu'}>
+      <section className={`relative flex min-h-0 flex-1 flex-col justify-between gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 ${!desk && who === 0 ? 'rotate-180' : ''}`} style={{ background: who === 0 ? PINK : BLUE, color: who === 0 ? '#21372f' : '#fff' }} aria-label={who === 0 ? 'Giocatore rosa' : 'Giocatore blu'}>
         {winner !== null ? (
           <div className="m-auto text-center">
             {winner === who ? (
               <>
                 <Trophy size={54} className="mx-auto" />
-                <p className="mt-2 font-display text-[clamp(34px,8vw,64px)] font-black leading-none">Hai vinto</p>
+                <p className="mt-2 font-display text-[clamp(34px,8vw,54px)] font-semibold leading-[1.12]">Hai vinto</p>
               </>
             ) : (
-              <p className="font-display text-[clamp(26px,6vw,44px)] font-black leading-none">{s.score[who] === goal - 1 ? 'Per un soffio' : 'Alla prossima'}</p>
+              <p className="font-display text-[clamp(26px,6vw,44px)] font-semibold leading-[1.12]">{s.score[who] === goal - 1 ? 'Per un soffio' : 'Alla prossima'}</p>
             )}
           </div>
         ) : count > 0 ? (
-          <motion.p key={count} initial={{ scale: 2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="m-auto font-display text-[110px] font-black leading-none">
+          <motion.p key={count} initial={{ scale: 2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="m-auto font-display text-[110px] font-semibold leading-[1.12]">
             {count}
           </motion.p>
         ) : (
@@ -211,7 +211,7 @@ function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: num
                   <T s={s.q.why} />
                 </p>
               ) : (
-                mine !== null && <p className="mt-2 text-[15px] font-semibold">Sbagliato: aspetta la prossima.</p>
+                mine !== null && <p className="mt-2 text-[15px] font-semibold">Non era questa, aspetta la prossima.</p>
               )}
             </div>
             <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(${s.q.opts.length}, minmax(0,1fr))` }}>
@@ -227,9 +227,9 @@ function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: num
                     }}
                     onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && answer(who, i)}
                     disabled={s.done || mine !== null}
-                    className={`relative grid min-h-[clamp(64px,11dvh,110px)] touch-none select-none place-items-center rounded-2xl border-[3px] border-ink text-ink transition-transform active:scale-95 ${right ? 'bg-yellow' : bad ? 'shake bg-red-soft' : 'bg-white'} ${(mine !== null || s.done) && !right && !bad ? 'opacity-55' : ''}`}
+                    className={`relative grid min-h-[clamp(64px,11dvh,110px)] touch-none select-none place-items-center rounded-2xl border-[1.5px] border-line text-ink transition-transform active:scale-95 ${right ? 'bg-yellow' : bad ? 'shake bg-red-soft' : 'bg-white'} ${(mine !== null || s.done) && !right && !bad ? 'opacity-55' : ''}`}
                   >
-                    {s.q.math ? <M className="text-[clamp(19px,2.6vw,27px)]">{o}</M> : <span className="font-display text-[clamp(20px,2.8vw,30px)] font-black">{o}</span>}
+                    {s.q.math ? <M className="text-[clamp(19px,2.6vw,27px)]">{o}</M> : <span className="font-display text-[clamp(20px,2.8vw,30px)] font-semibold">{o}</span>}
                     {right && <Check size={18} strokeWidth={4} className="absolute right-2 top-2" />}
                     {bad && <X size={18} strokeWidth={4} className="absolute right-2 top-2" />}
                     {desk && <span className="kbd absolute bottom-2 left-2 uppercase">{KEYS[who][i]}</span>}
@@ -247,18 +247,18 @@ function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: num
   return createPortal(
     <div ref={box} role="dialog" aria-modal="true" aria-label="Testa a testa" className={`fixed inset-0 z-[90] flex bg-ink ${desk ? 'flex-row' : 'flex-col'}`}>
       {half(0)}
-      <div className={`relative z-10 flex shrink-0 items-center gap-3 border-ink bg-white ${desk ? 'w-20 flex-col border-x-[3px] py-5' : 'h-14 border-y-[3px] px-4'}`}>
-        <span className={`font-display text-3xl font-black tabular-nums text-pink-deep ${desk ? '' : 'rotate-180'}`} aria-label={`Rosa ${s.score[0]}`}>
+      <div className={`relative z-10 flex shrink-0 items-center gap-3 border-line bg-white ${desk ? 'w-20 flex-col border-x py-5' : 'h-14 border-y px-4'}`}>
+        <span className={`font-display text-3xl font-semibold tabular-nums text-pink-deep ${desk ? '' : 'rotate-180'}`} aria-label={`Rosa ${s.score[0]}`}>
           {s.score[0]}
         </span>
         {/* tiro alla fune */}
-        <div className={`relative flex-1 rounded-full border-2 border-ink bg-paper-deep ${desk ? 'w-3' : 'h-3'}`} aria-hidden>
-          <motion.span className="absolute grid h-8 w-8 place-items-center rounded-full border-2 border-ink bg-yellow" initial={false} animate={desk ? { top: `${50 + lead * 44}%` } : { left: `${50 + lead * 44}%` }} style={desk ? { left: '50%', x: '-50%', y: '-50%' } : { top: '50%', x: '-50%', y: '-50%' }} transition={{ type: 'spring', stiffness: 300, damping: 18 }} />
+        <div className={`relative flex-1 rounded-full border-[1.5px] border-line bg-paper-deep ${desk ? 'w-3' : 'h-3'}`} aria-hidden>
+          <motion.span className="absolute grid h-8 w-8 place-items-center rounded-full border-[1.5px] border-line bg-yellow" initial={false} animate={desk ? { top: `${50 + lead * 44}%` } : { left: `${50 + lead * 44}%` }} style={desk ? { left: '50%', x: '-50%', y: '-50%' } : { top: '50%', x: '-50%', y: '-50%' }} transition={{ type: 'spring', stiffness: 300, damping: 18 }} />
         </div>
-        <span className="font-display text-3xl font-black tabular-nums text-blue" aria-label={`Blu ${s.score[1]}`}>
+        <span className="font-display text-3xl font-semibold tabular-nums text-blue" aria-label={`Blu ${s.score[1]}`}>
           {s.score[1]}
         </span>
-        <button onClick={onClose} aria-label="Esci dalla partita" className="grid h-9 w-9 place-items-center rounded-lg border-2 border-ink bg-white hover:bg-paper">
+        <button onClick={onClose} aria-label="Esci dalla partita" className="grid h-9 w-9 place-items-center rounded-lg border-[1.5px] border-line bg-white hover:bg-paper">
           <X size={18} />
         </button>
       </div>
@@ -270,7 +270,7 @@ function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: num
               <RotateCcw size={17} /> Rivincita
             </button>
             <button onClick={() => nav('/arena')} className="btn">
-              Torna all’arena
+              Torna ai giochi
             </button>
           </motion.div>
         )}

@@ -60,7 +60,7 @@ function Theorem({ b }: { b: Extract<Block, { k: 'thm' }> }) {
     <section className="theorem">
       <h3 className="theorem-name">
         {b.kind}
-        {b.name && <span className="font-semibold">: {b.name}</span>}
+        {b.name && <span className="font-medium">: {b.name}</span>}
       </h3>
       <div className="px-5 pb-4 pt-3 sm:px-6">
         <Txt t={b.t} className="!text-[1.12rem]" />
@@ -69,7 +69,7 @@ function Theorem({ b }: { b: Extract<Block, { k: 'thm' }> }) {
             <button className="btn btn-sm" onClick={() => setN(1)}>
               <Eye size={15} /> Dimostrazione, un passo alla volta
             </button>
-            <button className="tocco text-[14px] font-semibold text-ink-soft underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink" onClick={() => setN(steps.length)}>
+            <button className="tocco text-[14px] font-medium text-ink-soft underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink" onClick={() => setN(steps.length)}>
               tutta insieme
             </button>
           </div>
@@ -107,7 +107,7 @@ function Worked({ b }: { b: Extract<Block, { k: 'ex' }> }) {
   const done = n >= b.steps.length
   return (
     <section className="worked">
-      <h3 className="font-display text-[1.25rem] font-black">{b.title}</h3>
+      <h3 className="font-display text-[1.25rem] font-semibold">{b.title}</h3>
       <Txt t={b.ask} />
       <ol className="mt-3 flex flex-col">
         {b.steps.slice(0, n).map(([tex, note], i) => (
@@ -153,8 +153,8 @@ function Check1({ b, chapter }: { b: Extract<Block, { k: 'q' }>; chapter: number
     }
   }
   return (
-    <section ref={ref} className="my-8 border-y-2 border-ink py-5">
-      <Txt t={b.q} className="!text-[1.15rem] font-semibold" />
+    <section ref={ref} className="my-8 border-y border-line py-5">
+      <Txt t={b.q} className="!text-[1.15rem] font-medium" />
       <div className="mt-3 flex flex-wrap gap-2.5">
         {b.opts.map((o, i) => {
           const bad = tried.includes(i)
@@ -203,7 +203,7 @@ export function BlockView({ b, chapter }: { b: Block; chapter: number }) {
     case 'trap':
       return (
         <section className="trap">
-          <h3 className="flex items-center gap-2 font-display text-[1.1rem] font-black">
+          <h3 className="flex items-center gap-2 font-display text-[1.1rem] font-semibold">
             <TriangleAlert size={20} /> Errore tipico
           </h3>
           <Txt t={b.t} className="mt-1" />

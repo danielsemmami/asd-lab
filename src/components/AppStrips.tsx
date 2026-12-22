@@ -10,8 +10,8 @@ export function InstallStrip() {
   const { p, flag } = useProgress()
   if (device() === 'desktop' || installed || isApp() || p.flags.noInstall) return null
   return (
-    <aside className="mb-5 flex items-center gap-3 rounded-2xl border-2 border-ink bg-yellow py-2.5 pl-4 pr-2" aria-label="Installa l’app">
-      <span className="min-w-0 flex-1 text-[15.5px] font-bold leading-snug">Tienila tra le app del telefono</span>
+    <aside className="mb-5 flex items-center gap-3 rounded-2xl border-[1.5px] border-line bg-yellow-soft py-2.5 pl-4 pr-2" aria-label="Installa l’app">
+      <span className="min-w-0 flex-1 text-[15.5px] font-semibold leading-snug">Tienila tra le app del telefono</span>
       {can ? (
         <button onClick={() => void install()} className="btn btn-sm">
           <Download size={16} /> Installa
@@ -34,8 +34,8 @@ export function UpdateToast() {
   return (
     <AnimatePresence>
       {update && (
-        <motion.div initial={{ y: 120 }} animate={{ y: 0 }} exit={{ y: 120 }} role="status" className="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[70] mx-auto flex max-w-md items-center gap-3 rounded-2xl border-2 border-ink bg-white py-2.5 pl-4 pr-2.5 shadow-[4px_4px_0_#7445e8] lg:bottom-6">
-          <span className="flex-1 text-[15.5px] font-bold">C’è una versione nuova</span>
+        <motion.div initial={{ y: 120 }} animate={{ y: 0 }} exit={{ y: 120 }} role="status" className="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[70] mx-auto flex max-w-md items-center gap-3 rounded-2xl border-[1.5px] border-line bg-white py-2.5 pl-4 pr-2.5 lg:bottom-6">
+          <span className="flex-1 text-[15.5px] font-semibold">C’è una versione nuova</span>
           <button onClick={applyUpdate} className="btn btn-sm btn-ink">
             <RefreshCw size={15} /> Aggiorna
           </button>

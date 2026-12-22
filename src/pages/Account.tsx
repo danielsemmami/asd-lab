@@ -6,7 +6,7 @@ import { salvataggio, useAccount } from '../lib/account'
 import { Problema } from '../lib/cloud'
 import { problemaPassword } from '../lib/password'
 
-const H2 = 'font-display text-[clamp(22px,3vw,30px)] font-black'
+const H2 = 'font-display text-[clamp(22px,3vw,30px)] font-semibold'
 
 /** Un modulo che chiede la password e poi fa una cosa sola. */
 function Delicata({ verbo, icona: Icona, tono = '', nuova = false, fai, nome }: { verbo: string; icona: typeof KeyRound; tono?: string; nuova?: boolean; fai: (attuale: string, nuova: string) => Promise<void>; nome: string }) {
@@ -52,7 +52,7 @@ function Delicata({ verbo, icona: Icona, tono = '', nuova = false, fai, nome }: 
 
 function Voce({ titolo, testo, children }: { titolo: string; testo: string; children: React.ReactNode }) {
   return (
-    <details className="group border-t-2 border-ink py-5">
+    <details className="group border-t border-line py-5">
       <summary className="cursor-pointer list-none">
         <span className={`${H2} underline-offset-4 group-hover:underline`}>{titolo}</span>
         <span className="mt-1 block max-w-[62ch] text-[16.5px] text-ink-soft">{testo}</span>
@@ -73,11 +73,11 @@ export default function Account() {
   const male = sync.fase === 'rete' || sync.fase === 'errore'
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="break-words font-display text-[clamp(34px,6.4vw,64px)] font-black leading-[0.95]">{conto.nome}</h1>
-      <section className={`mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border-2 border-ink px-5 py-4 ${male ? 'bg-orange-soft' : 'bg-green-soft'}`} aria-label="Salvataggio">
+      <h1 className="break-words font-display text-[clamp(34px,6.4vw,54px)] font-semibold leading-[1.12]">{conto.nome}</h1>
+      <section className={`mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border-[1.5px] border-line px-5 py-4 ${male ? 'bg-orange-soft' : 'bg-green-soft'}`} aria-label="Salvataggio">
         {male ? <CloudOff size={26} className="shrink-0" /> : <Cloud size={26} className="shrink-0" />}
-        <p role="status" className="min-w-0 flex-1 basis-52 text-[17px] font-semibold leading-snug">
-          {ok ? `Progressi salvati nell’account alle ${new Date(sync.quando).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}.` : male ? 'Senza connessione. Continua pure: si salva tutto quando torna.' : 'Salvataggio in corso.'}
+        <p role="status" className="min-w-0 flex-1 basis-52 text-[17px] font-medium leading-snug">
+          {ok ? `Ultimo salvataggio alle ${new Date(sync.quando).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}.` : male ? 'Ora non c’è connessione. Continua pure, salviamo tutto appena torna.' : 'Stiamo salvando.'}
         </p>
         <button onClick={() => void salvataggio.ora?.()} className="btn btn-sm">
           <RefreshCw size={15} /> Salva adesso
@@ -94,13 +94,13 @@ export default function Account() {
         <LogOut size={18} /> Esci da questo dispositivo
       </button>
 
-      <Voce titolo="Cambia password" testo="Gli altri dispositivi dovranno entrare di nuovo.">
+      <Voce titolo="Cambia password" testo="Dopo il cambio dovrai rientrare anche sugli altri dispositivi.">
         <Delicata verbo="Cambia la password" icona={KeyRound} nuova nome={conto.nome} fai={async (a, b) => (await cambiaPassword(a, b), setFatto('Password cambiata.'))} />
-        <p role="status" className="mt-3 font-semibold text-green-deep">
+        <p role="status" className="mt-3 font-medium text-green-deep">
           {fatto}
         </p>
       </Voce>
-      <Voce titolo="Codice di recupero" testo="Serve a rientrare se dimentichi la password. Crearne uno nuovo annulla quello di prima.">
+      <Voce titolo="Codice di recupero" testo="Ti fa rientrare se dimentichi la password. Se ne crei uno nuovo, quello vecchio smette di funzionare.">
         {codice ? (
           <div className="mt-4 max-w-md">
             <CodiceRecupero codice={codice} nome={conto.nome} />
@@ -109,7 +109,7 @@ export default function Account() {
           <Delicata verbo="Crea un codice nuovo" icona={KeyRound} nome={conto.nome} fai={async (a) => setCodice(await nuovoCodice(a))} />
         )}
       </Voce>
-      <Voce titolo="Elimina l’account" testo="Cancella subito dal database il nome, la password e tutti i progressi. Non si può annullare.">
+      <Voce titolo="Elimina l’account" testo="Il nome, la password e tutti i progressi vengono cancellati subito. Dopo non si può tornare indietro.">
         <Delicata verbo="Elimina per sempre" icona={Trash2} tono="!bg-red !text-white" nome={conto.nome} fai={(a) => elimina(a)} />
       </Voce>
     </div>

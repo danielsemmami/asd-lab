@@ -130,7 +130,7 @@ export const treeTraversals: Algorithm = {
   name: 'Visite di alberi binari',
   chapter: 5,
   important: true,
-  blurb: 'Pre-ordine, in-ordine, post-ordine (DFS) e per livelli (BFS): prova a prevedere il prossimo nodo.',
+  blurb: 'Quattro modi di passeggiare su un albero passando da ogni nodo una volta sola. Pre-ordine, in-ordine, post-ordine e per livelli. Prova a prevedere quale sarà il prossimo.',
   pseudo: (inp) => visitPseudo[inp.kind] ?? visitPseudo.pre,
   fields: [
     { key: 'kind', label: 'Visita', type: 'select', options: [
@@ -157,7 +157,7 @@ export const treeTraversals: Algorithm = {
         { kind: 'array', title: 'Ordine di visita', key: 'V', cells: order.map((v, i) => ({ id: `o${i}`, v })), showIndex: true },
       ],
     })
-    const ask = (node: BNode) => ({ type: 'pick' as const, target: 'node' as const, prompt: `Quale nodo viene visitato adesso? (visita ${order.length + 1})`, answer: [node.id], hint: kind === 'pre' ? 'Pre-ordine: radice, poi sottoalbero sinistro, poi destro.' : kind === 'in' ? 'In-ordine: sinistro, radice, destro. In un BST dà le chiavi in ordine crescente!' : kind === 'post' ? 'Post-ordine: sinistro, destro, e solo alla fine la radice.' : 'BFS: livello per livello, da sinistra a destra.' })
+    const ask = (node: BNode) => ({ type: 'pick' as const, target: 'node' as const, prompt: `Quale nodo viene visitato adesso? (visita ${order.length + 1})`, answer: [node.id], hint: kind === 'pre' ? 'In pre-ordine viene prima la radice, poi il sottoalbero sinistro, poi il destro.' : kind === 'in' ? 'In in-ordine si va sinistro, radice, destro. In un BST le chiavi escono in ordine crescente.' : kind === 'post' ? 'In post-ordine si va sinistro, destro, e solo alla fine la radice.' : 'La BFS va livello per livello, da sinistra a destra.' })
     const names: Record<string, string> = { pre: 'pre-ordine', in: 'in-ordine', post: 'post-ordine', bfs: 'ampiezza (BFS)' }
     R.push(view(), `Visita in ${names[kind]}.`, L(1))
     const visit = (n: BNode, line: number) => {
@@ -173,13 +173,13 @@ export const treeTraversals: Algorithm = {
         visit(x, 6)
         if (x.left) Q.push(x.left)
         if (x.right) Q.push(x.right)
-        R.push(view(undefined, Object.fromEntries(Q.map((q) => [q.id, 'frontier' as Tone]))), `Coda: [${Q.map((q) => q.key).join(', ')}]`, 8)
+        R.push(view(undefined, Object.fromEntries(Q.map((q) => [q.id, 'frontier' as Tone]))), `In coda [${Q.map((q) => q.key).join(', ')}]`, 8)
       }
     } else {
       const go = (t: BNode | null) => {
         if (!t) return
         if (kind === 'pre') visit(t, 3)
-        if (kind !== 'pre') R.push(view(t.id), `Entro in ${t.key}: prima il sottoalbero sinistro.`, L(3))
+        if (kind !== 'pre') R.push(view(t.id), `Entro in ${t.key} e vado prima nel sottoalbero sinistro.`, L(3))
         go(t.left)
         if (kind === 'in') visit(t, 4)
         go(t.right)
@@ -187,24 +187,24 @@ export const treeTraversals: Algorithm = {
       }
       go(T.root)
     }
-    R.push(view(), `Ordine completo: ${order.join(', ')}.`, kind === 'bfs' ? 9 : 6)
+    R.push(view(), `L’ordine completo è ${order.join(', ')}.`, kind === 'bfs' ? 9 : 6)
     return R.frames
   },
   costs: [{ op: 'Visita (qualsiasi)', worst: 'Θ(n)', note: 'ogni nodo visitato una volta' }],
   explain: `## Visite in profondità (DFS)
-Cambia solo **quando** si visita la radice rispetto ai sottoalberi:
-- **Pre-ordine**: radice → sinistro → destro.
-- **In-ordine**: sinistro → radice → destro. In un **BST** restituisce le chiavi **ordinate**.
-- **Post-ordine**: sinistro → destro → radice. Utile per calcolare qualcosa dai figli (altezza, numero nodi, liberare memoria).
+Cambia solo **quando** si visita la radice rispetto ai sottoalberi.
+- In **pre-ordine** radice, sinistro, destro.
+- In **in-ordine** sinistro, radice, destro. In un **BST** restituisce le chiavi **ordinate**.
+- In **post-ordine** sinistro, destro, radice. È comoda per calcolare qualcosa dai figli (altezza, numero nodi, liberare memoria).
 
 ## Visita in ampiezza (BFS)
-Usa una **coda**: visita per livelli, da sinistra a destra.
+Usa una **coda** e visita per livelli, da sinistra a destra.
 
 ## Costo
-\`T(n) = T(k) + T(n−k−1) + Θ(1)\` → \`Θ(n)\` per tutte le visite.
+\`T(n) = T(k) + T(n−k−1) + Θ(1)\`, quindi \`Θ(n)\` per tutte le visite.
 
 ## Negli esercizi
-- Domanda classica: data una visita (es. pre-ordine) e l'in-ordine, **ricostruisci l'albero**. Il primo elemento del pre-ordine è la radice; nell'in-ordine separa i due sottoalberi.
+- Spesso si parte da una visita, per esempio il pre-ordine, e dall'in-ordine, e bisogna **ricostruire l'albero**. Il primo elemento del pre-ordine è la radice, e nell'in-ordine separa i due sottoalberi.
 - Per alberi non binari (primo figlio / fratello successivo) la pre-ordine scorre i figli con un ciclo.`,
 }
 
@@ -214,7 +214,7 @@ export const bstInsert: Algorithm = {
   name: 'BST: inserimento',
   chapter: 5,
   important: true,
-  blurb: 'Scende confrontando la chiave finché trova un posto vuoto: costo O(h).',
+  blurb: 'La nuova chiave scende dalla radice, a sinistra se è più piccola e a destra se è più grande, finché trova un posto vuoto. Costa O(h).',
   pseudo: [
     'function Insert(Bst T, Key k, Data d) → Node',
     '  node = Node(k, d), prev = Nil, curr = T.root',
@@ -249,19 +249,19 @@ export const bstInsert: Algorithm = {
         cur = k < cur.key ? cur.left : cur.right
       }
       if (prev && idx < 8) {
-        R.push(snapshot(T), `Inseriamo ${k}.`, 2, { k }, { type: 'pick', target: 'node', prompt: `Di quale nodo diventerà figlio ${k}?`, answer: [prev.id], hint: 'Parti dalla radice: se k < chiave vai a sinistra, altrimenti a destra, finché trovi un posto libero.' })
+        R.push(snapshot(T), `Inseriamo ${k}.`, 2, { k }, { type: 'pick', target: 'node', prompt: `Di quale nodo diventerà figlio ${k}?`, answer: [prev.id], hint: 'Parti dalla radice. Se k < chiave vai a sinistra, altrimenti a destra, finché trovi un posto libero.' })
       }
       const tm: Record<string, Tone> = {}
       cur = T.root
       while (cur) {
         tm[cur.id] = 'compare'
-        R.push(snapshot(T, { ...tm, [cur.id]: 'active' }), `${k} ${k < cur.key ? '<' : '≥'} ${cur.key}: vado a ${k < cur.key ? 'sinistra' : 'destra'}.`, k < cur.key ? 5 : 6, { k, curr: cur.key })
+        R.push(snapshot(T, { ...tm, [cur.id]: 'active' }), `${k} ${k < cur.key ? '<' : '≥'} ${cur.key}, vado a ${k < cur.key ? 'sinistra' : 'destra'}.`, k < cur.key ? 5 : 6, { k, curr: cur.key })
         cur = k < cur.key ? cur.left : cur.right
       }
       const node = T.insert(k)
       R.push(snapshot(T, { ...tm, [node.id]: 'done' }), prev ? `${k} diventa figlio ${k < prev.key ? 'sinistro' : 'destro'} di ${prev.key}.` : `${k} diventa la radice.`, prev ? (k < prev.key ? 11 : 12) : 9, { k })
     })
-    R.push(snapshot(T), `Fine. Altezza dell'albero: ${recomputeHeights(T.root)}.`, 13)
+    R.push(snapshot(T), `Finito. L’albero è alto ${recomputeHeights(T.root)}.`, 13)
     return R.frames
   },
   costs: [
@@ -270,13 +270,13 @@ export const bstInsert: Algorithm = {
     { op: 'h nel caso medio', worst: 'O(log n)', note: 'inserimenti in ordine casuale' },
   ],
   explain: `## Proprietà di ricerca
-Per ogni nodo \`v\`: le chiavi nel sottoalbero **sinistro** sono \`≤ v.key\`, quelle nel **destro** sono \`≥ v.key\` (qui le uguali vanno a destra).
+Per ogni nodo \`v\`, le chiavi nel sottoalbero **sinistro** sono \`≤ v.key\`, quelle nel **destro** sono \`≥ v.key\` (qui le uguali vanno a destra).
 
 ## Inserimento
 Si scende dalla radice come in una ricerca, ricordando il padre \`prev\`. Quando \`curr\` diventa \`Nil\`, il nuovo nodo è figlio di \`prev\`. Il nuovo nodo è **sempre una foglia**.
 
 ## Costo
-\`O(h)\`. Ma \`h\` dipende dall'ordine di inserimento: inserendo 1, 2, 3, …, n l'albero degenera in una lista (\`h = n − 1\`). Ecco perché servono gli **alberi AVL**.
+\`O(h)\`. Ma \`h\` dipende dall'ordine di inserimento. Inserendo 1, 2, 3, …, n l'albero degenera in una lista (\`h = n − 1\`). A questo rimediano gli **alberi AVL**.
 
 ## Negli esercizi
 Di solito ti danno una sequenza di inserimenti. Devi disegnare il BST e scrivere la visita in pre-ordine.`,
@@ -285,9 +285,9 @@ Di solito ti danno una sequenza di inserimenti. Devi disegnare il BST e scrivere
 /* ------------------------------ BST search ------------------------------- */
 export const bstSearch: Algorithm = {
   id: 'bst-search',
-  name: 'BST: ricerca, min, max, predecessore',
+  name: 'Cercare in un BST, con minimo, massimo e predecessore',
   chapter: 5,
-  blurb: 'Ricerca guidata dal confronto; min e max scendono sempre da un lato.',
+  blurb: 'A ogni nodo un confronto dice da che parte andare. Per il minimo si scende sempre a sinistra, per il massimo sempre a destra.',
   pseudo: [
     'function Search(Bst T, Key k) → Node',
     '  tmp = T.root',
@@ -330,11 +330,11 @@ export const bstSearch: Algorithm = {
         break
       }
       tm[t.id] = 'compare'
-      R.push(snapshot(T, { ...tm, [t.id]: 'active' }), `${key} ${key < t.key ? '<' : '>'} ${t.key}: vado a ${key < t.key ? 'sinistra' : 'destra'}.`, key < t.key ? 5 : 6, { k: key, tmp: t.key })
+      R.push(snapshot(T, { ...tm, [t.id]: 'active' }), `${key} ${key < t.key ? '<' : '>'} ${t.key}, vado a ${key < t.key ? 'sinistra' : 'destra'}.`, key < t.key ? 5 : 6, { k: key, tmp: t.key })
       t = next
     }
     if (!t) {
-      R.push(snapshot(T, tm), `Raggiunto Nil: ${key} non è presente (ricerca con fallimento).`, 9)
+      R.push(snapshot(T, tm), `Sono arrivato a Nil, quindi ${key} non c’è.`, 9)
       return R.frames
     }
     const found = t
@@ -344,36 +344,36 @@ export const bstSearch: Algorithm = {
       target: 'node',
       prompt: pred ? `Qual è il predecessore di ${found.key} (la chiave più grande minore di ${found.key})?` : `Qual è il predecessore di ${found.key}? (se non esiste, tocca ${found.key} stesso)`,
       answer: [pred ? pred.id : found.id],
-      hint: found.left ? 'Ha un figlio sinistro: è il massimo del sottoalbero sinistro.' : 'Nessun figlio sinistro: risali finché arrivi da un figlio destro.',
+      hint: found.left ? 'Ha un figlio sinistro, quindi è il massimo del sottoalbero sinistro.' : 'Non ha un figlio sinistro, quindi risali finché arrivi da un figlio destro.',
     })
     if (found.left) {
       let m = found.left
       const pm: Record<string, Tone> = { [found.id]: 'active' }
       while (m) {
         pm[m.id] = 'compare'
-        R.push(snapshot(T, pm), `Max(T.left): scendo sempre a destra… (${m.key})`, 11)
+        R.push(snapshot(T, pm), `Con Max(T.left) scendo sempre a destra e arrivo a ${m.key}`, 11)
         if (!m.right) break
         m = m.right
       }
     }
-    R.push(snapshot(T, { [found.id]: 'active', ...(pred ? { [pred.id]: 'done' } : {}) }), pred ? `Predecessore di ${found.key}: ${pred.key}.` : `${found.key} è il minimo: non ha predecessore.`, pred ? 11 : 14)
+    R.push(snapshot(T, { [found.id]: 'active', ...(pred ? { [pred.id]: 'done' } : {}) }), pred ? `Il predecessore di ${found.key} è ${pred.key}.` : `${found.key} è il minimo, quindi non ha predecessore.`, pred ? 11 : 14)
     const mn = minNode(T.root!)
     const mx = maxNode(T.root!)
     R.push(snapshot(T, { [mn.id]: 'path', [mx.id]: 'path' }), `Min = ${mn.key} (sempre a sinistra), Max = ${mx.key} (sempre a destra).`, 14)
     return R.frames
   },
   explain: `## Ricerca
-Come la ricerca binaria, ma su un albero: confronta \`k\` con la chiave del nodo e scendi a sinistra o a destra. Costo \`O(h)\`.
+È come la ricerca binaria, ma su un albero. Confronti \`k\` con la chiave del nodo e scendi a sinistra o a destra. Costa \`O(h)\`.
 
 ## Min e Max
-- **Min**: scendi sempre a **sinistra** finché puoi.
-- **Max**: scendi sempre a **destra**.
+- Per il **minimo** scendi sempre a **sinistra** finché puoi.
+- Per il **massimo** scendi sempre a **destra**.
 
 ## Predecessore (e successore, simmetrico)
 1. Se il nodo ha **figlio sinistro**, il predecessore è il **massimo del sottoalbero sinistro**.
-2. Altrimenti **risali** finché arrivi al padre da un **figlio destro**: quel padre è il predecessore.
+2. Altrimenti **risali** finché arrivi al padre da un **figlio destro**. Quel padre è il predecessore.
 
-Il successore è speculare: minimo del sottoalbero destro, oppure risali finché arrivi da un figlio sinistro.`,
+Il successore è speculare. È il minimo del sottoalbero destro, oppure risali finché arrivi da un figlio sinistro.`,
 }
 
 /* ------------------------------ BST delete ------------------------------- */
@@ -382,7 +382,7 @@ export const bstDelete: Algorithm = {
   name: 'BST: cancellazione',
   chapter: 5,
   important: true,
-  blurb: 'Tre casi: foglia, un figlio, due figli (si scambia con il predecessore).',
+  blurb: 'Togliere un nodo è facile se è una foglia o ha un solo figlio. Se ne ha due, prima si scambia con il predecessore.',
   pseudo: [
     'function delete(BST T, Key k) → Node',
     '  v = search(T, k)',
@@ -411,23 +411,23 @@ export const bstDelete: Algorithm = {
     nums(keys, [5, 3, 8]).forEach((x) => T.insert(x))
     const R = new Rec()
     const dels = nums(k, [])
-    R.push(snapshot(T), `Albero iniziale. Cancelleremo: ${dels.join(', ')}.`, 1)
+    R.push(snapshot(T), `Ecco l’albero di partenza. Cancelleremo ${dels.join(', ')}.`, 1)
     for (const key of dels) {
       const v = T.search(key)
       if (!v) {
-        R.push(snapshot(T), `${key} non è nell'albero: nulla da fare.`, 3)
+        R.push(snapshot(T), `${key} non è nell’albero, non c’è niente da fare.`, 3)
         continue
       }
       const nChildren = (v.left ? 1 : 0) + (v.right ? 1 : 0)
-      R.push(snapshot(T, { [v.id]: 'active' }), `delete(${key}): trovato.`, 2, { k: key }, { type: 'choice', prompt: `Quale caso di cancellazione si applica a ${key}?`, options: ['Foglia (0 figli)', 'Un solo figlio', 'Due figli'], answer: nChildren, hint: 'Conta i figli del nodo.' })
+      R.push(snapshot(T, { [v.id]: 'active' }), `Con delete(${key}) ho trovato il nodo.`, 2, { k: key }, { type: 'choice', prompt: `Quale caso di cancellazione si applica a ${key}?`, options: ['Foglia (0 figli)', 'Un solo figlio', 'Due figli'], answer: nChildren, hint: 'Conta i figli del nodo.' })
       let target = v
       if (v.left && v.right) {
         const u = predecessor(v)!
-        R.push(snapshot(T, { [v.id]: 'active', [u.id]: 'compare' }), `Due figli: il predecessore è ${u.key} (max del sottoalbero sinistro).`, 5, { k: key, u: u.key })
+        R.push(snapshot(T, { [v.id]: 'active', [u.id]: 'compare' }), `Ha due figli. Il predecessore è ${u.key}, il massimo del sottoalbero sinistro.`, 5, { k: key, u: u.key })
         const tmp = v.key
         v.key = u.key
         u.key = tmp
-        R.push(snapshot(T, { [v.id]: 'swap', [u.id]: 'swap' }), `Scambio le chiavi: ora ${tmp} si trova dove c'era ${v.key}, che ha al massimo un figlio.`, 6)
+        R.push(snapshot(T, { [v.id]: 'swap', [u.id]: 'swap' }), `Scambio le chiavi. Ora ${tmp} si trova dove c'era ${v.key}, che ha al massimo un figlio.`, 6)
         target = u
       }
       const p = target.parent
@@ -436,20 +436,20 @@ export const bstDelete: Algorithm = {
       if (!p) T.root = c
       else if (p.left === target) p.left = c
       else p.right = c
-      R.push(snapshot(T, c ? { [c.id]: 'done' } : {}), c ? `disconnect: il figlio ${c.key} prende il posto del nodo rimosso.` : `disconnect: era una foglia, la stacco.`, 9)
+      R.push(snapshot(T, c ? { [c.id]: 'done' } : {}), c ? `Con disconnect il figlio ${c.key} prende il posto del nodo rimosso.` : `Era una foglia, con disconnect la stacco.`, 9)
     }
-    R.push(snapshot(T), `Fine. Pre-ordine: ${preorderKeys(T.root).join(', ')}.`, 11)
+    R.push(snapshot(T), `Finito. In pre-ordine l’albero è ${preorderKeys(T.root).join(', ')}.`, 11)
     return R.frames
   },
   explain: `## I tre casi
-1. **Foglia**: si stacca semplicemente.
-2. **Un figlio**: il figlio prende il posto del nodo (\`disconnect\`).
-3. **Due figli**: si trova il **predecessore** \`u\` (massimo del sottoalbero sinistro), si **scambiano** chiavi e dati tra \`v\` e \`u\`, e si rimuove \`u\`, che ha **al più un figlio** (il sinistro), quindi si ricade nei casi 1–2.
+1. Una **foglia** si stacca e basta.
+2. Se c'è **un figlio**, prende lui il posto del nodo (\`disconnect\`).
+3. Se ci sono **due figli** si trova il **predecessore** \`u\` (massimo del sottoalbero sinistro), si **scambiano** chiavi e dati tra \`v\` e \`u\`, e si rimuove \`u\`, che ha **al più un figlio** (il sinistro), quindi si ricade nei casi 1–2.
 
 Qui si usa il **predecessore**. Con il successore (minimo del sottoalbero destro) funziona in modo simmetrico.
 
 ## Costo
-\`O(h)\`: una ricerca, un predecessore, un disconnect in \`O(1)\`.`,
+\`O(h)\`, cioè una ricerca, un predecessore e un disconnect in \`O(1)\`.`,
 }
 
 /* ---------------------------------- AVL ---------------------------------- */
@@ -489,20 +489,20 @@ export function avlBalance(T: BST, u: BNode, onStep?: (msg: string) => void): Im
   const t = imbalanceType(u)
   if (t === 'SS') {
     rotateRight(T, u)
-    onStep?.(`SS: rotazione a destra su ${u.key}.`)
+    onStep?.(`È il caso SS, rotazione a destra su ${u.key}.`)
   } else if (t === 'SD') {
     const l = u.left!
     rotateLeft(T, l)
-    onStep?.(`SD: prima rotazione a sinistra su ${l.key}…`)
+    onStep?.(`È il caso SD, prima rotazione a sinistra su ${l.key}…`)
     rotateRight(T, u)
     onStep?.(`…poi rotazione a destra su ${u.key}.`)
   } else if (t === 'DD') {
     rotateLeft(T, u)
-    onStep?.(`DD: rotazione a sinistra su ${u.key}.`)
+    onStep?.(`È il caso DD, rotazione a sinistra su ${u.key}.`)
   } else {
     const r = u.right!
     rotateRight(T, r)
-    onStep?.(`DS: prima rotazione a destra su ${r.key}…`)
+    onStep?.(`È il caso DS, prima rotazione a destra su ${r.key}…`)
     rotateLeft(T, u)
     onStep?.(`…poi rotazione a sinistra su ${u.key}.`)
   }
@@ -562,7 +562,7 @@ export const avlTree: Algorithm = {
   name: 'Alberi AVL',
   chapter: 6,
   important: true,
-  blurb: 'BST bilanciati: dopo ogni inserimento/cancellazione le rotazioni riportano |β| ≤ 1.',
+  blurb: 'Alberi di ricerca che si raddrizzano da soli. Dopo ogni inserimento o cancellazione le rotazioni riportano |β| ≤ 1.',
   pseudo: [
     'function Insert(AVLTree T, Key k, Data d) → Node',
     '  v = BSTInsert(T, k, d)',
@@ -605,36 +605,36 @@ export const avlTree: Algorithm = {
       const realP = p
       recomputeHeights(T.root)
       if (!realP) {
-        R.push(snap({ [v.id]: 'done' }), `Inserito ${k}: nessun nodo sbilanciato.`, 8, { k })
+        R.push(snap({ [v.id]: 'done' }), `Ho inserito ${k} e nessun nodo si è sbilanciato.`, 8, { k })
         continue
       }
       const type = imbalanceType(realP)
-      R.push(snap({ [v.id]: 'done', [realP.id]: 'bad' }), `Inserito ${k}: il nodo ${realP.key} ha β = ${bf(realP)}.`, 8, { k, u: realP.key, 'β(u)': bf(realP) }, {
+      R.push(snap({ [v.id]: 'done', [realP.id]: 'bad' }), `Ho inserito ${k} e ora il nodo ${realP.key} ha β = ${bf(realP)}.`, 8, { k, u: realP.key, 'β(u)': bf(realP) }, {
         type: 'choice',
         prompt: `Che tipo di sbilanciamento ha il nodo ${realP.key}?`,
         options: ['SS', 'SD', 'DS', 'DD'],
         answer: ['SS', 'SD', 'DS', 'DD'].indexOf(type),
-        hint: 'Guarda β(u) (±2) e poi il β del figlio dal lato più alto: stesso segno → SS/DD, segno opposto → SD/DS.',
+        hint: 'Guarda β(u), che vale ±2, e poi il β del figlio dal lato più alto. Se hanno lo stesso segno è SS o DD, se hanno segno opposto è SD o DS.',
       })
       avlBalance(T, realP, (m) => {
         recomputeHeights(T.root)
         R.push(snap({ [realP.id]: 'swap' }), m, type === 'SS' || type === 'SD' ? 14 : 17, { k })
       })
       recomputeHeights(T.root)
-      R.push(snap(), `Bilanciato. Altezza: ${T.root!.height}.`, 9)
+      R.push(snap(), `Ora è bilanciato, con altezza ${T.root!.height}.`, 9)
     }
     for (const k of nums(del, [])) {
       if (!T.search(k)) continue
-      R.push(snap({ [T.search(k)!.id]: 'active' }), `Cancellazione di ${k} (come nei BST, poi si risale bilanciando: possono servire più rotazioni).`, 1, { k })
+      R.push(snap({ [T.search(k)!.id]: 'active' }), `Cancello ${k} come in un BST, poi risalgo bilanciando. Possono servire più rotazioni.`, 1, { k })
       avlDelete(T, k, (kind, data) => {
         recomputeHeights(T.root)
         if (kind === 'removed') R.push(snap(), `Rimosso il nodo (eventualmente dopo lo scambio con il predecessore).`, 1)
-        if (kind === 'unbalanced') R.push(snap({ [data.id]: 'bad' }), `Risalendo, ${data.key} ha β = ${bf(data)}: sbilanciamento ${imbalanceType(data)}.`, 11)
+        if (kind === 'unbalanced') R.push(snap({ [data.id]: 'bad' }), `Risalendo, ${data.key} ha β = ${bf(data)}, è uno sbilanciamento ${imbalanceType(data)}.`, 11)
         if (kind === 'rot') R.push(snap(), data, 13)
       })
       R.push(snap(), `Dopo la cancellazione di ${k}.`, 9)
     }
-    R.push(snap(), `Fine. Pre-ordine: ${preorderKeys(T.root).join(', ')}.`, 9)
+    R.push(snap(), `Finito. In pre-ordine l’albero è ${preorderKeys(T.root).join(', ')}.`, 9)
     return R.frames
   },
   costs: [
@@ -646,7 +646,7 @@ export const avlTree: Algorithm = {
 Un AVL è un BST in cui ogni nodo ha **fattore di bilanciamento** \`β(v) = h(sx) − h(dx) ∈ {−1, 0, 1}\` (altezza del sottoalbero vuoto = −1).
 
 ## Altezza logaritmica
-Gli **alberi di Fibonacci** sono gli AVL con il minimo numero di nodi per una data altezza: \`N(h) = N(h−1) + N(h−2) + 1\`, con \`N(0) = 1, N(1) = 2\`. Crescono come i numeri di Fibonacci, quindi \`h = O(log n)\`.
+Gli **alberi di Fibonacci** sono gli AVL con il minimo numero di nodi per una data altezza, \`N(h) = N(h−1) + N(h−2) + 1\`, con \`N(0) = 1, N(1) = 2\`. Crescono come i numeri di Fibonacci, quindi \`h = O(log n)\`.
 
 ## I quattro sbilanciamenti
 | tipo | condizione | cura |
@@ -657,8 +657,8 @@ Gli **alberi di Fibonacci** sono gli AVL con il minimo numero di nodi per una da
 | **DS** | β(u) = −2, β(u.right) = 1 | destra su u.right, poi sinistra su u |
 
 ## Inserimento vs cancellazione
-- **Insert**: si risale dal nuovo nodo al primo antenato con \`|β| = 2\`; **un solo** bilanciamento basta (l'altezza torna quella di prima).
-- **Delete**: la rotazione può **abbassare** il sottoalbero, propagando lo sbilanciamento: si risale fino alla radice, con fino a \`O(log n)\` rotazioni.`,
+- Con **Insert** si risale dal nuovo nodo al primo antenato con \`|β| = 2\`, e **un solo** bilanciamento basta (l'altezza torna quella di prima).
+- Con **Delete** la rotazione può **abbassare** il sottoalbero e spostare lo sbilanciamento più in alto. Si risale fino alla radice, con fino a \`O(log n)\` rotazioni.`,
 }
 
 export const treeAlgorithms = [treeTraversals, bstInsert, bstSearch, bstDelete, avlTree]

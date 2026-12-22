@@ -17,30 +17,30 @@ interface Item {
 
 const ITEMS: Item[] = [
   ...chapters.map((c) => ({ label: `${c.n}. ${c.title}`, kind: 'Capitolo', to: `/capitolo/${c.n}`, icon: BookOpen, extra: c.short })),
-  ...chapters.map((c) => ({ label: `Lezione: ${c.title}`, kind: 'Teoria', to: `/studia/${c.n}`, icon: BookOpen, extra: LESSONS[c.n].sections.map((s) => s.title.replace(/\$/g, '')).join(' ') })),
+  ...chapters.map((c) => ({ label: `Lezione, ${c.title}`, kind: 'Teoria', to: `/studia/${c.n}`, icon: BookOpen, extra: LESSONS[c.n].sections.map((s) => s.title.replace(/\$/g, '')).join(' ') })),
   ...algorithms.map((a) => ({ label: a.name, kind: 'Algoritmo', to: `/algoritmo/${a.id}?vista=prova`, icon: Hand, extra: a.blurb })),
-  ...FORMATS.map((f) => ({ label: f.name, kind: 'Arena', to: f.to, icon: Swords, extra: f.desc })),
-  { label: 'Sfida della settimana', kind: 'Arena', to: '/arena/settimana', icon: Swords },
+  ...FORMATS.map((f) => ({ label: f.name, kind: 'Gioco', to: f.to, icon: Swords, extra: f.desc })),
+  { label: 'Prova della settimana', kind: 'Gioco', to: '/arena/settimana', icon: Swords },
   ...[
-    ['Sfida del giorno', '/sfida', 'missioni calendario'],
+    ['Esercizi di oggi', '/sfida', 'missioni calendario'],
     ['Libretto', '/libretto', 'prove voto media trentesimi'],
-    ['Simulazione d’esame', '/esame', 'voto'],
-    ['Palestra esercizi', '/esercizi', ''],
-    ['Arena', '/arena', 'giochi sfide'],
+    ['Prova d’esame', '/esame', 'voto'],
+    ['Tutti gli esercizi', '/esercizi', ''],
+    ['Giochi', '/arena', 'arena sfide'],
     ['Carte da ripassare', '/carte', 'flashcard memoria teoria'],
-    ['Piano d’esame', '/piano', 'data calendario giorni'],
+    ['Piano di studio', '/piano', 'data calendario giorni'],
     ['App per il telefono', '/telefono', 'installa android iphone qr'],
     ['Account', '/account', 'password esci logout codice recupero elimina sincronizza salva'],
     ['Tabella dei costi', '/costi', 'complessità'],
-    ['Progressi e traguardi', '/progressi', 'livello xp'],
-    ['Tavola generativa', '/arte', 'arte'],
+    ['I tuoi progressi', '/progressi', 'livello xp'],
+    ['Disegno che cresce', '/arte', 'arte'],
   ].map(([label, to, extra]) => ({ label, kind: 'Pagina', to, icon: LayoutGrid, extra })),
   ...[
-    ['Editor di grafi', 'grafi'],
-    ['Playground delle strutture', 'strutture'],
+    ['Disegna un grafo', 'grafi'],
+    ['Costruisci un albero', 'strutture'],
     ['Gara degli ordinamenti', 'gara'],
     ['Il pivot di QuickSort', 'pivot'],
-    ['Collisioni e fattore di carico', 'hash'],
+    ['Riempi una tabella hash', 'hash'],
   ].map(([label, id]) => ({ label, kind: 'Laboratorio', to: `/laboratorio/${id}`, icon: FlaskConical })),
   ...generators.map((g) => ({ label: g.name, kind: `Esercizio, cap. ${g.chapter}`, to: `/esercizi?tipo=${g.id}`, icon: Dumbbell })),
 ]
@@ -111,8 +111,8 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: 
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[110] flex items-start justify-center bg-ink/45 px-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} onClick={() => setOpen(false)}>
-          <motion.div role="dialog" aria-modal="true" aria-label="Cerca nell’app" initial={{ y: -16, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: -10, scale: 0.98 }} transition={{ type: 'spring', stiffness: 500, damping: 34 }} onClick={(e) => e.stopPropagation()} className="paper w-full max-w-xl overflow-hidden" style={{ ['--shadow' as string]: '#ffd60a' }}>
-            <div className="flex items-center gap-3 border-b-2 border-ink px-4">
+          <motion.div role="dialog" aria-modal="true" aria-label="Cerca nell’app" initial={{ y: -16, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: -10, scale: 0.98 }} transition={{ type: 'spring', stiffness: 500, damping: 34 }} onClick={(e) => e.stopPropagation()} className="paper w-full max-w-xl overflow-hidden">
+            <div className="flex items-center gap-3 border-b border-line px-4">
               <Search size={20} aria-hidden />
               <input
                 autoFocus
@@ -129,7 +129,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: 
                   else if (e.key === 'Escape') setOpen(false)
                   else if (e.key === 'Tab') e.preventDefault()
                 }}
-                placeholder="Un algoritmo, un esercizio, una pagina"
+                placeholder="Cosa ti serve?"
                 aria-label="Cerca"
                 role="combobox"
                 aria-expanded="true"
@@ -143,14 +143,14 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: 
             </div>
             <ul id="cerca-lista" role="listbox" aria-label="Risultati" className="max-h-[52vh] overflow-y-auto p-2">
               {list.map((it, i) => (
-                <li key={it.to + it.label} id={`cerca-${i}`} role="option" aria-selected={i === sel} onMouseMove={() => sel !== i && setSel(i)} onClick={() => go(it)} className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 ${i === sel ? 'bg-ink text-white' : ''}`}>
+                <li key={it.to + it.label} id={`cerca-${i}`} role="option" aria-selected={i === sel} onMouseMove={() => sel !== i && setSel(i)} onClick={() => go(it)} className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 ${i === sel ? 'bg-pine text-white' : ''}`}>
                   <it.icon size={18} className="shrink-0" />
-                  <span className="min-w-0 flex-1 truncate font-semibold">{it.label}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium">{it.label}</span>
                   <span className={`shrink-0 text-[13px] ${i === sel ? 'text-white/80' : 'text-lead'}`}>{it.kind}</span>
                   {i === sel && <CornerDownLeft size={15} className="shrink-0" />}
                 </li>
               ))}
-              {!list.length && <li className="px-3 py-6 text-ink-soft">Nessun risultato per “{q}”. Prova con il nome di un algoritmo, per esempio “dijkstra”.</li>}
+              {!list.length && <li className="px-3 py-6 text-ink-soft">Non ho trovato niente per “{q}”. Prova con il nome di un algoritmo, per esempio Dijkstra.</li>}
             </ul>
           </motion.div>
         </motion.div>

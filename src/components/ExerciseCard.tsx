@@ -66,17 +66,17 @@ export function labelFor(v: View, id: string): string | null {
 function OrderItem({ item, idx, total, move, disabled, tone }: { item: string; idx: number; total: number; move: (from: number, to: number) => void; disabled: boolean; tone?: 'ok' | 'ko' }) {
   const controls = useDragControls()
   return (
-    <Reorder.Item value={item} dragListener={false} dragControls={controls} className={`flex items-center gap-2 rounded-xl border-2 border-ink bg-white px-2 py-2 shadow-[3px_3px_0_var(--accent,#1d1b4b)] ${tone === 'ok' ? '!bg-green-soft' : tone === 'ko' ? '!bg-red-soft' : ''}`} whileDrag={{ scale: 1.03, rotate: -1, boxShadow: '6px 6px 0 #1d1b4b' }}>
+    <Reorder.Item value={item} dragListener={false} dragControls={controls} className={`flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white px-2 py-2 ${tone === 'ok' ? '!bg-green-soft' : tone === 'ko' ? '!bg-red-soft' : ''}`} whileDrag={{ scale: 1.03, rotate: -1, boxShadow: '6px 6px 0 #21372f' }}>
       <button type="button" disabled={disabled} onPointerDown={(e) => controls.start(e)} className="grid h-8 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-md text-lead hover:bg-paper active:cursor-grabbing" aria-label="Trascina">
         <GripVertical size={18} />
       </button>
-      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink font-mono text-xs font-bold text-white">{idx + 1}</span>
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink font-mono text-xs font-semibold text-white">{idx + 1}</span>
       <Md text={item} className="min-w-0 flex-1 text-[15px] [&_p]:m-0" />
       <span className="flex shrink-0 gap-1">
-        <button type="button" disabled={disabled || idx === 0} onClick={() => move(idx, idx - 1)} className="grid h-8 w-8 place-items-center rounded-lg border-2 border-ink/20 hover:border-ink disabled:opacity-30" aria-label="Sposta su">
+        <button type="button" disabled={disabled || idx === 0} onClick={() => move(idx, idx - 1)} className="grid h-8 w-8 place-items-center rounded-lg border-[1.5px] border-ink/20 hover:border-ink disabled:opacity-30" aria-label="Sposta su">
           <ArrowUp size={15} />
         </button>
-        <button type="button" disabled={disabled || idx === total - 1} onClick={() => move(idx, idx + 1)} className="grid h-8 w-8 place-items-center rounded-lg border-2 border-ink/20 hover:border-ink disabled:opacity-30" aria-label="Sposta giù">
+        <button type="button" disabled={disabled || idx === total - 1} onClick={() => move(idx, idx + 1)} className="grid h-8 w-8 place-items-center rounded-lg border-[1.5px] border-ink/20 hover:border-ink disabled:opacity-30" aria-label="Sposta giù">
           <ArrowDown size={15} />
         </button>
       </span>
@@ -196,15 +196,15 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
 
   return (
     <motion.div ref={cardRef} layout className="paper overflow-hidden" style={chVars(gen.chapter)}>
-      <div className="flex flex-wrap items-center gap-2 border-b-2 border-ink px-5 py-2.5" style={{ background: `color-mix(in srgb, ${chInk(gen.chapter)} 12%, white)` }}>
-        {index !== undefined && <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-xs font-bold text-white">{index}</span>}
-        <span className="rounded-full border-2 border-ink px-2 py-0.5 text-xs font-black" style={{ background: chInk(gen.chapter), color: chOnInk(gen.chapter) }}>
+      <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-2.5" style={{ background: `color-mix(in srgb, ${chInk(gen.chapter)} 12%, white)` }}>
+        {index !== undefined && <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-xs font-semibold text-white">{index}</span>}
+        <span className="rounded-full border-[1.5px] border-line px-2 py-0.5 text-xs font-bold" style={{ background: chInk(gen.chapter), color: chOnInk(gen.chapter) }}>
           cap. {gen.chapter}
         </span>
-        <span className="text-sm font-bold">{gen.name}</span>
+        <span className="text-sm font-semibold">{gen.name}</span>
         <span aria-label={`difficoltà ${gen.level} su 3`} className="ml-auto flex gap-0.5">
           {[1, 2, 3].map((k) => (
-            <span key={k} className={`h-2.5 w-2.5 rounded-full border-[1.5px] border-ink ${k <= gen.level ? '' : 'bg-white'}`} style={k <= gen.level ? { background: chInk(gen.chapter) } : undefined} />
+            <span key={k} className={`h-2.5 w-2.5 rounded-full border-[1.5px] border-line ${k <= gen.level ? '' : 'bg-white'}`} style={k <= gen.level ? { background: chInk(gen.chapter) } : undefined} />
           ))}
         </span>
       </div>
@@ -212,14 +212,14 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
       <div className="px-5 py-5">
         <Md text={ex.prompt} className="text-[16.5px] [&_p:first-child]:mt-0" />
         {ex.view && (
-          <div className="mt-4 overflow-x-auto rounded-2xl border-2 border-dashed border-ink/25 bg-paper/60 p-3">
+          <div className="mt-4 overflow-x-auto rounded-2xl border-[1.5px] border-dashed border-ink/25 bg-paper/60 p-3">
             <PickCtx.Provider value={pickValue}>
               <ViewRender v={ex.view} />
             </PickCtx.Provider>
             {target && !locked && !reveal && (
-              <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-ink-soft">
+              <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
                 <MousePointerClick size={14} className="text-pink" />
-                {ex.edges ? (pending ? `Vertice ${pending} scelto: ora tocca l’altro estremo dell'arco.` : "Tocca i due estremi di ogni arco, oppure scrivi qui sotto.") : 'Puoi toccare gli elementi nell’ordine giusto invece di scrivere.'}
+                {ex.edges ? (pending ? `Hai scelto il vertice ${pending}. Ora tocca l’altro estremo dell’arco.` : "Tocca i due estremi di ogni arco, oppure scrivi qui sotto.") : 'Puoi toccare gli elementi nell’ordine giusto invece di scrivere.'}
               </p>
             )}
           </div>
@@ -242,9 +242,9 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                       set(String(i))
                       submit(String(i))
                     }}
-                    className={`btn !justify-start !whitespace-normal !px-3 !py-2.5 text-left text-[15px] !font-semibold ${cls}`}
+                    className={`btn !justify-start !whitespace-normal !px-3 !py-2.5 text-left text-[15px] !font-medium ${cls}`}
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-2 border-ink bg-white font-mono text-xs font-black">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-[1.5px] border-line bg-white font-mono text-xs font-bold">
                       {finished && isAns ? <Check size={15} /> : chosen && state === 'ko' ? <X size={15} /> : i + 1}
                     </span>
                     <Md text={o} className="inline [&_p]:m-0 [&_p]:inline" />
@@ -284,15 +284,15 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                 <div className="flex flex-wrap items-center gap-1.5" aria-label="Risposta finora">
                   <AnimatePresence initial={false}>
                     {tokens.map((t, i) => (
-                      <motion.span key={`${i}-${t}`} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} className="rounded-lg border-2 border-ink bg-white px-2 py-0.5 font-mono text-sm font-bold" style={{ boxShadow: `2px 2px 0 ${chInk(gen.chapter)}` }}>
+                      <motion.span key={`${i}-${t}`} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} className="rounded-lg border-[1.5px] border-line bg-white px-2 py-0.5 font-mono text-sm font-semibold" style={{ boxShadow: `2px 2px 0 ${chInk(gen.chapter)}` }}>
                         {t}
                       </motion.span>
                     ))}
                   </AnimatePresence>
-                  <button type="button" onClick={() => set(tokens.slice(0, -1).join(', '))} className="ml-1 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-ink-soft hover:bg-paper">
+                  <button type="button" onClick={() => set(tokens.slice(0, -1).join(', '))} className="ml-1 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-ink-soft hover:bg-paper">
                     <Delete size={14} /> togli l'ultimo
                   </button>
-                  <button type="button" onClick={() => set('')} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-ink-soft hover:bg-paper">
+                  <button type="button" onClick={() => set('')} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-ink-soft hover:bg-paper">
                     <RotateCcw size={13} /> ricomincia
                   </button>
                 </div>
@@ -309,11 +309,11 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
         {!examMode && !finished && (
           <div className="mt-4 flex flex-wrap items-center gap-3 text-sm" aria-live="polite">
             {state === 'ko' && (
-              <motion.span initial={{ scale: 0.7 }} animate={{ scale: 1 }} className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-red px-2.5 py-0.5 font-bold text-white">
-                <X size={15} /> Non ancora, riprova
+              <motion.span initial={{ scale: 0.7 }} animate={{ scale: 1 }} className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line bg-red px-2.5 py-0.5 font-semibold text-white">
+                <X size={15} /> Non ancora, prova di nuovo
               </motion.span>
             )}
-            <button onClick={() => { setState('shown'); if (state === 'idle') onResult?.(false) }} className="tocco inline-flex items-center gap-1 font-semibold text-ink-soft underline decoration-dotted underline-offset-4 hover:text-ink">
+            <button onClick={() => { setState('shown'); if (state === 'idle') onResult?.(false) }} className="tocco inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-dotted underline-offset-4 hover:text-ink">
               <Eye size={14} /> {state === 'ko' ? 'Mostra la soluzione' : 'Non lo so, mostrami la soluzione'}
             </button>
           </div>
@@ -322,17 +322,17 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
 
       <AnimatePresence>
         {finished && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} className={`border-t-2 border-ink ${correctNow ? 'bg-green-soft' : 'bg-yellow-soft'}`}>
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} className={`border-t border-line ${correctNow ? 'bg-green-soft' : 'bg-yellow-soft'}`}>
             <div className="px-5 py-4">
-              <div className="mb-2 flex flex-wrap items-center gap-2 font-display text-xl font-black">
+              <div className="mb-2 flex flex-wrap items-center gap-2 font-display text-xl font-semibold">
                 {correctNow ? (
-                  <motion.span initial={{ scale: 0.5, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-green px-3 py-0.5 text-ink">
+                  <motion.span initial={{ scale: 0.5, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-line bg-green px-3 py-0.5 text-ink">
                     <Check size={20} /> Giusto
                   </motion.span>
                 ) : (
                   <>
-                    <Lightbulb size={20} /> Soluzione:
-                    <span className="rounded-lg border-2 border-ink bg-white px-2 py-0.5 font-mono text-base">{answerDisplay(ex)}</span>
+                    <Lightbulb size={20} /> Soluzione
+                    <span className="rounded-lg border-[1.5px] border-line bg-white px-2 py-0.5 font-mono text-base">{answerDisplay(ex)}</span>
                   </>
                 )}
               </div>

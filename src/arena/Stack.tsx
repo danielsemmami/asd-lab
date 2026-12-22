@@ -14,7 +14,7 @@ import type { Q } from '../lib/arena'
 const START = 3
 const POP = 3
 const SHOWN = 12
-const VIOLET = '#7445e8'
+const VIOLET = '#75649f'
 
 interface Sheet {
   id: number
@@ -40,16 +40,16 @@ export function StackView({ sheets }: { sheets: Sheet[] }) {
       <AnimatePresence>
         {top.map((s, i) => (
           <motion.svg key={s.id} viewBox="0 0 200 72" className="absolute bottom-3 left-1/2 w-[200px]" style={{ zIndex: i }} initial={{ y: -300, x: '-50%', rotate: -10, opacity: 0 }} animate={{ y: -i * gap, x: '-50%', rotate: (s.id % 5) - 2, opacity: 1 }} exit={{ x: '60%', y: -i * gap - 40, rotate: 35, opacity: 0, transition: { duration: 0.45 } }} transition={{ type: 'spring', stiffness: 240, damping: 20 }}>
-            <path d="M8 36 L100 8 L192 36 L100 64 Z" fill={s.color} stroke="#1d1b4b" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M8 36 L100 8 L192 36 L100 64 Z" fill={s.color} stroke="#21372f" strokeWidth="2.5" strokeLinejoin="round" />
             {i === top.length - 1 && (
-              <text x="100" y="41" textAnchor="middle" fontSize="15" fontWeight="900" fill="#1d1b4b" stroke="#fff" strokeWidth="4" paintOrder="stroke" style={{ fontFamily: "'Anybody Variable'", fontStretch: '125%' }}>
+              <text x="100" y="41" textAnchor="middle" fontSize="15" fontWeight="600" fill="#21372f" stroke="#fff" strokeWidth="4" paintOrder="stroke" style={{ fontFamily: "'Literata Variable'" }}>
                 {s.label}
               </text>
             )}
           </motion.svg>
         ))}
       </AnimatePresence>
-      {hidden > 0 && <p className="absolute inset-x-0 bottom-0 text-center text-xs font-bold text-lead">e altri {hidden} sotto</p>}
+      {hidden > 0 && <p className="absolute inset-x-0 bottom-0 text-center text-xs font-semibold text-lead">e altri {hidden} sotto</p>}
     </div>
   )
 }
@@ -91,7 +91,7 @@ export function StackGame() {
     const after = ok ? [...sheets, ...add] : sheets.slice(0, Math.max(0, sheets.length - POP))
     setSheets(after)
     setPeak((x) => Math.max(x, after.length))
-    setLast(ok ? `push: ${n} ${n === 1 ? 'foglio' : 'fogli'} in cima` : `pop: ${Math.min(POP, sheets.length)} fogli in meno`)
+    setLast(ok ? `${n === 1 ? 'Un foglio' : `${n} fogli`} in cima alla pila` : `La pila perde ${Math.min(POP, sheets.length)} fogli`)
     if (ok) window.setTimeout(() => bus.emit({ type: 'sound', kind: 'pop' }), 220)
   }
   const next = () => {
@@ -110,14 +110,14 @@ export function StackGame() {
 
   if (phase === 'intro')
     return (
-      <Intro title="La pila" ink={VIOLET} art={<FormatArt id="pila" play />} onStart={start} cta="Comincia a impilare">
+      <Intro title="La pila" ink={VIOLET} art={<FormatArt id="pila" play />} onStart={start} cta="Comincia">
         <p>
-          Parti con {START} fogli. Una risposta giusta ne aggiunge da uno a tre, a seconda della difficoltà, e un errore ne toglie {POP}. La partita finisce quando la pila è vuota, e il punteggio è l’altezza massima che hai raggiunto.
+          Parti con {START} fogli. Ogni risposta giusta ne aggiunge qualcuno, da uno a tre secondo la difficoltà, e un errore ne toglie {POP}. Vai avanti finché resta almeno un foglio e guarda a che altezza arrivi.
         </p>
-        <p className="mt-2">Man mano che sali gli esercizi diventano più difficili. Non c’è limite di tempo.</p>
+        <p className="mt-2">Più sali, più gli esercizi diventano difficili. Non c’è fretta, il tempo non conta.</p>
       </Intro>
     )
-  if (phase === 'over') return <GameOver game="pila" score={peak} unit={peak === 1 ? 'foglio' : 'fogli'} ink={VIOLET} onAgain={start} detail={`${stats.ok} risposte giuste su ${stats.n}.`} xp={peak} again="Ricomincia la pila" />
+  if (phase === 'over') return <GameOver game="pila" score={peak} unit={peak === 1 ? 'foglio' : 'fogli'} onAgain={start} detail={`${stats.ok} risposte giuste su ${stats.n}.`} xp={peak} again="Ricomincia la pila" />
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
@@ -125,18 +125,18 @@ export function StackGame() {
       <div className="min-w-0">
         {q && <ExerciseCard key={round} ex={q.ex} gen={q.gen} onResult={onResult} onNext={answered ? next : undefined} />}
       </div>
-      <aside className="paper h-fit p-4 max-lg:order-first lg:sticky lg:top-8" style={{ ['--shadow' as string]: VIOLET }}>
+      <aside className="paper h-fit p-4 max-lg:order-first lg:sticky lg:top-8">
         <div className="flex items-end justify-between">
-          <motion.span key={sheets.length} initial={{ scale: 1.4 }} animate={{ scale: 1 }} className="font-display text-6xl font-black leading-none" style={{ fontStretch: '130%' }}>
+          <motion.span key={sheets.length} initial={{ scale: 1.4 }} animate={{ scale: 1 }} className="font-display text-6xl font-semibold leading-none">
             {sheets.length}
           </motion.span>
-          <span className="text-right text-sm font-bold text-ink-soft">
+          <span className="text-right text-sm font-semibold text-ink-soft">
             prossima tacca {mark}
             <br />
             {best > 0 ? `record ${Math.max(best, peak)}` : `massimo ${peak}`}
           </span>
         </div>
-        <p className="mt-1 h-5 text-sm font-bold text-ink-soft" aria-live="polite">
+        <p className="mt-1 h-5 text-sm font-semibold text-ink-soft" aria-live="polite">
           {last}
         </p>
         <div className="max-lg:hidden">
@@ -144,7 +144,7 @@ export function StackGame() {
         </div>
         <div className="mt-2 flex h-4 gap-0.5 overflow-hidden rounded lg:hidden" aria-hidden>
           {sheets.map((s) => (
-            <motion.span key={s.id} layout initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="min-w-1 flex-1 border-[1.5px] border-ink" style={{ background: s.color }} />
+            <motion.span key={s.id} layout initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="min-w-1 flex-1 border-[1.5px] border-line" style={{ background: s.color }} />
           ))}
         </div>
         <button onClick={() => setPhase('over')} className="btn btn-sm mt-3 w-full">

@@ -91,7 +91,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!configurato) return
     const { data } = auth.onAuthStateChange((evento) => {
-      if (evento === 'SIGNED_OUT' && ref.current) fuori('La sessione è stata chiusa. Entra di nuovo: i progressi sono al loro posto.')
+      if (evento === 'SIGNED_OUT' && ref.current) fuori('È passato un po’ di tempo e devi rientrare. I tuoi progressi sono al loro posto.')
     })
     // un'altra scheda è uscita, o è entrata con un account diverso
     const on = (e: StorageEvent) => {
@@ -146,7 +146,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         localStorage.removeItem(SESSIONE)
         // se non è arrivato tutto nell'account, la copia resta qui per il prossimo accesso
         if (c && salvato) localStorage.removeItem(chiaveProgressi(c.id))
-        fuori(salvato ? '' : 'Sei fuori. Mancava la rete: gli ultimi progressi restano su questo dispositivo e si salvano quando rientri.')
+        fuori(salvato ? '' : 'L’account è chiuso, ma mancava la connessione. Gli ultimi progressi sono su questo dispositivo e li salviamo appena rientri.')
       },
       async elimina(password: string) {
         const c = await conferma(password)

@@ -28,9 +28,9 @@ function Month({ day, onPick }: { day: string; onPick: (d: string) => void }) {
   const lead = (first.getDay() + 6) % 7
   const canBack = new Date(first.getFullYear(), first.getMonth(), 0, 12) >= oldest
   return (
-    <section aria-label="Calendario delle sfide">
+    <section aria-label="Calendario">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-xl font-black">{cap(fmtDay(first, { month: 'long', year: 'numeric' }))}</h2>
+        <h2 className="font-display text-xl font-semibold">{cap(fmtDay(first, { month: 'long', year: 'numeric' }))}</h2>
         <div className="flex gap-1">
           <button onClick={() => setShift(shift - 1)} disabled={!canBack} className="grid h-9 w-9 place-items-center rounded-lg hover:bg-paper-deep disabled:opacity-30" aria-label="Mese precedente">
             <ChevronLeft size={20} />
@@ -40,7 +40,7 @@ function Month({ day, onPick }: { day: string; onPick: (d: string) => void }) {
           </button>
         </div>
       </div>
-      <div className="mt-2 grid grid-cols-7 gap-1 text-center text-[12px] font-bold text-lead" aria-hidden>
+      <div className="mt-2 grid grid-cols-7 gap-1 text-center text-[12px] font-semibold text-lead" aria-hidden>
         {['lu', 'ma', 'me', 'gi', 've', 'sa', 'do'].map((d) => (
           <span key={d}>{d}</span>
         ))}
@@ -64,7 +64,7 @@ function Month({ day, onPick }: { day: string; onPick: (d: string) => void }) {
               onClick={() => onPick(k)}
               aria-current={k === day ? 'date' : undefined}
               aria-label={`${fmtDay(d, { day: 'numeric', month: 'long' })}${done ? `, completata con ${ok} su ${DAILY_COUNT}` : r.length ? `, ${r.length} esercizi fatti` : off ? '' : ', da fare'}`}
-              className={`relative grid aspect-square place-items-center rounded-lg border-2 text-[14px] font-bold transition ${done ? (onTime ? 'border-ink bg-yellow' : 'border-ink bg-yellow-soft') : off ? 'border-transparent text-lead/50' : 'border-rule bg-white hover:border-ink'} ${k === day ? 'outline-3 outline-offset-1 outline-pink' : ''} ${k === today ? '!font-black underline decoration-2 underline-offset-2' : ''}`}
+              className={`relative grid aspect-square place-items-center rounded-lg border-[1.5px] text-[14px] font-semibold transition ${done ? (onTime ? 'border-ink bg-yellow' : 'border-ink bg-yellow-soft') : off ? 'border-transparent text-lead/50' : 'border-rule bg-white hover:border-ink'} ${k === day ? 'outline-3 outline-offset-1 outline-pink' : ''} ${k === today ? '!font-bold underline decoration-2 underline-offset-2' : ''}`}
             >
               {i + 1}
               {r.length > 0 && (
@@ -78,7 +78,7 @@ function Month({ day, onPick }: { day: string; onPick: (d: string) => void }) {
           )
         })}
       </div>
-      <p className="mt-3 text-[13px] leading-snug text-lead">Giallo pieno: fatta quel giorno. Giallo chiaro: recuperata dopo, non conta per la serie.</p>
+      <p className="mt-3 text-[13px] leading-snug text-lead">Il giallo pieno segna i giorni che hai fatto in tempo, quello chiaro i giorni che hai recuperato dopo.</p>
     </section>
   )
 }
@@ -112,7 +112,7 @@ function Challenge({ day, isToday }: { day: string; isToday: boolean }) {
       }, 250)
   }
   const streak = dailyStreak(p)
-  const share = `ASD Lab, sfida del ${fmtDay(dayDate(day), { day: 'numeric', month: 'long' })}\n${results.map((x) => (x ? '■' : '□')).join('')}  ${ok}/${DAILY_COUNT}${isToday && streak > 1 ? `, ${streak} giorni di fila` : ''}`
+  const share = `ASD Lab, esercizi del ${fmtDay(dayDate(day), { day: 'numeric', month: 'long' })}\n${results.map((x) => (x ? '■' : '□')).join('')}  ${ok}/${DAILY_COUNT}${isToday && streak > 1 ? `, ${streak} giorni di fila` : ''}`
 
   return (
     <div>
@@ -121,9 +121,9 @@ function Challenge({ day, isToday }: { day: string; isToday: boolean }) {
           const r = results[i]
           const cur = i === idx
           return (
-            <li key={i} className={`relative flex h-14 flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-ink text-center transition-transform ${cur ? '-translate-y-1 shadow-[3px_4px_0_#1d1b4b]' : ''}`} style={r !== undefined || cur ? { background: r === 0 ? '#fff' : chInk(q.gen.chapter), color: r === 0 ? undefined : chOnInk(q.gen.chapter) } : { background: '#fff' }}>
-              <span className="text-[12.5px] font-bold leading-tight max-sm:hidden">{chapters[q.gen.chapter - 1].short}</span>
-              <span className="font-display text-lg font-black leading-none sm:hidden">{i + 1}</span>
+            <li key={i} className={`relative flex h-14 flex-col items-center justify-center overflow-hidden rounded-xl border-[1.5px] border-line text-center transition-transform ${cur ? '-translate-y-1' : ''}`} style={r !== undefined || cur ? { background: r === 0 ? '#fff' : chInk(q.gen.chapter), color: r === 0 ? undefined : chOnInk(q.gen.chapter) } : { background: '#fff' }}>
+              <span className="text-[12.5px] font-semibold leading-tight max-sm:hidden">{chapters[q.gen.chapter - 1].short}</span>
+              <span className="font-display text-lg font-semibold leading-[1.12] sm:hidden">{i + 1}</span>
               {r !== undefined && (
                 <motion.span initial={{ scale: 2 }} animate={{ scale: 1 }}>
                   {r ? <Check size={16} strokeWidth={3.5} aria-label="giusto" /> : <X size={16} strokeWidth={3.5} className="text-red" aria-label="sbagliato" />}
@@ -139,11 +139,11 @@ function Challenge({ day, isToday }: { day: string; isToday: boolean }) {
             <ExerciseCard ex={set[idx].ex} gen={set[idx].gen} index={idx + 1} onResult={onResult} onNext={answered ? next : undefined} />
           </motion.div>
         ) : (
-          <motion.div key="end" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="paper overflow-hidden" style={{ ['--shadow' as string]: '#ffd60a' }}>
+          <motion.div key="end" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="paper overflow-hidden">
             <div className="p-6 sm:p-8">
-              <h2 className="font-display text-[clamp(30px,5vw,46px)] font-black leading-none">{ok === DAILY_COUNT ? 'Sei su sei' : `${ok} giuste su ${DAILY_COUNT}`}</h2>
+              <h2 className="font-display text-[clamp(30px,5vw,46px)] font-semibold leading-[1.12]">{ok === DAILY_COUNT ? 'Sei su sei' : `${ok} giuste su ${DAILY_COUNT}`}</h2>
               <p className="mt-3 max-w-[50ch] text-[17px] text-ink-soft">
-                {isToday ? `${streak === 1 ? 'Primo giorno della serie.' : `Sono ${streak} giorni di fila.`} La prossima sfida arriva a mezzanotte.` : 'Sfida recuperata.'}
+                {isToday ? `${streak === 1 ? 'È il primo giorno, si comincia così.' : `Sei a ${streak} giorni di fila.`} Domani trovi sei esercizi nuovi.` : 'Giorno recuperato.'}
               </p>
               {ok < DAILY_COUNT && (
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -151,7 +151,7 @@ function Challenge({ day, isToday }: { day: string; isToday: boolean }) {
                     results[i] === 0 ? (
                       <li key={i}>
                         <Link to={`/esercizi?tipo=${q.gen.id}`} className="btn btn-sm !whitespace-normal text-left">
-                          Ripassa: {q.gen.name}
+                          Ripassa {q.gen.name}
                         </Link>
                       </li>
                     ) : null,
@@ -161,12 +161,12 @@ function Challenge({ day, isToday }: { day: string; isToday: boolean }) {
               <div className="mt-6 flex flex-wrap gap-3">
                 {isToday && !p.flags[mysteryKey(day)] && (
                   <Link to="/arena/mistero" className="btn btn-ink">
-                    Algoritmo misterioso di oggi
+                    L’indovinello di oggi
                   </Link>
                 )}
                 <ShareButton text={share} />
                 <Link to="/arena" className="btn">
-                  Vai all’arena
+                  Vai ai giochi
                 </Link>
               </div>
             </div>
@@ -201,20 +201,20 @@ export default function Daily() {
     <div>
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
-          <h1 className="font-display text-[clamp(36px,6.4vw,70px)] font-black leading-[0.9]" style={{ fontStretch: '120%' }}>
-            {isToday ? 'Sfida del giorno' : cap(fmtDay(d, { day: 'numeric', month: 'long' }))}
+          <h1 className="font-display text-[clamp(36px,6.4vw,54px)] font-semibold leading-[1.12]">
+            {isToday ? 'Esercizi di oggi' : cap(fmtDay(d, { day: 'numeric', month: 'long' }))}
           </h1>
           <p className="mt-3 max-w-[54ch] text-[17px] text-ink-soft">
-            {isToday ? `${cap(fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' }))}. Sei esercizi da sei capitoli diversi, gli stessi per tutti.` : 'Una sfida dell’archivio. '}
+            {isToday ? `${cap(fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' }))}. Sei esercizi da sei argomenti diversi, gli stessi per tutti. Prenditi il tempo che ti serve.` : 'Questi sono di un altro giorno. '}
             {!isToday && (
-              <button onClick={() => setSp({})} className="font-bold text-ink underline decoration-pink decoration-2 underline-offset-4">
-                Torna a quella di oggi
+              <button onClick={() => setSp({})} className="font-semibold text-ink underline decoration-pink decoration-2 underline-offset-4">
+                Torna a quelli di oggi
               </button>
             )}
           </p>
         </div>
-        <p className="font-display text-[22px] font-black">
-          <motion.span key={streak} initial={{ scale: 1.5 }} animate={{ scale: 1 }} className="mr-2 inline-block text-[56px] leading-none" style={{ fontStretch: '130%' }}>
+        <p className="font-display text-[22px] font-semibold">
+          <motion.span key={streak} initial={{ scale: 1.5 }} animate={{ scale: 1 }} className="mr-2 inline-block text-[56px] leading-none">
             {streak}
           </motion.span>
           {streak === 1 ? 'giorno di fila' : 'giorni di fila'}
@@ -225,8 +225,8 @@ export default function Daily() {
         <aside className="flex flex-col gap-7 max-xl:grid max-xl:gap-8 md:max-xl:grid-cols-2">
           <Month day={day} onPick={(k) => setSp(k === today ? {} : { giorno: k })} />
           <section aria-labelledby="missioni">
-            <h2 id="missioni" className="font-display text-xl font-black">
-              Missioni di oggi
+            <h2 id="missioni" className="font-display text-xl font-semibold">
+              Piccoli obiettivi
             </h2>
             <Missions className="mt-1" />
           </section>

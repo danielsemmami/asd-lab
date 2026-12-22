@@ -55,26 +55,30 @@ export default function Accesso() {
       localStorage.setItem('asd-lab-nome', nome)
     } catch (x) {
       const tipo = x instanceof Problema ? x.tipo : 'altro'
-      setErrore(modo === 'recupera' && tipo === 'credenziali' ? 'Nome o codice non corrispondono. Un codice già usato non vale più.' : FRASI[tipo])
+      setErrore(modo === 'recupera' && tipo === 'credenziali' ? 'Il nome e il codice non corrispondono. Ricorda che un codice già usato non vale più.' : FRASI[tipo])
     } finally {
       setOccupato(false)
     }
   }
 
   const { ordine, altezza } = useMemo(() => alberoDi(nome), [nome])
-  const didascalia = !nome ? 'Scrivi il nome: ogni lettera si inserisce in un albero binario di ricerca.' : altezza === ordine.length - 1 && ordine.length > 3 ? `Altezza ${altezza} con ${ordine.length} nodi: è degenerato in una lista.` : `${ordine.length} nodi, altezza ${altezza}. In visita simmetrica: ${ordine.join('\u00a0')}`
+  const didascalia = !nome ? 'Scrivi un nome e guarda crescere il suo albero. Ogni lettera scende a sinistra o a destra finché trova un ramo libero.' : altezza === ordine.length - 1 && ordine.length > 3 ? `Le lettere si sono messe tutte in fila, un nodo sotto l’altro. Capita anche agli alberi veri.` : `Il tuo albero ha ${ordine.length} ${ordine.length === 1 ? 'nodo' : 'nodi'} ed è alto ${altezza}. Letto da sinistra a destra dà ${ordine.join('\u00a0')}, in ordine alfabetico.`
 
   return (
     <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <aside className="relative flex flex-col overflow-hidden border-ink bg-violet px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] text-white max-lg:border-b-2 lg:border-r-2 lg:px-12 lg:py-9">
-        <div className="flex items-center gap-3">
+      <aside className="relative flex flex-col overflow-hidden border-line bg-sky px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] max-lg:border-b lg:border-r lg:px-12 lg:py-9">
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[34%] w-full" aria-hidden>
+          <path d="M0 60 C120 10 220 40 330 62 S 520 20 600 48 V200 H0 Z" fill="#c6dbd8" />
+          <path d="M0 104 C160 60 320 128 600 84 V200 H0 Z" fill="#bcd8ae" />
+        </svg>
+        <div className="relative flex items-center gap-3">
           <Logo size={44} />
-          <span className="font-display text-[26px] font-black leading-none" style={{ fontStretch: '125%' }}>
+          <span className="font-display text-[26px] font-semibold leading-none">
             ASD Lab
           </span>
         </div>
-        <NomeBst nome={NOME.test(nome) || !/[^a-z0-9_]/.test(nome) ? nome.slice(0, 20) : ''} className="mx-auto mt-2 h-[clamp(120px,21dvh,190px)] w-full max-w-[620px] lg:my-auto lg:h-[min(56dvh,520px)]" />
-        <p className="mt-2 text-[15px] font-semibold leading-snug lg:text-[17px]">{didascalia}</p>
+        <NomeBst nome={NOME.test(nome) || !/[^a-z0-9_]/.test(nome) ? nome.slice(0, 20) : ''} className="relative mx-auto mt-2 h-[clamp(120px,21dvh,190px)] w-full max-w-[620px] lg:my-auto lg:h-[min(56dvh,520px)]" />
+        <p className="relative mt-2 text-[16px] leading-snug lg:text-[17px]">{didascalia}</p>
       </aside>
 
       <main className="flex flex-col justify-center px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7 sm:px-10 lg:px-16">
@@ -82,24 +86,24 @@ export default function Accesso() {
           <AnimatePresence mode="wait" initial={false}>
             {fatto ? (
               <motion.section key="codice" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}>
-                <h1 className="font-display text-[clamp(30px,5vw,44px)] font-black">Salva questo codice</h1>
-                <p className="mb-5 mt-3 text-[17px] leading-relaxed text-ink-soft">Se dimentichi la password, è l’unico modo per rientrare: non abbiamo la tua email. Mettilo dove tieni le password. Non lo rivedrai.</p>
+                <h1 className="font-display text-[clamp(30px,5vw,44px)] font-semibold">Salva questo codice</h1>
+                <p className="mb-5 mt-3 text-[17px] leading-relaxed text-ink-soft">Se un giorno dimentichi la password, con questo codice puoi rientrare. Noi non abbiamo la tua email, quindi non c’è un altro modo. Mettilo dove tieni le password, perché qui non lo rivedrai.</p>
                 <CodiceRecupero codice={fatto.codice} nome={nome} />
                 <button disabled={occupato} onClick={() => (setOccupato(true), void fatto.continua())} className="btn btn-pink mt-7 w-full !py-3.5 text-[19px]">
-                  L’ho salvato, entra
+                  L’ho salvato, entro
                 </button>
               </motion.section>
             ) : (
               <motion.form key="modulo" noValidate onSubmit={invia} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.16 }}>
-                <h1 className="font-display text-[clamp(32px,5.4vw,50px)] font-black leading-[0.95]">{TITOLO[modo]}</h1>
+                <h1 className="font-display text-[clamp(32px,5.4vw,50px)] font-semibold leading-[1.12]">{TITOLO[modo]}</h1>
                 <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
-                  {modo === 'crea' && 'ASD Lab serve a studiare gli algoritmi con animazioni, esercizi e giochi. Con un account ritrovi i progressi, le carte e il piano d’esame sul PC e sul telefono.'}
-                  {modo === 'entra' && 'Con il tuo account, su qualunque dispositivo.'}
-                  {modo === 'recupera' && 'Scrivi il codice di recupero che hai salvato e scegli una password nuova.'}
+                  {modo === 'crea' && 'Qui impari come ragionano gli algoritmi, un passo alla volta e senza fretta. L’account serve a ritrovare tutto dove l’avevi lasciato, sia sul computer sia sul telefono.'}
+                  {modo === 'entra' && 'Che bello rivederti. Riprendi da dove avevi lasciato.'}
+                  {modo === 'recupera' && 'Capita. Scrivi il codice di recupero che avevi salvato e scegli una password nuova.'}
                 </p>
                 <div className="mt-6 flex flex-col gap-5">
                   {avviso && !errore && (
-                    <p role="status" className="rounded-xl border-2 border-ink bg-yellow-soft px-4 py-3 text-[16px] font-semibold leading-snug">
+                    <p role="status" className="rounded-xl border-[1.5px] border-line bg-yellow-soft px-4 py-3 text-[16px] font-medium leading-snug">
                       {avviso}
                     </p>
                   )}
@@ -112,25 +116,25 @@ export default function Accesso() {
                     {occupato ? 'Un momento' : VERBO[modo]}
                   </button>
                 </div>
-                {modo === 'crea' && qui > 0 && <p className="mt-4 text-[15.5px] font-semibold">I {qui} XP già raccolti su questo dispositivo passano nel tuo account.</p>}
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t-2 border-ink pt-4 text-[16px]">
+                {modo === 'crea' && qui > 0 && <p className="mt-4 text-[15.5px] font-medium">Hai già {qui} XP su questo dispositivo e li ritroverai nel tuo account.</p>}
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-4 text-[16px]">
                   {modo !== 'crea' && (
-                    <button type="button" onClick={() => cambia('crea')} className="min-h-11 font-bold underline decoration-2 underline-offset-4">
+                    <button type="button" onClick={() => cambia('crea')} className="min-h-11 font-semibold underline decoration-2 underline-offset-4">
                       Crea un account
                     </button>
                   )}
                   {modo !== 'entra' && (
-                    <button type="button" onClick={() => cambia('entra')} className="min-h-11 font-bold underline decoration-2 underline-offset-4">
+                    <button type="button" onClick={() => cambia('entra')} className="min-h-11 font-semibold underline decoration-2 underline-offset-4">
                       Ho già un account
                     </button>
                   )}
                   {modo === 'entra' && (
-                    <button type="button" onClick={() => cambia('recupera')} className="min-h-11 font-bold underline decoration-2 underline-offset-4">
+                    <button type="button" onClick={() => cambia('recupera')} className="min-h-11 font-semibold underline decoration-2 underline-offset-4">
                       Password dimenticata
                     </button>
                   )}
                 </div>
-                {modo === 'crea' && <p className="mt-3 text-[14.5px] leading-relaxed text-ink-soft">Nel database restano il nome, un’impronta della password da cui non si risale all’originale e i tuoi progressi. Nessuna email. Puoi eliminare tutto quando vuoi.</p>}
+                {modo === 'crea' && <p className="mt-3 text-[14.5px] leading-relaxed text-ink-soft">Conserviamo solo il nome, i tuoi progressi e un’impronta della password da cui non si può risalire all’originale. Non chiediamo l’email e puoi cancellare tutto quando vuoi.</p>}
               </motion.form>
             )}
           </AnimatePresence>

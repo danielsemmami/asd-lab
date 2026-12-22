@@ -51,7 +51,7 @@ export function Md({ text, className = '', auto = true }: { text: string; classN
       while (i < lines.length && !lines[i].startsWith('```')) body.push(lines[i++])
       i++
       blocks.push(
-        <pre key={key++} className="my-3 overflow-x-auto rounded-xl border-2 border-ink bg-ink px-4 py-3 font-mono text-[13px] leading-6 text-white shadow-[3px_3px_0_var(--accent,#ff3d9a)]">
+        <pre key={key++} className="my-3 overflow-x-auto rounded-xl border-[1.5px] border-line bg-paper px-4 py-3 font-mono text-[14px] leading-6">
           {body.join('\n')}
         </pre>,
       )

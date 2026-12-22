@@ -90,8 +90,8 @@ function LessonView({ num }: { num: number }) {
     <ol className="flex flex-col">
       {lesson.sections.map((s, i) => (
         <li key={i}>
-          <button onClick={() => go(i)} aria-current={cur === i ? 'true' : undefined} className={`flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-[15px] leading-snug transition hover:bg-white ${cur === i ? 'font-bold' : 'text-ink-soft'}`}>
-            <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-2 ${cur === i ? 'border-ink' : 'border-lead'}`} style={{ background: read[i] ? 'var(--accent)' : cur === i ? '#ffd60a' : '#fff', color: 'var(--on-accent)' }}>
+          <button onClick={() => go(i)} aria-current={cur === i ? 'true' : undefined} className={`flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-[15px] leading-snug transition hover:bg-white ${cur === i ? 'font-semibold' : 'text-ink-soft'}`}>
+            <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-[1.5px] ${cur === i ? 'border-ink' : 'border-lead'}`} style={{ background: read[i] ? 'var(--accent)' : cur === i ? '#f0cb69' : '#fff', color: 'var(--on-accent)' }}>
               {read[i] && <Check size={11} strokeWidth={4} aria-label="letta" />}
             </span>
             <span className="min-w-0">{inline(s.title, '', false)}</span>
@@ -104,8 +104,8 @@ function LessonView({ num }: { num: number }) {
   return (
     <div style={chVars(num)}>
       {/* segnalibro del telefono: resta sotto la testata */}
-      <div className="sticky top-[57px] z-20 -mx-4 mb-4 border-b-2 border-ink bg-white sm:-mx-6 lg:hidden">
-        <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] font-bold sm:px-6">
+      <div className="sticky top-[57px] z-20 -mx-4 mb-4 border-b border-line bg-white sm:-mx-6 lg:hidden">
+        <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] font-semibold sm:px-6">
           <span className="min-w-0 flex-1 truncate">{inline(lesson.sections[cur].title, '', false)}</span>
           <span className="shrink-0 text-ink-soft">
             {cur + 1} di {lesson.sections.length}
@@ -115,28 +115,28 @@ function LessonView({ num }: { num: number }) {
         <motion.div className="h-1.5 origin-left" style={{ scaleX: bar, background: 'var(--accent)' }} />
         <AnimatePresence>
           {open && (
-            <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="absolute inset-x-0 top-full overflow-hidden border-b-2 border-ink bg-paper">
+            <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="absolute inset-x-0 top-full overflow-hidden border-b border-line bg-paper">
               <div className="p-3">{Index}</div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      <Link to={`/capitolo/${num}`} className="inline-flex items-center gap-1.5 text-[15px] font-bold text-ink-soft hover:text-ink">
+      <Link to={`/capitolo/${num}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink-soft hover:text-ink">
         <ArrowLeft size={17} /> {ch.short}, pagina del capitolo
       </Link>
 
-      <header className="mt-4 grid grid-cols-1 items-end gap-6 border-b-[3px] border-ink pb-7 md:grid-cols-[minmax(0,1fr)_260px]">
+      <header className="mt-4 grid grid-cols-1 items-end gap-6 border-b border-line pb-7 md:grid-cols-[minmax(0,1fr)_260px]">
         <div>
-          <h1 className="font-display text-[clamp(38px,6vw,74px)] font-black leading-[0.92] [overflow-wrap:anywhere]" style={{ fontStretch: '118%' }}>
+          <h1 className="font-display text-[clamp(36px,6vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">
             {ch.title}
           </h1>
           <p className="lettura mt-5 !text-[1.25rem] !leading-[1.6]">{inline(lesson.intro, '', false)}</p>
           <p className="mt-4 text-[15.5px] font-semibold text-ink-soft">
-            Ci vogliono circa {readingMinutes(lesson)} minuti. Le figure si possono muovere. {doneCount > 0 && `Hai letto ${doneCount} sezioni su ${lesson.sections.length}.`}
+            Si legge in circa {readingMinutes(lesson)} minuti, e le figure si possono toccare. {doneCount > 0 && `Hai letto ${doneCount} sezioni su ${lesson.sections.length}.`}
           </p>
         </div>
-        <div className="relative hidden h-52 overflow-hidden rounded-2xl border-2 border-ink md:block" style={{ background: 'var(--accent-soft)' }}>
+        <div className="relative hidden h-52 overflow-hidden rounded-2xl border-[1.5px] border-line md:block" style={{ background: 'var(--accent-soft)' }}>
           <ChapterCover n={num} className="absolute inset-0 h-full w-full p-4" />
         </div>
       </header>
@@ -145,7 +145,7 @@ function LessonView({ num }: { num: number }) {
         <article className="min-w-0">
           {lesson.sections.map((s, i) => (
             <section key={i} ref={(el) => (refs.current[i] = el)} className="scroll-mt-32 pt-10 lg:scroll-mt-6">
-              <h2 className="font-display text-[clamp(26px,3.6vw,38px)] font-black leading-[1.05]" style={{ fontStretch: '112%' }}>
+              <h2 className="font-display text-[clamp(26px,3.6vw,38px)] font-semibold leading-[1.12]">
                 {inline(s.title, '', false)}
               </h2>
               <div className="lezione-blocchi mt-4">
@@ -156,9 +156,9 @@ function LessonView({ num }: { num: number }) {
             </section>
           ))}
 
-          <section className="mt-16 rounded-2xl border-2 border-ink p-6 sm:p-8" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
-            <h2 className="font-display text-[clamp(26px,3.6vw,36px)] font-black leading-tight">Ripassa il capitolo</h2>
-            <p className="mt-2 max-w-[52ch] text-[17px] font-semibold">Prova a rispondere alle {lesson.cards.length} carte senza riguardare la lezione, poi passa agli esercizi.</p>
+          <section className="mt-16 rounded-2xl border-[1.5px] border-line p-6 sm:p-8" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
+            <h2 className="font-display text-[clamp(26px,3.6vw,36px)] font-semibold leading-tight">Vediamo cosa ti è rimasto</h2>
+            <p className="mt-2 max-w-[52ch] text-[17px] font-semibold">Hai finito la lezione. Prova a rispondere alle {lesson.cards.length} carte senza riguardarla, poi passa agli esercizi.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link to={`/carte?cap=${num}`} className="btn btn-ink">
                 <Layers size={18} /> Carte del capitolo
@@ -172,10 +172,10 @@ function LessonView({ num }: { num: number }) {
             </div>
           </section>
           {next && (
-            <Link to={`/studia/${next.n}`} className="paper mt-8 flex items-center justify-between gap-4 p-5 transition hover:-translate-y-1" style={chVars(next.n)}>
+            <Link to={`/studia/${next.n}`} className="paper mt-8 flex items-center justify-between gap-4 p-5 transition" style={chVars(next.n)}>
               <span>
-                <span className="block text-[15px] font-semibold text-ink-soft">La prossima lezione</span>
-                <span className="block font-display text-2xl font-black">{next.title}</span>
+                <span className="block text-[15px] font-medium text-ink-soft">La prossima lezione</span>
+                <span className="block font-display text-2xl font-semibold">{next.title}</span>
               </span>
               <ArrowRight className="shrink-0" />
             </Link>

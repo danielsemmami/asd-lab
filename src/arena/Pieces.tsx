@@ -38,17 +38,17 @@ export function Pieces() {
   }
   return (
     <div>
-      <header className="paper grid grid-cols-1 overflow-hidden lg:grid-cols-2" style={{ ['--shadow' as string]: '#0a6fd6' }}>
-        <div className="relative aspect-[9/5] overflow-hidden border-ink bg-blue max-lg:border-b-2 lg:order-last lg:aspect-auto lg:min-h-72 lg:border-l-2" aria-hidden>
+      <header className="paper grid grid-cols-1 overflow-hidden lg:grid-cols-2">
+        <div className="relative aspect-[9/5] overflow-hidden border-line bg-[#a9cddb] max-lg:border-b lg:order-last lg:aspect-auto lg:min-h-72 lg:border-l" aria-hidden>
           <FormatArt id="pezzi" play />
         </div>
         <div className="flex flex-col items-start justify-center gap-6 p-6 sm:p-8">
           <div>
-            <h1 className="font-display text-[clamp(28px,7vw,44px)] font-black leading-none" style={{ fontStretch: '120%' }}>
+            <h1 className="font-display text-[clamp(28px,7vw,44px)] font-semibold leading-[1.12]">
               Codice a pezzi
             </h1>
             <p className="mt-3 max-w-[56ch] text-[16.5px] text-ink-soft">
-              Rimetti in ordine le righe di un algoritmo. Sul foglio vedi già di quanto rientra ognuna. Ne hai risolti {solved} su {PUZZLES.length}.
+              Le righe di un algoritmo si sono mescolate. Rimettile in ordine, un pezzo alla volta. Per ora ne hai ricomposti {solved} su {PUZZLES.length}.
             </p>
           </div>
           <button onClick={surprise} className="btn btn-ink">
@@ -59,7 +59,7 @@ export function Pieces() {
       {LEVELS.map((l) => (
         <section key={l.n} className="mt-9" aria-labelledby={`liv${l.n}`}>
           <div className="flex flex-wrap items-baseline gap-x-3">
-            <h2 id={`liv${l.n}`} className="font-display text-2xl font-black">
+            <h2 id={`liv${l.n}`} className="font-display text-2xl font-semibold">
               {l.name}
             </h2>
             <span className="text-ink-soft">{l.note}</span>
@@ -69,8 +69,8 @@ export function Pieces() {
               const ch = algoById[x.algo].chapter
               return (
                 <li key={x.id} className="max-w-full">
-                  <button onClick={() => open(x.id)} className="btn max-w-full !whitespace-normal !gap-2.5 !px-3 text-left" style={{ boxShadow: `3px 3px 0 ${chInk(ch)}` }}>
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 border-ink text-[12px] font-black" style={done(x.id) ? { background: chInk(ch), color: chOnInk(ch) } : undefined}>
+                  <button onClick={() => open(x.id)} className="btn max-w-full !whitespace-normal !gap-2.5 !px-3 text-left" style={{ borderColor: chInk(ch) }}>
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md border-[1.5px] border-line text-[12px] font-bold" style={done(x.id) ? { background: chInk(ch), color: chOnInk(ch) } : undefined}>
                       {done(x.id) ? <Check size={14} aria-label="Risolto" /> : ch}
                     </span>
                     {x.name}
@@ -96,7 +96,7 @@ function Row({ piece, idx, indent, state, locked, onRemove, onMove }: { piece: P
       dragControls={controls}
       style={{ marginLeft: `min(${indent * 26}px, ${indent * 5}vw)` }}
       whileDrag={{ scale: 1.03, zIndex: 5 }}
-      className={`relative flex min-h-11 items-center rounded-lg border-2 border-ink ${state === 'ok' ? 'bg-green-soft' : state === 'ko' ? 'bg-red-soft' : 'bg-white'}`}
+      className={`relative flex min-h-11 items-center rounded-lg border-[1.5px] border-line ${state === 'ok' ? 'bg-green-soft' : state === 'ko' ? 'bg-red-soft' : 'bg-white'}`}
     >
       <button disabled={locked} onPointerDown={(e) => controls.start(e)} className="grid h-10 w-7 shrink-0 cursor-grab touch-none place-items-center text-lead active:cursor-grabbing disabled:opacity-30" aria-label={`Trascina la riga ${idx + 1}`} tabIndex={-1}>
         <GripVertical size={16} />
@@ -110,8 +110,8 @@ function Row({ piece, idx, indent, state, locked, onRemove, onMove }: { piece: P
             onMove(e.key === 'ArrowUp' ? -1 : 1)
           }
         }}
-        className="min-w-0 flex-1 py-1.5 pr-2 text-left font-mono text-[13.5px] font-semibold leading-snug sm:text-[14.5px]"
-        aria-label={`Riga ${idx + 1}: ${piece.text}. Invio la toglie, frecce su e giù la spostano`}
+        className="min-w-0 flex-1 py-1.5 pr-2 text-left font-mono text-[13.5px] font-medium leading-snug sm:text-[14.5px]"
+        aria-label={`Riga ${idx + 1}, ${piece.text}. Invio la toglie, le frecce su e giù la spostano`}
       >
         {piece.text}
       </button>
@@ -183,18 +183,18 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
     <div style={chVars(algo.chapter)}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-[clamp(28px,5vw,40px)] font-black leading-none">{puzzle.name}</h1>
+          <h1 className="font-display text-[clamp(28px,5vw,40px)] font-semibold leading-[1.12]">{puzzle.name}</h1>
           <p className="mt-2 text-ink-soft" aria-live="polite">
             {won
               ? tries || hints
                 ? 'Rimontato.'
-                : 'Rimontato al primo colpo, senza aiuti.'
+                : 'Ricomposto al primo colpo, senza aiuti.'
               : checked !== null
                 ? checked === 0
                   ? 'Già la prima riga non torna.'
                   : `Fino alla riga ${checked} va tutto bene. La ${checked + 1} no.`
                 : puzzle.level > 1
-                  ? `Tocca le righe nell’ordine giusto. ${puzzle.level === 2 ? 'Una è' : 'Due sono'} di troppo: ${puzzle.level === 2 ? 'lasciala' : 'lasciale'} fuori.`
+                  ? `Tocca le righe nell’ordine giusto. ${puzzle.level === 2 ? 'Ce n’è una' : 'Ce ne sono due'} di troppo, ${puzzle.level === 2 ? 'lasciala' : 'lasciale'} fuori.`
                   : 'Tocca le righe nell’ordine giusto. Sul foglio puoi trascinarle o toglierle.'}
           </p>
         </div>
@@ -205,7 +205,7 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
 
       <div className="mt-5 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div ref={sheet} className="paper p-4">
-          <p className="overflow-x-auto whitespace-pre border-b-2 border-ink pb-2.5 font-mono text-[13px] font-black sm:text-[14.5px]">{head}</p>
+          <p className="overflow-x-auto whitespace-pre border-b border-line pb-2.5 font-mono text-[13px] font-bold sm:text-[14.5px]">{head}</p>
           <Reorder.Group axis="y" values={placed} onReorder={(v: string[]) => edit(v)} className="mt-3 flex flex-col gap-1.5" as="ol">
             {placed.map((id, i) => (
               <Row key={id} piece={byId[id]} idx={i} indent={body[i]?.indent ?? 0} locked={won} state={checked === null ? undefined : checked === -1 || i < checked ? 'ok' : i === checked ? 'ko' : undefined} onRemove={() => edit(placed.filter((x) => x !== id))} onMove={(d) => move(i, d)} />
@@ -213,7 +213,7 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
           </Reorder.Group>
           <ol className="mt-1.5 flex flex-col gap-1.5" aria-label={`${body.length - placed.length} righe ancora vuote`}>
             {body.slice(placed.length).map((l, k) => (
-              <li key={k} className={`h-11 rounded-lg border-2 border-dashed ${k === 0 ? 'border-ink/60 bg-yellow-soft/60' : 'border-ink/20'}`} style={{ marginLeft: `min(${l.indent * 26}px, ${l.indent * 5}vw)` }} />
+              <li key={k} className={`h-11 rounded-lg border-[1.5px] border-dashed ${k === 0 ? 'border-ink/60 bg-yellow-soft/60' : 'border-ink/20'}`} style={{ marginLeft: `min(${l.indent * 26}px, ${l.indent * 5}vw)` }} />
             ))}
           </ol>
         </div>
@@ -223,17 +223,17 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="flex flex-col gap-4">
               <Pseudocode lines={codeOf(puzzle.algo)} />
               {fakes.map((f) => (
-                <div key={f.id} className="rounded-xl border-2 border-ink bg-yellow-soft p-4">
-                  <p className="font-mono text-sm font-bold line-through decoration-red decoration-2">{f.text}</p>
+                <div key={f.id} className="rounded-xl border-[1.5px] border-line bg-yellow-soft p-4">
+                  <p className="font-mono text-sm font-semibold line-through decoration-red decoration-2">{f.text}</p>
                   <Md text={f.fake!} className="mt-1 text-[15px]" />
                 </div>
               ))}
               <div className="flex flex-wrap gap-2">
                 <button autoFocus onClick={() => onOpen(next.id)} className="btn btn-ink">
-                  Prossimo: {next.name} <ArrowRight size={16} />
+                  Prossimo, {next.name} <ArrowRight size={16} />
                 </button>
                 <Link to={`/algoritmo/${puzzle.algo}?vista=guarda`} className="btn">
-                  Guardalo all’opera
+                  Guardalo lavorare
                 </Link>
               </div>
             </motion.div>
@@ -246,8 +246,8 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
                       <button
                         disabled={full}
                         onClick={() => edit([...placed, x.id])}
-                        className="btn !justify-start !whitespace-normal !px-3 !py-2 text-left font-mono text-[13.5px] !font-semibold sm:text-[14.5px]"
-                        style={{ boxShadow: `3px 3px 0 ${chInk(algo.chapter)}` }}
+                        className="btn !justify-start !whitespace-normal !px-3 !py-2 text-left font-mono text-[13.5px] !font-medium sm:text-[14.5px]"
+                        style={{ borderColor: chInk(algo.chapter) }}
                       >
                         {x.text}
                       </button>
@@ -266,7 +266,7 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
                   <Undo2 size={17} /> Svuota
                 </button>
               </div>
-              {!full && <p className="mt-3 text-sm font-semibold text-lead">Mancano {body.length - placed.length} righe.</p>}
+              {!full && <p className="mt-3 text-sm font-medium text-lead">Mancano {body.length - placed.length} righe.</p>}
             </>
           )}
         </div>

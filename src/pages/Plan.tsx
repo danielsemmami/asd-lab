@@ -11,9 +11,9 @@ const hours = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h$
 function Tag({ t }: { t: Task }) {
   const verb = { lezione: 'Lezione', esercizi: 'Esercizi', prova: 'Prova', carte: 'Carte', simulazione: 'Simulazione' }[t.kind]
   return (
-    <span className="inline-flex items-center overflow-hidden rounded-lg border-2 border-ink text-[14px] font-bold" style={{ background: t.kind === 'simulazione' ? '#ffd60a' : '#fff' }}>
+    <span className="inline-flex items-center overflow-hidden rounded-lg border-[1.5px] border-line text-[14px] font-semibold" style={{ background: t.kind === 'simulazione' ? '#f0cb69' : '#fff' }}>
       {t.ch && (
-        <span className="border-r-2 border-ink px-1.5 py-0.5" style={{ background: chInk(t.ch), color: chOnInk(t.ch) }}>
+        <span className="border-r border-line px-1.5 py-0.5" style={{ background: chInk(t.ch), color: chOnInk(t.ch) }}>
           {t.ch}
         </span>
       )}
@@ -34,18 +34,18 @@ export default function Plan() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <header className="grid grid-cols-1 items-end gap-x-10 gap-y-6 border-b-[3px] border-ink pb-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <header className="grid grid-cols-1 items-end gap-x-10 gap-y-6 border-b border-line pb-8 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <h1 className="font-display text-[clamp(36px,6.6vw,72px)] font-black leading-[0.92]" style={{ fontStretch: '118%' }}>
-            {active ? leftText(left) : 'Piano d’esame'}
+          <h1 className="font-display text-[clamp(36px,6.6vw,54px)] font-semibold leading-[1.12]">
+            {active ? leftText(left) : 'Piano di studio'}
           </h1>
           <p className="mt-4 max-w-[56ch] text-[17.5px] text-ink-soft">
             {active
-              ? `L’esame è ${dt(p.esame, { weekday: 'long', day: 'numeric', month: 'long' })}. ${left > 0 ? `Con questo ritmo sono circa ${hours(avg)} al giorno.` : ''}`
-              : 'Scegli la data dell’esame. Lezioni, esercizi, prove e carte vengono divisi tra i giorni che restano, con le simulazioni verso la fine.'}{' '}
-            {active && left > 0 && 'Se salti un giorno, quello che manca viene spostato sui giorni dopo.'}
+              ? `L’esame è ${dt(p.esame, { weekday: 'long', day: 'numeric', month: 'long' })}. ${left > 0 ? `Ti bastano circa ${hours(avg)} al giorno.` : ''}`
+              : 'Scegli il giorno dell’esame e troverai poche cose da fare ogni giorno. Prima le lezioni e gli esercizi, poi il ripasso, e verso la fine qualche prova completa.'}{' '}
+            {active && left > 0 && 'Se salti un giorno non succede niente, il piano si riorganizza da solo.'}
           </p>
-          {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È tanto. Se non ci sta tutto, parti dagli algoritmi segnati come importanti e dalle simulazioni.</p>}
+          {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È parecchio. Se non ci sta tutto, parti dagli algoritmi segnati come da sapere e dalle prove d’esame.</p>}
         </div>
         <div className="flex flex-wrap items-end gap-3">
           <ExamDate key={p.esame} />
@@ -60,21 +60,21 @@ export default function Plan() {
       {active && left > 0 && (
         <>
           <section className="mt-9" aria-labelledby="oggi-p">
-            <h2 id="oggi-p" className="mb-4 font-display text-3xl font-black">
+            <h2 id="oggi-p" className="mb-4 font-display text-3xl font-semibold">
               Oggi
             </h2>
             <TaskList tasks={tasks} />
           </section>
           {rest.length > 0 && (
             <section className="mt-12" aria-labelledby="poi">
-              <h2 id="poi" className="font-display text-3xl font-black">
+              <h2 id="poi" className="font-display text-3xl font-semibold">
                 Nei prossimi giorni
               </h2>
-              <ol className="mt-4 border-t-2 border-ink">
+              <ol className="mt-4 border-t border-line">
                 {shown.map((d) => (
                   <li key={d.day} className="grid grid-cols-[62px_minmax(0,1fr)] items-start gap-4 border-b border-rule py-3 sm:grid-cols-[150px_minmax(0,1fr)_90px]">
                     <span className="leading-tight">
-                      <span className="block font-display text-2xl font-black sm:inline">{dt(d.day, { day: 'numeric' })}</span>{' '}
+                      <span className="block font-display text-2xl font-semibold sm:inline">{dt(d.day, { day: 'numeric' })}</span>{' '}
                       <span className="text-[14.5px] font-semibold text-ink-soft sm:hidden">{dt(d.day, { weekday: 'short' })}</span>
                       <span className="hidden text-[15px] font-semibold text-ink-soft sm:inline">{dt(d.day, { weekday: 'long' })}</span>
                     </span>
@@ -93,9 +93,9 @@ export default function Plan() {
                     </button>
                   </li>
                 )}
-                <li className="grid grid-cols-[62px_minmax(0,1fr)] items-center gap-4 bg-ink px-0 py-4 text-white sm:grid-cols-[150px_minmax(0,1fr)]">
-                  <span className="pl-3 font-display text-2xl font-black">{dt(p.esame, { day: 'numeric' })}</span>
-                  <span className="font-display text-xl font-black">Esame</span>
+                <li className="grid grid-cols-[62px_minmax(0,1fr)] items-center gap-4 bg-green-soft px-0 py-4 sm:grid-cols-[150px_minmax(0,1fr)]">
+                  <span className="pl-3 font-display text-2xl font-semibold">{dt(p.esame, { day: 'numeric' })}</span>
+                  <span className="font-display text-xl font-semibold">Esame</span>
                 </li>
               </ol>
             </section>

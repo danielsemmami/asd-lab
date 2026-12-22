@@ -5,9 +5,9 @@ import type { Guasto } from '../lib/cloud'
 export const FRASI: Record<Guasto, string> = {
   rete: 'Non c’è connessione, o il servizio non risponde. Riprova tra poco.',
   credenziali: 'Nome o password sbagliati.',
-  preso: 'Questo nome è già preso. Scegline un altro o, se è tuo, entra.',
+  preso: 'Questo nome è già di qualcuno. Se sei tu, entra, altrimenti scegline un altro.',
   debole: 'Questa password è troppo facile da indovinare, oppure è uguale a prima.',
-  troppi: 'Troppi tentativi. Aspetta cinque minuti e riprova.',
+  troppi: 'Ci sono stati troppi tentativi. Aspetta cinque minuti e riprova.',
   sessione: 'La sessione è scaduta. Esci ed entra di nuovo.',
   altro: 'Qualcosa non ha funzionato dalla nostra parte. Riprova tra qualche minuto.',
 }
@@ -19,11 +19,11 @@ export function Campo({ etichetta, aiuto, errore, ...input }: { etichetta: strin
   const sotto = errore || aiuto
   return (
     <div>
-      <label htmlFor={id} className="block text-[16px] font-bold">
+      <label htmlFor={id} className="block text-[16px] font-semibold">
         {etichetta}
       </label>
       <span className="relative mt-1.5 block">
-        <input {...input} id={id} type={segreto && vedi ? 'text' : input.type} aria-invalid={!!errore} aria-describedby={sotto ? `${id}-a` : undefined} spellCheck={false} autoCapitalize="none" autoCorrect="off" className={`field w-full !py-3 !text-[18px] font-semibold ${segreto ? '!pr-14' : ''} ${errore ? '!border-red' : ''}`} />
+        <input {...input} id={id} type={segreto && vedi ? 'text' : input.type} aria-invalid={!!errore} aria-describedby={sotto ? `${id}-a` : undefined} spellCheck={false} autoCapitalize="none" autoCorrect="off" className={`field w-full !py-3 !text-[18px] font-medium ${segreto ? '!pr-14' : ''} ${errore ? '!border-red' : ''}`} />
         {segreto && (
           <button type="button" onClick={() => setVedi(!vedi)} aria-label={vedi ? 'Nascondi la password' : 'Mostra la password'} aria-pressed={vedi} className="absolute inset-y-0 right-1 grid w-12 place-items-center text-ink-soft hover:text-ink">
             {vedi ? <EyeOff size={21} /> : <Eye size={21} />}
@@ -31,7 +31,7 @@ export function Campo({ etichetta, aiuto, errore, ...input }: { etichetta: strin
         )}
       </span>
       {sotto && (
-        <p id={`${id}-a`} className={`mt-1.5 text-[15px] leading-snug ${errore ? 'font-semibold text-red' : 'text-ink-soft'}`}>
+        <p id={`${id}-a`} className={`mt-1.5 text-[15px] leading-snug ${errore ? 'font-medium text-red' : 'text-ink-soft'}`}>
           {sotto}
         </p>
       )}
@@ -40,7 +40,7 @@ export function Campo({ etichetta, aiuto, errore, ...input }: { etichetta: strin
 }
 
 export const Errore = ({ children }: { children: React.ReactNode }) => (
-  <p role="alert" className="rounded-xl border-2 border-ink bg-red-soft px-4 py-3 text-[16px] font-semibold leading-snug">
+  <p role="alert" className="rounded-xl border-[1.5px] border-line bg-red-soft px-4 py-3 text-[16px] font-medium leading-snug">
     {children}
   </p>
 )
@@ -48,7 +48,7 @@ export const Errore = ({ children }: { children: React.ReactNode }) => (
 /** Il codice che permette di cambiare password se la si dimentica: si vede una volta sola. */
 export function CodiceRecupero({ codice, nome }: { codice: string; nome: string }) {
   const [detto, setDetto] = useState('')
-  const testo = `ASD Lab\nNome utente: ${nome}\nCodice di recupero: ${codice}\n\nServe a scegliere una password nuova se dimentichi la tua. Vale una volta sola.\n`
+  const testo = `ASD Lab\nNome utente  ${nome}\nCodice di recupero  ${codice}\n\nCon questo codice puoi scegliere una password nuova se dimentichi la tua. Vale una volta sola.\n`
   const salva = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([testo], { type: 'text/plain' }))
@@ -59,7 +59,7 @@ export function CodiceRecupero({ codice, nome }: { codice: string; nome: string 
   }
   return (
     <div>
-      <p data-codice className="select-all rounded-xl border-2 border-dashed border-ink bg-yellow-soft px-3 py-4 text-center font-mono text-[clamp(17px,5.2vw,24px)] font-bold tracking-wide">
+      <p data-codice className="select-all rounded-xl border-[1.5px] border-dashed border-line bg-yellow-soft px-3 py-4 text-center font-mono text-[clamp(17px,5.2vw,24px)] font-semibold tracking-wide">
         {codice}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2.5">
@@ -69,7 +69,7 @@ export function CodiceRecupero({ codice, nome }: { codice: string; nome: string 
         <button type="button" onClick={salva} className="btn">
           <Download size={17} /> Salva un file
         </button>
-        <span role="status" className="flex items-center gap-1 text-[15.5px] font-semibold text-green-deep">
+        <span role="status" className="flex items-center gap-1 text-[15.5px] font-medium text-green-deep">
           {detto && <Check size={17} strokeWidth={3} />} {detto}
         </span>
       </div>

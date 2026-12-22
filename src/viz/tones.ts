@@ -3,15 +3,15 @@ import { INK, SOFT } from '../lib/palette'
 
 // Classi per celle HTML (colore + forma del bordo: mai solo il colore)
 export const toneCls: Record<Tone, string> = {
-  idle: 'bg-white border-ink text-ink',
-  active: 'bg-yellow border-ink text-ink',
+  idle: 'bg-white border-edge text-ink',
+  active: 'bg-yellow border-[#c79a2b] text-ink',
   compare: 'bg-blue-soft border-blue text-ink',
   swap: 'bg-pink-soft border-pink text-ink',
-  pivot: 'bg-violet border-ink text-white',
+  pivot: 'bg-violet border-violet text-white',
   done: 'bg-green-soft border-green text-ink',
   muted: 'bg-paper border-rule text-lead/70',
-  bad: 'bg-red border-ink text-white',
-  path: 'bg-blue border-ink text-white',
+  bad: 'bg-red border-red text-white',
+  path: 'bg-blue border-blue text-white',
   frontier: 'bg-orange-soft border-orange border-dashed text-ink',
 }
 
@@ -28,26 +28,26 @@ export const toneGlyph: Partial<Record<Tone, string>> = {
 
 // Colori per SVG: [riempimento, bordo, testo]
 export const toneSvg: Record<Tone, [string, string, string]> = {
-  idle: ['#ffffff', INK.ink, INK.ink],
-  active: [INK.yellow, INK.ink, INK.ink],
+  idle: ['#ffffff', '#83968b', INK.ink],
+  active: [INK.yellow, '#c79a2b', INK.ink],
   compare: [SOFT.blue, INK.blue, INK.ink],
   swap: [SOFT.pink, INK.pink, INK.ink],
-  pivot: [INK.violet, INK.ink, '#ffffff'],
+  pivot: [INK.violet, INK.violet, '#ffffff'],
   done: [SOFT.green, INK.green, INK.ink],
-  muted: ['#f3f1fb', '#cdc8e6', '#9a97bd'],
-  bad: [INK.red, INK.ink, '#ffffff'],
-  path: [INK.blue, INK.ink, '#ffffff'],
+  muted: ['#f2f6f3', '#cfdbd2', '#8a9c92'],
+  bad: [INK.red, INK.red, '#ffffff'],
+  path: [INK.blue, INK.blue, '#ffffff'],
   frontier: [SOFT.orange, INK.orange, INK.ink],
 }
 
 export const edgeColor: Record<Tone, string> = {
-  idle: '#a9a4cc',
-  active: '#e0b800',
+  idle: '#a3b3a9',
+  active: '#c79a2b',
   compare: INK.blue,
   swap: INK.pink,
   pivot: INK.violet,
   done: INK.green,
-  muted: '#e1ddf2',
+  muted: '#dfe7e1',
   bad: INK.red,
   path: INK.blue,
   frontier: INK.orange,
@@ -55,7 +55,7 @@ export const edgeColor: Record<Tone, string> = {
 
 // Barre degli ordinamenti
 export const barCls: Record<Tone, string> = {
-  idle: 'bg-ink/20',
+  idle: 'bg-[#c3d3c8]',
   active: 'bg-yellow',
   compare: 'bg-blue',
   swap: 'bg-pink',

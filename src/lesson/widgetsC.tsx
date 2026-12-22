@@ -26,8 +26,8 @@ export function RankTrees() {
     <Fig title="Quanti nodi servono per salire di rango?" hint="Il rango cresce solo quando si uniscono due alberi dello **stesso** rango. Quindi per salire bisogna ogni volta raddoppiare." say={`Rango $${k}$, almeno $2^${k} = ${2 ** k}$ nodi. Se i nodi sono $n$, il rango non può superare $\\log_2 n$, e nemmeno il costo di una find.`}>
       <svg viewBox="0 0 600 260" className="w-full" role="img" aria-label={`Albero di rango ${k} con ${2 ** k} nodi`}>
         {nodes.map((n, i) => n.px !== undefined && <motion.line key={`${k}l${i}`} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} x1={X(n.x)} y1={Y(n.y)} x2={X(n.px)} y2={Y(n.py!)} stroke={INKS.ink} strokeWidth="2.5" />)}
-        {nodes.map((n, i) => <motion.circle key={`${k}c${i}`} initial={{ scale: 0.4 }} animate={{ scale: 1 }} cx={X(n.x)} cy={Y(n.y)} r="15" fill={i === 0 ? '#ffd60a' : n.g ? 'var(--accent)' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />)}
-        <text x={X(0)} y={Y(0)} dy="0.34em" textAnchor="middle" fontSize="16" fontWeight="800" fill={INKS.ink} style={serif}>{k}</text>
+        {nodes.map((n, i) => <motion.circle key={`${k}c${i}`} initial={{ scale: 0.4 }} animate={{ scale: 1 }} cx={X(n.x)} cy={Y(n.y)} r="15" fill={i === 0 ? '#f0cb69' : n.g ? 'var(--accent)' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />)}
+        <text x={X(0)} y={Y(0)} dy="0.34em" textAnchor="middle" fontSize="16" fontWeight="600" fill={INKS.ink} style={serif}>{k}</text>
       </svg>
       <div className="flex gap-3">
         <button className="btn btn-sm btn-ink" disabled={k >= 4} onClick={() => setK(k + 1)}><Merge size={15} /> Unisci con una copia</button>
@@ -53,12 +53,12 @@ export function Coins() {
     best.push(b)
   }
   const opt = best[R]
-  const say = !opt ? `Con questi tagli $${R}$ non si può comporre: $m(${R}) = \\infty$.` : left ? `Il greedy si blocca e lascia fuori $${left}$, eppure una soluzione esiste.` : greedy.length > opt.length ? `Il greedy usa $${greedy.length}$ pezzi, l’ottimo è $${opt.length}$: questo sistema non è canonico.` : `Qui il greedy arriva all’ottimo, ma un caso favorevole non dimostra niente: prova altri valori.`
+  const say = !opt ? `Con questi tagli $${R}$ non si può comporre, quindi $m(${R}) = \\infty$.` : left ? `Il greedy si blocca e lascia fuori $${left}$, eppure una soluzione esiste.` : greedy.length > opt.length ? `Il greedy usa $${greedy.length}$ pezzi, l’ottimo è $${opt.length}$, quindi questo sistema non è canonico.` : `Qui il greedy arriva all’ottimo, ma un caso favorevole non dimostra niente. Prova altri valori.`
   const Row = ({ name, v, rest }: { name: string; v: number[] | null; rest?: number }) => (
     <div>
-      <p className="flex justify-between text-[15.5px] font-bold"><span>{name}</span><span>{v && !rest ? `${v.length} ${v.length === 1 ? 'pezzo' : 'pezzi'}` : 'nessuna soluzione'}</span></p>
-      <div className="mt-1 flex h-12 overflow-hidden rounded-lg border-2 border-ink bg-paper">
-        {(v ?? []).map((c, i) => <motion.span key={`${i}-${c}`} initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className="grid place-items-center border-r-2 border-ink text-[18px] font-bold" style={{ width: `${(c / R) * 100}%`, background: `color-mix(in srgb, var(--accent) ${25 + (75 * c) / T[0]}%, white)`, ...serif }}>{c}</motion.span>)}
+      <p className="flex justify-between text-[15.5px] font-semibold"><span>{name}</span><span>{v && !rest ? `${v.length} ${v.length === 1 ? 'pezzo' : 'pezzi'}` : 'nessuna soluzione'}</span></p>
+      <div className="mt-1 flex h-12 overflow-hidden rounded-lg border-[1.5px] border-line bg-paper">
+        {(v ?? []).map((c, i) => <motion.span key={`${i}-${c}`} initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className="grid place-items-center border-r border-line text-[18px] font-semibold" style={{ width: `${(c / R) * 100}%`, background: `color-mix(in srgb, var(--accent) ${25 + (75 * c) / T[0]}%, white)`, ...serif }}>{c}</motion.span>)}
         {!!rest && <span className="hatch grid flex-1 place-items-center text-red">{rest}</span>}
       </div>
     </div>
@@ -70,7 +70,7 @@ export function Coins() {
         <Slide label="Quantità da comporre" value={R} min={1} max={24} onChange={setR} />
       </div>
       <div className="mt-4 flex flex-col gap-3">
-        <Row name="Greedy: sempre il taglio più grande" v={greedy} rest={left} />
+        <Row name="Il greedy prende sempre il taglio più grande" v={greedy} rest={left} />
         <Row name="Programmazione dinamica" v={opt} />
       </div>
     </Fig>
@@ -94,16 +94,16 @@ export function Waves() {
   const kk = Math.min(k, max)
   const front = dist.map((d, i) => (d === kk ? 'ABCDEFGHI'[i] : '')).filter(Boolean)
   return (
-    <Fig title="La BFS è un’onda" hint="Tocca un vertice per farlo diventare la sorgente, poi allarga l’onda di un arco alla volta." say={`A distanza $${kk}$ da ${'ABCDEFGHI'[s]}: ${front.join(', ')}. ${kk === max ? 'Tutto il grafo è stato raggiunto.' : 'La coda contiene al massimo due strati consecutivi.'}`}>
+    <Fig title="La BFS è un’onda" hint="Tocca un vertice per farlo diventare la sorgente, poi allarga l’onda di un arco alla volta." say={`A distanza $${kk}$ da ${'ABCDEFGHI'[s]} ${front.length === 1 ? 'c’è' : 'ci sono'} ${front.join(', ')}. ${kk === max ? 'Tutto il grafo è stato raggiunto.' : 'La coda contiene al massimo due strati consecutivi.'}`}>
       <svg viewBox="0 0 600 285" className="w-full" role="group" aria-label="Grafo con la distanza di ogni vertice dalla sorgente">
         {WE.map(([a, b]) => { const on = Math.max(dist[a], dist[b]) <= kk && dist[a] !== dist[b]; return <line key={`${a}${b}`} x1={WV[a][0]} y1={WV[a][1]} x2={WV[b][0]} y2={WV[b][1]} stroke={on ? INKS.ink : INKS.rule} strokeWidth={on ? 4 : 2.5} /> })}
         {WV.map(([x, y], i) => { const on = dist[i] <= kk; return (
           <g key={i} role="button" tabIndex={0} aria-label={`Vertice ${'ABCDEFGHI'[i]}, distanza ${dist[i]}`} onClick={() => { setS(i); setK(1) }} onKeyDown={(e) => { if (e.key === 'Enter') { setS(i); setK(1) } }} className="cursor-pointer">
             {dist[i] === kk && <motion.circle cx={x} cy={y} initial={{ r: 22, opacity: 0.8 }} animate={{ r: 40, opacity: 0 }} transition={{ duration: 0.9 }} fill="none" stroke="var(--accent)" strokeWidth="5" key={`${s}-${kk}`} />}
-            <motion.circle cx={x} cy={y} r="22" initial={false} animate={{ fill: i === s ? '#ffd60a' : '#ffffff' }} stroke={INKS.ink} strokeWidth="2.5" />
+            <motion.circle cx={x} cy={y} r="22" initial={false} animate={{ fill: i === s ? '#f0cb69' : '#ffffff' }} stroke={INKS.ink} strokeWidth="2.5" />
             {on && i !== s && <motion.circle cx={x} cy={y} initial={{ r: 4 }} animate={{ r: 21 }} fill={`color-mix(in srgb, var(--accent) ${100 - (dist[i] - 1) * 24}%, white)`} />}
             <text x={x} y={y} dy="0.34em" textAnchor="middle" fontSize="18" fontWeight="700" fill={INKS.ink} style={serif}>{'ABCDEFGHI'[i]}</text>
-            {on && <text x={x + 23} y={y - 19} fontSize="18" fontWeight="800" fill={INKS.ink} stroke="#fff" strokeWidth="5" paintOrder="stroke">{dist[i]}</text>}
+            {on && <text x={x + 23} y={y - 19} fontSize="18" fontWeight="600" fill={INKS.ink} stroke="#fff" strokeWidth="5" paintOrder="stroke">{dist[i]}</text>}
           </g>) })}
       </svg>
       <Slide label="Archi percorsi" value={kk} min={0} max={max} onChange={setK} />
@@ -118,19 +118,19 @@ export function Relax() {
   const [dv, setDv] = useState(9)
   const better = du + w < dv
   return (
-    <Fig title="Rilassare un arco" hint="È l’unica operazione che Bellman-Ford e Dijkstra fanno sulle distanze: chiedersi se passare da $u$ conviene." say={better ? `$${du} ${w < 0 ? '-' : '+'} ${Math.abs(w)} = ${du + w} < ${dv}$: passando da $u$ si arriva prima.` : `$${du} ${w < 0 ? '-' : '+'} ${Math.abs(w)} = ${du + w} \\ge ${dv}$: la stima di $v$ resta com’è.`}>
+    <Fig title="Rilassare un arco" hint="È l’unica operazione che Bellman-Ford e Dijkstra fanno sulle distanze, cioè chiedersi se passare da $u$ conviene." say={better ? `$${du} ${w < 0 ? '-' : '+'} ${Math.abs(w)} = ${du + w} < ${dv}$, quindi passando da $u$ si arriva prima.` : `$${du} ${w < 0 ? '-' : '+'} ${Math.abs(w)} = ${du + w} \\ge ${dv}$, quindi la stima di $v$ resta com’è.`}>
       <svg viewBox="0 0 600 170" className="w-full" role="img" aria-label={`Arco da u a v di peso ${w}`}>
         <defs><marker id="rx-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill={INKS.ink} /></marker></defs>
         <path d="M60 85 C120 10 480 10 526 62" fill="none" stroke={INKS.lead} strokeWidth="3" strokeDasharray="4 7" />
-        <text x="300" y="24" textAnchor="middle" fontSize="16" fill={INKS.lead} fontWeight="600">strada nota finora: {dv}</text>
+        <text x="300" y="24" textAnchor="middle" fontSize="16" fill={INKS.lead} fontWeight="600">strada nota finora, {dv}</text>
         <path d="M60 85 H200" stroke={INKS.lead} strokeWidth="3" strokeDasharray="4 7" />
         <motion.line x1="248" y1="110" x2="512" y2="92" stroke={better ? INKS.ink : INKS.rule} animate={{ strokeWidth: better ? 6 : 3 }} markerEnd="url(#rx-a)" />
         <text x="380" y="134" textAnchor="middle" fontSize="22" fontWeight="700" fill={INKS.d} style={serif}>{w}</text>
         {[['s', 42, 85, 0], ['u', 222, 108, du], ['v', 542, 88, dv]].map(([n, x, y, d]) => (
           <g key={n}>
-            <circle cx={x} cy={y} r="25" fill={n === 's' ? '#ffd60a' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />
+            <circle cx={x} cy={y} r="25" fill={n === 's' ? '#f0cb69' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />
             <text x={x} y={y} dy="0.3em" textAnchor="middle" fontSize="21" fontWeight="600" fill={INKS.ink} style={serifI}>{n}</text>
-            <text x={x} y={Number(y) + 48} textAnchor="middle" fontSize="18" fontWeight="800" fill={INKS.ink}>D = {d}</text>
+            <text x={x} y={Number(y) + 48} textAnchor="middle" fontSize="18" fontWeight="600" fill={INKS.ink}>D = {d}</text>
           </g>
         ))}
       </svg>
@@ -140,7 +140,7 @@ export function Relax() {
         <Slide label="$D[v]$" value={dv} min={0} max={16} onChange={setDv} />
       </div>
       <button className="btn btn-sm btn-ink mt-3" disabled={!better} onClick={() => setDv(du + w)}>
-        <ArrowDown size={15} /> Rilassa: <M>{`D[v] = ${du + w}`}</M>
+        <ArrowDown size={15} /> Rilassa, <M>{`D[v] = ${du + w}`}</M>
       </button>
     </Fig>
   )
@@ -170,7 +170,7 @@ export function Brackets() {
   let say = 'Scegli due vertici per confrontare i loro intervalli.'
   if (a && b) {
     const inside = DT_[b].ft < DT_[a].ft
-    say = inside ? `$${iv(b)} \\subset ${iv(a)}$: ${b} è discendente di ${a}.` : `$${iv(a)}$ e $${iv(b)}$ sono disgiunti: nessuno dei due discende dall’altro.`
+    say = inside ? `$${iv(b)} \\subset ${iv(a)}$, quindi ${b} è discendente di ${a}.` : `$${iv(a)}$ e $${iv(b)}$ sono disgiunti, quindi nessuno dei due discende dall’altro.`
     if (arc) {
       const [u, v] = arc
       const tree = DT_[v].par === u
@@ -178,7 +178,7 @@ export function Brackets() {
       say += ` L’arco (${u}, ${v}) è ${kind}.`
     }
   }
-  const col = (k: string) => (k === a ? '#ffd60a' : k === b ? 'var(--accent)' : '#fff')
+  const col = (k: string) => (k === a ? '#f0cb69' : k === b ? 'var(--accent)' : '#fff')
   return (
     <Fig title="Ogni vertice è una parentesi" hint="In alto il grafo, con l’albero della DFS più spesso. In basso ogni vertice dura da $dt$ a $ft$. Tocca due vertici." say={say}>
       <svg viewBox="0 0 600 220" className="w-full" role="group" aria-label="Grafo orientato con otto vertici">

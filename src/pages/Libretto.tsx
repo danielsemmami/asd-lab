@@ -35,17 +35,17 @@ function Page({ list, just }: { list: typeof chapters; just?: number }) {
         return (
           <li key={c.n} className="border-b border-blue/35 last:border-0">
             <Link to={`/libretto/${c.n}`} className="group grid min-h-[68px] grid-cols-[34px_minmax(0,1fr)_auto] items-center gap-3 px-1 py-2 transition-colors hover:bg-yellow-soft/70 sm:px-2">
-              <span className="grid h-8 w-8 place-items-center rounded-lg border-2 border-ink text-sm font-black" style={{ background: chInk(c.n), color: chOnInk(c.n) }}>
+              <span className="grid h-8 w-8 place-items-center rounded-lg border-[1.5px] border-line text-sm font-bold" style={{ background: chInk(c.n), color: chOnInk(c.n) }}>
                 {c.n}
               </span>
               <span className="min-w-0">
-                <span className="block font-bold leading-tight">{c.title}</span>
-                <span className="mt-0.5 block text-[13px] text-lead">{v ? `Registrato il ${new Date(v.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}` : t ? `${t} ${t === 1 ? 'tentativo' : 'tentativi'}, nessun voto` : 'Da sostenere'}</span>
+                <span className="block font-semibold leading-tight">{c.title}</span>
+                <span className="mt-0.5 block text-[13px] text-lead">{v ? `Registrato il ${new Date(v.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}` : t ? `${t} ${t === 1 ? 'tentativo' : 'tentativi'}, nessun voto` : 'Da fare'}</span>
               </span>
               {v ? (
                 <span className="flex items-center gap-2">
                   <Signature seed={c.n} draw={fresh} className="h-9 w-[92px] max-sm:hidden" />
-                  <motion.span initial={fresh ? { scale: 2.6, rotate: -25, opacity: 0 } : false} animate={{ scale: 1, rotate: -5, opacity: 1 }} transition={{ delay: 0.25, type: 'spring', stiffness: 380, damping: 17 }} className="grid h-12 min-w-14 place-items-center rounded-lg border-[3px] border-pink-deep px-1.5 font-display text-2xl font-black leading-none text-pink-deep">
+                  <motion.span initial={fresh ? { scale: 2.6, rotate: -25, opacity: 0 } : false} animate={{ scale: 1, rotate: -5, opacity: 1 }} transition={{ delay: 0.25, type: 'spring', stiffness: 380, damping: 17 }} className="grid h-12 min-w-14 place-items-center rounded-lg border-[3px] border-pink-deep px-1.5 font-display text-2xl font-semibold leading-[1.12] text-pink-deep">
                     {v.lode ? '30L' : v.v}
                     <span className="sr-only">{v.lode ? ' e lode' : ' su trenta'}</span>
                   </motion.span>
@@ -70,47 +70,47 @@ function Booklet() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div>
-          <h1 className="font-display text-[clamp(40px,7vw,72px)] font-black leading-[0.9]" style={{ fontStretch: '122%' }}>
+          <h1 className="font-display text-[clamp(36px,7vw,54px)] font-semibold leading-[1.12]">
             Libretto
           </h1>
           <p className="mt-3 max-w-[54ch] text-[17px] text-ink-soft">
-            Per ogni capitolo c’è una prova di {PROVA_COUNT} esercizi in {PROVA_MINUTES} minuti, e la correzione arriva solo dopo la consegna. Se il voto non ti piace puoi rifiutarlo e riprovare quando vuoi.
+            Ogni capitolo ha una piccola prova con {PROVA_COUNT} esercizi e {PROVA_MINUTES} minuti di tempo. Le soluzioni arrivano dopo la consegna. Se il voto non ti convince puoi rifiutarlo e riprovare quando vuoi.
           </p>
         </div>
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
           <div>
-            <dt className="text-sm font-bold text-ink-soft">Prove registrate</dt>
-            <dd className="font-display text-4xl font-black">{s.n} su 14</dd>
+            <dt className="text-sm font-semibold text-ink-soft">Prove registrate</dt>
+            <dd className="font-display text-4xl font-semibold">{s.n} su 14</dd>
           </div>
           <div>
-            <dt className="text-sm font-bold text-ink-soft">Media</dt>
-            <dd className="font-display text-4xl font-black">{s.n ? s.avg.toFixed(2).replace('.', ',') : 'nessun voto'}</dd>
+            <dt className="text-sm font-semibold text-ink-soft">Media</dt>
+            <dd className="font-display text-4xl font-semibold">{s.n ? s.avg.toFixed(2).replace('.', ',') : 'nessun voto'}</dd>
           </div>
           {s.n > 0 && (
             <div>
-              <dt className="text-sm font-bold text-ink-soft">Voto di partenza per la laurea</dt>
-              <dd className="font-display text-4xl font-black">{s.base}/110</dd>
+              <dt className="text-sm font-semibold text-ink-soft">Voto di partenza per la laurea</dt>
+              <dd className="font-display text-4xl font-semibold">{s.base}/110</dd>
             </div>
           )}
         </dl>
       </div>
 
       {/* due facciate con la piega in mezzo */}
-      <div className="mt-8 rounded-[22px] border-2 border-ink bg-blue p-2.5 shadow-[6px_7px_0_#1d1b4b] sm:p-3.5">
-        <div className="relative grid grid-cols-1 overflow-hidden rounded-xl border-2 border-ink bg-white lg:grid-cols-2">
-          <div className="flex p-3 sm:p-5 lg:border-r lg:border-ink/20">
+      <div className="mt-8 rounded-[22px] border-[1.5px] border-line bg-blue p-2.5 sm:p-3.5">
+        <div className="relative grid grid-cols-1 overflow-hidden rounded-xl border-[1.5px] border-line bg-white lg:grid-cols-2">
+          <div className="flex p-3 sm:p-5 lg:border-r lg:border-line">
             <Page list={chapters.slice(0, 7)} just={just} />
           </div>
-          <div className="flex border-t border-blue/35 p-3 sm:p-5 lg:border-l lg:border-t-0 lg:border-ink/20">
+          <div className="flex border-t border-blue/35 p-3 sm:p-5 lg:border-l lg:border-t-0 lg:border-line">
             <Page list={chapters.slice(7)} just={just} />
           </div>
-          <span className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-14 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgb(29_27_75/0.13)_49%,rgb(29_27_75/0.22)_50%,rgb(29_27_75/0.13)_51%,transparent)] lg:block" aria-hidden />
+          <span className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-14 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgb(33_55_47/0.07)_49%,rgb(33_55_47/0.12)_50%,rgb(33_55_47/0.07)_51%,transparent)] lg:block" aria-hidden />
         </div>
       </div>
       <p className="mt-6 text-ink-soft">
-        Per una prova su tutti i capitoli insieme c’è la{' '}
-        <Link to="/esame" className="font-bold text-ink underline decoration-pink decoration-2 underline-offset-4">
-          simulazione d’esame
+        Se vuoi provare tutti i capitoli insieme c’è la{' '}
+        <Link to="/esame" className="font-semibold text-ink underline decoration-pink decoration-2 underline-offset-4">
+          prova d’esame
         </Link>
         .
       </p>
@@ -187,14 +187,14 @@ function Prova({ n }: { n: number }) {
       <div className="mx-auto max-w-4xl" style={chVars(n)}>
         <BackLink to="/libretto">Libretto</BackLink>
         <div className="paper grid grid-cols-1 overflow-hidden lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <div className="relative min-h-44 overflow-hidden border-ink max-lg:border-b-2 lg:order-last lg:border-l-2" style={{ background: chSoft(n) }}>
+          <div className="relative min-h-44 overflow-hidden border-line max-lg:border-b lg:order-last lg:border-l" style={{ background: chSoft(n) }}>
             <ChapterCover n={n} className="absolute inset-0 h-full w-full p-6" />
           </div>
           <div className="p-6 sm:p-9">
-          <span className="grid h-16 w-16 place-items-center rounded-2xl border-2 border-ink font-display text-4xl font-black" style={{ background: chInk(n), color: chOnInk(n) }}>
+          <span className="grid h-16 w-16 place-items-center rounded-2xl border-[1.5px] border-line font-display text-4xl font-semibold" style={{ background: chInk(n), color: chOnInk(n) }}>
             {n}
           </span>
-          <h1 className="mt-5 font-display text-[clamp(30px,5vw,46px)] font-black leading-[0.95] [overflow-wrap:anywhere]" style={{ fontStretch: '115%' }}>
+          <h1 className="mt-5 font-display text-[clamp(30px,5vw,46px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">
             Prova di {ch.title}
           </h1>
           <ul className="mt-5 flex max-w-[60ch] flex-col gap-2 text-[17px] text-ink-soft">
@@ -202,10 +202,10 @@ function Prova({ n }: { n: number }) {
             <li>{PROVA_MINUTES} minuti in tutto. Puoi saltare un esercizio e tornarci.</li>
             <li>Per la lode servono sei esercizi giusti su sei, consegnati entro metà del tempo.</li>
           </ul>
-          {old && <p className="mt-4 font-bold">Sul libretto hai già {voteText(old.v, old.lode)}. Cambia solo se accetti un voto nuovo.</p>}
+          {old && <p className="mt-4 font-semibold">Sul libretto hai già {voteText(old.v, old.lode)}. Cambia solo se accetti un voto nuovo.</p>}
           <div className="mt-7 flex flex-wrap gap-3">
             <button autoFocus onClick={start} className="btn btn-ink !px-7 !py-3 text-lg">
-              <Play size={18} /> Inizia la prova
+              <Play size={18} /> Comincia la prova
             </button>
             <Link to={`/capitolo/${n}`} className="btn !py-3">
               Prima ripasso
@@ -221,14 +221,14 @@ function Prova({ n }: { n: number }) {
       <div className="mx-auto max-w-4xl" style={chVars(n)}>
         <div className="paper grid grid-cols-1 overflow-hidden sm:grid-cols-[minmax(0,1fr)_260px]">
           <div className="p-6 sm:p-8">
-            <p className="flex items-center gap-2 font-bold text-ink-soft">
-              <Gavel size={18} /> La commissione ha deciso
+            <p className="flex items-center gap-2 font-semibold text-ink-soft">
+              <Gavel size={18} /> Ecco com’è andata
             </p>
-            <h1 className="mt-3 font-display text-[clamp(30px,6vw,46px)] font-black leading-[0.98]">
-              {voto.lode ? 'Trenta e lode' : pass ? `Le proponiamo ${voto.v}` : 'Si ripresenti al prossimo appello'}
+            <h1 className="mt-3 font-display text-[clamp(30px,6vw,46px)] font-semibold leading-[1.12]">
+              {voto.lode ? 'Trenta e lode' : pass ? `Le proponiamo ${voto.v}` : 'Riprova quando vuoi'}
             </h1>
             <p className="mt-3 text-[17px] text-ink-soft">
-              {good} esercizi giusti su {PROVA_COUNT}, consegna dopo {mmss(total - left)}. {pass ? (old ? `Sul libretto c’è ${voteText(old.v, old.lode)}: accettando lo sostituisci.` : 'Accetta per registrarlo, oppure rifiuta e riprova con altri esercizi.') : 'Qui sotto trovi le soluzioni. Le prove sono sempre nuove, quindi puoi riprovare quando vuoi.'}
+              {good} esercizi giusti su {PROVA_COUNT}, consegna dopo {mmss(total - left)}. {pass ? (old ? `Sul libretto hai ${voteText(old.v, old.lode)}. Se accetti, il voto nuovo prende il suo posto.` : 'Puoi accettarlo e segnarlo sul libretto, oppure rifiutarlo e riprovare con altri esercizi.') : 'Qui sotto trovi le soluzioni. Le prove sono sempre nuove, quindi puoi riprovare quando vuoi.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {pass && (
@@ -244,23 +244,23 @@ function Prova({ n }: { n: number }) {
               </Link>
             </div>
           </div>
-          <div ref={stamp} className="grid min-h-52 place-items-center border-t-2 border-ink sm:border-l-2 sm:border-t-0" style={{ background: 'var(--accent-soft)' }}>
+          <div ref={stamp} className="grid min-h-52 place-items-center border-t border-line sm:border-l sm:border-t-0" style={{ background: 'var(--accent-soft)' }}>
             <motion.div initial={{ scale: 3, rotate: -40, opacity: 0 }} animate={{ scale: 1, rotate: -9, opacity: 1 }} transition={{ delay: 0.5, type: 'spring', stiffness: 300, damping: 16 }} className={`grid h-40 w-40 place-items-center rounded-full border-[6px] ${pass ? 'border-ink text-ink' : 'border-red text-red'}`}>
               <div className="text-center">
-                <div className="font-display text-7xl font-black leading-none">
+                <div className="font-display text-7xl font-semibold leading-none">
                   <CountUp to={voto.v} />
                 </div>
-                <div className="font-display text-lg font-black">{voto.lode ? 'e lode' : 'su 30'}</div>
+                <div className="font-display text-lg font-semibold">{voto.lode ? 'e lode' : 'su 30'}</div>
               </div>
             </motion.div>
           </div>
         </div>
-        <h2 className="mt-9 font-display text-2xl font-black">Correzione</h2>
+        <h2 className="mt-9 font-display text-2xl font-semibold">Correzione</h2>
         <div className="mt-4 flex flex-col gap-5">
           {qs.map((q, k) => (
             <div key={k}>
-              <p className="mb-2 flex items-center gap-2 font-bold">
-                {oks[k] ? <Check size={18} className="text-green-deep" /> : <X size={18} className="text-red" />} Esercizio {k + 1}: {oks[k] ? 'giusto' : ans[k]?.trim() ? 'sbagliato' : 'senza risposta'}
+              <p className="mb-2 flex items-center gap-2 font-semibold">
+                {oks[k] ? <Check size={18} className="text-green-deep" /> : <X size={18} className="text-red" />} Esercizio {k + 1}, {oks[k] ? 'giusto' : ans[k]?.trim() ? 'sbagliato' : 'senza risposta'}
               </p>
               <ExerciseCard ex={q.ex} gen={q.gen} examMode reveal value={ans[k]} />
             </div>
@@ -275,7 +275,7 @@ function Prova({ n }: { n: number }) {
       <div className="sticky top-14 z-20 -mx-2 mb-4 flex flex-wrap items-center gap-4 rounded-xl bg-paper/95 px-2 py-2 lg:top-0">
         <div className="flex gap-1.5" role="group" aria-label="Esercizi della prova">
           {qs.map((_, k) => (
-            <button key={k} onClick={() => setI(k)} aria-current={k === i} aria-label={`Esercizio ${k + 1}, ${ans[k].trim() ? 'risposto' : 'vuoto'}`} className={`grid h-9 w-9 place-items-center rounded-lg border-2 border-ink text-sm font-black transition ${k === i ? '-translate-y-0.5 shadow-[2px_3px_0_#1d1b4b]' : ''}`} style={ans[k].trim() ? { background: chInk(n), color: chOnInk(n) } : { background: '#fff' }}>
+            <button key={k} onClick={() => setI(k)} aria-current={k === i} aria-label={`Esercizio ${k + 1}, ${ans[k].trim() ? 'risposto' : 'vuoto'}`} className={`grid h-9 w-9 place-items-center rounded-lg border-[1.5px] border-line text-sm font-bold transition ${k === i ? '-translate-y-0.5' : ''}`} style={ans[k].trim() ? { background: chInk(n), color: chOnInk(n) } : { background: '#fff' }}>
               {k + 1}
             </button>
           ))}
@@ -301,8 +301,8 @@ function Prova({ n }: { n: number }) {
         </button>
       </div>
       {ask && missing > 0 && (
-        <div role="alertdialog" aria-label="Conferma consegna" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-yellow-soft p-4">
-          <p className="font-bold">{missing === 1 ? 'Un esercizio è ancora vuoto' : `${missing} esercizi sono ancora vuoti`} e contano zero.</p>
+        <div role="alertdialog" aria-label="Conferma consegna" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border-[1.5px] border-line bg-yellow-soft p-4">
+          <p className="font-semibold">{missing === 1 ? 'Un esercizio è ancora vuoto' : `${missing} esercizi sono ancora vuoti`} e contano zero.</p>
           <div className="flex gap-2">
             <button onClick={() => setAsk(false)} className="btn btn-sm">
               Continuo la prova

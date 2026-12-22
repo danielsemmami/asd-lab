@@ -44,7 +44,7 @@ export function BoundsLab() {
     const n = (((e.clientX - b.left) / b.width) * W - m.l) / ((W - m.l - m.r) / X)
     setN0(Math.max(0, Math.min(X - 1, Math.round(n))))
   }
-  const say = fail === null ? `Fatto: con queste costanti la disuguaglianza vale per ogni $n \\ge ${n0}$, quindi $${F.tex} = ${sym}(${F.gt})$.` : possible ? `Non ancora: in $n = ${fail}$ la disuguaglianza è falsa${fail > X ? ', anche se nel disegno non si vede' : ''}. Cambia $c$ o sposta $n_0$.` : `In $n = ${fail}$ è falsa. Aumenta pure $c$: $${F.tex}$ prima o poi supera sempre $c\\cdot n$, quindi nessuna coppia $(c, n_0)$ funziona.`
+  const say = fail === null ? `Fatto. Con queste costanti la disuguaglianza vale per ogni $n \\ge ${n0}$, quindi $${F.tex} = ${sym}(${F.gt})$.` : possible ? `Non ancora. In $n = ${fail}$ la disuguaglianza è falsa${fail > X ? ', anche se nel disegno non si vede' : ''}. Cambia $c$ o sposta $n_0$.` : `In $n = ${fail}$ è falsa. Aumenta pure $c$, tanto $${F.tex}$ prima o poi supera sempre $c\\cdot n$, quindi nessuna coppia $(c, n_0)$ funziona.`
   return (
     <Fig title="Trova tu le costanti" hint="Muovi $c$ e trascina la linea di $n_0$. Conta solo quello che succede a destra di $n_0$." say={say}>
       <div className="flex flex-wrap gap-x-6 gap-y-3">
@@ -54,13 +54,13 @@ export function BoundsLab() {
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full touch-pan-y select-none" onPointerDown={drag} onPointerMove={drag} role="img" aria-label={`Grafico di f e di c per g. ${fail === null ? 'La disuguaglianza vale da n zero in poi' : `Falsa in n = ${fail}`}`}>
         <defs>
           <pattern id="bl-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="8" height="8" fill="#ffd3d6" />
-            <line x1="0" y1="0" x2="0" y2="8" stroke="#dc2434" strokeWidth="2.5" />
+            <rect width="8" height="8" fill="#f4dad3" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#b34d3c" strokeWidth="2.5" />
           </pattern>
         </defs>
         {/* fasce: vera o falsa a destra di n₀ */}
         {Array.from({ length: X - n0 }, (_, i) => n0 + i).map((n) => (
-          <rect key={n} x={x(n)} y={m.t} width={x(1) - x(0) + 0.5} height={H - m.b - m.t} fill={holds(n) && holds(n + 1) ? '#c8f1dc' : 'url(#bl-h)'} opacity={0.75} />
+          <rect key={n} x={x(n)} y={m.t} width={x(1) - x(0) + 0.5} height={H - m.b - m.t} fill={holds(n) && holds(n + 1) ? '#dcebd5' : 'url(#bl-h)'} opacity={0.75} />
         ))}
         <line x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} stroke={INKS.ink} strokeWidth="2" />
         <line x1={m.l} x2={m.l} y1={m.t} y2={H - m.b} stroke={INKS.ink} strokeWidth="2" />
@@ -82,7 +82,7 @@ export function BoundsLab() {
           ))}
         <g className="cursor-ew-resize">
           <line x1={x(n0)} x2={x(n0)} y1={m.t - 6} y2={H - m.b} stroke={INKS.ink} strokeWidth="2.5" />
-          <circle cx={x(n0)} cy={H - m.b} r="9" fill="#ffd60a" stroke={INKS.ink} strokeWidth="2.5" />
+          <circle cx={x(n0)} cy={H - m.b} r="9" fill="#f0cb69" stroke={INKS.ink} strokeWidth="2.5" />
           <text x={x(n0)} y={H - 4} textAnchor="middle" fontSize="16" fontWeight="600" fill={INKS.ink} style={serifI} />
           <text x={x(n0) + 14} y={H - 8} fontSize="17" fontWeight="600" fill={INKS.ink} style={serifI}>
             n₀ = {n0}
@@ -129,7 +129,7 @@ export function TimesTable() {
   const NS = [10, 20, 50, 100, 1000, 10000, 100000, 1000000, 10000000, 1000000000]
   const n = NS[e]
   return (
-    <Fig title="Un miliardo di operazioni al secondo" hint="Lo stesso computer, lo stesso $n$: cambia solo l’ordine di crescita." say={n >= 100000 ? 'Con un milione di elementi $n \\log n$ si misura ancora in millisecondi e $n^2$ in minuti: per questo ordinare bene conta.' : n <= 20 ? 'Con input minuscoli quasi tutto sembra veloce. Sposta il cursore a destra.' : 'I polinomi peggiorano piano. $2^n$ e $n!$ diventano subito impraticabili.'}>
+    <Fig title="Un miliardo di operazioni al secondo" hint="Lo stesso computer, lo stesso $n$. Cambia solo l’ordine di crescita." say={n >= 100000 ? 'Con un milione di elementi $n \\log n$ si misura ancora in millisecondi e $n^2$ in minuti. Per questo ordinare bene conta.' : n <= 20 ? 'Con input minuscoli quasi tutto sembra veloce. Sposta il cursore a destra.' : 'I polinomi peggiorano piano. $2^n$ e $n!$ diventano subito impraticabili.'}>
       <Slide label="Dimensione dell’input, $n$" value={e} min={0} max={NS.length - 1} onChange={setE} show={n.toLocaleString('it-IT')} />
       <ul className="mt-4 flex flex-col gap-1.5">
         {ROWS.map((r) => {
@@ -140,9 +140,9 @@ export function TimesTable() {
             <li key={r.tex} className="grid grid-cols-[74px_minmax(0,1fr)] items-center gap-x-3 sm:grid-cols-[84px_minmax(0,1fr)_230px]">
               <M>{r.tex}</M>
               <span className="h-6 overflow-hidden rounded-md bg-paper">
-                <motion.span className={`block h-full border-r-2 border-ink ${over ? 'hatch text-white/50' : ''}`} style={{ background: 'var(--accent)' }} initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 160, damping: 22 }} />
+                <motion.span className={`block h-full border-r border-line ${over ? 'hatch text-white/50' : ''}`} style={{ background: 'var(--accent)' }} initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 160, damping: 22 }} />
               </span>
-              <span className={`text-[15.5px] max-sm:col-start-2 ${l > 4 ? 'font-black' : 'font-medium text-ink-soft'}`}>{human(l)}</span>
+              <span className={`text-[15.5px] max-sm:col-start-2 ${l > 4 ? 'font-bold' : 'font-medium text-ink-soft'}`}>{human(l)}</span>
             </li>
           )
         })}
@@ -154,10 +154,10 @@ export function TimesTable() {
 /* ------------------------------------------------ albero di ricorsione */
 const RECS = [
   { id: 'ms', tex: '2T(n/2) + n', a: 2, node: ['n', 'n/2', 'n/4', 'n/8'], lev: ['n', 'n', 'n', 'n'], sum: 'n \\log_2 n + n = \\Theta(n \\log n)', why: 'Ogni livello costa $n$ e i livelli sono $\\log_2 n + 1$.' },
-  { id: 'bs', tex: 'T(n/2) + 1', a: 1, node: ['1', '1', '1', '1'], lev: ['1', '1', '1', '1'], sum: '\\Theta(\\log n)', why: 'Un solo nodo per livello, sempre di costo $1$: il costo è il numero di livelli.' },
-  { id: 'hp', tex: '2T(n/2) + 1', a: 2, node: ['1', '1', '1', '1'], lev: ['1', '2', '4', '8'], sum: '1 + 2 + 4 + \\dots + n = \\Theta(n)', why: 'Il costo raddoppia a ogni livello: quasi tutto sta nelle foglie.' },
-  { id: 'kr', tex: '3T(n/2) + n', a: 3, node: ['n', 'n/2', 'n/4', 'n/8'], lev: ['n', '\\tfrac32 n', '\\tfrac94 n', '\\tfrac{27}{8} n'], sum: '\\Theta(n^{\\log_2 3}) \\approx \\Theta(n^{1.585})', why: 'Il costo cresce di un fattore $3/2$ per livello: vincono le foglie, che sono $3^{\\log_2 n} = n^{\\log_2 3}$.' },
-  { id: 'rt', tex: '2T(n/2) + n^2', a: 2, node: ['n²', 'n²/4', 'n²/16', 'n²/64'], lev: ['n^2', '\\tfrac12 n^2', '\\tfrac14 n^2', '\\tfrac18 n^2'], sum: '\\le 2n^2 = \\Theta(n^2)', why: 'Il costo si dimezza a ogni livello: la radice da sola vale già metà del totale.' },
+  { id: 'bs', tex: 'T(n/2) + 1', a: 1, node: ['1', '1', '1', '1'], lev: ['1', '1', '1', '1'], sum: '\\Theta(\\log n)', why: 'Un solo nodo per livello, sempre di costo $1$, quindi il costo è il numero di livelli.' },
+  { id: 'hp', tex: '2T(n/2) + 1', a: 2, node: ['1', '1', '1', '1'], lev: ['1', '2', '4', '8'], sum: '1 + 2 + 4 + \\dots + n = \\Theta(n)', why: 'Il costo raddoppia a ogni livello, e quasi tutto sta nelle foglie.' },
+  { id: 'kr', tex: '3T(n/2) + n', a: 3, node: ['n', 'n/2', 'n/4', 'n/8'], lev: ['n', '\\tfrac32 n', '\\tfrac94 n', '\\tfrac{27}{8} n'], sum: '\\Theta(n^{\\log_2 3}) \\approx \\Theta(n^{1.585})', why: 'Il costo cresce di un fattore $3/2$ per livello e vincono le foglie, che sono $3^{\\log_2 n} = n^{\\log_2 3}$.' },
+  { id: 'rt', tex: '2T(n/2) + n^2', a: 2, node: ['n²', 'n²/4', 'n²/16', 'n²/64'], lev: ['n^2', '\\tfrac12 n^2', '\\tfrac14 n^2', '\\tfrac18 n^2'], sum: '\\le 2n^2 = \\Theta(n^2)', why: 'Il costo si dimezza a ogni livello, e la radice da sola vale già metà del totale.' },
 ]
 export function RecursionTree() {
   const [id, setId] = useState('ms')
@@ -244,7 +244,7 @@ export function DecisionTree() {
   let cur: DNode = DT
   for (const s of path) cur = s === 'yes' ? cur.yes! : cur.no!
   return (
-    <Fig title="Ordinare tre elementi con sole domande" hint="Pensa a tre numeri $a, b, c$ e rispondi: l’algoritmo scende di un livello a ogni confronto." say={cur.leaf ? `Ordine trovato in ${path.length} confronti: ${cur.leaf.split(' ').join(' < ')}. Le foglie sono $3! = 6$ e un albero binario con 6 foglie ha altezza almeno $\\lceil \\log_2 6 \\rceil = 3$: con meno di 3 confronti, nel caso pessimo, non ce la fa nessuno.` : undefined}>
+    <Fig title="Ordinare tre elementi con sole domande" hint="Pensa a tre numeri $a, b, c$ e rispondi. L’algoritmo scende di un livello a ogni confronto." say={cur.leaf ? `Ordine trovato in ${path.length} confronti, ${cur.leaf.split(' ').join(' < ')}. Le foglie sono $3! = 6$ e un albero binario con 6 foglie ha altezza almeno $\\lceil \\log_2 6 \\rceil = 3$. Con meno di 3 confronti, nel caso pessimo, non ce la fa nessuno.` : undefined}>
       <svg viewBox="0 0 600 280" className="w-full" role="img" aria-label="Albero di decisione per tre elementi">
         {nodes.map(({ n, key, on, from, ans }) => from && <g key={'e' + key}>
           <line x1={from.x} y1={from.y} x2={n.x} y2={n.y} stroke={on ? INKS.ink : INKS.rule} strokeWidth={on ? 4 : 2} />
@@ -252,7 +252,7 @@ export function DecisionTree() {
         </g>)}
         {nodes.map(({ n, key, on }) => (
           <g key={key}>
-            {n.q ? <ellipse cx={n.x} cy={n.y} rx="42" ry="20" fill={n === cur ? '#ffd60a' : '#fff'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" /> : <rect x={n.x - 40} y={n.y - 17} width="80" height="34" rx="8" fill={on ? 'var(--accent)' : 'var(--accent-soft)'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" />}
+            {n.q ? <ellipse cx={n.x} cy={n.y} rx="42" ry="20" fill={n === cur ? '#f0cb69' : '#fff'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" /> : <rect x={n.x - 40} y={n.y - 17} width="80" height="34" rx="8" fill={on ? 'var(--accent)' : 'var(--accent-soft)'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" />}
             <text x={n.x} y={n.y} dy="0.33em" textAnchor="middle" fontSize="17" fontWeight="600" fill={n.leaf && on ? 'var(--on-accent)' : INKS.ink} style={serifI}>
               {n.q ? `${n.q[0]} < ${n.q[1]} ?` : n.leaf!.split(' ').join(', ')}
             </text>
@@ -277,8 +277,8 @@ export function DecisionTree() {
 /* ------------------------------------------------- stabile o no */
 const S0 = ['7a', '5', '7b', '3']
 const RUNS: Record<string, { name: string; st: string[][]; say: string[] }> = {
-  ins: { name: 'InsertionSort', st: [S0, ['5', '7a', '7b', '3'], ['5', '7a', '7b', '3'], ['3', '5', '7a', '7b']], say: ['Due chiavi uguali: il 7 rosa arriva prima del 7 blu.', 'Il 5 scavalca solo chi è strettamente maggiore.', 'Il 7 blu non supera il 7 rosa: il confronto è $A[j] < A[j-1]$, stretto.', 'Il 3 scala fino in testa e i due 7 restano nell’ordine di partenza: **stabile**.'] },
-  sel: { name: 'SelectionSort', st: [S0, ['3', '5', '7b', '7a'], ['3', '5', '7b', '7a'], ['3', '5', '7b', '7a']], say: ['Due chiavi uguali: il 7 rosa arriva prima del 7 blu.', 'Il minimo è 3: lo scambio lancia il 7 rosa in fondo, oltre il 7 blu.', 'Il 5 è già a posto.', 'Ordinato, ma i due 7 si sono invertiti: **non stabile**.'] },
+  ins: { name: 'InsertionSort', st: [S0, ['5', '7a', '7b', '3'], ['5', '7a', '7b', '3'], ['3', '5', '7a', '7b']], say: ['Ci sono due chiavi uguali, e il 7 rosa arriva prima del 7 blu.', 'Il 5 scavalca solo chi è strettamente maggiore.', 'Il 7 blu non supera il 7 rosa, perché il confronto è $A[j] < A[j-1]$, stretto.', 'Il 3 scala fino in testa e i due 7 restano nell’ordine di partenza. È **stabile**.'] },
+  sel: { name: 'SelectionSort', st: [S0, ['3', '5', '7b', '7a'], ['3', '5', '7b', '7a'], ['3', '5', '7b', '7a']], say: ['Ci sono due chiavi uguali, e il 7 rosa arriva prima del 7 blu.', 'Il minimo è 3, e lo scambio lancia il 7 rosa in fondo, oltre il 7 blu.', 'Il 5 è già a posto.', 'Ordinato, ma i due 7 si sono invertiti. È **non stabile**.'] },
 }
 export function StableDemo() {
   const [id, setId] = useState('sel')
@@ -289,7 +289,7 @@ export function StableDemo() {
       <Pick label="Algoritmo" value={id} onChange={(v) => { setId(v); setK(0) }} options={Object.entries(RUNS).map(([i, r]) => ({ id: i, label: r.name }))} />
       <ul className="mt-5 flex justify-center gap-3 sm:gap-5">
         {R.st[k].map((c) => (
-          <motion.li key={c} layout transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="grid h-24 w-16 place-items-center rounded-xl border-2 border-ink text-4xl font-black sm:h-28 sm:w-20" style={{ ...serif, background: c === '7a' ? '#ff3d9a' : c === '7b' ? '#0a6fd6' : '#fff', color: c === '7b' ? '#fff' : '#1d1b4b', boxShadow: '4px 4px 0 #1d1b4b' }}>
+          <motion.li key={c} layout transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="grid h-24 w-16 place-items-center rounded-xl border-[1.5px] border-line text-4xl font-bold sm:h-28 sm:w-20" style={{ ...serif, background: c === '7a' ? '#e79cae' : c === '7b' ? '#3a7396' : '#fff', color: c === '7b' ? '#fff' : '#21372f', boxShadow: '4px 4px 0 #21372f' }}>
             {c[0]}
           </motion.li>
         ))}

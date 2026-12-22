@@ -32,7 +32,7 @@ const Account = lazy(() => import('./pages/Account'))
 function Loading() {
   return (
     <div className="grid min-h-[50vh] place-items-center" role="status">
-      <div className="flex items-center gap-2 font-display text-lg font-black">
+      <div className="flex items-center gap-2 font-display text-lg font-semibold">
         <span className="h-4 w-4 animate-bounce rounded-full bg-pink [animation-delay:-0.2s]" />
         <span className="h-4 w-4 animate-bounce rounded-full bg-blue [animation-delay:-0.1s]" />
         <span className="h-4 w-4 animate-bounce rounded-full bg-yellow" />

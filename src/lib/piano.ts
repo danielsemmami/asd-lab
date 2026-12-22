@@ -27,7 +27,7 @@ const lesson = (ch: number, min: number): Task => ({ id: `lezione:${ch}`, kind: 
 const drills = (ch: number): Task => ({ id: `esercizi:${ch}`, kind: 'esercizi', ch, text: `Tre esercizi giusti di ${chapters[ch - 1].short}`, to: `/esercizi?cap=${ch}`, min: 12 })
 const prova = (ch: number): Task => ({ id: `prova:${ch}`, kind: 'prova', ch, text: `Prova di ${chapters[ch - 1].short}`, to: `/libretto/${ch}`, min: 15 })
 const cards = (n: number, later = false): Task => ({ id: 'carte', kind: 'carte', text: later ? 'Carte da ripassare' : n ? `Ripassa ${n} ${n === 1 ? 'carta' : 'carte'}` : 'Qualche carta nuova', to: '/carte?oggi=1', min: Math.max(5, Math.round(n / 2)) })
-const mock = (k: number): Task => ({ id: `simulazione:${k}`, kind: 'simulazione', text: 'Simulazione d’esame', to: '/esame', min: 45 })
+const mock = (k: number): Task => ({ id: `simulazione:${k}`, kind: 'simulazione', text: 'Prova d’esame', to: '/esame', min: 45 })
 
 /** Ricostruisce un'attività dal suo id, per l'elenco fissato stamattina. */
 export function taskById(p: Progress, id: string, day = dayKey()): Task {

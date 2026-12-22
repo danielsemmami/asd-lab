@@ -4,15 +4,15 @@ import type { ArrayView, BarsView, GraphView, HashView, MatrixView, PegsView, Te
 import { usePick } from './PickContext'
 import { barCls, edgeColor, toneCls, toneGlyph, toneSvg } from './tones'
 
-const MONO = "'Recursive Variable', ui-monospace, monospace"
-const monoStyle = { fontFamily: MONO, fontVariationSettings: "'MONO' 1" }
-const DISPLAY = "'Anybody Variable', sans-serif"
+const MONO = "'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace"
+const monoStyle = { fontFamily: MONO }
+const DISPLAY = "'Literata Variable', sans-serif"
 
 const spring = { type: 'spring' as const, stiffness: 420, damping: 34 }
 
 function Title({ children }: { children?: string }) {
   if (!children) return null
-  return <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink/15 bg-paper px-2.5 py-0.5 text-[13px] font-bold text-ink-soft">{children}</div>
+  return <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink/15 bg-paper px-2.5 py-0.5 text-[13px] font-semibold text-ink-soft">{children}</div>
 }
 
 function pickRing(id: string, pick: ReturnType<typeof usePick>) {
@@ -36,7 +36,7 @@ export function ArrayRender({ v }: { v: ArrayView }) {
     <div>
       <Title>{v.title}</Title>
       {v.cells.length === 0 ? (
-        <div className="h-12 rounded-xl border-2 border-dashed border-rule px-3 py-3 text-sm text-lead">vuoto</div>
+        <div className="h-12 rounded-xl border-[1.5px] border-dashed border-rule px-3 py-3 text-sm text-lead">vuoto</div>
       ) : (
         <div className="flex items-end gap-1.5 overflow-x-auto pb-1">
           {v.cells.map((c, i) => {
@@ -51,7 +51,7 @@ export function ArrayRender({ v }: { v: ArrayView }) {
                     <motion.div
                       layout
                       transition={spring}
-                      className={`w-6 rounded-t-md border-2 border-b-0 border-ink sm:w-8 ${barCls[tone]} ${tone === 'swap' ? 'hatch text-ink/25' : ''}`}
+                      className={`w-6 rounded-t-md border-[1.5px] border-b-0 border-line sm:w-8 ${barCls[tone]} ${tone === 'swap' ? 'hatch text-ink/25' : ''}`}
                       style={{ height: `${Math.max(6, (Math.abs(val as number) / maxAbs) * 100)}%` }}
                     />
                   </div>
@@ -61,9 +61,9 @@ export function ArrayRender({ v }: { v: ArrayView }) {
                   disabled={!canPick}
                   onClick={() => pick.onPick(id)}
                   aria-label={`Posizione ${i + base}, valore ${val}`}
-                  className={`relative flex h-11 ${w} items-center justify-center rounded-xl border-2 font-mono text-[15px] font-bold transition ${toneCls[tone]} ${canPick ? 'cursor-pointer shadow-[2px_2px_0_#1d1b4b] hover:-translate-y-1 hover:shadow-[3px_4px_0_#ff3d9a]' : 'cursor-default'} ${pickRing(id, pick)}`}
+                  className={`relative flex h-11 ${w} items-center justify-center rounded-xl border-[1.5px] font-mono text-[15px] font-semibold transition ${toneCls[tone]} ${canPick ? 'cursor-pointer' : 'cursor-default'} ${pickRing(id, pick)}`}
                 >
-                  {toneGlyph[tone] && <span className="pointer-events-none absolute -right-1.5 -top-2 grid h-4 min-w-4 place-items-center rounded-full border-[1.5px] border-ink bg-white px-0.5 text-[9px] leading-none text-ink" aria-hidden>{toneGlyph[tone]}</span>}
+                  {toneGlyph[tone] && <span className="pointer-events-none absolute -right-1.5 -top-2 grid h-4 min-w-4 place-items-center rounded-full border-[1.5px] border-line bg-white px-0.5 text-[9px] leading-none text-ink" aria-hidden>{toneGlyph[tone]}</span>}
                   {v.digit !== undefined && typeof val === 'number' ? (
                     <span>
                       {digitStr.split('').map((ch, k, arr) => (
@@ -77,7 +77,7 @@ export function ArrayRender({ v }: { v: ArrayView }) {
                   )}
                 </button>
                 {v.showIndex !== false && <div className="mt-1 font-mono text-[11px] text-lead">{i + base}</div>}
-                <div className="h-4 font-mono text-[11.5px] font-black leading-4 text-pink-deep">{ptrAt(i).join(',')}</div>
+                <div className="h-4 font-mono text-[11.5px] font-bold leading-4 text-pink-deep">{ptrAt(i).join(',')}</div>
               </motion.div>
             )
           })}
@@ -144,42 +144,42 @@ export function TreeRender({ v }: { v: TreeView }) {
     if (!a) continue
     for (const c of v.nodes[id].children) if (c && pos[c]) edges.push({ k: `${id}-${c}`, a, b: pos[c], tone: v.edgeTones?.[`${id}-${c}`] ?? 'idle' })
   }
-  if (!v.roots.length) return <div><Title>{v.title}</Title><div className="rounded-xl border-2 border-dashed border-rule px-3 py-3 text-sm text-lead">{v.emptyText ?? 'vuoto'}</div></div>
+  if (!v.roots.length) return <div><Title>{v.title}</Title><div className="rounded-xl border-[1.5px] border-dashed border-rule px-3 py-3 text-sm text-lead">{v.emptyText ?? 'vuoto'}</div></div>
   return (
     <div>
       <Title>{v.title}</Title>
       <div className="overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${H}`} width={Math.min(W, 900)} style={{ maxWidth: '100%', minWidth: Math.min(W, 240), height: 'auto' }} role="img" aria-label="Albero">
           {edges.map((e) => (
-            <motion.line key={e.k} initial={false} animate={{ x1: px(e.a), y1: py(e.a), x2: px(e.b), y2: py(e.b) }} transition={spring} stroke={e.tone === 'idle' ? '#1d1b4b' : edgeColor[e.tone]} strokeOpacity={e.tone === 'idle' ? 0.45 : 1} strokeWidth={e.tone === 'idle' ? 2 : 4} strokeLinecap="round" />
+            <motion.line key={e.k} initial={false} animate={{ x1: px(e.a), y1: py(e.a), x2: px(e.b), y2: py(e.b) }} transition={spring} stroke={e.tone === 'idle' ? '#21372f' : edgeColor[e.tone]} strokeOpacity={e.tone === 'idle' ? 0.45 : 1} strokeWidth={e.tone === 'idle' ? 2 : 4} strokeLinecap="round" />
           ))}
           {Object.values(v.nodes).map((n) => {
             const p = pos[n.id]
             if (!p) return null
             const tone = n.tone ?? 'idle'
             const [fill, stroke, text] = toneSvg[tone]
-            const ring = pick.right === n.id ? '#00a35c' : pick.wrong === n.id ? '#dc2434' : null
+            const ring = pick.right === n.id ? '#93bd83' : pick.wrong === n.id ? '#b34d3c' : null
             const label = String(n.label)
             return (
               <motion.g key={n.id} initial={false} animate={{ x: px(p), y: py(p) }} transition={spring} onClick={() => canPick && pick.onPick(n.id)} style={{ cursor: canPick ? 'pointer' : 'default' }} role={canPick ? 'button' : undefined} aria-label={canPick ? `Nodo ${label}` : undefined} tabIndex={canPick ? 0 : undefined} onKeyDown={(ev) => canPick && (ev.key === 'Enter' || ev.key === ' ') && pick.onPick(n.id)}>
                 {ring && <circle r={R + 6} fill="none" stroke={ring} strokeWidth={4} opacity={0.7} />}
-                {canPick && <circle r={R + 4} fill="none" stroke="#ff3d9a" strokeWidth={2} strokeDasharray="4 3" />}
-                {tone !== 'idle' && tone !== 'muted' && <circle r={R} cx={2.5} cy={2.5} fill="#1d1b4b" />}
+                {canPick && <circle r={R + 4} fill="none" stroke="#e79cae" strokeWidth={2} strokeDasharray="4 3" />}
+                {tone !== 'idle' && tone !== 'muted' && <circle r={R} cx={2.5} cy={2.5} fill="#21372f" />}
                 <circle r={R} fill={fill} stroke={stroke} strokeWidth={2.4} />
-                <text textAnchor="middle" dy="0.35em" fontSize={label.length > 4 ? 9 : label.length > 2 ? 11 : 13.5} fontWeight={800} fill={text} style={monoStyle}>
+                <text textAnchor="middle" dy="0.35em" fontSize={label.length > 4 ? 9 : label.length > 2 ? 11 : 13.5} fontWeight={600} fill={text} style={monoStyle}>
                   {label}
                 </text>
                 {toneGlyph[tone] && tone !== 'path' && (
-                  <text x={-R + 1} y={-R + 5} fontSize={10} fontWeight={900} fill="#1d1b4b" aria-hidden>{toneGlyph[tone]}</text>
+                  <text x={-R + 1} y={-R + 5} fontSize={10} fontWeight={600} fill="#21372f" aria-hidden>{toneGlyph[tone]}</text>
                 )}
                 {n.badge && (
                   <g transform={`translate(${R - 2}, ${-R + 1})`}>
-                    <rect x={-2} y={-9} width={n.badge.length * 6.4 + 7} height={14} rx={7} fill="#ff3d9a" stroke="#1d1b4b" strokeWidth={1.5} />
-                    <text x={1.5} y={1.5} fontSize={9.5} fontWeight={800} fill="#fff" style={monoStyle}>{n.badge}</text>
+                    <rect x={-2} y={-9} width={n.badge.length * 6.4 + 7} height={14} rx={7} fill="#e79cae" stroke="#21372f" strokeWidth={1.5} />
+                    <text x={1.5} y={1.5} fontSize={9.5} fontWeight={600} fill="#fff" style={monoStyle}>{n.badge}</text>
                   </g>
                 )}
                 {n.sub && (
-                  <text y={R + 13} textAnchor="middle" fontSize={10} fontWeight={600} fill="#4a477a" style={monoStyle}>
+                  <text y={R + 13} textAnchor="middle" fontSize={10} fontWeight={600} fill="#465c53" style={monoStyle}>
                     {n.sub}
                   </text>
                 )}
@@ -235,11 +235,11 @@ export function GraphRender({ v }: { v: GraphView }) {
           const lw = tone === 'idle' ? 0.6 : tone === 'muted' ? 0.5 : 1.5
           return (
             <g key={i}>
-              <motion.path initial={false} animate={{ d, stroke: tone === 'idle' ? '#6d6a96' : edgeColor[tone] }} strokeWidth={lw} strokeLinecap="round" fill="none" markerEnd={v.directed ? `url(#arr-${tone})` : undefined} strokeDasharray={tone === 'frontier' ? '1.6 1.2' : tone === 'muted' ? '1 1' : undefined} />
+              <motion.path initial={false} animate={{ d, stroke: tone === 'idle' ? '#5a6e65' : edgeColor[tone] }} strokeWidth={lw} strokeLinecap="round" fill="none" markerEnd={v.directed ? `url(#arr-${tone})` : undefined} strokeDasharray={tone === 'frontier' ? '1.6 1.2' : tone === 'muted' ? '1 1' : undefined} />
               {v.weighted && e.w !== undefined && (
                 <g transform={`translate(${curved ? mx : (a.x + b.x) / 2}, ${curved ? my : (a.y + b.y) / 2})`}>
-                  <rect x={-3.6} y={-2.7} width={7.2} height={5.4} rx={2.7} fill={tone === 'idle' || tone === 'muted' ? '#fff' : edgeColor[tone]} stroke="#1d1b4b" strokeWidth={0.35} />
-                  <text textAnchor="middle" dy="0.36em" fontSize={3.3} fontWeight={800} fill={tone === 'idle' ? '#1d1b4b' : tone === 'muted' ? '#9a97bd' : '#fff'} style={monoStyle}>
+                  <rect x={-3.6} y={-2.7} width={7.2} height={5.4} rx={2.7} fill={tone === 'idle' || tone === 'muted' ? '#fff' : edgeColor[tone]} stroke="#21372f" strokeWidth={0.35} />
+                  <text textAnchor="middle" dy="0.36em" fontSize={3.3} fontWeight={600} fill={tone === 'idle' ? '#21372f' : tone === 'muted' ? '#8a9c92' : '#fff'} style={monoStyle}>
                     {e.w}
                   </text>
                 </g>
@@ -250,20 +250,20 @@ export function GraphRender({ v }: { v: GraphView }) {
         {v.nodes.map((n) => {
           const tone = n.tone ?? 'idle'
           const [fill, stroke, text] = toneSvg[tone]
-          const ring = pick.right === n.id ? '#00a35c' : pick.wrong === n.id ? '#dc2434' : null
+          const ring = pick.right === n.id ? '#93bd83' : pick.wrong === n.id ? '#b34d3c' : null
           return (
             <g key={n.id} transform={`translate(${n.x}, ${n.y})`} onClick={() => canPick && pick.onPick(n.id)} style={{ cursor: canPick ? 'pointer' : 'default' }} role={canPick ? 'button' : undefined} tabIndex={canPick ? 0 : undefined} aria-label={canPick ? `Vertice ${n.label}` : undefined} onKeyDown={(ev) => canPick && (ev.key === 'Enter' || ev.key === ' ') && pick.onPick(n.id)}>
               {ring && <circle r={R + 1.8} fill="none" stroke={ring} strokeWidth={1.2} />}
-              {canPick && <circle r={R + 1.3} fill="none" stroke="#ff3d9a" strokeWidth={0.5} strokeDasharray="1.2 1" />}
-              {tone !== 'idle' && tone !== 'muted' && <circle r={R} cx={0.7} cy={0.7} fill="#1d1b4b" />}
+              {canPick && <circle r={R + 1.3} fill="none" stroke="#e79cae" strokeWidth={0.5} strokeDasharray="1.2 1" />}
+              {tone !== 'idle' && tone !== 'muted' && <circle r={R} cx={0.7} cy={0.7} fill="#21372f" />}
               <motion.circle r={R} initial={false} animate={{ fill }} stroke={stroke} strokeWidth={0.75} />
-              <text textAnchor="middle" dy="0.36em" fontSize={4.3} fontWeight={900} fill={text} style={{ fontFamily: DISPLAY, fontStretch: '120%' }}>
+              <text textAnchor="middle" dy="0.36em" fontSize={4.3} fontWeight={600} fill={text} style={{ fontFamily: DISPLAY }}>
                 {n.label}
               </text>
               {n.badge && (
                 <g transform={`translate(${R * 0.55}, ${-R - 1.4})`}>
-                  <rect x={-0.6} y={-2.8} width={n.badge.length * 2.25 + 2} height={4} rx={2} fill="#ff3d9a" stroke="#1d1b4b" strokeWidth={0.3} />
-                  <text x={0.4} y={0.15} fontSize={3} fontWeight={800} fill="#fff" style={monoStyle}>
+                  <rect x={-0.6} y={-2.8} width={n.badge.length * 2.25 + 2} height={4} rx={2} fill="#e79cae" stroke="#21372f" strokeWidth={0.3} />
+                  <text x={0.4} y={0.15} fontSize={3} fontWeight={600} fill="#fff" style={monoStyle}>
                     {n.badge}
                   </text>
                 </g>
@@ -290,7 +290,7 @@ export function MatrixRender({ v }: { v: MatrixView }) {
               <tr>
                 {v.rowHeads && <th className="px-1 text-left text-[11px] font-normal text-lead">{v.corner ?? ''}</th>}
                 {v.colHeads.map((h, j) => (
-                  <th key={j} className="min-w-9 px-1 text-center font-black text-pink-deep">
+                  <th key={j} className="min-w-9 px-1 text-center font-bold text-pink-deep">
                     {h}
                   </th>
                 ))}
@@ -300,13 +300,13 @@ export function MatrixRender({ v }: { v: MatrixView }) {
           <tbody>
             {v.cells.map((row, r) => (
               <tr key={r}>
-                {v.rowHeads && <th className="whitespace-nowrap pr-2 text-right font-black text-blue">{v.rowHeads[r]}</th>}
+                {v.rowHeads && <th className="whitespace-nowrap pr-2 text-right font-bold text-blue">{v.rowHeads[r]}</th>}
                 {row.map((c, cI) => {
                   const tone: Tone = v.tones?.[`${r},${cI}`] ?? 'idle'
                   const id = `${r},${cI}`
                   return (
                     <td key={cI} className="p-0">
-                      <button type="button" disabled={!canPick} aria-label={`${v.rowHeads?.[r] ?? `riga ${r}`}, ${v.colHeads?.[cI] ?? `colonna ${cI}`}: ${c ?? 'vuota'}`} onClick={() => pick.onPick(id)} className={`h-9 min-w-9 w-full rounded-lg border-2 px-1 text-center font-bold transition-colors ${toneCls[tone]} ${c === null ? 'border-dashed !bg-transparent' : ''} ${canPick ? 'hover:-translate-y-0.5' : ''} ${pickRing(id, pick)}`}>
+                      <button type="button" disabled={!canPick} aria-label={`${v.rowHeads?.[r] ?? `riga ${r}`}, ${v.colHeads?.[cI] ?? `colonna ${cI}`}: ${c ?? 'vuota'}`} onClick={() => pick.onPick(id)} className={`h-9 min-w-9 w-full rounded-lg border-[1.5px] px-1 text-center font-semibold transition-colors ${toneCls[tone]} ${c === null ? 'border-dashed !bg-transparent' : ''} ${canPick ? '' : ''} ${pickRing(id, pick)}`}>
                         {c === null ? '' : String(c)}
                       </button>
                     </td>
@@ -335,8 +335,8 @@ export function HashRender({ v }: { v: HashView }) {
           return (
             <div key={i} className="flex flex-col items-center">
               <div className="mb-0.5 font-mono text-[11px] text-lead">{i}</div>
-              <button type="button" disabled={!canPick} onClick={() => pick.onPick(id)} aria-label={`Slot ${i}`} className={`relative flex h-12 w-11 items-center justify-center rounded-xl border-2 font-mono text-[15px] font-bold transition sm:w-12 ${toneCls[tone]} ${canPick ? 'cursor-pointer shadow-[2px_2px_0_#1d1b4b] hover:-translate-y-1' : ''} ${pickRing(id, pick)}`}>
-                {toneGlyph[tone] && <span className="pointer-events-none absolute -right-1.5 -top-2 grid h-4 min-w-4 place-items-center rounded-full border-[1.5px] border-ink bg-white px-0.5 text-[9px] leading-none" aria-hidden>{toneGlyph[tone]}</span>}
+              <button type="button" disabled={!canPick} onClick={() => pick.onPick(id)} aria-label={`Slot ${i}`} className={`relative flex h-12 w-11 items-center justify-center rounded-xl border-[1.5px] font-mono text-[15px] font-semibold transition sm:w-12 ${toneCls[tone]} ${canPick ? 'cursor-pointer' : ''} ${pickRing(id, pick)}`}>
+                {toneGlyph[tone] && <span className="pointer-events-none absolute -right-1.5 -top-2 grid h-4 min-w-4 place-items-center rounded-full border-[1.5px] border-line bg-white px-0.5 text-[9px] leading-none" aria-hidden>{toneGlyph[tone]}</span>}
                 {v.chains ? '•' : s === null ? <span className="text-rule">/</span> : String(s)}
               </button>
               {v.chains && (
@@ -344,7 +344,7 @@ export function HashRender({ v }: { v: HashView }) {
                   {v.chains[i].map((k, j) => (
                     <motion.div layout key={`${k}-${j}`} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center">
                       <div className="h-2.5 w-0.5 bg-ink" />
-                      <div className={`flex h-8 w-11 items-center justify-center rounded-lg border-2 font-mono text-xs font-bold sm:w-12 ${j === 0 && tone === 'done' ? toneCls.done : toneCls.idle}`}>{k}</div>
+                      <div className={`flex h-8 w-11 items-center justify-center rounded-lg border-[1.5px] font-mono text-xs font-semibold sm:w-12 ${j === 0 && tone === 'done' ? toneCls.done : toneCls.idle}`}>{k}</div>
                     </motion.div>
                   ))}
                 </div>
@@ -358,18 +358,18 @@ export function HashRender({ v }: { v: HashView }) {
 }
 
 /* ------------------------------- Pegs (Hanoi) ---------------------------- */
-const discColors = ['#ff3d9a', '#0a6fd6', '#ffd60a', '#00a35c', '#7445e8', '#ff6a2b', '#009aa1']
+const discColors = ['#e79cae', '#3a7396', '#f0cb69', '#93bd83', '#75649f', '#eaa673', '#86bfb6']
 export function PegsRender({ v }: { v: PegsView }) {
   const W = 330
   const H = 40 + v.n * 18
   const pegX = [55, 165, 275]
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[520px]" role="img" aria-label="Torre di Hanoi">
-      <rect x={10} y={H - 10} width={W - 20} height={7} rx={3.5} fill="#1d1b4b" />
+      <rect x={10} y={H - 10} width={W - 20} height={7} rx={3.5} fill="#21372f" />
       {pegX.map((x, i) => (
         <g key={i}>
-          <rect x={x - 3} y={20} width={6} height={H - 30} rx={3} fill="#1d1b4b" />
-          <text x={x} y={13} textAnchor="middle" fontSize={11} fontWeight={700} fill="#4a477a">
+          <rect x={x - 3} y={20} width={6} height={H - 30} rx={3} fill="#21372f" />
+          <text x={x} y={13} textAnchor="middle" fontSize={11} fontWeight={700} fill="#465c53">
             piolo {i + 1}
           </text>
         </g>
@@ -378,7 +378,7 @@ export function PegsRender({ v }: { v: PegsView }) {
         peg.map((d, level) => {
           const w = 24 + (d / v.n) * 80
           return (
-            <motion.rect key={`d${d}`} layout initial={false} animate={{ x: pegX[pi] - w / 2, y: H - 10 - (level + 1) * 17 }} transition={spring} width={w} height={15} rx={7.5} fill={discColors[(d - 1) % discColors.length]} stroke="#1d1b4b" strokeWidth={v.moving === d ? 3.5 : 2} />
+            <motion.rect key={`d${d}`} layout initial={false} animate={{ x: pegX[pi] - w / 2, y: H - 10 - (level + 1) * 17 }} transition={spring} width={w} height={15} rx={7.5} fill={discColors[(d - 1) % discColors.length]} stroke="#21372f" strokeWidth={v.moving === d ? 3.5 : 2} />
           )
         }),
       )}
@@ -393,12 +393,12 @@ export function TimelineRender({ v }: { v: BarsView }) {
   return (
     <div>
       <Title>{v.title}</Title>
-      <div className="flex w-full max-w-[640px] overflow-hidden rounded-xl border-2 border-ink">
+      <div className="flex w-full max-w-[640px] overflow-hidden rounded-xl border-[1.5px] border-line">
         {v.items.map((it) => {
           const start = acc
           acc += it.len
           return (
-            <motion.div layout key={it.id} transition={spring} className={`relative flex h-12 items-center justify-center border-r-2 border-ink font-mono text-xs font-bold last:border-r-0 ${toneCls[it.tone ?? 'idle']}`} style={{ width: `${(it.len / total) * 100}%` }} title={`${it.label}: inizia a ${start}`}>
+            <motion.div layout key={it.id} transition={spring} className={`relative flex h-12 items-center justify-center border-r border-line font-mono text-xs font-semibold last:border-r-0 ${toneCls[it.tone ?? 'idle']}`} style={{ width: `${(it.len / total) * 100}%` }} title={`${it.label}, inizia a ${start}`}>
               {it.label}
               <span className="absolute bottom-0.5 left-1 text-[9px] font-normal opacity-70">{start}</span>
             </motion.div>
@@ -413,7 +413,7 @@ export function TextRender({ v }: { v: TextView }) {
   return (
     <div>
       <Title>{v.title}</Title>
-      <div className="rounded-xl border-2 border-ink bg-white px-3 py-2 font-mono text-[13px] leading-6 shadow-[3px_3px_0_#ffd60a]">
+      <div className="rounded-xl border-[1.5px] border-line bg-white px-3 py-2 font-mono text-[13px] leading-6">
         {v.lines.map((l, i) => (
           <div key={i}>{l}</div>
         ))}

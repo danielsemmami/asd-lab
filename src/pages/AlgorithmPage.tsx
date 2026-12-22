@@ -52,7 +52,7 @@ function InputEditor({ algo, input, onApply }: { algo: Algorithm; input: Input; 
       }}
     >
       {algo.fields.map((f) => (
-        <label key={f.key} className={`flex flex-col gap-1 text-xs font-bold text-ink-soft ${f.type === 'numbers' || f.type === 'text' ? 'min-w-[200px] flex-1' : ''}`}>
+        <label key={f.key} className={`flex flex-col gap-1 text-xs font-semibold text-ink-soft ${f.type === 'numbers' || f.type === 'text' ? 'min-w-[200px] flex-1' : ''}`}>
           {f.label}
           {f.type === 'select' ? (
             <select
@@ -62,14 +62,14 @@ function InputEditor({ algo, input, onApply }: { algo: Algorithm; input: Input; 
                 setDraft(d)
                 apply(d)
               }}
-              className="field !py-1.5 text-sm font-semibold"
+              className="field !py-1.5 text-sm font-medium"
             >
               {f.options.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
             </select>
           ) : (
-            <input value={draft[f.key] ?? ''} onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })} className={`field !py-1.5 font-mono text-[15px] font-semibold ${f.type === 'number' ? 'w-24' : ''}`} />
+            <input value={draft[f.key] ?? ''} onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })} className={`field !py-1.5 font-mono text-[15px] font-medium ${f.type === 'number' ? 'w-24' : ''}`} />
           )}
         </label>
       ))}
@@ -106,7 +106,7 @@ export default function AlgorithmPage() {
   }, [algo, input])
   const pseudo = algo ? (typeof algo.pseudo === 'function' ? algo.pseudo(input) : algo.pseudo) : []
 
-  if (!algo) return <div className="paper p-6">Algoritmo non trovato. <Link className="font-bold text-pink-deep underline" to="/">Torna alla home</Link></div>
+  if (!algo) return <div className="paper p-6">Algoritmo non trovato. <Link className="font-semibold text-pink-deep underline" to="/">Torna alla home</Link></div>
   const ch = chapters.find((c) => c.n === algo.chapter)!
   const related = generators.filter((g) => g.algo === algo.id)
   const asks = frames.filter((f) => f.ask).length
@@ -121,15 +121,15 @@ export default function AlgorithmPage() {
 
   return (
     <div style={chVars(ch.n)}>
-      <Link to={`/capitolo/${ch.n}`} className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-3 py-1 text-sm font-bold transition hover:-translate-y-0.5">
-        <span className="grid h-5 w-5 place-items-center rounded-md text-[11px] font-black" style={{ background: chInk(ch.n), color: chOnInk(ch.n) }}>{ch.n}</span>
+      <Link to={`/capitolo/${ch.n}`} className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-line bg-white px-3 py-1 text-sm font-semibold transition">
+        <span className="grid h-5 w-5 place-items-center rounded-md text-[11px] font-semibold" style={{ background: chInk(ch.n), color: chOnInk(ch.n) }}>{ch.n}</span>
         {ch.title}
       </Link>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="font-display text-[clamp(32px,4.6vw,54px)] font-black leading-[0.95]" style={{ fontStretch: '115%' }}>
+          <h1 className="font-display text-[clamp(32px,4.6vw,54px)] font-semibold leading-[1.12]">
             {algo.name}
-            {algo.important && <Star size={28} className="ml-2 inline -translate-y-1 fill-yellow text-ink" aria-label="Tra i più importanti" />}
+            {algo.important && <Star size={28} className="ml-2 inline -translate-y-1 fill-yellow text-ink" aria-label="Tra quelli che conviene conoscere bene" />}
           </h1>
           <p className="mt-2 max-w-[70ch] text-[17px] text-ink-soft">{algo.blurb}</p>
         </div>
@@ -140,10 +140,10 @@ export default function AlgorithmPage() {
         )}
       </div>
 
-      <div role="tablist" aria-label="Modalità" className="mt-6 grid grid-cols-3 gap-1 rounded-2xl border-2 border-ink bg-white p-1 sm:inline-flex">
+      <div role="tablist" aria-label="Modalità" className="mt-6 grid grid-cols-3 gap-1 rounded-2xl border-[1.5px] border-line bg-white p-1 sm:inline-flex">
         {tabs.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`relative inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-[15px] font-bold transition sm:px-4 ${tab === t.id ? '' : 'hover:bg-paper'}`}>
-            {tab === t.id && <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-xl border-2 border-ink" style={{ background: chInk(ch.n) }} transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`relative inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-[15px] font-semibold transition sm:px-4 ${tab === t.id ? '' : 'hover:bg-paper'}`}>
+            {tab === t.id && <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-xl border-[1.5px] border-line" style={{ background: chInk(ch.n) }} transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
             <span className={`relative inline-flex items-center gap-1.5 ${tab === t.id ? '' : ''}`} style={tab === t.id ? { color: chOnInk(ch.n) } : undefined}>
               <t.icon size={17} className="max-sm:hidden" /> {t.label}
               {t.badge ? <span className="rounded-full border-[1.5px] border-current px-1.5 text-[11px] leading-4">{t.badge}</span> : null}
@@ -168,13 +168,13 @@ export default function AlgorithmPage() {
           <div className="flex flex-col gap-5">
             {algo.costs && (
               <div className="paper overflow-hidden">
-                <div className="border-b-2 border-ink px-4 py-2.5 font-display text-lg font-black" style={{ background: chSoft(ch.n) }}>Costi</div>
+                <div className="border-b border-line px-4 py-2.5 font-display text-lg font-semibold" style={{ background: chSoft(ch.n) }}>Costi</div>
                 <table className="w-full text-sm">
                   <tbody>
                     {algo.costs.map((c, k) => (
                       <tr key={k} className="border-b border-rule last:border-0">
                         <td className="px-4 py-2.5 align-top font-semibold">{c.op}{c.note && <div className="text-xs font-normal text-lead">{c.note}</div>}</td>
-                        <td className="px-4 py-2.5 text-right align-top font-mono font-black">
+                        <td className="px-4 py-2.5 text-right align-top font-mono font-semibold">
                           {c.best && c.best !== c.worst ? <div className="text-xs font-semibold text-green-deep">ottimo <T s={c.best} /></div> : null}
                           {c.avg && c.avg !== c.worst ? <div className="text-xs font-semibold text-blue">medio <T s={c.avg} /></div> : null}
                           {c.worst && <T s={c.worst} />}
@@ -203,9 +203,9 @@ export default function AlgorithmPage() {
             </div>
           </div>
           {mode === 'try' && (
-            <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className={`mb-4 flex max-w-[80ch] items-start gap-2 rounded-2xl border-2 border-ink bg-yellow-soft px-4 py-2.5 text-[15px] font-medium ${tried ? 'max-md:hidden' : ''}`}>
+            <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className={`mb-4 flex max-w-[80ch] items-start gap-2 rounded-2xl border-[1.5px] border-line bg-yellow-soft px-4 py-2.5 text-[15px] font-medium ${tried ? 'max-md:hidden' : ''}`}>
               <Hand size={18} className="mt-0.5 shrink-0" />
-              <span>L'animazione si ferma {asks ? `${asks} volte` : 'nei punti chiave'} e ti chiede il passo successivo. Tocca l’elemento giusto o scrivi la risposta: se la prendi al primo colpo guadagni XP, e con più risposte giuste di fila ne guadagni di più.</span>
+              <span>L'animazione si ferma {asks ? `${asks} volte` : 'nei punti chiave'} e ti chiede cosa succede dopo. Tocca l’elemento giusto oppure scrivi la risposta. Se sbagli non perdi niente, puoi riprovare quante volte vuoi.</span>
             </motion.p>
           )}
           <Player key={`${algo.id}-${mode}`} frames={frames} pseudo={pseudo} mode={mode} onAnswer={(ok, first) => record(`algo:${algo.id}`, ok && first, 6, algo.chapter)} />

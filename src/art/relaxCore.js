@@ -14,9 +14,9 @@ export const RELAX_DEFAULTS = {
   halftone: 5,
   maxSources: 4,
   autoSpawn: true,
-  inks: ['#ff3d9a', '#0a6fd6', '#ffd60a', '#00a35c', '#ff6a2b', '#7445e8', '#00949b'],
-  paper: '#f3f1fb',
-  ink: '#1d1b4b',
+  inks: ['#e79cae', '#3a7396', '#f0cb69', '#93bd83', '#eaa673', '#75649f', '#5fa298'],
+  paper: '#f2f6f3',
+  ink: '#21372f',
 }
 
 // p5 1.x a volte fallisce in Graphics.remove() (elenco elementi non inizializzato):

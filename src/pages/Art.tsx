@@ -30,10 +30,10 @@ const SLIDERS: { key: keyof P; label: string; min: number; max: number; step: nu
 ]
 
 const PALETTES: { name: string; inks: string[]; paper: string; ink: string }[] = [
-  { name: 'Risograph', inks: ['#ff3d9a', '#0a6fd6', '#ffd60a', '#00a35c', '#ff6a2b', '#7445e8', '#009aa1'], paper: '#f3f1fb', ink: '#1d1b4b' },
-  { name: 'Due passaggi', inks: ['#ff3d9a', '#0a6fd6'], paper: '#fbf7f2', ink: '#1d1b4b' },
-  { name: 'Laguna', inks: ['#009aa1', '#0a6fd6', '#00a35c', '#7445e8'], paper: '#eef7f6', ink: '#0d2b3a' },
-  { name: 'Brace', inks: ['#dc2434', '#ff6a2b', '#ffd60a'], paper: '#fff6ec', ink: '#3a1420' },
+  { name: 'Risograph', inks: ['#e79cae', '#3a7396', '#f0cb69', '#93bd83', '#eaa673', '#75649f', '#86bfb6'], paper: '#f2f6f3', ink: '#21372f' },
+  { name: 'Due passaggi', inks: ['#e79cae', '#3a7396'], paper: '#fbf7f2', ink: '#21372f' },
+  { name: 'Laguna', inks: ['#86bfb6', '#3a7396', '#93bd83', '#75649f'], paper: '#eef5f0', ink: '#0d2b3a' },
+  { name: 'Brace', inks: ['#b34d3c', '#eaa673', '#f0cb69'], paper: '#fff6ec', ink: '#3a1420' },
 ]
 
 export default function Art() {
@@ -67,10 +67,10 @@ export default function Art() {
     <div>
       <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-[clamp(34px,4.6vw,52px)] font-black leading-none" style={{ fontStretch: '118%' }}>
-            Rilassamento
+          <h1 className="font-display text-[clamp(34px,4.6vw,52px)] font-semibold leading-[1.12]">
+            Disegno che cresce
           </h1>
-          <p className="mt-2 max-w-[64ch] text-[17px] text-ink-soft">Questo disegno è fatto di cammini minimi. Ogni onda è un Dijkstra che parte da un vertice e avanza nell’ordine in cui la coda di priorità estrae gli altri. Gli archi dell’albero dei predecessori compaiono quando vengono raggiunti, e i punti si rimpiccioliscono con la distanza. Tocca il foglio per far partire un’onda.</p>
+          <p className="mt-2 max-w-[64ch] text-[17px] text-ink-soft">Tocca il foglio e da quel punto partirà un’onda. A disegnarla è l’algoritmo di Dijkstra, che va a cercare la strada più corta verso tutti gli altri punti e lascia una traccia di dove è passato. Più un punto è lontano, più diventa piccolo.</p>
         </div>
         <a href="./arte/rilassamento.html" target="_blank" rel="noopener" className="btn btn-sm">
           <ExternalLink size={14} /> Versione a schermo intero
@@ -78,14 +78,14 @@ export default function Art() {
       </header>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <div ref={ref} className="paper relative min-h-[420px] overflow-hidden sm:min-h-[560px] xl:min-h-[680px]" style={{ ['--shadow' as string]: PALETTES[pal].inks[0] }}>
+        <div ref={ref} className="paper relative min-h-[420px] overflow-hidden sm:min-h-[560px] xl:min-h-[680px]">
           <RelaxCanvas ref={canvas} className="absolute inset-0" params={{ ...p, ...PALETTES[pal] }} onHover={setHover} onSpawn={setWaves} />
           <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-2" aria-live="polite">
-            <span className="rounded-full border-2 border-ink bg-white/90 px-3 py-1 text-sm font-bold">seme {p.seed}</span>
+            <span className="rounded-full border-[1.5px] border-line bg-white/90 px-3 py-1 text-sm font-semibold">seme {p.seed}</span>
             {hover && (
-              <span className="rounded-full border-2 border-ink bg-white/90 px-3 py-1 text-sm font-bold">
-                <span className="mr-1.5 inline-block h-3 w-3 rounded-full border border-ink align-middle" style={{ background: hover.ink }} />
-                D = {hover.d.toFixed(0)} · {hover.hops} archi fino alla sorgente
+              <span className="rounded-full border-[1.5px] border-line bg-white/90 px-3 py-1 text-sm font-semibold">
+                <span className="mr-1.5 inline-block h-3 w-3 rounded-full border border-line align-middle" style={{ background: hover.ink }} />
+                distanza {hover.d.toFixed(0)}, {hover.hops} archi fino alla partenza
               </span>
             )}
           </div>
@@ -93,16 +93,16 @@ export default function Art() {
 
         <aside className="flex flex-col gap-4" aria-label="Parametri della tavola">
           <section className="paper-flat p-4">
-            <h2 className="font-display text-lg font-black">Seme</h2>
+            <h2 className="font-display text-lg font-semibold">Seme</h2>
             <div className="mt-2 flex items-center gap-2">
               <button onClick={() => seedTo(p.seed - 1)} className="btn btn-sm !px-2" aria-label="Seme precedente">
                 <ChevronLeft size={16} />
               </button>
-              <output className="flex-1 rounded-lg border-2 border-ink bg-white py-1 text-center font-mono text-lg font-black">{p.seed}</output>
+              <output className="flex-1 rounded-lg border-[1.5px] border-line bg-white py-1 text-center font-mono text-lg font-bold">{p.seed}</output>
               <button onClick={() => seedTo(p.seed + 1)} className="btn btn-sm !px-2" aria-label="Seme successivo">
                 <ChevronRight size={16} />
               </button>
-              <button onClick={() => seedTo(Math.floor(Math.random() * 999999) + 1)} className="btn btn-sm btn-violet !px-2" aria-label="Seme casuale">
+              <button onClick={() => seedTo(Math.floor(Math.random() * 999999) + 1)} className="btn btn-sm btn-violet !px-2" aria-label="Un altro a caso">
                 <Dices size={16} />
               </button>
             </div>
@@ -123,11 +123,11 @@ export default function Art() {
           </section>
 
           <section className="paper-flat p-4">
-            <h2 className="font-display text-lg font-black">Parametri</h2>
+            <h2 className="font-display text-lg font-semibold">Parametri</h2>
             <div className="mt-2 flex flex-col gap-3">
               {SLIDERS.map((s) => (
                 <label key={s.key} className="block text-sm">
-                  <span className="flex justify-between font-bold">
+                  <span className="flex justify-between font-semibold">
                     {s.label}
                     <output className="font-mono text-ink-soft">{s.key === 'noiseScale' ? p[s.key].toFixed(4) : p[s.key]}</output>
                   </span>
@@ -141,13 +141,13 @@ export default function Art() {
           </section>
 
           <section className="paper-flat p-4">
-            <h2 className="font-display text-lg font-black">Inchiostri</h2>
+            <h2 className="font-display text-lg font-semibold">Inchiostri</h2>
             <div className="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Tavolozza">
               {PALETTES.map((pl, i) => (
-                <button key={pl.name} role="radio" aria-checked={pal === i} onClick={() => setPal(i)} className={`rounded-xl border-2 p-2 text-left text-xs font-bold ${pal === i ? 'border-ink shadow-[2px_2px_0_#1d1b4b]' : 'border-ink/20'}`} style={{ background: pl.paper }}>
+                <button key={pl.name} role="radio" aria-checked={pal === i} onClick={() => setPal(i)} className={`rounded-xl border-[1.5px] p-2 text-left text-xs font-bold ${pal === i ? 'border-ink' : 'border-ink/20'}`} style={{ background: pl.paper }}>
                   <span className="mb-1 flex">
                     {pl.inks.map((c) => (
-                      <span key={c} className="-mr-1 h-4 w-4 rounded-full border border-ink mix-blend-multiply" style={{ background: c }} />
+                      <span key={c} className="-mr-1 h-4 w-4 rounded-full border border-line mix-blend-multiply" style={{ background: c }} />
                     ))}
                   </span>
                   {pl.name}
@@ -178,19 +178,19 @@ export default function Art() {
 
       <section className="paper-flat mt-8 grid grid-cols-1 gap-5 p-6 md:grid-cols-3">
         <div>
-          <h2 className="font-display text-lg font-black">Il grafo</h2>
-          <p className="mt-1 text-sm text-ink-soft">I punti sono messi a caso, ma distribuiti in modo uniforme sul foglio, e ognuno è collegato ai più vicini. Il peso di un arco è la sua lunghezza moltiplicata per un rumore che cambia da zona a zona, quindi le onde non sono cerchi.</p>
+          <h2 className="font-display text-lg font-semibold">Il grafo</h2>
+          <p className="mt-1 text-sm text-ink-soft">I punti sono sparsi sul foglio e ognuno è collegato ai suoi vicini. In certe zone camminare costa di più, un po’ come su un terreno in salita, e per questo le onde non sono mai cerchi perfetti.</p>
         </div>
         <div>
-          <h2 className="font-display text-lg font-black">L'onda</h2>
+          <h2 className="font-display text-lg font-semibold">L'onda</h2>
           <p className="mt-1 text-sm text-ink-soft">
-            È Dijkstra con uno heap binario: il fronte mostra i vertici appena estratti, gli archi disegnati sono quelli dell'albero <code>pred[]</code>. Passa sopra un punto per vedere il suo cammino minimo.
+            L’onda si allarga passando sempre al punto più vicino tra quelli che non ha ancora visitato, e uno heap binario le dice qual è. Le linee che restano formano l’albero <code>pred[]</code>. Passa sopra un punto per vedere il suo cammino minimo.
           </p>
         </div>
         <div>
-          <h2 className="font-display text-lg font-black">Ripassa la teoria</h2>
+          <h2 className="font-display text-lg font-semibold">Ripassa la teoria</h2>
           <p className="mt-1 text-sm text-ink-soft">
-            Il rilassamento è lo stesso di Bellman-Ford e Floyd-Warshall. Rivedilo nel <Link to="/algoritmo/dijkstra?vista=prova" className="font-bold text-pink-deep underline">Dijkstra interattivo</Link> o nel <Link to="/capitolo/14" className="font-bold text-pink-deep underline">capitolo 14</Link>.
+            L’idea di accorciare le strade un pezzetto alla volta torna anche in Bellman-Ford e in Floyd-Warshall. La ritrovi nel <Link to="/algoritmo/dijkstra?vista=prova" className="font-semibold text-pink-deep underline">Dijkstra interattivo</Link> o nel <Link to="/capitolo/14" className="font-semibold text-pink-deep underline">capitolo 14</Link>.
           </p>
         </div>
       </section>

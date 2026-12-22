@@ -11,14 +11,14 @@ export function problemaNome(nome: string): string {
 
 /** Le password che chi attacca prova per prime, più i limiti di bcrypt. Vuoto se va bene. */
 export function problemaPassword(pw: string, nome = ''): string {
-  if (pw.length < 10) return `Servono almeno 10 caratteri${pw.length ? `: ne mancano ${10 - pw.length}` : ''}.`
-  if (new TextEncoder().encode(pw).length > 72) return 'È troppo lunga: il massimo è 72 caratteri.'
+  if (pw.length < 10) return `Servono almeno 10 caratteri${pw.length ? `, ne mancano ${10 - pw.length}` : ''}.`
+  if (new TextEncoder().encode(pw).length > 72) return 'È troppo lunga, si arriva al massimo a 72 caratteri.'
   const s = pw.toLowerCase()
   if (nome.length >= 3 && s.includes(nome)) return 'Non usare il tuo nome utente dentro la password.'
   // tolta la parte prevedibile, quello che resta deve bastare
   let resto = s
   for (const c of COMUNI) resto = resto.split(c).join('')
   for (const f of FILE) for (let n = 8; n >= 4; n--) for (let i = 0; i + n <= f.length; i++) resto = resto.split(f.slice(i, i + n)).join('')
-  if (resto.length < 5 || new Set(s).size < 5) return 'È tra le prime che si provano. Tre parole a caso vanno molto meglio.'
+  if (resto.length < 5 || new Set(s).size < 5) return 'È una password molto comune e si indovina facilmente. Tre parole a caso vanno molto meglio.'
   return ''
 }

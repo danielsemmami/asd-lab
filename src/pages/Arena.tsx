@@ -16,6 +16,7 @@ import { FormatArt } from '../components/FormatArt'
 import { BackLink } from '../components/GameKit'
 import { Poster } from '../components/Poster'
 import { FORMATS, WEEK_COUNT, daysLeftInWeek, librettoStats, weekKey, weekTheme } from '../lib/arena'
+import { medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 
@@ -66,64 +67,64 @@ function ArenaIndex() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
-          <h1 className="font-display text-[clamp(40px,7vw,76px)] font-black leading-[0.9]" style={{ fontStretch: '125%' }}>
-            Arena
+          <h1 className="font-display text-[clamp(36px,7vw,54px)] font-semibold leading-[1.12]">
+            Giochi
           </h1>
-          <p className="mt-3 max-w-[52ch] text-[17px] text-ink-soft">Qui si ripassa giocando. Ogni partita ti dà XP e conta per la padronanza dei capitoli e per le missioni.</p>
+          <p className="mt-3 max-w-[52ch] text-[17px] text-ink-soft">Un modo leggero per ripassare. Ogni gioco prende una cosa che hai studiato e te la fa ritrovare con carte, tombole e indovinelli.</p>
         </div>
       </div>
 
       {/* i due appuntamenti: settimana e libretto */}
       <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <motion.div initial="rest" animate="rest" whileHover="hover">
-          <Link to="/arena/settimana" className="poster group grid h-full grid-cols-1 overflow-hidden rounded-2xl border-2 border-ink sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]" style={{ background: w.ink, color: w.on }}>
+          <Link to="/arena/settimana" className="poster group grid h-full grid-cols-1 overflow-hidden rounded-2xl border-[1.5px] border-line sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]" style={{ background: medio(w.ink) }}>
             <span className="relative block min-h-44 max-sm:order-first sm:order-last">
               <FormatArt id="settimana" />
             </span>
             <span className="flex flex-col justify-between gap-6 p-6">
               <span>
-                <span className="block font-display text-[clamp(28px,3.4vw,42px)] font-black leading-[0.95]" style={{ fontStretch: '115%' }}>
+                <span className="block font-display text-[clamp(28px,3.4vw,42px)] font-semibold leading-[1.12]">
                   {w.name}
                 </span>
                 <span className="mt-3 block text-[16px] font-semibold leading-snug">
-                  {w.desc} {WEEK_COUNT} esercizi in {w.minutes} minuti.
+                  {w.desc} Sono {WEEK_COUNT} esercizi e hai {w.minutes} minuti.
                 </span>
               </span>
               <span className="flex flex-wrap items-center gap-3">
-                <span className="btn">{wBest === undefined ? 'Accetta la sfida' : p.flags[`settimana:${key}`] ? 'Superata: rifalla' : `Riprova, sei a ${wBest} su ${WEEK_COUNT}`}</span>
-                <span className="text-[15px] font-bold">{days === 1 ? 'Ultimo giorno' : `Ancora ${days} giorni`}</span>
+                <span className="btn">{wBest === undefined ? 'Provala' : p.flags[`settimana:${key}`] ? 'Superata, rifalla se vuoi' : `Riprova, eri a ${wBest} su ${WEEK_COUNT}`}</span>
+                <span className="text-[15px] font-semibold">{days === 1 ? 'Oggi è l’ultimo giorno' : `Resta qui altri ${days} giorni`}</span>
               </span>
             </span>
           </Link>
         </motion.div>
-        <Link to="/libretto" className="poster flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border-2 border-ink bg-white p-6">
+        <Link to="/libretto" className="poster flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border-[1.5px] border-line bg-white p-6">
           <span>
-            <span className="flex items-center gap-2.5 font-display text-[30px] font-black leading-none">
+            <span className="flex items-center gap-2.5 font-display text-[30px] font-semibold leading-none">
               <GraduationCap size={32} /> Il libretto
             </span>
-            <span className="mt-3 block text-[16px] text-ink-soft">Per ogni capitolo c’è una prova a tempo, senza aiuti. Prendi un voto in trentesimi e, come all’università, puoi rifiutarlo.</span>
+            <span className="mt-3 block text-[16px] text-ink-soft">Quando ti va di capire a che punto sei, scegli un capitolo e fai una piccola prova. Se il voto non ti convince puoi rifiutarlo e riprovare.</span>
           </span>
           <span className="flex items-end justify-between gap-4">
             <span className="grid grid-cols-7 gap-1.5" role="img" aria-label={`${lib.n} prove registrate su 14`}>
               {Array.from({ length: 14 }, (_, i) => {
                 const v = p.libretto[i + 1]
                 return (
-                  <span key={i} className={`grid h-7 w-7 place-items-center rounded-md border-2 border-ink text-[12px] font-black ${v ? 'bg-yellow' : 'text-lead'}`}>
+                  <span key={i} className={`grid h-7 w-7 place-items-center rounded-md border-[1.5px] border-line text-[12px] font-bold ${v ? 'bg-yellow' : 'text-lead'}`}>
                     {v ? v.v : i + 1}
                   </span>
                 )
               })}
             </span>
             <span className="text-right">
-              <span className="block font-display text-4xl font-black leading-none">{lib.n ? lib.avg.toFixed(1).replace('.', ',') : `0/14`}</span>
-              <span className="text-sm font-bold text-ink-soft">{lib.n ? 'media' : 'prove'}</span>
+              <span className="block font-display text-4xl font-semibold leading-none">{lib.n ? lib.avg.toFixed(1).replace('.', ',') : `0/14`}</span>
+              <span className="text-sm font-semibold text-ink-soft">{lib.n ? 'media' : 'prove'}</span>
             </span>
           </span>
         </Link>
       </div>
 
       <div className="mt-12 flex flex-wrap items-center gap-3">
-        <h2 className="mr-2 font-display text-3xl font-black">Quanto tempo hai?</h2>
+        <h2 className="mr-2 font-display text-3xl font-semibold">Quanto tempo hai?</h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtra per durata">
           {TIMES.map((t) => (
             <button key={t.m} aria-pressed={time === t.m} onClick={() => setTime(t.m)} className="chip !px-3.5 !py-1.5 text-[15px]">

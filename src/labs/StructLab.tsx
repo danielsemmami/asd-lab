@@ -12,10 +12,10 @@ import { ViewRender } from '../viz/Views'
 
 type Kind = 'bst' | 'avl' | 'heap' | 'uf'
 const TABS: { id: Kind; label: string; ink: string }[] = [
-  { id: 'bst', label: 'BST', ink: '#7445e8' },
-  { id: 'avl', label: 'AVL', ink: '#009aa1' },
-  { id: 'heap', label: 'Max-heap', ink: '#dc2434' },
-  { id: 'uf', label: 'Union-Find', ink: '#0a6fd6' },
+  { id: 'bst', label: 'BST', ink: '#75649f' },
+  { id: 'avl', label: 'AVL', ink: '#86bfb6' },
+  { id: 'heap', label: 'Max-heap', ink: '#b34d3c' },
+  { id: 'uf', label: 'Union-Find', ink: '#3a7396' },
 ]
 
 interface Log {
@@ -26,15 +26,15 @@ interface Log {
 
 function bstDelete(T: BST, k: number): { removed: boolean; msg: string } {
   const v = T.search(k)
-  if (!v) return { removed: false, msg: `${k} non c'è: niente da cancellare.` }
+  if (!v) return { removed: false, msg: `${k} non c’è, quindi non resta niente da cancellare.` }
   let target: BNode = v
   let msg = ''
   if (v.left && v.right) {
     const u = predecessor(v)!
-    msg = `${k} ha due figli: lo sostituisco con il predecessore ${u.key} (massimo del sottoalbero sinistro), poi stacco quel nodo. `
+    msg = `${k} ha due figli. Al suo posto va il predecessore ${u.key}, cioè il massimo del sottoalbero sinistro, e poi si stacca quel nodo. `
     v.key = u.key
     target = u
-  } else msg = v.left || v.right ? `${k} ha un solo figlio: il figlio prende il suo posto. ` : `${k} è una foglia: la stacco. `
+  } else msg = v.left || v.right ? `${k} ha un solo figlio, che prende il suo posto. ` : `${k} è una foglia, basta staccarla. `
   const p = target.parent
   const c = target.right ?? target.left
   if (c) c.parent = p
@@ -54,7 +54,7 @@ export function StructLab() {
     <div>
       <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Struttura">
         {TABS.map((t) => (
-          <button key={t.id} role="tab" aria-selected={kind === t.id} onClick={() => setKind(t.id)} className="relative rounded-xl border-2 border-ink px-4 py-2 font-display text-lg font-black" style={kind === t.id ? { background: t.ink, color: 'white', boxShadow: '3px 3px 0 #1d1b4b' } : { background: 'white' }}>
+          <button key={t.id} role="tab" aria-selected={kind === t.id} onClick={() => setKind(t.id)} className="relative rounded-xl border-[1.5px] border-line px-4 py-2 font-display text-lg font-semibold" style={kind === t.id ? { background: t.ink, color: 'white', boxShadow: '3px 3px 0 #21372f' } : { background: 'white' }}>
             {t.label}
           </button>
         ))}
@@ -68,26 +68,26 @@ export function StructLab() {
 function Shell({ ink, view, logs, controls, info }: { ink: string; view: View; logs: Log[]; controls: React.ReactNode; info?: React.ReactNode }) {
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="paper min-w-0 overflow-hidden" style={{ ['--shadow' as string]: ink }}>
-        <div className="border-b-2 border-ink px-4 py-3" style={{ background: `color-mix(in srgb, ${ink} 14%, white)` }}>
+      <div className="paper min-w-0 overflow-hidden">
+        <div className="border-b border-line px-4 py-3" style={{ background: `color-mix(in srgb, ${ink} 14%, white)` }}>
           {controls}
         </div>
         <div className="overflow-x-auto p-4">
           <ViewRender v={view} />
         </div>
-        {info && <div className="border-t-2 border-dashed border-ink/20 px-4 py-2 text-sm font-semibold text-ink-soft">{info}</div>}
+        {info && <div className="border-t border-dashed border-ink/20 px-4 py-2 text-sm font-semibold text-ink-soft">{info}</div>}
       </div>
       <aside className="paper-flat flex max-h-[70vh] flex-col p-4" aria-label="Registro delle operazioni">
-        <h3 className="font-display text-lg font-black">Cosa è successo</h3>
+        <h3 className="font-display text-lg font-semibold">Cosa è successo</h3>
         <ol className="mt-2 flex flex-1 flex-col gap-2 overflow-y-auto pr-1" aria-live="polite">
           <AnimatePresence initial={false}>
             {logs.map((l) => (
-              <motion.li key={l.id} layout initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} className={`rounded-xl border-2 p-2 text-sm ${l.tone === 'ok' ? 'border-green bg-green-soft' : l.tone === 'warn' ? 'border-orange bg-orange-soft' : 'border-ink/20 bg-white'}`}>
+              <motion.li key={l.id} layout initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} className={`rounded-xl border-[1.5px] p-2 text-sm ${l.tone === 'ok' ? 'border-green bg-green-soft' : l.tone === 'warn' ? 'border-orange bg-orange-soft' : 'border-ink/20 bg-white'}`}>
                 {l.text}
               </motion.li>
             ))}
           </AnimatePresence>
-          {!logs.length && <li className="text-sm text-lead">Ancora niente: fai la prima operazione.</li>}
+          {!logs.length && <li className="text-sm text-lead">Per ora non è successo niente. Prova la prima operazione.</li>}
         </ol>
       </aside>
     </div>
@@ -191,7 +191,7 @@ function TreeLab({ avl, ink }: { avl: boolean; ink: string }) {
     }
     if (t) tm[t.id] = 'done'
     setTones(tm)
-    push(t ? `Trovato ${k} dopo ${path.length} confronti${path.length ? ` (${path.join(', ')})` : ''}.` : `${k} assente: cammino ${path.join(' → ') || '(albero vuoto)'} fino a NIL.`, t ? 'ok' : 'info')
+    push(t ? `Trovato ${k} dopo ${path.length} confronti${path.length ? ` (${path.join(', ')})` : ''}.` : `${k} non c’è. Il cammino ${path.join(' → ') || '(albero vuoto)'} arriva fino a NIL.`, t ? 'ok' : 'info')
   }
   const random = () => {
     const r = makeRng()
@@ -209,7 +209,7 @@ function TreeLab({ avl, ink }: { avl: boolean; ink: string }) {
     keys.forEach((k) => (avl ? avlInsert(T.current, k) : T.current.insert(k)))
     recomputeHeights(T.current.root)
     setTones({})
-    push(avl ? 'Chiavi crescenti in un AVL: le rotazioni lo tengono basso (altezza 2).' : 'Chiavi crescenti in un BST: degenera in una lista, altezza n − 1.', 'warn')
+    push(avl ? 'Con chiavi crescenti un AVL resta basso grazie alle rotazioni. Qui l’altezza è 2.' : 'Con chiavi crescenti un BST diventa una lista, di altezza n − 1.', 'warn')
     redraw()
   }
 
@@ -322,7 +322,7 @@ function HeapLab({ ink }: { ink: string }) {
     for (let i = Math.floor(b.length / 2) - 1; i >= 0; i--) swaps += fixDown(b, i, b.length).swaps
     setA(b)
     setTm({})
-    push(`Heapify su [${vals.join(', ')}]: FixHeap dai nodi interni verso la radice, ${swaps} scambi in tutto. Costo Θ(n).`, 'ok')
+    push(`Heapify su [${vals.join(', ')}] chiama FixHeap dai nodi interni verso la radice. Sono serviti ${swaps} scambi, il costo è Θ(n).`, 'ok')
   }
   return (
     <Shell
@@ -385,7 +385,7 @@ function UFLab({ ink }: { ink: string }) {
     const r = U.current.union(fa.root, fb.root)
     const other = r.root === fa.root ? fb.root : fa.root
     setTm({ [r.root]: 'done', [other]: 'active' })
-    push(`union(${a}, ${b}): find trova le radici ${fa.root} e ${fb.root}; ${other} va sotto ${r.root}${kind === 'qf' || kind === 'qfw' ? `, aggiornati ${r.changed} puntatori` : ''}.`, 'ok')
+    push(`Per union(${a}, ${b}) la find trova le radici ${fa.root} e ${fb.root}, poi ${other} va sotto ${r.root}${kind === 'qf' || kind === 'qfw' ? `, aggiornati ${r.changed} puntatori` : ''}.`, 'ok')
     flag('lab:strutture')
     force((x) => x + 1)
   }
@@ -420,7 +420,7 @@ function UFLab({ ink }: { ink: string }) {
       logs={logs}
       view={{ kind: 'stack', views: [ufView(U.current, tm, kind), { kind: 'array', title: 'Vettore dei padri p[x]', cells: U.current.parent.slice(1).map((v, i) => ({ id: `p${i}`, v })), tones: Object.fromEntries(Object.entries(tm).map(([k, v]) => [Number(k) - 1, v])), showIndex: true, key: 'P' }] }}
       controls={
-        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+        <div className="flex flex-wrap items-center gap-2 text-sm font-medium">
           <select
             value={kind}
             onChange={(e) => {

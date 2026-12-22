@@ -16,7 +16,7 @@ interface Props {
 }
 
 /** Tavola generativa "Rilassamento": p5 caricato al primo uso, in pausa fuori schermo. */
-export const RelaxCanvas = forwardRef<RelaxHandle, Props>(function RelaxCanvas({ params, className = '', onHover, onSpawn, label = 'Tavola generativa: onde di cammini minimi su un grafo' }, ref) {
+export const RelaxCanvas = forwardRef<RelaxHandle, Props>(function RelaxCanvas({ params, className = '', onHover, onSpawn, label = 'Disegno che cresce, con onde di cammini minimi su un grafo' }, ref) {
   const box = useRef<HTMLDivElement>(null)
   const inst = useRef<RelaxInstance | null>(null)
   const hooks = useRef({ onHover, onSpawn })

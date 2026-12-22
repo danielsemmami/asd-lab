@@ -82,31 +82,31 @@ export function MysteryGame() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="font-display text-[clamp(30px,6vw,52px)] font-black leading-[0.95]" style={{ fontStretch: '118%' }}>
+        <h1 className="font-display text-[clamp(30px,6vw,52px)] font-semibold leading-[1.12]">
           Algoritmo misterioso
         </h1>
-        <p className="font-semibold text-ink-soft">{isDaily ? 'Quello di oggi, uguale per tutti' : 'Allenamento'}</p>
+        <p className="font-semibold text-ink-soft">{isDaily ? 'L’indovinello di oggi' : 'Allenamento'}</p>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <div ref={card} className="overflow-hidden rounded-2xl border-2 border-ink bg-ink text-white shadow-[5px_5px_0_#ff3d9a]">
+        <div ref={card} className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-white">
           <ol className="flex h-full flex-col">
             {m.clues.map((c, i) => {
               const open = i < clues
               return (
-                <li key={`${m.algo}-${i}`} className="relative flex flex-1 flex-col justify-center border-b-2 border-white/15 last:border-0">
+                <li key={`${m.algo}-${i}`} className="relative flex flex-1 flex-col justify-center border-b border-rule last:border-0">
                   <div className="flex min-h-[74px] items-center gap-4 px-5 py-3">
-                    <span className={`font-display text-2xl font-black ${open ? 'text-yellow' : 'text-white/50'}`} title={`Vale ${N - i} punti`}>
+                    <span className={`font-display text-2xl font-semibold ${open ? 'text-pine' : 'text-lead'}`} title={`Vale ${N - i} punti`}>
                       {N - i}
                     </span>
                     {open ? (
                       <motion.div initial={i > 0 && !over ? { clipPath: 'inset(0 100% 0 0)' } : false} animate={{ clipPath: 'inset(0 0% 0 0)' }} transition={{ duration: 0.5, ease: 'easeOut' }} className="text-[17px] font-medium leading-snug">
-                        <Md text={c} className="[&_code]:!bg-white/15 [&_code]:!text-white [&_p]:!m-0" />
+                        <Md text={c} className="[&_p]:!m-0" />
                       </motion.div>
                     ) : (
                       <span className="flex-1" aria-label="Indizio coperto">
-                        <span className="block h-3.5 rounded bg-white/20" style={{ width: `${62 + ((i * 37) % 30)}%` }} />
-                        <span className="mt-2 block h-3.5 rounded bg-white/12" style={{ width: `${30 + ((i * 23) % 40)}%` }} />
+                        <span className="block h-3.5 rounded bg-paper-deep" style={{ width: `${62 + ((i * 37) % 30)}%` }} />
+                        <span className="mt-2 block h-3.5 rounded bg-paper-deep" style={{ width: `${30 + ((i * 23) % 40)}%` }} />
                       </span>
                     )}
                   </div>
@@ -119,13 +119,13 @@ export function MysteryGame() {
         <div className="min-w-0">
           <AnimatePresence mode="wait">
             {over ? (
-              <motion.div key="res" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="paper p-6" style={{ ['--shadow' as string]: chInk(algo.chapter) }}>
-                <p className="font-bold text-ink-soft">{res! > 0 ? `Giusto con ${used} ${used === 1 ? 'indizio' : 'indizi'}: ${res} ${res === 1 ? 'punto' : 'punti'}` : 'Indizi finiti. Era lui:'}</p>
-                <p className="mt-1 font-display text-[clamp(28px,5vw,42px)] font-black leading-none">{algo.name}</p>
+              <motion.div key="res" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="paper p-6">
+                <p className="font-semibold text-ink-soft">{res! > 0 ? `Indovinato con ${used} ${used === 1 ? 'indizio' : 'indizi'}, vale ${res} ${res === 1 ? 'punto' : 'punti'}` : 'Gli indizi sono finiti, era'}</p>
+                <p className="mt-1 font-display text-[clamp(28px,5vw,42px)] font-semibold leading-[1.12]">{algo.name}</p>
                 <p className="mt-3 text-ink-soft">{algo.blurb}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   <button autoFocus onClick={another} className="btn btn-ink">
-                    Un altro mistero <ArrowRight size={16} />
+                    Provane un altro <ArrowRight size={16} />
                   </button>
                   <Link to={`/algoritmo/${algo.id}?vista=guarda`} className="btn" style={{ ['--btn-bg' as string]: chInk(algo.chapter), ['--btn-fg' as string]: chOnInk(algo.chapter) }}>
                     <Eye size={16} /> Guardalo
@@ -136,8 +136,8 @@ export function MysteryGame() {
               </motion.div>
             ) : (
               <motion.div key="pick" exit={{ opacity: 0 }}>
-                <p className="flex items-center gap-1.5 font-bold" aria-live="polite">
-                  <HelpCircle size={18} /> {wrong.length ? `Non è ${algoById[wrong[wrong.length - 1]].name}. Nuovo indizio.` : 'Chi parla?'} Ora vale {N + 1 - shown}.
+                <p className="flex items-center gap-1.5 font-semibold" aria-live="polite">
+                  <HelpCircle size={18} /> {wrong.length ? `Non è ${algoById[wrong[wrong.length - 1]].name}. Nuovo indizio.` : 'Chi parla?'} Ora vale {N + 1 - shown} punti.
                 </p>
                 <div className="relative mt-3">
                   <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-lead" aria-hidden />

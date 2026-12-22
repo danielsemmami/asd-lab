@@ -3,7 +3,7 @@ import { CalendarDays, Check } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { buildPlan, taskById, taskDone } from '../lib/piano'
-import { chInk, chOnInk } from '../lib/palette'
+import { chSoft } from '../lib/palette'
 import { dayKey, useProgress } from '../lib/progress'
 import { addDays, daysBetween } from '../lib/ripasso'
 
@@ -36,7 +36,7 @@ export function ExamDate({ className = '' }: { className?: string }) {
         if (ok) patch(() => ({ esame: v }))
       }}
     >
-      <label className="text-[15px] font-bold">
+      <label className="text-[15px] font-semibold">
         Data dell’esame
         <input type="date" value={v} min={min} onChange={(e) => setV(e.target.value)} className="field mt-1 block !text-[17px]" required />
       </label>
@@ -49,22 +49,22 @@ export function ExamDate({ className = '' }: { className?: string }) {
 
 export function TaskList({ tasks }: { tasks: ReturnType<typeof useTodayPlan>['tasks'] }) {
   return (
-    <ul className="border-t-2 border-ink">
+    <ul className="border-t border-line">
       {tasks.map((t) => (
         <li key={t.id} className="border-b border-rule">
           <Link to={t.to} className="group flex items-center gap-3.5 py-3 transition hover:bg-white">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border-2 border-ink" style={{ background: t.done ? '#1d1b4b' : '#fff', color: '#fff' }}>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-[1.5px] border-edge" style={{ background: t.done ? '#2f6650' : '#fff', color: '#fff' }}>
               {t.done && (
                 <motion.span initial={{ scale: 2 }} animate={{ scale: 1 }}>
                   <Check size={17} strokeWidth={3.5} aria-label="fatto" />
                 </motion.span>
               )}
             </span>
-            <span className={`min-w-0 flex-1 text-[17px] font-semibold leading-snug ${t.done ? 'text-lead line-through decoration-2' : ''}`}>
+            <span className={`min-w-0 flex-1 text-[17px] font-medium leading-snug ${t.done ? 'text-lead line-through decoration-2' : ''}`}>
               {t.kind === 'lezione' ? `Studia ${t.text}` : t.text}
             </span>
             {t.ch && (
-              <span className="hidden shrink-0 rounded-md border-2 border-ink px-1.5 text-[13.5px] font-bold sm:block" style={{ background: chInk(t.ch), color: chOnInk(t.ch) }}>
+              <span className="hidden shrink-0 rounded-md px-2 py-0.5 text-[14px] sm:block" style={{ background: chSoft(t.ch) }}>
                 cap. {t.ch}
               </span>
             )}
@@ -82,12 +82,12 @@ export function PlanBand() {
   const { left, tasks } = useTodayPlan()
   if (!p.esame || left === null || left < 0)
     return (
-      <section className="mt-12 grid grid-cols-1 items-center gap-6 rounded-2xl border-2 border-dashed border-ink px-5 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <section className="mt-12 grid grid-cols-1 items-center gap-6 rounded-2xl border-[1.5px] border-line bg-white px-5 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <h2 className="flex items-center gap-3 font-display text-2xl font-black sm:text-3xl">
-            <CalendarDays size={28} className="shrink-0" /> Quando hai l’esame?
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold sm:text-3xl">
+            <CalendarDays size={28} className="shrink-0" /> Hai un esame in arrivo?
           </h2>
-          <p className="mt-2 max-w-[56ch] text-[16.5px] text-ink-soft">Metti la data e l’app divide lezioni, esercizi, carte e simulazioni tra i giorni che restano.</p>
+          <p className="mt-2 max-w-[56ch] text-[16.5px] text-ink-soft">Scrivi la data e ti prepariamo un piano, con poche cose da fare ogni giorno e il tempo giusto per ripassare.</p>
         </div>
         <ExamDate />
       </section>
@@ -96,12 +96,12 @@ export function PlanBand() {
   return (
     <section className="mt-12 grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-[minmax(240px,0.8fr)_minmax(0,2fr)]" aria-labelledby="piano-oggi">
       <div>
-        <h2 id="piano-oggi" className="font-display text-[clamp(28px,4vw,44px)] font-black leading-[0.98]" style={{ fontStretch: '118%' }}>
+        <h2 id="piano-oggi" className="font-display text-[clamp(28px,4vw,44px)] font-semibold leading-[1.12]">
           {leftText(left)}
         </h2>
-        <p className="mt-2 text-[16.5px] text-ink-soft">{left === 0 ? 'Un’occhiata alle carte e basta. In bocca al lupo.' : tasks.length && ok === tasks.length ? 'Per oggi hai finito.' : `Oggi ${ok} cose fatte su ${tasks.length}.`}</p>
+        <p className="mt-2 text-[16.5px] text-ink-soft">{left === 0 ? 'Oggi basta un’occhiata alle carte. In bocca al lupo.' : tasks.length && ok === tasks.length ? 'Per oggi hai finito, riposati.' : `Oggi hai fatto ${ok} ${ok === 1 ? 'cosa' : 'cose'} su ${tasks.length}.`}</p>
         <Link to="/piano" className="btn mt-4">
-          <CalendarDays size={17} /> Tutto il piano
+          <CalendarDays size={17} /> Vedi tutto il piano
         </Link>
       </div>
       {left > 0 && <TaskList tasks={tasks} />}

@@ -1,46 +1,51 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/anybody/wdth.css';
-@import '@fontsource-variable/recursive/full.css';
-@import '@fontsource-variable/literata/wght.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@import '@fontsource-variable/atkinson-hyperlegible-mono/wght.css';
+@import '@fontsource-variable/literata/opsz.css';
 @import '@fontsource-variable/literata/wght-italic.css';
 
 /*
-  Stampa risograph: carta lilla chiara, inchiostri fluo sovrapposti (multiply),
-  retini a puntini, grana. Ogni capitolo ha il suo inchiostro.
+  Un paesaggio di collina: carta appena verde, linee sottili, colori di campo.
+  I colori pieni stanno nelle illustrazioni, l'interfaccia resta chiara.
 */
 @theme {
-  --color-paper: #f3f1fb;
-  --color-paper-deep: #e8e4f7;
-  --color-ink: #1d1b4b;
-  --color-ink-soft: #4a477a;
-  --color-lead: #6d6a96;
-  --color-rule: #cdc8e6;
+  --color-paper: #f2f6f3;
+  --color-paper-deep: #e3ebe5;
+  --color-ink: #21372f;
+  --color-ink-soft: #465c53;
+  --color-lead: #5a6e65;
+  --color-rule: #cfdbd2;
+  --color-line: #b7c6bc; /* bordi di schede e divisori */
+  --color-edge: #83968b; /* bordi di campi e bottoni, 3:1 sul bianco */
+  --color-pine: #2f6650; /* azioni principali */
+  --color-sky: #dfecee;
 
-  --color-pink: #ff3d9a;
-  --color-pink-soft: #ffd6ea;
+  --color-pink: #e79cae;
+  --color-pink-soft: #f8e0e5;
   /* versioni scure per il testo piccolo (contrasto AA su carta) */
-  --color-pink-deep: #c4156b;
-  --color-green-deep: #007a45;
-  --color-orange-deep: #b83c05;
-  --color-teal-deep: #00757b;
-  --color-blue: #0a6fd6;
-  --color-blue-soft: #cfe3fb;
-  --color-yellow: #ffd60a;
-  --color-yellow-soft: #fff3b0;
-  --color-green: #00a35c;
-  --color-green-soft: #c8f1dc;
-  --color-orange: #ff6a2b;
-  --color-orange-soft: #ffdcc9;
-  --color-violet: #7445e8;
-  --color-violet-soft: #e2d7ff;
-  --color-teal: #009aa1;
-  --color-teal-soft: #c6eff0;
-  --color-red: #dc2434;
-  --color-red-soft: #ffd3d6;
+  --color-pink-deep: #9c3a57;
+  --color-green-deep: #3a6b3c;
+  --color-orange-deep: #96501f;
+  --color-teal-deep: #2a6a63;
+  --color-blue: #3a7396;
+  --color-blue-soft: #d5e5ee;
+  --color-yellow: #f0cb69;
+  --color-yellow-soft: #fbf0cd;
+  --color-green: #93bd83;
+  --color-green-soft: #dcebd5;
+  --color-orange: #eaa673;
+  --color-orange-soft: #f9e5d5;
+  --color-violet: #75649f;
+  --color-violet-soft: #e4def0;
+  --color-teal: #86bfb6;
+  --color-teal-soft: #d7eae6;
+  --color-red: #b34d3c;
+  --color-red-soft: #f4dad3;
 
-  --font-display: 'Anybody Variable', 'Recursive Variable', system-ui, sans-serif;
-  --font-sans: 'Recursive Variable', system-ui, sans-serif;
-  --font-mono: 'Recursive Variable', ui-monospace, monospace;
+  /* Literata per titoli e lezioni; Atkinson Hyperlegible distingue bene i, l, 1 e 0, O */
+  --font-display: 'Literata Variable', Georgia, serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
 
   --font-read: 'Literata Variable', Georgia, serif;
 
@@ -53,7 +58,6 @@
     color: var(--color-ink);
     background-color: var(--color-paper);
     font-family: var(--font-sans);
-    font-variation-settings: 'CASL' 0.25, 'MONO' 0;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -86,32 +90,14 @@
       overscroll-behavior-y: none;
     }
   }
-  /* grana della carta: un solo strato fisso, non intercetta i clic */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.07;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.29 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
-    font-stretch: 112%;
-    letter-spacing: -0.015em;
-    line-height: 1.05;
-  }
-  code,
-  kbd,
-  pre,
-  samp,
-  .font-mono {
-    font-variation-settings: 'MONO' 1, 'CASL' 0;
+    letter-spacing: -0.012em;
+    line-height: 1.15;
+    text-wrap: balance;
   }
   ::selection {
     background: var(--color-yellow);
@@ -130,88 +116,74 @@
 
 /* ------------------------------------------------------------------ utilità */
 @layer components {
-  /* foglio stampato: bordo inchiostro e ombra piena colorata */
+  /* scheda */
   .paper {
     background: #fff;
-    border: 2px solid var(--color-ink);
-    border-radius: 16px;
-    box-shadow: 5px 5px 0 var(--shadow, var(--color-violet));
+    border: 1px solid var(--color-line);
+    border-radius: 22px;
   }
   .paper-flat {
     background: #fff;
-    border: 2px solid var(--color-ink);
+    border: 1px solid var(--color-line);
     border-radius: 16px;
   }
   .paper-soft {
-    background: rgb(255 255 255 / 0.75);
-    border: 1.5px solid var(--color-rule);
+    background: rgb(255 255 255 / 0.7);
+    border: 1px solid var(--color-rule);
     border-radius: 14px;
   }
+  /* solo per ciò che sta sopra la pagina: avvisi, finestre, suggerimenti */
+  .sopra {
+    box-shadow: 0 14px 34px -18px rgb(33 55 47 / 0.55);
+  }
 
-  /* bottoni "timbro" */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    border: 2px solid var(--color-ink);
+    gap: 0.5rem;
+    border: 1.5px solid var(--btn-line, var(--color-edge));
     border-radius: 12px;
-    padding: 0.55rem 1rem;
-    font-weight: 700;
-    font-variation-settings: 'CASL' 0.6;
+    padding: 0.6rem 1.1rem;
+    font-weight: 600;
     background: var(--btn-bg, #fff);
     color: var(--btn-fg, var(--color-ink));
-    box-shadow: 3px 3px 0 var(--color-ink);
     transition:
-      transform 0.12s ease,
-      box-shadow 0.12s ease,
-      background-color 0.15s ease;
+      background-color 0.15s ease,
+      border-color 0.15s ease;
     white-space: nowrap;
   }
-  .btn.font-mono {
-    font-variation-settings: 'MONO' 1, 'CASL' 0;
-  }
   .btn:hover:not(:disabled) {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--color-ink);
+    border-color: var(--color-ink);
+    background: color-mix(in srgb, var(--btn-bg, #fff) 92%, var(--color-ink));
   }
   .btn:active:not(:disabled) {
-    transform: translate(3px, 3px);
-    box-shadow: 0 0 0 var(--color-ink);
+    background: color-mix(in srgb, var(--btn-bg, #fff) 84%, var(--color-ink));
   }
   .btn:disabled {
     opacity: 0.45;
-    box-shadow: none;
   }
   .btn-sm {
     padding: 0.3rem 0.7rem;
     border-radius: 10px;
-    font-size: 0.875rem;
-    box-shadow: 2px 2px 0 var(--color-ink);
+    font-size: 0.9rem;
   }
-  .btn-pink {
-    --btn-bg: var(--color-pink);
-  }
-  .btn-blue {
-    --btn-bg: var(--color-blue);
+  /* un solo colore per l'azione principale */
+  .btn-pink,
+  .btn-ink,
+  .btn-blue,
+  .btn-orange {
+    --btn-bg: var(--color-pine);
     --btn-fg: #fff;
+    --btn-line: var(--color-pine);
   }
   .btn-yellow {
-    --btn-bg: var(--color-yellow);
+    --btn-bg: var(--color-yellow-soft);
+    --btn-line: #c9a548;
   }
   .btn-green {
-    --btn-bg: var(--color-green);
-  }
-  .btn-ink {
-    --btn-bg: var(--color-ink);
-    --btn-fg: #fff;
-  }
-  .btn-violet {
-    --btn-bg: var(--color-violet);
-    --btn-fg: #fff;
-  }
-  .btn-orange {
-    --btn-bg: var(--color-orange);
+    --btn-bg: var(--color-green-soft);
+    --btn-line: #7ba16c;
   }
 
   /* chip/filtro */
@@ -219,27 +191,26 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    border: 2px solid var(--color-ink);
+    border: 1.5px solid var(--color-edge);
     border-radius: 999px;
-    padding: 0.2rem 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 500;
     background: #fff;
-    transition:
-      background-color 0.15s,
-      transform 0.12s;
+    transition: background-color 0.15s;
   }
   .chip:hover {
-    transform: translateY(-1px);
+    background: var(--color-green-soft);
   }
   .chip[aria-pressed='true'] {
-    background: var(--chip, var(--color-ink));
+    background: var(--color-pine);
+    border-color: var(--color-pine);
     color: #fff;
   }
 
   /* campi */
   .field {
-    border: 2px solid var(--color-ink);
+    border: 1.5px solid var(--color-edge);
     border-radius: 12px;
     background: #fff;
     padding: 0.5rem 0.75rem;
@@ -250,7 +221,8 @@
       border-color 0.15s;
   }
   .field:focus {
-    box-shadow: 0 0 0 4px var(--color-yellow);
+    border-color: var(--color-pine);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-pine) 25%, transparent);
   }
 
   /* retino a puntini nel colore corrente */
@@ -267,28 +239,20 @@
     background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 7px);
   }
 
-  /* titolo stampato in due passaggi leggermente fuori registro */
-  .overprint {
-    position: relative;
-    display: inline-block;
-    color: var(--op-a, var(--color-blue));
-    mix-blend-mode: multiply;
+  .link {
+    font-weight: 600;
+    color: var(--color-pine);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-pine) 40%, transparent);
+    text-underline-offset: 3px;
   }
-  .overprint::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    color: var(--op-b, var(--color-pink));
-    mix-blend-mode: multiply;
-    transform: translate(var(--op-x, 4px), var(--op-y, 3px));
-    pointer-events: none;
-    transition: transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 
   .kbd {
     display: inline-block;
-    border: 1.5px solid var(--color-ink);
-    border-bottom-width: 3px;
+    border: 1px solid var(--color-edge);
     border-radius: 6px;
     padding: 0 0.35rem;
     font-size: 0.75rem;
@@ -313,19 +277,9 @@
 }
 .prose-asd h2 {
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   margin: 2rem 0 0.6rem;
   color: var(--color-ink);
-}
-.prose-asd h2::before {
-  content: '';
-  display: inline-block;
-  width: 0.7em;
-  height: 0.7em;
-  margin-right: 0.45em;
-  border-radius: 999px;
-  background: var(--accent, var(--color-pink));
-  transform: translateY(0.02em);
 }
 .prose-asd p {
   margin: 0.6rem 0;
@@ -347,16 +301,15 @@
   top: 0.62em;
   width: 0.45rem;
   height: 0.45rem;
-  border-radius: 2px;
-  background: var(--accent, var(--color-pink));
-  transform: rotate(45deg);
+  border-radius: 50%;
+  background: var(--accent, var(--color-green));
 }
 .prose-asd ol {
   list-style: decimal;
 }
 .prose-asd ol > li::marker {
-  font-weight: 800;
-  color: var(--accent, var(--color-pink));
+  font-weight: 600;
+  color: var(--color-lead);
 }
 .prose-asd li {
   margin: 0.3rem 0;
@@ -364,19 +317,21 @@
 .prose-asd code {
   font-size: 0.92em;
   font-weight: 600;
-  color: color-mix(in srgb, var(--accent, var(--color-violet)) 45%, var(--color-ink));
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--accent, var(--color-green)) 16%, transparent);
+  border-radius: 5px;
+  padding: 0.05em 0.28em;
   overflow-wrap: anywhere;
 }
 .prose-asd strong {
-  font-weight: 750;
-  background: linear-gradient(transparent 58%, var(--color-yellow) 58%, var(--color-yellow) 92%, transparent 92%);
+  font-weight: 650;
 }
 .prose-asd table {
   border-collapse: separate;
   border-spacing: 0;
   margin: 1rem 0;
   font-size: 0.93rem;
-  border: 2px solid var(--color-ink);
+  border: 1px solid var(--color-line);
   border-radius: 12px;
   overflow: hidden;
   background: #fff;
@@ -391,9 +346,9 @@
   border-bottom: 0;
 }
 .prose-asd th {
-  background: var(--color-ink);
-  color: #fff;
-  font-weight: 700;
+  background: var(--color-paper-deep);
+  color: var(--color-ink);
+  font-weight: 600;
 }
 
 /* ------------------------------------------------------------- animazioni */
@@ -436,28 +391,14 @@
     opacity: 1;
   }
 }
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+/* il paesaggio della home: un anello compare solo da tastiera */
+.casa .anello,
+.cipressi .anello {
+  opacity: 0;
 }
-.marquee {
-  animation: marquee 38s linear infinite;
-}
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-.float-y {
-  animation: float-y 4s ease-in-out infinite;
+.casa:focus-visible .anello,
+.cipressi:focus-visible .anello {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -476,27 +417,25 @@
 }
 
 input[type='range'] {
-  accent-color: var(--color-pink);
+  accent-color: var(--color-pine);
 }
 input[type='checkbox'] {
-  accent-color: var(--color-ink);
+  accent-color: var(--color-pine);
   width: 1.05rem;
   height: 1.05rem;
 }
 
-/* locandine dell'arena: l'ombra si allunga quando ci passi sopra */
+/* locandine dei giochi */
 .poster {
-  box-shadow: 4px 4px 0 var(--color-ink);
-  transition: box-shadow 0.16s ease, translate 0.16s ease;
+  transition: border-color 0.16s ease;
 }
 .poster:hover,
 .poster:focus-visible {
-  translate: -2px -3px;
-  box-shadow: 8px 9px 0 var(--color-ink);
+  border-color: var(--color-ink);
   border-radius: 16px;
 }
 
-/* mappa del corso: i puntini scorrono lungo la strada verso il capitolo scelto */
+/* mappa dei capitoli: i puntini scorrono lungo la strada verso il capitolo scelto */
 @keyframes map-flow {
   to {
     stroke-dashoffset: -28;
@@ -506,7 +445,7 @@ input[type='checkbox'] {
   animation: map-flow 1.1s linear infinite;
 }
 
-/* algoritmi da esame: al passaggio si riempiono con l'inchiostro del capitolo */
+/* algoritmi importanti: al passaggio prendono il colore del capitolo */
 .exam-chip {
   background: linear-gradient(var(--c), var(--c)) no-repeat left / 0% 100% #fff;
   transition: background-size 0.22s ease-out, color 0.12s;
@@ -553,11 +492,11 @@ input[type='checkbox'] {
 
 /* gli inchiostri delle formule: abbastanza scuri per il testo su bianco */
 :root {
-  --ink-a: #0a6fd6;
-  --ink-b: #c4156b;
-  --ink-c: #007a45;
-  --ink-d: #b83c05;
-  --ink-e: #7445e8;
+  --ink-a: #2f6587;
+  --ink-b: #9c3a57;
+  --ink-c: #3a6b3c;
+  --ink-d: #96501f;
+  --ink-e: #66559a;
 }
 .katex .ink {
   transition: color 0.15s;
@@ -584,7 +523,7 @@ input[type='checkbox'] {
 }
 .formula[data-hot] .katex,
 .formula[data-hot] .math-block .ink {
-  color: #bdb9d8;
+  color: #b4c2b9;
 }
 .formula[data-hot='a'] .math-block .ink-a, .formula[data-hot='a'] .math-block .ink-a .katex { color: var(--ink-a); }
 .formula[data-hot='b'] .math-block .ink-b { color: var(--ink-b); }
@@ -594,7 +533,7 @@ input[type='checkbox'] {
 .formula-key {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: 2px solid var(--color-ink);
+  border-top: 1px solid var(--color-line);
 }
 @media (min-width: 640px) {
   .formula-key[data-cols='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -658,7 +597,7 @@ input[type='checkbox'] {
 .formula-key strong,
 .theorem strong {
   background: none;
-  font-weight: 800;
+  font-weight: 650;
 }
 .lettura code {
   font-family: var(--font-mono);
@@ -685,7 +624,7 @@ input[type='checkbox'] {
     position: sticky;
     left: 0;
     z-index: 1;
-    border-right: 2px solid var(--color-ink);
+    border-right: 1px solid var(--color-line);
   }
   .lettura table[data-testo] td:first-child {
     background: var(--color-paper);
@@ -697,17 +636,14 @@ input[type='checkbox'] {
 }
 .definition {
   margin: 2.1rem 0;
+  padding: 1.1rem 0 1.2rem;
+  border-block: 1px solid var(--color-line);
 }
 .definition h3 {
-  display: inline-block;
-  font-size: 1.22rem;
-  font-weight: 900;
-  line-height: 1.15;
-  padding: 0.28rem 0.7rem 0.34rem;
-  margin: 0 0 0.75rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: 3px 9px 3px 9px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
 }
 .definition .lettura {
   font-size: 1.24rem;
@@ -718,27 +654,21 @@ input[type='checkbox'] {
   position: relative;
   margin: 2.6rem 0 2rem;
   background: #fff;
-  border: 2px solid var(--color-ink);
-  border-radius: 4px 18px 18px 18px;
-  box-shadow: 6px 6px 0 var(--accent);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
 }
 .theorem-name {
-  position: relative;
-  display: inline-block;
-  margin: -1.1rem 0 0 -2px;
-  max-width: calc(100% - 1rem);
-  padding: 0.42rem 0.95rem 0.45rem;
-  background: var(--color-ink);
-  color: #fff;
-  font-size: 1.08rem;
-  line-height: 1.2;
-  font-weight: 900;
-  border-radius: 4px 12px 12px 0;
+  padding: 0.7rem 1.25rem 0.75rem;
+  background: var(--accent-soft);
+  border-radius: 17px 17px 0 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  font-weight: 600;
 }
 .proof {
   margin-top: 1.1rem;
   padding-left: 1.1rem;
-  border-left: 2px dashed var(--color-lead);
+  border-left: 1.5px solid var(--color-line);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -779,8 +709,7 @@ input[type='checkbox'] {
   margin: 1.8rem 0;
   padding: 0.95rem 1.2rem 1.05rem;
   background: var(--color-yellow-soft);
-  border: 2px solid var(--color-ink);
-  border-radius: 2px 14px 2px 14px;
+  border-radius: 14px;
 }
 
 /* ---------------------------------------------------------------- cursori */
@@ -793,13 +722,13 @@ input[type='range'] {
 input[type='range']::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 99px;
-  border: 2px solid var(--color-ink);
+  border: 1.5px solid var(--color-edge);
   background: var(--fill, #fff);
 }
 input[type='range']::-moz-range-track {
   height: 5px;
   border-radius: 99px;
-  border: 2px solid var(--color-ink);
+  border: 1.5px solid var(--color-edge);
   background: var(--fill, #fff);
 }
 input[type='range']::-webkit-slider-thumb {
@@ -808,17 +737,18 @@ input[type='range']::-webkit-slider-thumb {
   height: 24px;
   margin-top: -10px;
   border-radius: 50%;
-  border: 2.5px solid var(--color-ink);
-  background: var(--color-yellow);
-  box-shadow: 2px 2px 0 var(--color-ink);
+  border: 3px solid #fff;
+  background: var(--color-pine);
+  box-shadow: 0 0 0 1.5px var(--color-pine);
   transition: transform 0.12s;
 }
 input[type='range']::-moz-range-thumb {
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  border: 2.5px solid var(--color-ink);
-  background: var(--color-yellow);
+  border: 3px solid #fff;
+  background: var(--color-pine);
+  box-shadow: 0 0 0 1.5px var(--color-pine);
 }
 input[type='range']:active::-webkit-slider-thumb {
   transform: scale(1.12);

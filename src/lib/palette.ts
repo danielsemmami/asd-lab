@@ -1,33 +1,47 @@
 import type { CSSProperties } from 'react'
 
-// Inchiostri risograph condivisi da interfaccia, visualizzazioni e arte generativa.
+// Colori condivisi da interfaccia, visualizzazioni e disegni.
 export const INK = {
-  ink: '#1d1b4b',
-  paper: '#f3f1fb',
-  pink: '#ff3d9a',
-  blue: '#0a6fd6',
-  yellow: '#ffd60a',
-  green: '#00a35c',
-  orange: '#ff6a2b',
-  violet: '#7445e8',
-  teal: '#009aa1',
-  red: '#dc2434',
+  ink: '#21372f',
+  paper: '#f2f6f3',
+  pink: '#e79cae',
+  blue: '#3a7396',
+  yellow: '#f0cb69',
+  green: '#93bd83',
+  orange: '#eaa673',
+  violet: '#75649f',
+  teal: '#86bfb6',
+  red: '#b34d3c',
 } as const
+
+/** Versione chiara e piena dei colori, per i fondi delle illustrazioni. Il testo sopra è sempre scuro. */
+const MEDIO: Record<string, string> = {
+  [INK.pink]: '#f0bcc8',
+  [INK.blue]: '#a9cddb',
+  [INK.yellow]: '#f6dd97',
+  [INK.green]: '#bcd8ae',
+  [INK.orange]: '#f3c9a6',
+  [INK.violet]: '#c3b8db',
+  [INK.teal]: '#b3d8d1',
+  [INK.red]: '#e6b0a3',
+  [INK.ink]: '#cfe2e6',
+}
+export const medio = (hex: string) => MEDIO[hex] ?? hex
 
 export type InkName = Exclude<keyof typeof INK, 'ink' | 'paper'>
 
 export const SOFT: Record<InkName, string> = {
-  pink: '#ffd6ea',
-  blue: '#cfe3fb',
-  yellow: '#fff3b0',
-  green: '#c8f1dc',
-  orange: '#ffdcc9',
-  violet: '#e2d7ff',
-  teal: '#c6eff0',
-  red: '#ffd3d6',
+  pink: '#f8e0e5',
+  blue: '#d5e5ee',
+  yellow: '#fbf0cd',
+  green: '#dcebd5',
+  orange: '#f9e5d5',
+  violet: '#e4def0',
+  teal: '#d7eae6',
+  red: '#f4dad3',
 }
 
-// Ogni capitolo: inchiostro principale + secondo passaggio per le sovrastampe.
+// Ogni capitolo ha un colore principale e uno d'accompagnamento.
 export const CHAPTER_INKS: Record<number, [InkName, InkName]> = {
   1: ['pink', 'yellow'],
   2: ['blue', 'pink'],
@@ -62,7 +76,6 @@ export function chVars(n: number): CSSProperties {
     ['--accent-2' as string]: chInk2(n),
     ['--accent-soft' as string]: chSoft(n),
     ['--on-accent' as string]: chOnInk(n),
-    ['--shadow' as string]: chInk(n),
     ['--chip' as string]: chInk(n),
   }
 }

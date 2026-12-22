@@ -20,9 +20,9 @@ const MARKERS = ['circle', 'square', 'triangle', 'diamond', 'circle', 'square'] 
 
 function Segmented<T extends string | number>({ value, options, onChange, label }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-xl border-2 border-ink bg-white p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-xl border-[1.5px] border-line bg-white p-1">
       {options.map((o) => (
-        <button key={String(o.id)} role="radio" aria-checked={value === o.id} onClick={() => onChange(o.id)} className={`rounded-lg px-2.5 py-1 text-sm font-bold transition ${value === o.id ? 'bg-ink text-white' : 'hover:bg-paper'}`}>
+        <button key={String(o.id)} role="radio" aria-checked={value === o.id} onClick={() => onChange(o.id)} className={`rounded-lg px-2.5 py-1 text-sm font-semibold transition ${value === o.id ? 'bg-pine text-white' : 'hover:bg-paper'}`}>
           {o.label}
         </button>
       ))}
@@ -98,7 +98,7 @@ export function SortRace() {
     <div ref={wrap}>
       <div className="paper-flat flex flex-wrap items-center gap-3 p-4">
         <Segmented value={shape} options={SHAPES} onChange={setShape} label="Forma dell'input" />
-        <label className="inline-flex items-center gap-2 text-sm font-bold">
+        <label className="inline-flex items-center gap-2 text-sm font-semibold">
           n = <output className="w-8 font-mono">{n}</output>
           <input type="range" min={8} max={80} step={4} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label="Numero di elementi" />
         </label>
@@ -118,7 +118,7 @@ export function SortRace() {
         <button onClick={() => setSeed((s) => s + 1)} className="btn">
           <RotateCcw size={15} /> Nuovo input
         </button>
-        <label className="ml-2 inline-flex items-center gap-2 text-sm font-bold">
+        <label className="ml-2 inline-flex items-center gap-2 text-sm font-semibold">
           velocità
           <input type="range" min={1} max={40} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Operazioni per fotogramma" />
         </label>
@@ -135,19 +135,19 @@ export function SortRace() {
           const st: SortStep = steps[k]
           const ops = k + 1
           return (
-            <div key={s.id} className="paper overflow-hidden" style={{ ['--shadow' as string]: s.color }}>
-              <div className="flex items-center justify-between border-b-2 border-ink px-3 py-1.5" style={{ background: s.color, color: onHex(s.color) }}>
-                <span className="font-display font-black">{s.name}</span>
+            <div key={s.id} className="paper overflow-hidden">
+              <div className="flex items-center justify-between border-b border-line px-3 py-1.5" style={{ background: s.color, color: onHex(s.color) }}>
+                <span className="font-display font-semibold">{s.name}</span>
                 {done && (
-                  <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-white px-2 text-sm font-black text-ink">
+                  <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line bg-white px-2 text-sm font-bold text-ink">
                     {place === 1 ? <Trophy size={14} className="text-orange" /> : <Flag size={13} />} {place}°
                   </motion.span>
                 )}
               </div>
               <div className="bg-paper p-2">
-                <SortBars step={st} max={max} height={150} label={`${s.name}: ${done ? 'ordinato' : 'in corso'}`} />
+                <SortBars step={st} max={max} height={150} label={`${s.name}, ${done ? 'ordinato' : 'in corso'}`} />
               </div>
-              <div className="flex justify-between px-3 py-1.5 font-mono text-sm font-bold">
+              <div className="flex justify-between px-3 py-1.5 font-mono text-sm font-semibold">
                 <span>{ops} operazioni</span>
                 <span className="text-lead">/ {steps.length}</span>
               </div>
@@ -156,10 +156,10 @@ export function SortRace() {
         })}
       </div>
 
-      <section className="paper mt-8 p-5" style={{ ['--shadow' as string]: '#0a6fd6' }}>
+      <section className="paper mt-8 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-display text-2xl font-black">Operazioni al crescere di n</h3>
-          <label className="inline-flex items-center gap-2 text-sm font-bold">
+          <h3 className="font-display text-2xl font-semibold">Operazioni al crescere di n</h3>
+          <label className="inline-flex items-center gap-2 text-sm font-semibold">
             <input type="checkbox" checked={logY} onChange={(e) => setLogY(e.target.checked)} /> scala logaritmica
           </label>
         </div>
@@ -185,11 +185,11 @@ function cmpPrefix(steps: SortStep[], k: number) {
   return pre[k] ?? 0
 }
 const RULES: { id: PivotRule; label: string; color: string; marker: Series['marker'] }[] = [
-  { id: 'last', label: 'ultimo', color: '#ff6a2b', marker: 'circle' },
-  { id: 'first', label: 'primo', color: '#7445e8', marker: 'square' },
-  { id: 'middle', label: 'centrale', color: '#0a6fd6', marker: 'triangle' },
-  { id: 'median3', label: 'mediana di 3', color: '#00a35c', marker: 'diamond' },
-  { id: 'random', label: 'casuale', color: '#ff3d9a', marker: 'circle' },
+  { id: 'last', label: 'ultimo', color: '#eaa673', marker: 'circle' },
+  { id: 'first', label: 'primo', color: '#75649f', marker: 'square' },
+  { id: 'middle', label: 'centrale', color: '#3a7396', marker: 'triangle' },
+  { id: 'median3', label: 'mediana di 3', color: '#93bd83', marker: 'diamond' },
+  { id: 'random', label: 'casuale', color: '#e79cae', marker: 'circle' },
 ]
 
 export function PivotLab() {
@@ -222,8 +222,8 @@ export function PivotLab() {
         return [m, tot / runs] as [number, number]
       }),
     }))
-    out.push({ id: 'nlogn', label: 'n log₂ n', color: '#1d1b4b', dash: '5 4', points: ns.map((m) => [m, m * Math.log2(m)]) })
-    out.push({ id: 'n2', label: 'n²/2', color: '#dc2434', dash: '2 4', points: ns.map((m) => [m, (m * m) / 2]) })
+    out.push({ id: 'nlogn', label: 'n log₂ n', color: '#21372f', dash: '5 4', points: ns.map((m) => [m, m * Math.log2(m)]) })
+    out.push({ id: 'n2', label: 'n²/2', color: '#b34d3c', dash: '2 4', points: ns.map((m) => [m, (m * m) / 2]) })
     return out
   }, [rules, shape])
 
@@ -264,13 +264,13 @@ export function PivotLab() {
         </div>
       </div>
 
-      <section className="paper mt-5 p-5" style={{ ['--shadow' as string]: '#ff6a2b' }}>
-        <h3 className="font-display text-2xl font-black">Confronti di QuickSort al variare di n</h3>
+      <section className="paper mt-5 p-5">
+        <h3 className="font-display text-2xl font-semibold">Confronti di QuickSort al variare di n</h3>
         <p className="mt-1 max-w-[70ch] text-sm text-ink-soft">
           {shape === 'sorted' || shape === 'reversed'
-            ? 'Con input ordinato il pivot "ultimo" (o "primo") è sempre un estremo: ogni partizione lascia n − 1 elementi da una parte e la curva segue n²/2. Mediana di 3 e pivot casuale tornano vicino a n log n.'
+            ? 'Se i numeri sono già in ordine, l’ultimo e il primo sono sempre gli estremi. Ogni partizione lascia n − 1 elementi da una parte sola e la curva segue n²/2. Con la mediana di 3 o un pivot a caso si torna vicino a n log n.'
             : shape === 'few'
-              ? 'Con tanti valori uguali la Partition di Lomuto mette tutti gli uguali dalla stessa parte: anche un buon pivot non salva dal comportamento quadratico.'
+              ? 'Quando tanti valori sono uguali, la Partition di Lomuto li mette tutti dalla stessa parte. In questo caso anche un buon pivot non basta e il costo resta quadratico.'
               : 'Su input casuale tutte le regole stanno vicino a n log n, perché il caso medio di QuickSort è Θ(n log n).'}
         </p>
         <div className="mt-3">
@@ -280,8 +280,8 @@ export function PivotLab() {
 
       <section className="mt-6">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="font-display text-xl font-black">Guardale lavorare sullo stesso input</h3>
-          <label className="inline-flex items-center gap-2 text-sm font-bold">
+          <h3 className="font-display text-xl font-semibold">Guardale lavorare sullo stesso input</h3>
+          <label className="inline-flex items-center gap-2 text-sm font-semibold">
             n = <output className="w-6 font-mono">{n}</output>
             <input type="range" min={8} max={48} step={4} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label="Numero di elementi della dimostrazione" />
           </label>
@@ -297,8 +297,8 @@ export function PivotLab() {
             const k = Math.min(t, steps.length - 1)
             const cmp = cmpPrefix(steps, k)
             return (
-              <div key={r.id} className="paper overflow-hidden" style={{ ['--shadow' as string]: r.color }}>
-                <div className="flex justify-between border-b-2 border-ink px-3 py-1.5 font-bold" style={{ background: r.color, color: onHex(r.color) }}>
+              <div key={r.id} className="paper overflow-hidden">
+                <div className="flex justify-between border-b border-line px-3 py-1.5 font-semibold" style={{ background: r.color, color: onHex(r.color) }}>
                   <span>pivot {r.label}</span>
                   <span className="font-mono">{cmp} confronti</span>
                 </div>
@@ -403,17 +403,17 @@ export function HashLab() {
     const theoryU = (a: number) => (method === 'chain' ? 1 + a : 1 / (1 - a))
     const theoryS = (a: number) => (method === 'chain' ? 1 + a / 2 : (1 / a) * Math.log(1 / (1 - a)))
     return [
-      { id: 'u', label: 'senza successo', color: '#dc2434', marker: 'square', points: meas.map((x) => [x.a, x.u] as [number, number]) },
-      { id: 's', label: 'con successo', color: '#0a6fd6', marker: 'circle', points: meas.map((x) => [x.a, x.s] as [number, number]) },
-      { id: 'tu', label: method === 'chain' ? 'limite 1 + α' : 'limite 1/(1−α)', color: '#dc2434', dash: '5 4', points: as.map((a) => [a, theoryU(a)] as [number, number]) },
-      { id: 'ts', label: method === 'chain' ? 'limite 1 + α/2' : 'limite (1/α)ln…', color: '#0a6fd6', dash: '5 4', points: as.map((a) => [a, theoryS(a)] as [number, number]) },
+      { id: 'u', label: 'senza successo', color: '#b34d3c', marker: 'square', points: meas.map((x) => [x.a, x.u] as [number, number]) },
+      { id: 's', label: 'con successo', color: '#3a7396', marker: 'circle', points: meas.map((x) => [x.a, x.s] as [number, number]) },
+      { id: 'tu', label: method === 'chain' ? 'limite 1 + α' : 'limite 1/(1−α)', color: '#b34d3c', dash: '5 4', points: as.map((a) => [a, theoryU(a)] as [number, number]) },
+      { id: 'ts', label: method === 'chain' ? 'limite 1 + α/2' : 'limite (1/α)ln…', color: '#3a7396', dash: '5 4', points: as.map((a) => [a, theoryS(a)] as [number, number]) },
     ]
   }, [method])
 
   const maxProbe = Math.max(1, ...sim.probes.map((p) => p ?? 0))
   const heat = (p: number) => {
     const t = Math.min(1, (p - 1) / Math.max(1, Math.min(8, maxProbe) - 1))
-    return t < 0.01 ? '#ffe9eb' : t < 0.35 ? '#ffb3ba' : t < 0.7 ? '#dc2434' : '#8f1220' // più ispezioni, più scuro
+    return t < 0.01 ? '#f9e9e4' : t < 0.35 ? '#e9b5a9' : t < 0.7 ? '#b34d3c' : '#7e2f22' // più ispezioni, più scuro
   }
   const longest = Math.max(...sim.chains.map((c) => c.length))
 
@@ -421,7 +421,7 @@ export function HashLab() {
     <div className="grid gap-6">
       <div className="paper-flat flex flex-wrap items-center gap-4 p-4">
         <Segmented value={method} options={METHODS} onChange={setMethod} label="Gestione delle collisioni" />
-        <label className="inline-flex items-center gap-2 text-sm font-bold">
+        <label className="inline-flex items-center gap-2 text-sm font-semibold">
           m =
           <select value={m} onChange={(e) => setM(Number(e.target.value))} className="field !py-1">
             {[13, 31, 61, 97].map((x) => (
@@ -429,7 +429,7 @@ export function HashLab() {
             ))}
           </select>
         </label>
-        <label className="inline-flex items-center gap-2 text-sm font-bold">
+        <label className="inline-flex items-center gap-2 text-sm font-semibold">
           α = <output className="w-10 font-mono">{alpha.toFixed(2)}</output>
           <input type="range" min={0.05} max={method === 'chain' ? 2 : 0.95} step={0.05} value={Math.min(alpha, method === 'chain' ? 2 : 0.95)} onChange={(e) => setAlpha(Number(e.target.value))} aria-label="Fattore di carico" />
         </label>
@@ -439,16 +439,16 @@ export function HashLab() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <section className="paper p-5" style={{ ['--shadow' as string]: '#009aa1' }}>
-          <h3 className="font-display text-xl font-black">
-            La tabella: {sim.n} chiavi in {m} celle
+        <section className="paper p-5">
+          <h3 className="font-display text-xl font-semibold">
+            La tabella ha {sim.n} chiavi in {m} celle
           </h3>
           {method === 'chain' ? (
-            <div className="mt-3 flex items-end gap-[3px] overflow-x-auto pb-1" style={{ height: 180 }} role="img" aria-label={`Lunghezza delle liste: la più lunga ha ${longest} elementi`}>
+            <div className="mt-3 flex items-end gap-[3px] overflow-x-auto pb-1" style={{ height: 180 }} role="img" aria-label={`Lunghezza delle liste, la più lunga ha ${longest} elementi`}>
               {sim.chains.map((c, i) => (
-                <motion.div key={i} layout className="flex min-w-[8px] flex-1 flex-col-reverse gap-[2px]" title={`slot ${i}: ${c.length}`}>
+                <motion.div key={i} layout className="flex min-w-[8px] flex-1 flex-col-reverse gap-[2px]" title={`slot ${i}, ${c.length} elementi`}>
                   {c.map((_, k) => (
-                    <div key={k} className="h-[10px] rounded-[2px] border border-ink" style={{ background: k < 1 ? '#009aa1' : k < 3 ? '#ffd60a' : '#dc2434' }} />
+                    <div key={k} className="h-[10px] rounded-[2px] border border-line" style={{ background: k < 1 ? '#86bfb6' : k < 3 ? '#f0cb69' : '#b34d3c' }} />
                   ))}
                 </motion.div>
               ))}
@@ -456,40 +456,40 @@ export function HashLab() {
           ) : (
             <div className="mt-3 grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${m <= 31 ? Math.min(m, 16) : 20}, minmax(0, 1fr))` }} role="img" aria-label="Celle della tabella colorate per numero di ispezioni all'inserimento">
               {sim.T.map((k, i) => (
-                <div key={i} className="grid aspect-square place-items-center rounded-md border-[1.5px] border-ink font-mono text-[10px] font-bold" style={{ background: k === null ? 'white' : heat(sim.probes[i]!), color: k !== null && ['#dc2434', '#8f1220'].includes(heat(sim.probes[i]!)) ? '#fff' : undefined }} title={k === null ? `cella ${i}: vuota` : `cella ${i}: ${k}, ${sim.probes[i]} ispezioni`}>
+                <div key={i} className="grid aspect-square place-items-center rounded-md border-[1.5px] border-line font-mono text-[10px] font-semibold" style={{ background: k === null ? 'white' : heat(sim.probes[i]!), color: k !== null && ['#b34d3c', '#7e2f22'].includes(heat(sim.probes[i]!)) ? '#fff' : undefined }} title={k === null ? `cella ${i} vuota` : `cella ${i} con ${k}, ${sim.probes[i]} ispezioni`}>
                   {k === null ? '' : sim.probes[i]}
                 </div>
               ))}
             </div>
           )}
           <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-            <div className="rounded-xl border-2 border-ink bg-white p-2">
-              <dt className="text-xs font-bold text-ink-soft">ricerca con successo</dt>
-              <dd className="font-display text-2xl font-black">{sim.succAvg.toFixed(2)}</dd>
+            <div className="rounded-xl border-[1.5px] border-line bg-white p-2">
+              <dt className="text-xs font-semibold text-ink-soft">ricerca con successo</dt>
+              <dd className="font-display text-2xl font-semibold">{sim.succAvg.toFixed(2)}</dd>
             </div>
-            <div className="rounded-xl border-2 border-ink bg-white p-2">
-              <dt className="text-xs font-bold text-ink-soft">ricerca senza successo</dt>
-              <dd className="font-display text-2xl font-black">{sim.unsAvg.toFixed(2)}</dd>
+            <div className="rounded-xl border-[1.5px] border-line bg-white p-2">
+              <dt className="text-xs font-semibold text-ink-soft">ricerca senza successo</dt>
+              <dd className="font-display text-2xl font-semibold">{sim.unsAvg.toFixed(2)}</dd>
             </div>
-            <div className={`rounded-xl border-2 border-ink p-2 ${sim.failed ? 'bg-red-soft' : 'bg-white'}`}>
-              <dt className="text-xs font-bold text-ink-soft">{method === 'chain' ? 'lista più lunga' : 'chiavi non inserite'}</dt>
-              <dd className="font-display text-2xl font-black">{method === 'chain' ? longest : sim.failed}</dd>
+            <div className={`rounded-xl border-[1.5px] border-line p-2 ${sim.failed ? 'bg-red-soft' : 'bg-white'}`}>
+              <dt className="text-xs font-semibold text-ink-soft">{method === 'chain' ? 'lista più lunga' : 'chiavi non inserite'}</dt>
+              <dd className="font-display text-2xl font-semibold">{method === 'chain' ? longest : sim.failed}</dd>
             </div>
           </dl>
           <p className="mt-3 text-sm text-ink-soft">
             {method === 'linear'
-              ? 'I numeri sono le ispezioni servite per inserire ogni chiave. Con α alto si vedono i blocchi rossi: è l’agglomerazione primaria.'
+              ? 'Ogni numero dice quante celle si sono guardate prima di trovare posto a quella chiave. Quando la tabella si riempie compaiono i blocchi rossi, che si chiamano agglomerazione primaria.'
               : method === 'quadratic'
-                ? 'Con h(k, i) = (k + i²) mod m la sequenza non visita tutte le celle: oltre α ≈ 0.5 alcune chiavi possono non trovare posto.'
+                ? 'Con h(k, i) = (k + i²) mod m la sequenza non passa da tutte le celle, quindi oltre α ≈ 0.5 qualche chiave può restare senza posto.'
                 : method === 'double'
-                  ? 'Il doppio hashing sparpaglia le sequenze: è quello che si avvicina di più all’hashing uniforme.'
-                  : 'Con le liste di trabocco α può superare 1: ogni slot contiene in media α chiavi.'}
+                  ? 'Il doppio hashing sparpaglia meglio le chiavi ed è quello che si avvicina di più all’hashing uniforme.'
+                  : 'Con le liste di trabocco α può superare 1, perché ogni slot tiene in media α chiavi.'}
           </p>
         </section>
 
-        <section className="paper p-5" style={{ ['--shadow' as string]: '#dc2434' }}>
-          <h3 className="font-display text-xl font-black">Ispezioni medie al crescere di α</h3>
-          <p className="mt-1 text-sm text-ink-soft">Le linee piene sono misurate su tabelle da 211 celle, quelle tratteggiate sono i limiti teorici{method === 'chain' ? ': Θ(1 + α).' : ': con successo (1/α)·ln(1/(1−α)), senza successo 1/(1−α), validi con hashing uniforme.'}</p>
+        <section className="paper p-5">
+          <h3 className="font-display text-xl font-semibold">Ispezioni medie al crescere di α</h3>
+          <p className="mt-1 text-sm text-ink-soft">Le linee piene sono misurate su tabelle da 211 celle, quelle tratteggiate sono i limiti teorici{method === 'chain' ? ', cioè Θ(1 + α).' : '. Con l’hashing uniforme sono (1/α)·ln(1/(1−α)) per le ricerche con successo e 1/(1−α) per quelle senza successo.'}</p>
           <div className="mt-2">
             <LineChart series={chart} height={300} title="Ispezioni medie in funzione del fattore di carico" desc="Numero medio di ispezioni misurato per ricerche con e senza successo al variare di alfa, con le curve teoriche." xLabel="fattore di carico α" yLabel="ispezioni" yMax={method === 'chain' ? undefined : 12} fmtX={(x) => x.toFixed(1)} />
           </div>

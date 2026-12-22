@@ -9,6 +9,7 @@ import { INK, chInk, chOnInk, chSoft, chVars } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { useProgress } from '../lib/progress'
 import { ChapterCover } from './ChapterCover'
+import { Cipresso } from './disegno'
 
 const W = 1000
 const H = 640
@@ -37,7 +38,7 @@ function Links({ title, ns, onPick }: { title: string; ns: number[]; onPick: (n:
     <p className="flex flex-wrap items-center gap-1.5 text-[14px] text-ink-soft">
       {title}
       {ns.map((n) => (
-        <button key={n} onClick={() => onPick(n)} className="rounded-md border-2 border-ink px-1.5 text-[13px] font-bold transition hover:-translate-y-0.5" style={{ background: chInk(n), color: chOnInk(n) }}>
+        <button key={n} onClick={() => onPick(n)} className="rounded-md px-2 py-0.5 text-[14px] font-medium transition" style={{ background: chSoft(n) }}>
           {chapters[n - 1].short}
         </button>
       ))}
@@ -52,26 +53,26 @@ function Detail({ n, m, next, onPick }: { n: number; m: number; next: boolean; o
   const v = p.libretto[n]
   return (
     <motion.div key={n} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }} className="flex h-full xl:flex-col" style={chVars(n)}>
-      <div className="relative min-h-44 w-56 shrink-0 overflow-hidden border-r-2 border-ink xl:h-32 xl:min-h-0 xl:w-auto xl:border-b-2 xl:border-r-0" style={{ background: chSoft(n) }}>
+      <div className="relative min-h-44 w-56 shrink-0 overflow-hidden border-r border-line xl:h-32 xl:min-h-0 xl:w-auto xl:border-b xl:border-r-0" style={{ background: chSoft(n) }}>
         <ChapterCover n={n} className="absolute inset-0 h-full w-full p-3" />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
-          {next && <p className="mb-1.5 w-fit rounded-md bg-yellow px-1.5 text-[13.5px] font-bold">Il prossimo da studiare</p>}
-          <h3 className="font-display text-[23px] font-black leading-[1.02]">
+          {next && <p className="mb-1.5 w-fit rounded-md bg-yellow-soft px-2 py-0.5 text-[14px]">Potresti continuare da qui</p>}
+          <h3 className="font-display text-[23px] font-semibold leading-[1.12]">
             {n}. {c.title}
           </h3>
           <p className="mt-1.5 text-[15px] leading-snug text-ink-soft">{c.hook}</p>
         </div>
-        <Links title="Da fare prima" ns={directPrereqs(n)} onPick={onPick} />
-        <Links title="Serve per" ns={unlocks(n)} onPick={onPick} />
+        <Links title="Prima conviene vedere" ns={directPrereqs(n)} onPick={onPick} />
+        <Links title="Ti servirà per" ns={unlocks(n)} onPick={onPick} />
         <p className="text-[14px] font-semibold">
-          Padronanza {m}%. {algs.length ? `${algs.length} ${algs.length === 1 ? 'animazione' : 'animazioni'} e ` : ''}
+          Lo sai al {m}%. Qui trovi {algs.length ? `${algs.length} ${algs.length === 1 ? 'animazione' : 'animazioni'} e ` : ''}
           {gensForChapter(n).length} tipi di esercizio.
         </p>
         <div className="mt-auto flex flex-wrap gap-2 pt-1">
-          <Link to={`/capitolo/${n}`} className="btn btn-sm" style={{ ['--btn-bg' as string]: chInk(n), ['--btn-fg' as string]: chOnInk(n) }}>
-            <BookOpen size={15} /> Studia
+          <Link to={`/capitolo/${n}`} className="btn btn-sm" style={{ ['--btn-bg' as string]: '#2f6650', ['--btn-fg' as string]: '#fff', ['--btn-line' as string]: '#2f6650' }}>
+            <BookOpen size={15} /> Vai al capitolo
           </Link>
           <Link to={`/esercizi?cap=${n}`} className="btn btn-sm">
             <Dumbbell size={15} /> Esercizi
@@ -97,17 +98,22 @@ export function ProgramMap() {
   const onPath = (n: number) => n === cur || back.has(n)
 
   return (
-    <div className="paper grid grid-cols-1 overflow-hidden xl:grid-cols-[minmax(0,1fr)_330px]" style={{ ['--shadow' as string]: '#1d1b4b' }}>
+    <div className="paper grid grid-cols-1 overflow-hidden xl:grid-cols-[minmax(0,1fr)_330px]">
       {/* schermi larghi: il grafo */}
-      <div className="hidden items-center md:flex xl:border-r-2 xl:border-ink">
+      <div className="hidden items-center bg-[#dcebd0] md:flex xl:border-r xl:border-line">
       <div className="relative w-full [container-type:inline-size]" onMouseLeave={() => setHover(null)}>
         <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" aria-hidden>
+          {[[70, 130, 74], [98, 138, 50], [300, 62, 62], [770, 330, 82], [800, 338, 56], [742, 336, 44], [120, 600, 70], [148, 608, 48], [915, 560, 78], [944, 568, 54], [886, 566, 40], [485, 262, 46]].map(([x, y, h]) => (
+            <g key={`${x}${y}`} transform={`translate(${x} ${y})`} opacity="0.75">
+              <Cipresso h={h} w={0.95} fill="#7aab70" />
+            </g>
+          ))}
           {MAP_EDGES.map(([a, b]) => {
             const on = onPath(b) && onPath(a)
             return (
-              <g key={`${a}-${b}`} style={{ mixBlendMode: 'multiply' }}>
-                <path d={edgePath(a, b)} fill="none" stroke={on ? chInk(a) : '#dcd8ee'} strokeWidth={on ? 11 : 7} strokeLinecap="round" className="transition-all duration-300" />
-                {on && <path d={edgePath(a, b)} fill="none" stroke={INK.ink} strokeWidth={2.5} strokeDasharray="2 12" strokeLinecap="round" className="map-flow" />}
+              <g key={`${a}-${b}`}>
+                <path d={edgePath(a, b)} fill="none" stroke={on ? '#f0cb69' : '#f6f5e2'} strokeWidth={on ? 13 : 10} strokeLinecap="round" className="transition-all duration-300" />
+                {on && <path d={edgePath(a, b)} fill="none" stroke="#8a6a4f" strokeWidth={2.5} strokeDasharray="2 12" strokeLinecap="round" className="map-flow" />}
               </g>
             )
           })}
@@ -117,8 +123,8 @@ export function ProgramMap() {
             return (
               <g key={c.n}>
                 <circle cx={x} cy={y} r={R + 11} fill="#fff" />
-                <circle cx={x} cy={y} r={R + 7} fill="none" stroke="#dcd8ee" strokeWidth="5" />
-                <motion.circle cx={x} cy={y} r={R + 7} fill="none" stroke={INK.ink} strokeWidth="5" transform={`rotate(-90 ${x} ${y})`} strokeDasharray={C} initial={{ strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - m[c.n] / 100) }} transition={{ duration: 0.8, delay: 0.1 }} />
+                <circle cx={x} cy={y} r={R + 7} fill="none" stroke="#dbe4dd" strokeWidth="5" />
+                <motion.circle cx={x} cy={y} r={R + 7} fill="none" stroke="#2f6650" strokeWidth="5" transform={`rotate(-90 ${x} ${y})`} strokeDasharray={C} initial={{ strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - m[c.n] / 100) }} transition={{ duration: 0.8, delay: 0.1 }} />
               </g>
             )
           })}
@@ -136,13 +142,13 @@ export function ProgramMap() {
                   onClick={() => setPicked(c.n)}
                   onDoubleClick={() => nav(`/capitolo/${c.n}`)}
                   aria-pressed={cur === c.n}
-                  aria-label={`Capitolo ${c.n}, ${c.title}, padronanza ${m[c.n]}%`}
-                  className="absolute grid aspect-square w-[5.8cqw] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-ink font-display text-[2.3cqw] font-black transition duration-200"
-                  style={{ background: on ? chInk(c.n) : '#fff', color: on ? chOnInk(c.n) : INK.ink, scale: cur === c.n ? '1.18' : '1', fontStretch: '125%' }}
+                  aria-label={`Capitolo ${c.n}, ${c.title}, imparato al ${m[c.n]}%`}
+                  className="absolute grid aspect-square w-[5.8cqw] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[1.5px] border-line font-display text-[2.3cqw] font-semibold transition duration-200"
+                  style={{ background: on ? chInk(c.n) : '#fff', color: on ? chOnInk(c.n) : INK.ink, scale: cur === c.n ? '1.18' : '1' }}
                 >
                   {c.n}
                 </button>
-                <span className={`pointer-events-none absolute left-0 top-[4.1cqw] w-max -translate-x-1/2 whitespace-nowrap rounded bg-white/85 px-1 leading-tight text-[clamp(11.5px,1.55cqw,14.5px)] font-bold transition-colors ${on ? 'text-ink' : 'text-lead'}`} aria-hidden>
+                <span className={`pointer-events-none absolute left-0 top-[4.1cqw] w-max -translate-x-1/2 whitespace-nowrap rounded-md bg-white/85 px-1.5 leading-tight text-[clamp(12.5px,1.65cqw,15.5px)] font-medium transition-colors ${on ? 'text-ink' : 'text-lead'}`} aria-hidden>
                   {c.short}
                   {p.libretto[c.n] ? `, ${p.libretto[c.n].lode ? '30L' : p.libretto[c.n].v}` : ''}
                 </span>
@@ -157,22 +163,22 @@ export function ProgramMap() {
       <ol className="relative p-4 md:hidden" aria-label="Capitoli">
         {chapters.map((c, i) => (
           <li key={c.n} className="relative">
-            {i < 13 && <span className="absolute left-[21px] top-10 h-full w-[7px] -translate-x-1/2" style={{ background: chInk(c.n) }} aria-hidden />}
+            {i < 13 && <span className="absolute left-[21px] top-10 h-full w-[7px] -translate-x-1/2 bg-[#dcebd0]" aria-hidden />}
             <Link to={`/capitolo/${c.n}`} className="relative flex min-h-[58px] items-center gap-3 rounded-xl active:bg-paper">
-              <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border-2 border-ink font-display text-lg font-black" style={{ background: chInk(c.n), color: chOnInk(c.n) }}>
+              <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full border-[1.5px] border-line font-display text-lg font-semibold" style={{ background: chInk(c.n), color: chOnInk(c.n) }}>
                 {c.n}
               </span>
-              <span className="min-w-0 flex-1 py-1 font-bold leading-tight">
+              <span className="min-w-0 flex-1 py-1 font-semibold leading-tight">
                 {c.title}
-                {c.n === next && <span className="ml-2 inline-block rounded bg-yellow px-1.5 text-[13px]">riparti da qui</span>}
+                {c.n === next && <span className="ml-2 inline-block rounded bg-yellow-soft px-1.5 text-[13.5px] font-medium">riparti da qui</span>}
               </span>
-              <span className="text-sm font-bold text-ink-soft">{m[c.n]}%</span>
+              <span className="text-sm font-semibold text-ink-soft">{m[c.n]}%</span>
             </Link>
           </li>
         ))}
       </ol>
 
-      <div className="hidden border-t-2 border-ink md:block xl:min-h-[430px] xl:border-t-0">
+      <div className="hidden border-t border-line md:block xl:min-h-[430px] xl:border-t-0">
         <Detail key={cur} n={cur} m={m[cur]} next={cur === next} onPick={setPicked} />
       </div>
     </div>

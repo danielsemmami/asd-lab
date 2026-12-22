@@ -28,18 +28,18 @@ export interface Format {
 }
 
 export const FORMATS: Format[] = [
-  { id: 'duello', name: 'Testa a testa', desc: 'Si gioca in due sullo stesso telefono, uno di fronte all’altro. Il punto va a chi risponde giusto per primo.', minutes: 5, ink: '#ff3d9a', on: '#1d1b4b', to: '/arena/duello', unit: ['partita', 'partite'] },
-  { id: 'tombola', name: 'Tombola dei costi', desc: 'Il banco chiama un’operazione e tu segni quanto costa, se ce l’hai sulla cartella. Si vince con ambo, terna, quaterna e tombola.', minutes: 5, ink: '#ffd60a', on: '#1d1b4b', to: '/arena/tombola', unit: ['punto', 'punti'] },
-  { id: 'bug', name: 'Caccia al bug', desc: 'C’è un errore in una riga dello pseudocodice. Devi trovarla e scegliere come correggerla.', minutes: 5, ink: '#dc2434', on: '#fff', to: '/arena/bug', unit: ['punto', 'punti'] },
-  { id: 'pila', name: 'La pila', desc: 'Se rispondi giusto la pila cresce, se sbagli perdi tre fogli. La partita finisce quando non ne resta nessuno.', minutes: 15, ink: '#7445e8', on: '#fff', to: '/arena/pila', unit: ['foglio', 'fogli'] },
-  { id: 'pezzi', name: 'Codice a pezzi', desc: 'Le righe di un algoritmo sono mescolate e vanno rimesse in ordine. Nei livelli più difficili ce n’è qualcuna sbagliata, da lasciare fuori.', minutes: 5, ink: '#0a6fd6', on: '#fff', to: '/arena/pezzi', unit: ['risolto', 'risolti'] },
-  { id: 'scala', name: 'Scala di crescita', desc: 'Metti le funzioni in ordine, da quella che cresce più piano a quella che cresce più in fretta. Alcune crescono allo stesso modo e vanno sullo stesso gradino.', minutes: 5, ink: '#00a35c', on: '#1d1b4b', to: '/arena/scala', unit: ['funzione', 'funzioni'] },
-  { id: 'dimostra', name: 'Dimostrazioni a pezzi', desc: 'I passi di una dimostrazione sono mescolati e qualcuno è falso. Trova quelli buoni e mettili in ordine.', minutes: 5, ink: '#ff6a2b', on: '#1d1b4b', to: '/arena/dimostra', unit: ['dimostrazione', 'dimostrazioni'] },
-  { id: 'fantasma', name: 'Contro il fantasma', desc: 'Fai otto esercizi e provi a battere il tuo tempo migliore. Ogni errore costa 15 secondi.', minutes: 5, ink: '#009aa1', on: '#fff', to: '/arena/fantasma', unit: ['vittoria', 'vittorie'] },
-  { id: 'lampo', name: 'Complessità lampo', desc: 'Hai un minuto per dire quanto costano più algoritmi che puoi. Le risposte giuste di fila valgono di più.', minutes: 2, ink: '#ff3d9a', on: '#1d1b4b', to: '/giochi/lampo', unit: ['punto', 'punti'] },
-  { id: 'mistero', name: 'Algoritmo misterioso', desc: 'Ci sono cinque indizi per capire di che algoritmo si parla, e ogni indizio che scopri ti costa un punto.', minutes: 2, ink: '#1d1b4b', on: '#fff', to: '/arena/mistero', unit: ['punto', 'punti'] },
-  { id: 'indovina', name: 'Indovina l’ordinamento', desc: 'Vedi delle barre che si ordinano e devi capire quale algoritmo le sta spostando.', minutes: 2, ink: '#ff6a2b', on: '#1d1b4b', to: '/giochi/indovina', unit: ['punto', 'punti'] },
-  { id: 'verofalso', name: 'Vero o falso a raffica', desc: 'Hai 45 secondi. Trascina a destra le frasi vere e a sinistra quelle false.', minutes: 2, ink: '#00a35c', on: '#1d1b4b', to: '/giochi/verofalso', unit: ['punto', 'punti'] },
+  { id: 'duello', name: 'Testa a testa', desc: 'Per due persone e un telefono solo, messo in mezzo al tavolo. Prende il punto chi tocca per primo la risposta giusta.', minutes: 5, ink: '#e79cae', on: '#21372f', to: '/arena/duello', unit: ['partita', 'partite'] },
+  { id: 'tombola', name: 'Tombola dei costi', desc: 'Come la tombola di Natale, ma al posto dei numeri si chiamano gli algoritmi e sulla cartella ci sono i loro costi.', minutes: 5, ink: '#f0cb69', on: '#21372f', to: '/arena/tombola', unit: ['punto', 'punti'] },
+  { id: 'bug', name: 'Caccia al bug', desc: 'In questo algoritmo c’è una riga sbagliata. Leggilo con calma, trovala e scegli come correggerla.', minutes: 5, ink: '#b34d3c', on: '#fff', to: '/arena/bug', unit: ['punto', 'punti'] },
+  { id: 'pila', name: 'La pila', desc: 'Ogni risposta giusta aggiunge dei fogli alla tua pila, ogni errore ne fa cadere qualcuno. Quanto riesci a farla alta?', minutes: 15, ink: '#75649f', on: '#fff', to: '/arena/pila', unit: ['foglio', 'fogli'] },
+  { id: 'pezzi', name: 'Codice a pezzi', desc: 'Le righe di un algoritmo si sono mescolate, come i pezzi di un puzzle. Rimettile in ordine e attenzione a quelle che non c’entrano.', minutes: 5, ink: '#3a7396', on: '#fff', to: '/arena/pezzi', unit: ['risolto', 'risolti'] },
+  { id: 'scala', name: 'Scala di crescita', desc: 'C’è chi cresce piano e chi corre via. Metti le funzioni sui gradini giusti, dalla più lenta alla più veloce.', minutes: 5, ink: '#93bd83', on: '#21372f', to: '/arena/scala', unit: ['funzione', 'funzioni'] },
+  { id: 'dimostra', name: 'Dimostrazioni a pezzi', desc: 'Una dimostrazione è un ragionamento fatto di tanti passi. Qui sono mescolati e qualcuno è falso, sta a te ricostruirlo.', minutes: 5, ink: '#eaa673', on: '#21372f', to: '/arena/dimostra', unit: ['dimostrazione', 'dimostrazioni'] },
+  { id: 'fantasma', name: 'Contro il fantasma', desc: 'Corri contro la tua ultima corsa. Otto esercizi, e accanto a te c’è il fantasma della tua corsa migliore.', minutes: 5, ink: '#86bfb6', on: '#fff', to: '/arena/fantasma', unit: ['vittoria', 'vittorie'] },
+  { id: 'lampo', name: 'Complessità lampo', desc: 'Un minuto per abbinare gli algoritmi al loro costo. Va bene anche mentre aspetti l’autobus.', minutes: 2, ink: '#e79cae', on: '#21372f', to: '/giochi/lampo', unit: ['punto', 'punti'] },
+  { id: 'mistero', name: 'Algoritmo misterioso', desc: 'Un indovinello con cinque indizi. Meno ne usi per capire di chi si parla, più punti prendi.', minutes: 2, ink: '#21372f', on: '#fff', to: '/arena/mistero', unit: ['punto', 'punti'] },
+  { id: 'indovina', name: 'Indovina l’ordinamento', desc: 'Delle barre si stanno mettendo in ordine da sole. Riesci a capire quale algoritmo le sta spostando?', minutes: 2, ink: '#eaa673', on: '#21372f', to: '/giochi/indovina', unit: ['punto', 'punti'] },
+  { id: 'verofalso', name: 'Vero o falso', desc: 'Una frase alla volta su una carta. A destra se è vera, a sinistra se è falsa.', minutes: 2, ink: '#93bd83', on: '#21372f', to: '/giochi/verofalso', unit: ['punto', 'punti'] },
 ]
 export const formatById = Object.fromEntries(FORMATS.map((f) => [f.id, f])) as Record<FormatId, Format>
 
@@ -70,13 +70,13 @@ export interface WeekTheme {
 }
 
 export const WEEK_THEMES: WeekTheme[] = [
-  { id: 'alberi', name: 'Settimana degli alberi', desc: 'Inserimenti, rotazioni e cancellazioni su BST, AVL e heap.', chapters: [5, 6, 8], ink: '#7445e8', on: '#fff', minutes: 20, lives: 3 },
-  { id: 'grafi', name: 'Settimana dei grafi', desc: 'Visite, alberi ricoprenti e cammini minimi.', chapters: [11, 12, 13, 14], ink: '#00a35c', on: '#1d1b4b', minutes: 25, lives: 3 },
-  { id: 'costi', name: 'Settimana dei costi', desc: 'Notazione asintotica e ricorrenze, con poco tempo.', chapters: [1, 2], ink: '#ff3d9a', on: '#1d1b4b', minutes: 12, lives: 3 },
-  { id: 'ordine', name: 'Settimana degli ordinamenti', desc: 'Array da ordinare a mano, pivot, stabilità e qualche domanda sugli heap.', chapters: [3, 8], ink: '#ff6a2b', on: '#1d1b4b', minutes: 18, lives: 3 },
-  { id: 'chiavi', name: 'Settimana delle chiavi', desc: 'Dizionari, tabelle hash e insiemi disgiunti.', chapters: [4, 7, 9], ink: '#0a6fd6', on: '#fff', minutes: 18, lives: 3 },
-  { id: 'tecniche', name: 'Settimana delle tecniche', desc: 'Greedy, divide-et-impera e tabelle di programmazione dinamica.', chapters: [2, 10], ink: '#009aa1', on: '#fff', minutes: 25, lives: 3 },
-  { id: 'dura', name: 'Settimana senza sconti', desc: 'Esercizi difficili da tutti i capitoli, con un solo errore ammesso.', chapters: chapters.map((c) => c.n), ink: '#dc2434', on: '#fff', minutes: 30, lives: 2, level: 3 },
+  { id: 'alberi', name: 'Settimana degli alberi', desc: 'Si parla di alberi. Farai crescere, ruotare e potare BST, AVL e heap.', chapters: [5, 6, 8], ink: '#75649f', on: '#fff', minutes: 20, lives: 3 },
+  { id: 'grafi', name: 'Settimana dei grafi', desc: 'Si va in giro per grafi, tra visite, alberi ricoprenti e strade più corte.', chapters: [11, 12, 13, 14], ink: '#93bd83', on: '#21372f', minutes: 25, lives: 3 },
+  { id: 'costi', name: 'Settimana dei costi', desc: 'Quanto costa un algoritmo? Ti aspettano O, Ω, Θ e qualche ricorrenza.', chapters: [1, 2], ink: '#e79cae', on: '#21372f', minutes: 12, lives: 3 },
+  { id: 'ordine', name: 'Settimana degli ordinamenti', desc: 'Numeri da mettere in fila a mano, pivot da scegliere e qualche domanda sugli heap.', chapters: [3, 8], ink: '#eaa673', on: '#21372f', minutes: 18, lives: 3 },
+  { id: 'chiavi', name: 'Settimana delle chiavi', desc: 'Come si ritrova una cosa in mezzo a tante altre, con dizionari, tabelle hash e insiemi.', chapters: [4, 7, 9], ink: '#3a7396', on: '#fff', minutes: 18, lives: 3 },
+  { id: 'tecniche', name: 'Settimana delle tecniche', desc: 'Dividere un problema, scegliere al volo o ricordarsi i conti già fatti.', chapters: [2, 10], ink: '#86bfb6', on: '#fff', minutes: 25, lives: 3 },
+  { id: 'dura', name: 'Settimana in salita', desc: 'Gli esercizi più difficili di tutti i capitoli. Puoi sbagliarne uno solo.', chapters: chapters.map((c) => c.n), ink: '#b34d3c', on: '#fff', minutes: 30, lives: 2, level: 3 },
 ]
 export const WEEK_COUNT = 10
 
@@ -154,8 +154,8 @@ export function dailyMissions(p: Progress, day = dayKey()): Mission[] {
     [
       { id: `gioco:${f.id}`, text: `Una partita a ${f.name}`, goal: 1, to: f.to, xp: 30, get: (q) => t(q)?.games[f.id] ?? 0 },
       { id: 'leggi', text: 'Due sezioni di teoria lette', goal: 2, to: `/studia/${c.n}`, xp: 30, get: (q) => t(q)?.games.lettura ?? 0 },
-      { id: 'prova', text: 'Una prova del libretto, anche se rifiuti il voto', goal: 1, to: '/libretto', xp: 50, get: (q) => t(q)?.games.prova ?? 0 },
-      { id: 'mistero', text: 'L’algoritmo misterioso di oggi', goal: 1, to: '/arena/mistero', xp: 30, get: (q, d) => ((q.flags[mysteryKey(d)] ?? 0) > 1 ? 1 : 0) },
+      { id: 'prova', text: 'Una prova del libretto, qualunque voto venga', goal: 1, to: '/libretto', xp: 50, get: (q) => t(q)?.games.prova ?? 0 },
+      { id: 'mistero', text: 'L’indovinello di oggi', goal: 1, to: '/arena/mistero', xp: 30, get: (q, d) => ((q.flags[mysteryKey(d)] ?? 0) > 1 ? 1 : 0) },
     ],
   ]
   return slots.map((s) => {

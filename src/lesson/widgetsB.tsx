@@ -33,7 +33,7 @@ export function Amortized() {
         <button className="btn btn-sm btn-ink" onClick={() => setN(Math.min(129, n + 1))}><Plus size={15} /> push</button>
         <button className="btn btn-sm" onClick={() => setN(Math.min(129, n + 10))}><Plus size={15} /> 10 push</button>
         <button className="btn btn-sm" onClick={() => setN(1)}><RotateCcw size={14} /> Svuota</button>
-        <span className="text-[15.5px] font-semibold text-ink-soft">{n} elementi in un array da {cap}</span>
+        <span className="text-[15.5px] font-medium text-ink-soft">{n} elementi in un array da {cap}</span>
       </div>
     </Fig>
   )
@@ -74,10 +74,10 @@ export function Tour() {
   const d = done.map((e, i) => { const [x, y] = pt(e); return `${i ? 'L' : 'M'}${x} ${y}` }).join('')
   const last = done[done.length - 1]
   return (
-    <Fig title="Un solo giro, tre visite" hint="La penna gira intorno all’albero tenendolo sempre alla sua sinistra. Passa da ogni nodo tre volte: conta *quando* lo scrivi." say={t === EV.length ? 'Il giro è lo stesso per tutte e tre. L’in-ordine di un albero binario di ricerca esce già ordinato.' : undefined}>
+    <Fig title="Un solo giro, tre visite" hint="La penna gira intorno all’albero tenendolo sempre alla sua sinistra. Passa da ogni nodo tre volte, e conta *quando* lo scrivi." say={t === EV.length ? 'Il giro è lo stesso per tutte e tre. L’in-ordine di un albero binario di ricerca esce già ordinato.' : undefined}>
       <svg viewBox="0 0 600 336" className="w-full" role="img" aria-label="Giro intorno a un albero binario di nove nodi">
         {Object.values(TT).flatMap((n) => [n.l, n.r].map((c) => c && <line key={n.k + c} x1={n.x} y1={n.y} x2={TT[c].x} y2={TT[c].y} stroke={INKS.lead} strokeWidth="2.5" />))}
-        <motion.path d={d} fill="none" stroke="#ffd60a" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
+        <motion.path d={d} fill="none" stroke="#f0cb69" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
         {Object.values(TT).map((n) => (
           <g key={n.k}>
             <circle cx={n.x} cy={n.y} r="21" fill="#fff" stroke={INKS.ink} strokeWidth="2.5" />
@@ -94,10 +94,10 @@ export function Tour() {
       <dl className="mt-4 grid gap-1.5">
         {VIS.map((v) => (
           <div key={v.id} className="flex min-h-9 flex-wrap items-center gap-x-3">
-            <dt className="w-[112px] font-bold" style={{ color: v.c }}>{v.name}</dt>
+            <dt className="w-[112px] font-semibold" style={{ color: v.c }}>{v.name}</dt>
             <dd className="flex flex-wrap gap-1.5">
               {done.filter((e) => e[1] === v.id).map((e) => (
-                <motion.span key={e[0]} initial={{ scale: 0 }} animate={{ scale: 1 }} className="grid h-8 w-8 place-items-center rounded-lg text-[17px] font-bold text-white" style={{ background: v.c, ...serif }}>{e[0]}</motion.span>
+                <motion.span key={e[0]} initial={{ scale: 0 }} animate={{ scale: 1 }} className="grid h-8 w-8 place-items-center rounded-lg text-[17px] font-semibold text-white" style={{ background: v.c, ...serif }}>{e[0]}</motion.span>
               ))}
               {(!last || !done.some((e) => e[1] === v.id)) && <span className="text-[15px] text-ink-soft">si scrive {v.where}</span>}
             </dd>
@@ -128,9 +128,9 @@ export function Heights() {
       <ul className="mt-4 flex flex-col gap-3">
         {rows.map((r, i) => (
           <li key={r.l}>
-            <span className="flex flex-wrap justify-between gap-x-4 text-[15.5px] font-semibold"><span>{r.l}</span><M>{r.tex}</M></span>
+            <span className="flex flex-wrap justify-between gap-x-4 text-[15.5px] font-medium"><span>{r.l}</span><M>{r.tex}</M></span>
             <span className="mt-1 block h-6 rounded-md bg-paper">
-              <motion.span className="block h-full rounded-md border-2 border-ink" style={{ background: i === 2 ? 'var(--accent-2)' : 'var(--accent)', minWidth: 6 }} initial={false} animate={{ width: `${(r.v / top) * 100}%` }} transition={{ type: 'spring', stiffness: 150, damping: 22 }} />
+              <motion.span className="block h-full rounded-md border-[1.5px] border-line" style={{ background: i === 2 ? 'var(--accent-2)' : 'var(--accent)', minWidth: 6 }} initial={false} animate={{ width: `${(r.v / top) * 100}%` }} transition={{ type: 'spring', stiffness: 150, damping: 22 }} />
             </span>
           </li>
         ))}
@@ -144,13 +144,13 @@ type P = Record<string, [number, number]>
 interface Stage { p: P; e: [string, string][]; b: Record<string, string>; say: string }
 const swapX = (p: P): P => Object.fromEntries(Object.entries(p).map(([k, [x, y]]) => [k, [600 - x, y]]))
 const SS: Stage[] = [
-  { p: { u: [360, 46], v: [230, 118], T1: [140, 210], T2: [310, 210], T3: [470, 138] }, e: [['u', 'v'], ['v', 'T1'], ['v', 'T2'], ['u', 'T3']], b: { u: '+2', v: '+1' }, say: '$T_1$ è troppo profondo: $\\beta(u) = 2$ e $\\beta(v) \\ge 0$. È uno sbilanciamento **SS**.' },
-  { p: { v: [300, 46], u: [420, 118], T1: [150, 138], T2: [340, 210], T3: [500, 210] }, e: [['v', 'u'], ['v', 'T1'], ['u', 'T2'], ['u', 'T3']], b: { u: '0', v: '0' }, say: 'Rotazione a **destra** su $u$: $v$ sale, $u$ scende, $T_2$ cambia padre. Da sinistra a destra l’ordine è rimasto lo stesso.' },
+  { p: { u: [360, 46], v: [230, 118], T1: [140, 210], T2: [310, 210], T3: [470, 138] }, e: [['u', 'v'], ['v', 'T1'], ['v', 'T2'], ['u', 'T3']], b: { u: '+2', v: '+1' }, say: '$T_1$ è troppo profondo, con $\\beta(u) = 2$ e $\\beta(v) \\ge 0$. È uno sbilanciamento **SS**.' },
+  { p: { v: [300, 46], u: [420, 118], T1: [150, 138], T2: [340, 210], T3: [500, 210] }, e: [['v', 'u'], ['v', 'T1'], ['u', 'T2'], ['u', 'T3']], b: { u: '0', v: '0' }, say: 'Con la rotazione a **destra** su $u$, $v$ sale, $u$ scende, $T_2$ cambia padre. Da sinistra a destra l’ordine è rimasto lo stesso.' },
 ]
 const SD: Stage[] = [
-  { p: { u: [390, 40], v: [220, 104], w: [310, 168], T1: [120, 184], T2: [250, 254], T3: [370, 254], T4: [500, 124] }, e: [['u', 'v'], ['v', 'T1'], ['v', 'w'], ['w', 'T2'], ['w', 'T3'], ['u', 'T4']], b: { u: '+2', v: '−1' }, say: 'Il peso è *dentro*, sotto $w$: $\\beta(u) = 2$ e $\\beta(v) = -1$. È uno sbilanciamento **SD**, una rotazione sola non basta.' },
-  { p: { u: [390, 40], w: [260, 104], v: [160, 168], T1: [90, 254], T2: [220, 254], T3: [340, 184], T4: [500, 124] }, e: [['u', 'w'], ['w', 'v'], ['v', 'T1'], ['v', 'T2'], ['w', 'T3'], ['u', 'T4']], b: { u: '+2', w: '+1' }, say: 'Prima rotazione, a **sinistra** su $v$: ora il peso è tutto all’esterno, come nel caso SS.' },
-  { p: { w: [300, 46], v: [170, 120], u: [430, 120], T1: [100, 210], T2: [235, 210], T3: [365, 210], T4: [500, 210] }, e: [['w', 'v'], ['w', 'u'], ['v', 'T1'], ['v', 'T2'], ['u', 'T3'], ['u', 'T4']], b: { w: '0' }, say: 'Seconda rotazione, a **destra** su $u$: $w$ diventa la radice e tutto torna in equilibrio.' },
+  { p: { u: [390, 40], v: [220, 104], w: [310, 168], T1: [120, 184], T2: [250, 254], T3: [370, 254], T4: [500, 124] }, e: [['u', 'v'], ['v', 'T1'], ['v', 'w'], ['w', 'T2'], ['w', 'T3'], ['u', 'T4']], b: { u: '+2', v: '−1' }, say: 'Il peso è *dentro*, sotto $w$, con $\\beta(u) = 2$ e $\\beta(v) = -1$. È uno sbilanciamento **SD**, una rotazione sola non basta.' },
+  { p: { u: [390, 40], w: [260, 104], v: [160, 168], T1: [90, 254], T2: [220, 254], T3: [340, 184], T4: [500, 124] }, e: [['u', 'w'], ['w', 'v'], ['v', 'T1'], ['v', 'T2'], ['w', 'T3'], ['u', 'T4']], b: { u: '+2', w: '+1' }, say: 'Prima rotazione, a **sinistra** su $v$. Ora il peso è tutto all’esterno, come nel caso SS.' },
+  { p: { w: [300, 46], v: [170, 120], u: [430, 120], T1: [100, 210], T2: [235, 210], T3: [365, 210], T4: [500, 210] }, e: [['w', 'v'], ['w', 'u'], ['v', 'T1'], ['v', 'T2'], ['u', 'T3'], ['u', 'T4']], b: { w: '0' }, say: 'Seconda rotazione, a **destra** su $u$. $w$ diventa la radice e tutto torna in equilibrio.' },
 ]
 const flip = (S: Stage[], names: Record<string, string>, say: string[]): Stage[] => S.map((s, i) => {
   const f = (k: string) => names[k] ?? k
@@ -158,9 +158,9 @@ const flip = (S: Stage[], names: Record<string, string>, say: string[]): Stage[]
 })
 const CASES: Record<string, Stage[]> = {
   SS,
-  DD: flip(SS, { T1: 'T3', T3: 'T1' }, ['$T_3$ è troppo profondo: $\\beta(u) = -2$ e $\\beta(v) \\le 0$. È uno sbilanciamento **DD**.', 'Rotazione a **sinistra** su $u$: $v$ sale, $u$ scende, $T_2$ cambia padre. L’ordine da sinistra a destra è intatto.']),
+  DD: flip(SS, { T1: 'T3', T3: 'T1' }, ['$T_3$ è troppo profondo, con $\\beta(u) = -2$ e $\\beta(v) \\le 0$. È uno sbilanciamento **DD**.', 'Con la rotazione a **sinistra** su $u$, $v$ sale, $u$ scende, $T_2$ cambia padre. L’ordine da sinistra a destra è intatto.']),
   SD,
-  DS: flip(SD, { T1: 'T4', T2: 'T3', T3: 'T2', T4: 'T1' }, ['Il peso è *dentro*, sotto $w$: $\\beta(u) = -2$ e $\\beta(v) = 1$. È uno sbilanciamento **DS**.', 'Prima rotazione, a **destra** su $v$: ora il peso è all’esterno, come nel caso DD.', 'Seconda rotazione, a **sinistra** su $u$: $w$ diventa la radice.']),
+  DS: flip(SD, { T1: 'T4', T2: 'T3', T3: 'T2', T4: 'T1' }, ['Il peso è *dentro*, sotto $w$, con $\\beta(u) = -2$ e $\\beta(v) = 1$. È uno sbilanciamento **DS**.', 'Prima rotazione, a **destra** su $v$. Ora il peso è all’esterno, come nel caso DD.', 'Seconda rotazione, a **sinistra** su $u$. $w$ diventa la radice.']),
 }
 export function Rotations() {
   const [c, setC] = useState('SS')
@@ -186,9 +186,9 @@ export function Rotations() {
               </>
             ) : (
               <>
-                <circle r="22" fill={s.b[n]?.includes('2') ? '#ffd60a' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />
+                <circle r="22" fill={s.b[n]?.includes('2') ? '#f0cb69' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />
                 <text dy="0.32em" textAnchor="middle" fontSize="20" fontWeight="600" fill={INKS.ink} style={serifI}>{n}</text>
-                {s.b[n] && <text x="30" y="-12" fontSize="17" fontWeight="800" fill={s.b[n].includes('2') ? '#dc2434' : INKS.c}>{s.b[n]}</text>}
+                {s.b[n] && <text x="30" y="-12" fontSize="17" fontWeight="600" fill={s.b[n].includes('2') ? '#b34d3c' : INKS.c}>{s.b[n]}</text>}
               </>
             )}
           </motion.g>
@@ -198,7 +198,7 @@ export function Rotations() {
         <button className="btn btn-sm btn-ink" onClick={() => setK((k + 1) % S.length)}>
           {k === S.length - 1 ? <><RotateCcw size={15} /> Rivedi</> : <><RotateCw size={15} /> Ruota</>}
         </button>
-        <span className="flex items-center gap-2 text-[17px]"><span className="text-[15px] font-semibold text-ink-soft">In-ordine:</span><M>{inorder.map((n) => (n[0] === 'T' ? `T_${n[1]}` : n)).join('\\; ')}</M></span>
+        <span className="flex items-center gap-2 text-[17px]"><span className="text-[15px] font-medium text-ink-soft">In-ordine</span><M>{inorder.map((n) => (n[0] === 'T' ? `T_${n[1]}` : n)).join('\\; ')}</M></span>
       </div>
     </Fig>
   )
@@ -225,7 +225,7 @@ export function HashLoad() {
   return (
     <Fig title="Quando la tabella si riempie" hint="In orizzontale il fattore di carico $\\alpha$, in verticale il numero medio di celle da guardare." say={a > 0.75 ? `Con $\\alpha = ${a.toFixed(2).replace('.', '{,}')}$ una ricerca a vuoto guarda in media fino a $${fail(a).toFixed(1).replace('.', '{,}')}$ celle. Di solito oltre $0{,}75$ si passa a una tabella più grande.` : undefined}>
       <div className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]" aria-hidden>
-        {Array.from({ length: 20 }, (_, i) => <motion.span key={i} className="h-7 rounded-[5px] border-[1.5px] border-ink" animate={{ backgroundColor: full.has(i) ? '#1d1b4b' : '#ffffff' }} />)}
+        {Array.from({ length: 20 }, (_, i) => <motion.span key={i} className="h-7 rounded-[5px] border-[1.5px] border-line" animate={{ backgroundColor: full.has(i) ? '#21372f' : '#ffffff' }} />)}
       </div>
       <div className="mt-3"><Slide label="Fattore di carico $\\alpha = n/m$" value={a} min={0} max={0.95} step={0.05} onChange={setA} show={a.toFixed(2).replace('.', ',')} /></div>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full" role="img" aria-label={`Celle esaminate in media con alfa ${a}`}>
@@ -239,7 +239,7 @@ export function HashLoad() {
         {L.map((s) => (
           <li key={s.n} className="flex flex-wrap items-center gap-x-3 text-[15.5px]">
             <svg width="34" height="8" aria-hidden><line x1="2" x2="32" y1="4" y2="4" stroke={s.c} strokeWidth="4" strokeDasharray={s.d} strokeLinecap="round" /></svg>
-            <span className="font-semibold">{s.n}</span> <M>{s.tex}</M> <b className="ml-auto text-[18px]">{s.f(a).toFixed(2).replace('.', ',')}</b>
+            <span className="font-medium">{s.n}</span> <M>{s.tex}</M> <b className="ml-auto text-[18px]">{s.f(a).toFixed(2).replace('.', ',')}</b>
           </li>
         ))}
       </ul>
@@ -265,10 +265,10 @@ export function HeapIndex() {
     for (let q = 0; q < l; q++) start += d ** q
     return [((k - start + 0.5) / d ** l) * 600, 34 + l * (210 / maxL)]
   }
-  const tone = (k: number) => (k === i ? '#ffd60a' : kids.includes(k) ? 'var(--accent)' : i > 1 && k === par(i) ? 'var(--accent-2)' : '#fff')
+  const tone = (k: number) => (k === i ? '#f0cb69' : kids.includes(k) ? 'var(--accent)' : i > 1 && k === par(i) ? 'var(--accent-2)' : '#fff')
   const fg = (k: number) => (kids.includes(k) ? 'var(--on-accent)' : INKS.ink)
   return (
-    <Fig title="Un albero dentro un array" hint="Tocca un nodo o una cella: gli indici del padre e dei figli si calcolano, non serve nessun puntatore.">
+    <Fig title="Un albero dentro un array" hint="Tocca un nodo o una cella. Gli indici del padre e dei figli si calcolano, non serve nessun puntatore.">
       <Pick label="Numero di figli" value={d} onChange={(v) => { setD(v); setI(2) }} options={[2, 3, 4].map((v) => ({ id: v, label: `$d = ${v}$` }))} />
       <svg viewBox="0 0 600 280" className="mt-3 w-full" role="group" aria-label="Heap come albero">
         {Array.from({ length: n - 1 }, (_, j) => j + 2).map((k) => { const [a, b] = pos(par(k)); const [x, y] = pos(k); const on = par(k) === i || k === i; return <line key={k} x1={a} y1={b} x2={x} y2={y} stroke={on ? INKS.ink : INKS.rule} strokeWidth={on ? 3.5 : 2} /> })}
@@ -282,8 +282,8 @@ export function HeapIndex() {
       <ol className="mt-1 grid grid-cols-[repeat(13,minmax(0,1fr))]" aria-label="Heap come array">
         {HV.map((v, j) => (
           <li key={j}>
-            <button onClick={() => setI(j + 1)} aria-label={`Cella ${j + 1}, valore ${v}`} className="-ml-[2px] grid h-10 w-[calc(100%+2px)] place-items-center border-2 border-ink text-[16px] font-bold" style={{ background: tone(j + 1), color: fg(j + 1), ...serif }}>{v}</button>
-            <span className="block text-center text-[12px] font-bold text-lead">{j + 1}</span>
+            <button onClick={() => setI(j + 1)} aria-label={`Cella ${j + 1}, valore ${v}`} className="-ml-[2px] grid h-10 w-[calc(100%+2px)] place-items-center border-[1.5px] border-line text-[16px] font-semibold" style={{ background: tone(j + 1), color: fg(j + 1), ...serif }}>{v}</button>
+            <span className="block text-center text-[12px] font-semibold text-lead">{j + 1}</span>
           </li>
         ))}
       </ol>

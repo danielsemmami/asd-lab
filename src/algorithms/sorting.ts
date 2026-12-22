@@ -59,20 +59,20 @@ export const selectionSort: Algorithm = {
       m = i
       R.push(
         av(a, sortedTones(0, i - 1, { [i]: 'active' }), [{ i, label: 'i' }]),
-        `Iterazione i = ${i + 1}: cerchiamo il minimo in A[${i + 1}..${n}].`,
+        `Siamo a i = ${i + 1} e cerchiamo il minimo in A[${i + 1}..${n}].`,
         3,
         { i: i + 1 },
         { type: 'pick', target: 'cell', prompt: `Quale elemento verrà portato in posizione ${i + 1}? Tocca sul minimo di A[${i + 1}..${n}].`, answer: [`A:${ans}`], hint: 'Cerca il valore più piccolo nella parte non ancora ordinata (a destra di i, i compreso).' },
       )
       for (let j = i + 1; j < n; j++) {
         const less = (a[j].v as number) < (a[m].v as number)
-        R.push(av(a, sortedTones(0, i - 1, { [m]: 'active', [j]: 'compare' }), [{ i, label: 'i' }, { i: m, label: 'm' }, { i: j, label: 'j' }]), `Confronto A[${j + 1}] = ${a[j].v} con il minimo corrente ${a[m].v}${less ? ': nuovo minimo!' : '.'}`, 10, { i: i + 1, j: j + 1, m: m + 1 })
+        R.push(av(a, sortedTones(0, i - 1, { [m]: 'active', [j]: 'compare' }), [{ i, label: 'i' }, { i: m, label: 'm' }, { i: j, label: 'j' }]), `Confronto A[${j + 1}] = ${a[j].v} con il minimo corrente ${a[m].v}${less ? ', è il nuovo minimo.' : '.'}`, 10, { i: i + 1, j: j + 1, m: m + 1 })
         if (less) m = j
       }
       if (m !== i) {
         R.push(av(a, sortedTones(0, i - 1, { [i]: 'swap', [m]: 'swap' }), [{ i, label: 'i' }, { i: m, label: 'm' }]), `Scambio A[${i + 1}] = ${a[i].v} con A[${m + 1}] = ${a[m].v}.`, 5, { i: i + 1, m: m + 1 })
         swap(a, i, m)
-      } else R.push(av(a, sortedTones(0, i - 1, { [i]: 'active' })), `Il minimo è già in posizione ${i + 1}: nessuno scambio.`, 4)
+      } else R.push(av(a, sortedTones(0, i - 1, { [i]: 'active' })), `Il minimo è già in posizione ${i + 1}, non serve scambiare.`, 4)
       R.push(av(a, sortedTones(0, i)), `A[1..${i + 1}] è ordinato e definitivo.`, 7)
     }
     R.push(av(a, sortedTones(0, n - 1)), 'Array ordinato! Θ(n²) confronti in ogni caso.', 7)
@@ -80,19 +80,19 @@ export const selectionSort: Algorithm = {
   },
   costs: [{ op: 'SelectionSort', best: 'Θ(n²)', avg: 'Θ(n²)', worst: 'Θ(n²)', note: 'non stabile, in place, ≤ n−1 scambi' }],
   explain: `## Idea
-Dividi l'array in due parti: a sinistra la parte **già ordinata e definitiva**, a destra il resto. A ogni iterazione \`i\` cerchi il **minimo** in \`A[i..n]\` e lo scambi con \`A[i]\`.
+Immagina di mettere in fila delle persone per altezza, chiamando ogni volta la più bassa tra quelle rimaste. A sinistra cresce la parte **già ordinata e definitiva**, a destra c'è il resto. A ogni iterazione \`i\` cerchi il **minimo** in \`A[i..n]\` e lo scambi con \`A[i]\`.
 
 ## Perché funziona
-Invariante: dopo l'iterazione \`i\`, \`A[1..i]\` contiene gli \`i\` elementi più piccoli, in ordine. Quindi alla fine l'array è ordinato.
+Dopo l'iterazione \`i\` è sempre vero che \`A[1..i]\` contiene gli \`i\` elementi più piccoli, in ordine. Quindi alla fine l'array è ordinato.
 
 ## Costo
-- La ricerca del minimo su \`n−i+1\` elementi fa \`n−i\` confronti: in totale \`Σ(n−i) = n(n−1)/2 = Θ(n²)\`.
-- Il costo **non dipende** dall'input: caso ottimo, medio e pessimo sono tutti \`Θ(n²)\`.
-- Fa al massimo \`n−1\` scambi: utile quando scrivere in memoria costa molto.
+- La ricerca del minimo su \`n−i+1\` elementi fa \`n−i\` confronti, in totale \`Σ(n−i) = n(n−1)/2 = Θ(n²)\`.
+- Il costo **non dipende** dall'input, quindi caso ottimo, medio e pessimo sono tutti \`Θ(n²)\`.
+- Fa al massimo \`n−1\` scambi, ed è comodo quando scrivere in memoria costa molto.
 
 ## Proprietà
-- **Non è stabile**: lo scambio può portare un elemento oltre un altro con la stessa chiave (es. [2a, 2b, 1] → [1, 2b, 2a]).
-- È **in place**: usa memoria aggiuntiva \`O(1)\`.`,
+- **Non è stabile**. Lo scambio può portare un elemento oltre un altro con la stessa chiave, per esempio [2a, 2b, 1] diventa [1, 2b, 2a].
+- È **in place**, usa solo \`O(1)\` di memoria in più.`,
 }
 
 /* ----------------------------- InsertionSort ----------------------------- */
@@ -129,12 +129,12 @@ export const insertionSort: Algorithm = {
       // posizione finale
       let pos = i
       while (pos > 0 && (a[pos - 1].v as number) > (a[i].v as number)) pos--
-      R.push(av(a, sortedPart(i - 1, { [i]: 'active' }), [{ i, label: 'i' }]), `i = ${i + 1}: inseriamo ${a[i].v} nella parte ordinata A[1..${i}].`, 3, { i: i + 1 }, {
+      R.push(av(a, sortedPart(i - 1, { [i]: 'active' }), [{ i, label: 'i' }]), `Con i = ${i + 1} inseriamo ${a[i].v} nella parte ordinata A[1..${i}].`, 3, { i: i + 1 }, {
         type: 'pick',
         target: 'cell',
         prompt: `In quale posizione finirà ${a[i].v} dopo questa iterazione? Tocca la cella di destinazione.`,
         answer: [`A:${pos}`],
-        hint: `Scorre verso sinistra finché trova un elemento ≤ ${a[i].v} (gli uguali non vengono superati: stabilità).`,
+        hint: `Scorre verso sinistra finché trova un elemento ≤ ${a[i].v}. Gli uguali non si superano, ed è questo che lo rende stabile.`,
       })
       let j = i
       while (j > 0) {
@@ -152,19 +152,19 @@ export const insertionSort: Algorithm = {
   },
   costs: [{ op: 'InsertionSort', best: 'Θ(n)', avg: 'Θ(n²)', worst: 'Θ(n²)', note: 'stabile, in place, adattivo' }],
   explain: `## Idea
-Come ordinare le carte in mano: prendi la prossima carta e la fai scivolare a sinistra finché trovi una carta più piccola o uguale.
+È il modo in cui si ordinano le carte in mano. Prendi la prossima carta e la fai scivolare a sinistra finché trovi una carta più piccola o uguale.
 
 ## Differenza con SelectionSort
-Qui \`A[1..i]\` è **ordinato ma non definitivo**: un elemento più piccolo che arriva dopo può ancora spostare tutto.
+Qui \`A[1..i]\` è **ordinato ma non definitivo**, perché un elemento più piccolo che arriva dopo può ancora spostare tutto.
 
 ## Costo
-- **Caso ottimo** (array già ordinato): il while fa un solo confronto per iterazione → \`Θ(n)\`.
-- **Caso pessimo** (ordinato al contrario): l'elemento i fa \`i−1\` scambi → \`Σ(i−1) = Θ(n²)\`.
-- **Caso medio**: \`Θ(n²)\`.
+- Nel **caso ottimo** l'array è già ordinato. Il while fa un solo confronto per iterazione e il costo è \`Θ(n)\`.
+- Nel **caso pessimo** l'array è ordinato al contrario. L'elemento i fa \`i−1\` scambi, in tutto \`Σ(i−1) = Θ(n²)\`.
+- Nel **caso medio** è ancora \`Θ(n²)\`.
 
 ## Proprietà
-- **Stabile**: la condizione è \`A[j] < A[j−1]\` (stretta), quindi gli uguali non si scavalcano.
-- **In place** e **adattivo**: ottimo su array quasi ordinati.`,
+- È **stabile**. La condizione è \`A[j] < A[j−1]\` (stretta), quindi gli uguali non si scavalcano.
+- È **in place** e **adattivo**, quindi va benissimo su array quasi ordinati.`,
 }
 
 /* ------------------------------- MergeSort ------------------------------- */
@@ -215,7 +215,7 @@ export const mergeSort: Algorithm = {
     R.push(view(0, n - 1, []), 'Chiamata MergeSort(A, 1, n).', 1)
     const ms = (p: number, r: number, depth: number) => {
       if (p >= r) {
-        R.push(view(p, r, [], { [p]: 'active' }), `MergeSort(A, ${p + 1}, ${r + 1}): un solo elemento, già ordinato.`, 2, { p: p + 1, r: r + 1 })
+        R.push(view(p, r, [], { [p]: 'active' }), `MergeSort(A, ${p + 1}, ${r + 1}) ha un solo elemento, già ordinato.`, 2, { p: p + 1, r: r + 1 })
         return
       }
       const q = Math.floor((p + r) / 2)
@@ -232,17 +232,17 @@ export const mergeSort: Algorithm = {
         if (ask) asks++
         R.push(
           view(p, r, b, { [i]: 'compare', [j]: 'compare' }, [{ i, label: 'i' }, { i: j, label: 'j' }]),
-          `Merge di A[${p + 1}..${q + 1}] e A[${q + 2}..${r + 1}]: confronto ${a[i].v} e ${a[j].v}.`,
+          `Nel Merge di A[${p + 1}..${q + 1}] e A[${q + 2}..${r + 1}] confronto ${a[i].v} e ${a[j].v}.`,
           11,
           { i: i + 1, j: j + 1, k: b.length + 1 },
-          ask ? { type: 'pick', target: 'cell', prompt: `Quale elemento viene copiato in B[${b.length + 1}]?`, answer: [`A:${takeLeft ? i : j}`], hint: 'Si prende il più piccolo tra A[i] e A[j]; a parità si prende quello di sinistra (stabilità).' } : undefined,
+          ask ? { type: 'pick', target: 'cell', prompt: `Quale elemento viene copiato in B[${b.length + 1}]?`, answer: [`A:${takeLeft ? i : j}`], hint: 'Si prende il più piccolo tra A[i] e A[j]. A parità si prende quello di sinistra, così resta stabile.' } : undefined,
         )
         if (takeLeft) b.push({ ...a[i++] })
         else b.push({ ...a[j++] })
       }
       while (i <= q) b.push({ ...a[i++] })
       while (j <= r) b.push({ ...a[j++] })
-      R.push(view(p, r, b), 'Copio la parte rimasta: B contiene la fusione ordinata.', 15)
+      R.push(view(p, r, b), 'Copio la parte rimasta. Ora B contiene la fusione ordinata.', 15)
       for (let k = 0; k < b.length; k++) a[p + k] = b[k]
       const t: Record<number, Tone> = {}
       for (let x = p; x <= r; x++) t[x] = 'done'
@@ -255,19 +255,20 @@ export const mergeSort: Algorithm = {
     return R.frames
   },
   costs: [{ op: 'MergeSort', best: 'Θ(n log n)', avg: 'Θ(n log n)', worst: 'Θ(n log n)', note: 'stabile, NON in place (Θ(n) extra)' }],
-  explain: `## Divide-et-impera
-1. **Divide**: spezza \`A[p..r]\` a metà in \`q = ⌊(p+r)/2⌋\`.
-2. **Impera**: ordina ricorsivamente le due metà.
-3. **Combina**: \`Merge\` fonde due sequenze ordinate in tempo lineare usando l'array ausiliario \`B\`.
+  explain: `## Come funziona
+È come dividere un mazzo di carte tra due amici, farsi restituire le due metà già in ordine e poi riunirle guardando solo le due carte in cima. Questo modo di procedere si chiama divide-et-impera.
+1. Spezza \`A[p..r]\` a metà in \`q = ⌊(p+r)/2⌋\` (**divide**).
+2. Ordina ricorsivamente le due metà (**impera**).
+3. Con \`Merge\` (**combina**) fonde due sequenze ordinate in tempo lineare usando l'array ausiliario \`B\`.
 
 ## Ricorrenza
-\`T(n) = 2T(n/2) + Θ(n)\`. Con il Master Theorem: \`a = 2, b = 2, α = log₂2 = 1 = β\` → \`Θ(n log n)\`.
+\`T(n) = 2T(n/2) + Θ(n)\`. Con il Master Theorem si ha \`a = 2, b = 2, α = log₂2 = 1 = β\`, quindi \`Θ(n log n)\`.
 
 ## Proprietà
-- Il costo è \`Θ(n log n)\` **in ogni caso**: la divisione non dipende dai valori.
-- **Stabile** grazie a \`A[i] ≤ A[j]\` nel Merge (a parità vince la metà sinistra).
-- **Non in place**: serve l'array \`B\` di dimensione \`Θ(n)\`.
-- Ottimo asintoticamente tra gli ordinamenti per confronto (limite inferiore \`Ω(n log n)\`).`,
+- Il costo è \`Θ(n log n)\` **in ogni caso**, perché la divisione non dipende dai valori.
+- È **stabile** grazie a \`A[i] ≤ A[j]\` nel Merge (a parità vince la metà sinistra).
+- **Non è in place**, serve l'array \`B\` di dimensione \`Θ(n)\`.
+- È ottimo asintoticamente tra gli ordinamenti per confronto (limite inferiore \`Ω(n log n)\`).`,
 }
 
 /* ------------------------------- QuickSort ------------------------------- */
@@ -317,19 +318,19 @@ export const quickSort: Algorithm = {
       if (p > r) return
       if (p === r) {
         fixed.add(p)
-        R.push(av(a, base(p, r)), `QuickSort(A, ${p + 1}, ${r + 1}): un elemento, già al suo posto.`, 2)
+        R.push(av(a, base(p, r)), `QuickSort(A, ${p + 1}, ${r + 1}) ha un elemento, già al suo posto.`, 2)
         return
       }
       const x = a[r].v as number
       // posizione finale del pivot
       let cnt = 0
       for (let k = p; k < r; k++) if ((a[k].v as number) <= x) cnt++
-      R.push(av(a, base(p, r, { [r]: 'pivot' }), [{ i: r, label: 'x' }]), `Partition(A, ${p + 1}, ${r + 1}): pivot x = A[${r + 1}] = ${x}.`, 8, { p: p + 1, r: r + 1, x }, {
+      R.push(av(a, base(p, r, { [r]: 'pivot' }), [{ i: r, label: 'x' }]), `In Partition(A, ${p + 1}, ${r + 1}) il pivot è x = A[${r + 1}] = ${x}.`, 8, { p: p + 1, r: r + 1, x }, {
         type: 'pick',
         target: 'cell',
         prompt: `In quale posizione finirà il pivot ${x} alla fine di Partition? (conta quanti elementi di A[${p + 1}..${r}] sono ≤ ${x})`,
         answer: [`A:${p + cnt}`],
-        hint: `Ci sono ${cnt} elementi ≤ ${x}: il pivot va subito dopo di loro.`,
+        hint: `Gli elementi ≤ ${x} sono ${cnt}, e il pivot va subito dopo di loro.`,
       })
       let i = p - 1
       for (let j = p; j < r; j++) {
@@ -344,13 +345,13 @@ export const quickSort: Algorithm = {
           for (let k = p; k <= i; k++) t2[k] = 'frontier'
           t2[i] = 'swap'
           if (j !== i) t2[j] = 'swap'
-          R.push(av(a, base(p, r, t2), [{ i, label: 'i' }, { i: j, label: 'j' }]), `Swap(A, ${i + 1}, ${j + 1}); i = ${i + 1}.`, 12, { i: i + 1, j: j + 1, x })
+          R.push(av(a, base(p, r, t2), [{ i, label: 'i' }, { i: j, label: 'j' }]), `Swap(A, ${i + 1}, ${j + 1}) e i diventa ${i + 1}.`, 12, { i: i + 1, j: j + 1, x })
         }
       }
       swap(a, i + 1, r)
       const q = i + 1
       fixed.add(q)
-      R.push(av(a, base(p, r, { [q]: 'pivot' }), [{ i: q, label: 'q' }]), `Il pivot ${x} va in posizione q = ${q + 1}: a sinistra tutti ≤, a destra tutti >.`, 16, { q: q + 1 })
+      R.push(av(a, base(p, r, { [q]: 'pivot' }), [{ i: q, label: 'q' }]), `Il pivot ${x} va in posizione q = ${q + 1}. A sinistra sono tutti ≤, a destra tutti >.`, 16, { q: q + 1 })
       qs(p, q - 1)
       qs(q + 1, r)
     }
@@ -360,15 +361,15 @@ export const quickSort: Algorithm = {
   },
   costs: [{ op: 'QuickSort', best: 'Θ(n log n)', avg: 'Θ(n log n)', worst: 'Θ(n²)', note: 'non stabile, in place' }],
   explain: `## Idea
-Scegli un **pivot** (qui l'ultimo elemento \`A[r]\`), **partiziona** l'array così che a sinistra ci siano gli elementi \`≤ pivot\` e a destra quelli \`>\`, metti il pivot in mezzo (posizione definitiva) e ricorri sulle due parti. Niente fase di combinazione.
+Scegli un **pivot** (qui l'ultimo elemento \`A[r]\`), **partiziona** l'array così che a sinistra ci siano gli elementi \`≤ pivot\` e a destra quelli \`>\`, metti il pivot in mezzo (posizione definitiva) e ricorri sulle due parti. Alla fine non c'è niente da ricombinare.
 
 ## Partition (Lomuto)
-\`i\` indica l'ultima posizione della zona "≤ pivot". \`j\` scorre da \`p\` a \`r−1\`: se \`A[j] ≤ x\` lo scambi in \`i+1\`. Alla fine \`Swap(A, i+1, r)\`. Costo \`Θ(r−p+1)\`.
+\`i\` indica l'ultima posizione della zona "≤ pivot". \`j\` scorre da \`p\` a \`r−1\` e se \`A[j] ≤ x\` lo scambi in \`i+1\`. Alla fine c'è \`Swap(A, i+1, r)\`. Il costo è \`Θ(r−p+1)\`.
 
 ## Costo
-- **Ottimo**: partizioni bilanciate → \`T(n) = 2T(n/2) + Θ(n) = Θ(n log n)\`.
-- **Pessimo**: partizioni sbilanciate (array **già ordinato** o ordinato al contrario!) → \`T(n) = T(n−1) + Θ(n) = Θ(n²)\`.
-- **Medio**: \`O(n log n)\`. Con \`RPartition\` (pivot casuale) il caso pessimo diventa improbabilissimo.
+- Nel caso **ottimo** le partizioni sono bilanciate e \`T(n) = 2T(n/2) + Θ(n) = Θ(n log n)\`.
+- Nel caso **pessimo** sono sbilanciate e \`T(n) = T(n−1) + Θ(n) = Θ(n²)\`. Succede con un array **già ordinato** o ordinato al contrario.
+- Nel caso **medio** è \`O(n log n)\`. Con \`RPartition\`, che sceglie il pivot a caso, il caso pessimo diventa molto improbabile.
 
 ## Proprietà
 - Non stabile, in place.
@@ -443,7 +444,7 @@ export const countingSort: Algorithm = {
     for (let i = 0; i < k; i++) {
       if (B[i] > 0 && asks < 5) {
         asks++
-        R.push(view({}, { [i]: 'active' }), `Fase di riscrittura: il valore ${i + lo} compare ${B[i]} volte.`, 10, { i: i + 1, j: j + 1 }, { type: 'number', prompt: `In quale posizione j di A verrà scritta la prima copia di ${i + lo}?`, answer: j + 1, hint: 'Conta quanti elementi più piccoli ci sono: j = (somma dei contatori precedenti) + 1.' })
+        R.push(view({}, { [i]: 'active' }), `Ora si riscrive. Il valore ${i + lo} compare ${B[i]} volte.`, 10, { i: i + 1, j: j + 1 }, { type: 'number', prompt: `In quale posizione j di A verrà scritta la prima copia di ${i + lo}?`, answer: j + 1, hint: 'Conta quanti elementi più piccoli ci sono. j è la somma dei contatori precedenti, più 1.' })
       }
       while (B[i] > 0) {
         a[j] = { id: a[j].id, v: i + lo }
@@ -461,24 +462,24 @@ export const countingSort: Algorithm = {
     R.push(view(ta), `Ordinato in Θ(n + k) = Θ(${n} + ${k}).`, 14)
     return R.frames
   },
-  costs: [{ op: 'CountingSort', worst: 'Θ(n + k)', note: 'k = b − a + 1; lineare se k = O(n)' }],
+  costs: [{ op: 'CountingSort', worst: 'Θ(n + k)', note: 'k = b − a + 1, lineare se k = O(n)' }],
   explain: `## Idea
-Se le chiavi sono **interi in un intervallo piccolo** \`[a, b]\`, non serve confrontarle: basta **contare** quante volte compare ciascun valore (array \`B\` di \`k = b − a + 1\` contatori) e poi riscriverle in ordine.
+Se le chiavi sono **interi in un intervallo piccolo** \`[a, b]\`, non serve confrontarle. Basta **contare** quante volte compare ciascun valore (array \`B\` di \`k = b − a + 1\` contatori) e poi riscriverle in ordine.
 
 ## Costo
-\`Θ(n + k)\`: un passaggio per contare, uno per riscrivere. Se \`k = O(n)\` è **lineare**: batte il limite \`Ω(n log n)\` perché **non è un ordinamento per confronti**.
+Costa \`Θ(n + k)\`, con un passaggio per contare e uno per riscrivere. Se \`k = O(n)\` è **lineare**. Può scendere sotto il limite \`Ω(n log n)\` perché **non è un ordinamento per confronti**.
 
 ## Versione per chiavi (CountingSort2)
-Per ordinare record (chiave + dati) e in modo **stabile**:
-1. conta le occorrenze in \`B\`;
-2. fai le **somme prefisse**: \`B[i] = B[i] + B[i−1]\` → \`B[i]\` = numero di chiavi \`≤ i + a − 1\`;
-3. scorri \`A\` **da destra a sinistra** e metti \`A[i]\` in \`C[B[A[i].key − a + 1]]\`, poi decrementa.
+Serve per ordinare record (chiave e dati) in modo **stabile**.
+1. Conta le occorrenze in \`B\`.
+2. Fai le **somme prefisse** \`B[i] = B[i] + B[i−1]\`, così \`B[i]\` è il numero di chiavi \`≤ i + a − 1\`.
+3. Scorri \`A\` **da destra a sinistra** e metti \`A[i]\` in \`C[B[A[i].key − a + 1]]\`, poi decrementa.
 
-Scorrere da destra è ciò che garantisce la stabilità, ed è ciò che serve a RadixSort.
+Scorrendo da destra l'ordinamento è stabile, e a RadixSort serve proprio questo.
 
 ## Quando non conviene
-- Inadatto se \`k ≫ n\` (es. chiavi fino a 10⁹).
-- Spazio aggiuntivo \`Θ(k)\` (versione semplice) o \`Θ(n + k)\` (per chiavi).`,
+- Non va bene se \`k ≫ n\`, per esempio con chiavi fino a 10⁹.
+- Usa spazio in più, \`Θ(k)\` nella versione semplice e \`Θ(n + k)\` in quella per chiavi.`,
 }
 
 /* ------------------------------- RadixSort ------------------------------- */
@@ -503,30 +504,30 @@ export const radixSort: Algorithm = {
       const sorted = a.slice().sort((x, y) => dig(x.v as number) - dig(y.v as number)) // sort JS è stabile
       const first = a.indexOf(sorted[0])
       const name = i === 0 ? 'unità' : i === 1 ? 'decine' : i === 2 ? 'centinaia' : `cifra ${i + 1}`
-      R.push({ kind: 'array', cells: cellsClone(a), showIndex: true, digit: i, pad }, `Passata ${i + 1}: ordiniamo stabilmente sulle ${name}.`, 4, { i: i + 1 }, {
+      R.push({ kind: 'array', cells: cellsClone(a), showIndex: true, digit: i, pad }, `Alla passata ${i + 1} ordiniamo stabilmente sulle ${name}.`, 4, { i: i + 1 }, {
         type: 'pick',
         target: 'cell',
         prompt: `Quale elemento sarà in prima posizione dopo l'ordinamento sulle ${name}?`,
         answer: [`A:${first}`],
-        hint: 'Cerca la cifra evidenziata più piccola; a parità vince chi viene prima (ordinamento stabile).',
+        hint: 'Cerca la cifra evidenziata più piccola. A parità passa chi viene prima, perché l’ordinamento è stabile.',
       })
       a = sorted
       R.push({ kind: 'array', cells: cellsClone(a), showIndex: true, digit: i, pad, tones: { 0: 'active' } }, `Dopo la passata sulle ${name}. Gli elementi con la stessa cifra mantengono l'ordine precedente.`, 4, { i: i + 1 })
     }
     const t: Record<number, Tone> = {}
     a.forEach((_, k) => (t[k] = 'done'))
-    R.push({ kind: 'array', cells: cellsClone(a), showIndex: true, tones: t, pad }, `Ordinato con ${d} passate di CountingSort: Θ(d(n + k)), qui k = 10.`, 5)
+    R.push({ kind: 'array', cells: cellsClone(a), showIndex: true, tones: t, pad }, `Ordinato con ${d} passate di CountingSort. Il costo è Θ(d(n + k)), e qui k = 10.`, 5)
     return R.frames
   },
-  costs: [{ op: 'RadixSort', worst: 'Θ(d(n + k))', note: 'd cifre in base k; usa un sort stabile' }],
+  costs: [{ op: 'RadixSort', worst: 'Θ(d(n + k))', note: 'd cifre in base k, con un ordinamento stabile' }],
   explain: `## Idea
 Ordina le chiavi **una cifra alla volta**, dalla **meno significativa** alla più significativa, usando a ogni passata un ordinamento **stabile** (tipicamente CountingSort per chiavi, con \`k = 10\` in base decimale).
 
 ## Perché serve la stabilità
-Dopo la passata sulla cifra \`i\`, le chiavi sono ordinate rispetto alle ultime \`i\` cifre. La passata successiva riordina sulla cifra \`i+1\`: a parità di quella cifra, la stabilità **conserva** l'ordine ottenuto prima.
+Dopo la passata sulla cifra \`i\`, le chiavi sono ordinate rispetto alle ultime \`i\` cifre. La passata successiva riordina sulla cifra \`i+1\`. A parità di quella cifra, la stabilità **conserva** l'ordine ottenuto prima.
 
 ## Costo
-\`d\` passate da \`Θ(n + k)\` → \`Θ(d(n + k))\`. Con \`d\` costante e \`k = O(n)\` è lineare.
+Sono \`d\` passate da \`Θ(n + k)\`, in tutto \`Θ(d(n + k))\`. Con \`d\` costante e \`k = O(n)\` è lineare.
 
 ## Negli esercizi
 Di solito parti da un array e scrivi come diventa dopo ogni passata. I numeri con meno cifre si completano con zeri a sinistra.`,
@@ -538,7 +539,7 @@ export const binarySearch: Algorithm = {
   name: 'Ricerca binaria',
   chapter: 2,
   important: true,
-  blurb: 'Dimezza lo spazio di ricerca a ogni passo: T(n) = T(n/2) + 1 = Θ(log n).',
+  blurb: 'È come cercare una parola nel dizionario. A ogni passo butta via metà delle pagine, quindi T(n) = T(n/2) + 1 = Θ(log n).',
   pseudo: [
     'function BinSearch(Array A[1…n], Int x, Int i, Int j) → Int',
     '  if i > j then',
@@ -580,7 +581,7 @@ export const binarySearch: Algorithm = {
     R.push({ kind: 'array', cells: a, showIndex: true, tones: {} }, `Cerchiamo x = ${target} in A[1..${vals.length}] (ordinato).`, 1, { x: target })
     for (;;) {
       if (i > j) {
-        R.push({ kind: 'array', cells: a, showIndex: true, tones: tn(i, j) }, `i > j: spazio vuoto, ${target} non c'è → −1.`, 3, { i: i + 1, j: j + 1 })
+        R.push({ kind: 'array', cells: a, showIndex: true, tones: tn(i, j) }, `i > j, non c’è più niente da guardare. ${target} non c’è e la risposta è −1.`, 3, { i: i + 1, j: j + 1 })
         break
       }
       const m = Math.floor((i + j) / 2)
@@ -593,10 +594,10 @@ export const binarySearch: Algorithm = {
       })
       const v = vals[m]
       if (v === target) {
-        R.push({ kind: 'array', cells: a, showIndex: true, tones: tn(i, j, { [m]: 'done' }), pointers: [{ i: m, label: 'm' }] }, `A[${m + 1}] = ${v} = x: trovato in posizione ${m + 1}!`, 7, { i: i + 1, j: j + 1, m: m + 1 })
+        R.push({ kind: 'array', cells: a, showIndex: true, tones: tn(i, j, { [m]: 'done' }), pointers: [{ i: m, label: 'm' }] }, `A[${m + 1}] = ${v} = x. Trovato in posizione ${m + 1}.`, 7, { i: i + 1, j: j + 1, m: m + 1 })
         break
       }
-      R.push({ kind: 'array', cells: a, showIndex: true, tones: tn(i, j, { [m]: 'compare' }), pointers: [{ i: m, label: 'm' }] }, `A[${m + 1}] = ${v} ${v > target ? '>' : '<'} ${target}: proseguo a ${v > target ? 'sinistra' : 'destra'}.`, v > target ? 9 : 11, { i: i + 1, j: j + 1, m: m + 1 })
+      R.push({ kind: 'array', cells: a, showIndex: true, tones: tn(i, j, { [m]: 'compare' }), pointers: [{ i: m, label: 'm' }] }, `A[${m + 1}] = ${v} ${v > target ? '>' : '<'} ${target}, quindi proseguo a ${v > target ? 'sinistra' : 'destra'}.`, v > target ? 9 : 11, { i: i + 1, j: j + 1, m: m + 1 })
       if (v > target) j = m - 1
       else i = m + 1
     }
@@ -604,14 +605,14 @@ export const binarySearch: Algorithm = {
   },
   costs: [{ op: 'BinSearch', best: 'O(1)', worst: 'Θ(log n)' }],
   explain: `## Idea
-In un array **ordinato** confronta \`x\` con l'elemento centrale: se è più piccolo cerca a sinistra, se è più grande a destra. Ogni passo **dimezza** lo spazio.
+In un array **ordinato** confronta \`x\` con l'elemento centrale. Se è più piccolo cerca a sinistra, se è più grande a destra. Ogni passo **dimezza** lo spazio.
 
 ## Ricorrenza
-\`T(n) = T(n/2) + 1\` (caso pessimo: \`x\` non c'è). Master Theorem semplificato: \`a = 1, b = 2, α = log₂1 = 0 = β\` → \`Θ(n⁰ log n) = Θ(log n)\`.
+\`T(n) = T(n/2) + 1\` nel caso pessimo, quando \`x\` non c'è. Con il Master Theorem semplificato \`a = 1, b = 2, α = log₂1 = 0 = β\`, quindi \`Θ(n⁰ log n) = Θ(log n)\`.
 
 ## Da ricordare
-- Caso ottimo \`O(1)\` (x proprio al centro).
-- La base del logaritmo non conta: \`Θ(log₂n) = Θ(log₁₀n)\`.
+- Il caso ottimo è \`O(1)\`, quando x è proprio al centro.
+- La base del logaritmo non conta, infatti \`Θ(log₂n) = Θ(log₁₀n)\`.
 - Funziona solo su array **ordinati** con accesso diretto (non sulle liste concatenate).`,
 }
 

@@ -27,14 +27,14 @@ export const hanoi: Algorithm = {
         }
         pegs[c].push(pegs[a].pop()!)
         moves++
-        R.push(v(d), `Disco ${d}: piolo ${a + 1} → piolo ${c + 1}.`, 3, { mosse: moves })
+        R.push(v(d), `Il disco ${d} va dal piolo ${a + 1} al piolo ${c + 1}.`, 3, { mosse: moves })
         return
       }
       go(a, c, b, k - 1)
       const d = pegs[a][pegs[a].length - 1]
       pegs[c].push(pegs[a].pop()!)
       moves++
-      R.push(v(d), `Disco ${d} (il più grande del sotto-problema): piolo ${a + 1} → piolo ${c + 1}.`, 6, { mosse: moves })
+      R.push(v(d), `Il disco ${d}, il più grande del sottoproblema, va dal piolo ${a + 1} al piolo ${c + 1}.`, 6, { mosse: moves })
       go(b, a, c, k - 1)
     }
     go(0, 1, 2, N)
@@ -51,7 +51,7 @@ Spostare \`n\` dischi dal piolo 1 al 3, uno alla volta, senza mai mettere un dis
 3. Sposta \`n−1\` dischi da 2 a 3.
 
 ## Costo
-\`T(1) = 1\`, \`T(n) = 2T(n−1) + 1\`. Per iterazione: \`T(n) = 2ⁿ − 1\`. Il Master Theorem **non si applica** (il sottoproblema è \`n−1\`, non \`n/b\`). Si dimostra che \`2ⁿ − 1\` mosse sono anche il minimo.`,
+\`T(1) = 1\`, \`T(n) = 2T(n−1) + 1\`. Per iterazione si trova \`T(n) = 2ⁿ − 1\`. Il Master Theorem **non si applica** (il sottoproblema è \`n−1\`, non \`n/b\`). Si dimostra che \`2ⁿ − 1\` mosse sono anche il minimo.`,
 }
 
 /* ------------------------------ Resto greedy ----------------------------- */
@@ -79,7 +79,7 @@ export const restoGreedy: Algorithm = {
         { kind: 'array', title: 'Monete usate per taglio', key: 'N', cells: cnt.map((c, i) => ({ id: `n${i}`, v: c })), showIndex: true },
       ],
     })
-    Rr.push(view(), `Resto da erogare: ${R}.`, 2, { R })
+    Rr.push(view(), `Devo dare ${R} di resto.`, 2, { R })
     let nm = 0
     let i = 0
     let asks = 0
@@ -90,18 +90,18 @@ export const restoGreedy: Algorithm = {
         R -= k * coins[i]
         nm += k
         cnt[i] += k
-        Rr.push(view({ [i]: 'done' }), `Prendo ${k} × ${coins[i]}: resta ${R}.`, 7, { R, i: i + 1, nm })
+        Rr.push(view({ [i]: 'done' }), `Prendo ${k} × ${coins[i]} e resta ${R}.`, 7, { R, i: i + 1, nm })
       }
       i++
     }
-    Rr.push(view(), R > 0 ? `Resta ${R}: resto non erogabile con il greedy!` : `Totale monete: ${nm}.`, R > 0 ? 12 : 13, { nm })
+    Rr.push(view(), R > 0 ? `Resta ${R}, e il greedy non riesce a darlo.` : `In tutto le monete sono ${nm}.`, R > 0 ? 12 : 13, { nm })
     return Rr.frames
   },
   explain: `## Strategia greedy
-A ogni passo fai la scelta che **sembra migliore adesso** e non tornare mai indietro: qui, la moneta più grande che non supera il resto.
+A ogni passo fai la scelta che **sembra migliore adesso** e non torni mai indietro. Qui è la moneta più grande che non supera il resto.
 
 ## Quando funziona
-Con l'euro (200, 100, 50, 20, 10, 5, 2, 1) il greedy è ottimo: è un **sistema monetario canonico**. In generale **no**: con tagli \`[6, 5, 4, 3]\` e \`R = 13\` il greedy prende 6 + 6 e resta 1 (fallisce), mentre 5 + 4 + 4 funziona. Per questi casi serve la **programmazione dinamica** (vedi Imbianchino preciso).`,
+Con l'euro (200, 100, 50, 20, 10, 5, 2, 1) il greedy è ottimo, perché è un **sistema monetario canonico**. In generale **no**. Con tagli \`[6, 5, 4, 3]\` e \`R = 13\` il greedy prende 6 + 6 e resta 1 (fallisce), mentre 5 + 4 + 4 funziona. Per questi casi serve la **programmazione dinamica** (vedi Imbianchino preciso).`,
 }
 
 /* ---------------------------- Imbianchino preciso ------------------------- */
@@ -110,7 +110,7 @@ export const imbianchino: Algorithm = {
   name: 'Imbianchino preciso (min barattoli)',
   chapter: 10,
   important: true,
-  blurb: 'DP: m[L] = min su i di 1 + m[L − vol[i]]; risolve il resto con tagli qualsiasi.',
+  blurb: 'Vuoi comprare la vernice giusta con meno barattoli possibile. Si calcola m[L] = min su i di 1 + m[L − vol[i]], e la stessa idea risolve il resto con tagli qualsiasi.',
   pseudo: ['function MinBarattoli(Int L, Int vol[1…n]) → Int', '  m[0] = 0', '  for l = 1, …, L do', '    m[l] = ∞', '    for i = 1, …, n do', '      if vol[i] ≤ l and 1 + m[l − vol[i]] < m[l] then', '        m[l] = 1 + m[l − vol[i]]', '      end if', '    end for', '  end for', '  return m[L]          ▷ ∞ = impossibile'],
   fields: [
     { key: 'L', label: 'Litri L', type: 'number', min: 1, max: 24 },
@@ -132,7 +132,7 @@ export const imbianchino: Algorithm = {
         { kind: 'array', title: 'm[l] = minimo numero di barattoli per l litri', key: 'M', cells: m.map((x, i) => ({ id: `m${i}`, v: fmt(x) })), tones: tn, indexBase: 0, showIndex: true },
       ],
     })
-    R.push(view({ 0: 'done' }), 'Caso base: m[0] = 0 (zero litri, zero barattoli).', 2)
+    R.push(view({ 0: 'done' }), 'Il caso base è m[0] = 0, cioè zero litri e zero barattoli.', 2)
     let asks = 0
     for (let l = 1; l <= Lm; l++) {
       let best = INF
@@ -142,10 +142,10 @@ export const imbianchino: Algorithm = {
       v.forEach((x) => { if (x <= l) deps[l - x] = 'compare' })
       const ask = asks < 6 && l >= 3 && (l % 2 === 1 || l === Lm)
       if (ask) asks++
-      R.push(view({ ...deps, [l]: 'active' }), `m[${l}]: guardo m[${l} − vol[i]] per ogni barattolo che entra.`, 6, { l }, ask ? { type: 'number', prompt: `Quanto vale m[${l}]? (scrivi -1 se impossibile)`, answer: best === INF ? -1 : best, hint: `min tra ${v.filter((x) => x <= l).map((x) => `1 + m[${l - x}]`).join(', ') || 'nessuna opzione'}` } : undefined)
+      R.push(view({ ...deps, [l]: 'active' }), `Per m[${l}] guardo m[${l} − vol[i]] per ogni barattolo che ci sta.`, 6, { l }, ask ? { type: 'number', prompt: `Quanto vale m[${l}]? (scrivi -1 se impossibile)`, answer: best === INF ? -1 : best, hint: `min tra ${v.filter((x) => x <= l).map((x) => `1 + m[${l - x}]`).join(', ') || 'nessuna opzione'}` } : undefined)
       m[l] = best
       from[l] = arg
-      R.push(view({ [l]: best === INF ? 'bad' : 'done' }), best === INF ? `m[${l}] = ∞: impossibile.` : `m[${l}] = ${best} (ultimo barattolo da ${v[arg]}).`, 7, { l })
+      R.push(view({ [l]: best === INF ? 'bad' : 'done' }), best === INF ? `m[${l}] = ∞, con questi barattoli non si può.` : `m[${l}] = ${best} (ultimo barattolo da ${v[arg]}).`, 7, { l })
     }
     const path: Record<number, Tone> = {}
     const used: number[] = []
@@ -158,19 +158,19 @@ export const imbianchino: Algorithm = {
       }
       path[0] = 'path'
     }
-    R.push(view(path), m[Lm] === INF ? `Impossibile ottenere esattamente ${Lm} litri.` : `Risposta: ${m[Lm]} barattoli (${used.join(' + ')} = ${Lm}).`, 11)
+    R.push(view(path), m[Lm] === INF ? `Impossibile ottenere esattamente ${Lm} litri.` : `Bastano ${m[Lm]} barattoli (${used.join(' + ')} = ${Lm}).`, 11)
     return R.frames
   },
-  costs: [{ op: 'MinBarattoli (DP)', worst: 'Θ(L · n)', note: 'pseudo-polinomiale; la versione ricorsiva è esponenziale' }],
+  costs: [{ op: 'MinBarattoli (DP)', worst: 'Θ(L · n)', note: 'pseudo-polinomiale, la versione ricorsiva è esponenziale' }],
   explain: `## Sottostruttura ottima
-\`m(0) = 0\`; se nessun barattolo entra \`m(L) = ∞\`; altrimenti
+\`m(0) = 0\`, e se nessun barattolo ci sta \`m(L) = ∞\`. Altrimenti
 \`m(L) = min { 1 + m(L − vol[i]) : vol[i] ≤ L }\`.
 
 ## Perché non divide-et-impera puro
-La ricorsione diretta ricalcola gli stessi sottoproblemi moltissime volte (albero esponenziale). Ma i sottoproblemi distinti sono solo \`L + 1\`: li calcoliamo **una volta sola**, dal più piccolo al più grande, in una tabella. Questa è la **programmazione dinamica**.
+La ricorsione diretta ricalcola gli stessi sottoproblemi moltissime volte (albero esponenziale). Ma i sottoproblemi distinti sono solo \`L + 1\`, e li calcoliamo **una volta sola**, dal più piccolo al più grande, in una tabella. Questa è la **programmazione dinamica**.
 
 ## Costo
-\`Θ(L · n)\` tempo, \`Θ(L)\` spazio. È **pseudo-polinomiale**: polinomiale nel valore \`L\`, non nella sua dimensione in bit.
+\`Θ(L · n)\` tempo, \`Θ(L)\` spazio. È **pseudo-polinomiale**, cioè polinomiale nel valore \`L\`, non nella sua dimensione in bit.
 
 ## Ricostruire la soluzione
 Si memorizza quale barattolo ha dato il minimo e si risale da \`L\`.`,
@@ -193,7 +193,7 @@ export const knapsack: Algorithm = {
   name: 'Problema dello zaino 0/1',
   chapter: 10,
   important: true,
-  blurb: 'V[i, j] = max(V[i−1, j], V[i−1, j − p[i]] + v[i]): prendo o non prendo l’oggetto i.',
+  blurb: 'Hai uno zaino che regge un certo peso e devi scegliere cosa portare. Per ogni oggetto ci si chiede se conviene prenderlo o lasciarlo, con V[i, j] = max(V[i−1, j], V[i−1, j − p[i]] + v[i]).',
   pseudo: ['function Zaino(Int p[1..n], Int v[1..n], Int P) → Int', '  for j = 0, …, P do V[0, j] = 0', '  for i = 1, …, n do', '    for j = 0, …, P do', '      V[i, j] = V[i − 1, j]                    ▷ non prendo i', '      if p[i] ≤ j and V[i − 1, j − p[i]] + v[i] > V[i, j] then', '        V[i, j] = V[i − 1, j − p[i]] + v[i]      ▷ prendo i', '        K[i, j] = true', '      end if', '  return V[n, P]'],
   fields: [
     { key: 'p', label: 'Pesi p[]', type: 'numbers', maxLen: 6 },
@@ -217,7 +217,7 @@ export const knapsack: Algorithm = {
     const rowHeads = ['∅', ...pp.map((x, i) => `${i + 1} (p${x}, v${vv[i]})`)]
     const colHeads = Array.from({ length: Pm + 1 }, (_, j) => j)
     const view = (tn: Record<string, Tone> = {}): View => ({ kind: 'matrix', cells: V.map((r) => [...r]), rowHeads, colHeads, tones: tn, corner: 'i \\ j' })
-    R.push(view(), 'Riga 0: senza oggetti il valore è 0 per ogni capacità.', 2)
+    R.push(view(), 'Nella riga 0, senza oggetti, il valore è 0 per ogni capacità.', 2)
     let asks = 0
     for (let i = 1; i <= n; i++) {
       for (let j = 0; j <= Pm; j++) {
@@ -229,7 +229,7 @@ export const knapsack: Algorithm = {
         const ask = asks < 8 && j >= 2 && (i + j) % 3 === 0
         if (ask) asks++
         if (ask || j === pp[i - 1] || j === Pm) {
-          R.push(view(tn), yes >= 0 ? `V[${i},${j}]: non prendo → ${no}; prendo → V[${i - 1},${j - pp[i - 1]}] + ${vv[i - 1]} = ${yes}.` : `V[${i},${j}]: l'oggetto ${i} (peso ${pp[i - 1]}) non entra → ${no}.`, yes >= 0 ? 6 : 5, { i, j }, ask ? { type: 'number', prompt: `Quanto vale V[${i}, ${j}]?`, answer: val, hint: `max(V[${i - 1},${j}]${yes >= 0 ? `, V[${i - 1},${j - pp[i - 1]}] + ${vv[i - 1]}` : ''})` } : undefined)
+          R.push(view(tn), yes >= 0 ? `Per V[${i},${j}], se non lo prendo ho ${no}, se lo prendo ho V[${i - 1},${j - pp[i - 1]}] + ${vv[i - 1]} = ${yes}.` : `Per V[${i},${j}] l’oggetto ${i} pesa ${pp[i - 1]} e non ci sta, quindi resta ${no}.`, yes >= 0 ? 6 : 5, { i, j }, ask ? { type: 'number', prompt: `Quanto vale V[${i}, ${j}]?`, answer: val, hint: `max(V[${i - 1},${j}]${yes >= 0 ? `, V[${i - 1},${j - pp[i - 1]}] + ${vv[i - 1]}` : ''})` } : undefined)
         }
         V[i][j] = val
       }
@@ -247,7 +247,7 @@ export const knapsack: Algorithm = {
       }
     }
     path[`0,${j}`] = 'path'
-    R.push(view(path), `Valore massimo V[${n},${Pm}] = ${V[n][Pm]}. Oggetti scelti: {${chosen.reverse().join(', ')}}.`, 10)
+    R.push(view(path), `Il valore massimo è V[${n},${Pm}] = ${V[n][Pm]}. Gli oggetti scelti sono {${chosen.reverse().join(', ')}}.`, 10)
     return R.frames
   },
   costs: [{ op: 'Zaino 0/1 (DP)', worst: 'Θ(n · P)', note: 'pseudo-polinomiale' }],
@@ -258,16 +258,16 @@ export const knapsack: Algorithm = {
 Né "prendi il più prezioso" né "prendi il miglior rapporto valore/peso" garantiscono l'ottimo (il secondo funziona solo per lo zaino **frazionario**).
 
 ## Sottoproblemi
-\`V[i, j]\` = valore massimo usando i primi \`i\` oggetti con capacità \`j\`.
+\`V[i, j]\` è il valore massimo usando i primi \`i\` oggetti con capacità \`j\`.
 - \`V[0, j] = 0\`
-- se \`p[i] > j\`: \`V[i, j] = V[i−1, j]\`
-- altrimenti: \`V[i, j] = max(V[i−1, j], V[i−1, j − p[i]] + v[i])\`
+- se \`p[i] > j\` allora \`V[i, j] = V[i−1, j]\`
+- altrimenti \`V[i, j] = max(V[i−1, j], V[i−1, j − p[i]] + v[i])\`
 
 ## Ricostruzione
-Parti da \`V[n, P]\`: se \`V[i, j] ≠ V[i−1, j]\` l'oggetto \`i\` è stato preso e \`j = j − p[i]\` (oppure usa la matrice \`K\`).
+Parti da \`V[n, P]\`. Se \`V[i, j] ≠ V[i−1, j]\` l'oggetto \`i\` è stato preso e \`j = j − p[i]\` (oppure usa la matrice \`K\`).
 
 ## Costo
-\`Θ(nP)\`: pseudo-polinomiale.`,
+\`Θ(nP)\`, quindi è pseudo-polinomiale.`,
 }
 
 /* ------------------------ Sottovettore somma massima ---------------------- */
@@ -276,7 +276,7 @@ export const maxSubarray: Algorithm = {
   name: 'Sottovettore di somma massima',
   chapter: 10,
   important: true,
-  blurb: 'Da Θ(n³) a Θ(n log n) (divide-et-impera) a Θ(n) con la DP: S[i] = max(S[i−1] + V[i], V[i]).',
+  blurb: 'Trova il tratto di numeri vicini con la somma più grande. Provandoli tutti costa Θ(n³), con divide-et-impera Θ(n log n), con la programmazione dinamica Θ(n) grazie a S[i] = max(S[i−1] + V[i], V[i]).',
   pseudo: ['function SottovettoreMax(Real V[1…n]) → Real', '  S[1] = V[1]', '  imax = 1', '  for i = 2, …, n do', '    if S[i − 1] + V[i] ≥ V[i] then', '      S[i] = S[i − 1] + V[i]', '    else', '      S[i] = V[i]', '    end if', '    if S[i] > S[imax] then', '      imax = i', '    end if', '  end for', '  return S[imax]'],
   fields: [{ key: 'V', label: 'Vettore V (anche negativi)', type: 'numbers', maxLen: 14 }],
   defaults: { V: [3, -5, 10, 2, -3, 1, 4, -8, 7, -6, -1] },
@@ -302,16 +302,16 @@ export const maxSubarray: Algorithm = {
       const val = ext >= v[i] ? ext : v[i]
       const ask = asks < 6 && i % 2 === 1
       if (ask) asks++
-      R.push(view({ [i]: 'active' }, { [i - 1]: 'compare' }), `S[${i + 1}]: estendo (S[${i}] + V[${i + 1}] = ${ext}) o riparto da V[${i + 1}] = ${v[i]}?`, 5, { i: i + 1, imax: imax + 1 }, ask ? { type: 'number', prompt: `Quanto vale S[${i + 1}]?`, answer: val, hint: `max(${S[i - 1]} + ${v[i]}, ${v[i]})` } : undefined)
+      R.push(view({ [i]: 'active' }, { [i - 1]: 'compare' }), `Per S[${i + 1}], estendo (S[${i}] + V[${i + 1}] = ${ext}) o riparto da V[${i + 1}] = ${v[i]}?`, 5, { i: i + 1, imax: imax + 1 }, ask ? { type: 'number', prompt: `Quanto vale S[${i + 1}]?`, answer: val, hint: `max(${S[i - 1]} + ${v[i]}, ${v[i]})` } : undefined)
       S[i] = val
       if (val > (S[imax] as number)) imax = i
-      R.push(view({}, { [i]: ext >= v[i] ? 'done' : 'swap', [imax]: 'path' }), ext >= v[i] ? `Estendo: S[${i + 1}] = ${val}.` : `Riparto: S[${i + 1}] = ${val}.`, ext >= v[i] ? 6 : 8, { i: i + 1, imax: imax + 1 })
+      R.push(view({}, { [i]: ext >= v[i] ? 'done' : 'swap', [imax]: 'path' }), ext >= v[i] ? `Estendo, S[${i + 1}] = ${val}.` : `Riparto, S[${i + 1}] = ${val}.`, ext >= v[i] ? 6 : 8, { i: i + 1, imax: imax + 1 })
     }
     let start = imax
     while (S[start] !== v[start]) start--
     const tv: Record<number, Tone> = {}
     for (let k = start; k <= imax; k++) tv[k] = 'path'
-    R.push(view(tv, { [imax]: 'path' }), `Somma massima ${S[imax]}: sottovettore V[${start + 1}..${imax + 1}] (l'inizio si trova risalendo finché S[i] = V[i]).`, 14)
+    R.push(view(tv, { [imax]: 'path' }), `La somma massima è ${S[imax]}, con il sottovettore V[${start + 1}..${imax + 1}]. L’inizio si trova risalendo finché S[i] = V[i].`, 14)
     return R.frames
   },
   costs: [
@@ -324,18 +324,18 @@ export const maxSubarray: Algorithm = {
 Dato \`V[1..n]\` (anche negativi), trova il sottovettore **non vuoto** di elementi contigui con somma massima.
 
 ## Quattro soluzioni
-1. **Θ(n³)**: per ogni \`(i, j)\` ricalcola la somma.
-2. **Θ(n²)**: per ogni \`i\` accumula la somma mentre \`j\` avanza.
-3. **Θ(n log n)** divide-et-impera: la soluzione sta tutta a sinistra di \`m\`, tutta a destra, oppure **attraversa** \`m\` (si calcola con due scansioni lineari).
-4. **Θ(n)** programmazione dinamica: \`S[i]\` = miglior somma di un sottovettore che **termina in i**. Conviene estendere quello che termina in \`i−1\` solo se \`S[i−1] ≥ 0\`: \`S[i] = max(S[i−1] + V[i], V[i])\`. La risposta è \`max S[i]\`.
+1. In **Θ(n³)**, per ogni \`(i, j)\` si ricalcola la somma.
+2. In **Θ(n²)**, per ogni \`i\` si accumula la somma mentre \`j\` avanza.
+3. In **Θ(n log n)** con divide-et-impera, perché la soluzione sta tutta a sinistra di \`m\`, tutta a destra, oppure **attraversa** \`m\` (si calcola con due scansioni lineari).
+4. In **Θ(n)** con la programmazione dinamica, dove \`S[i]\` è la miglior somma di un sottovettore che **termina in i**. Conviene estendere quello che termina in \`i−1\` solo se \`S[i−1] ≥ 0\`, cioè \`S[i] = max(S[i−1] + V[i], V[i])\`. La risposta è \`max S[i]\`.
 
-Con la versione ottimizzata bastano due variabili (\`cur\`, \`best\`): spazio \`O(1)\`.`,
+Con la versione ottimizzata bastano due variabili (\`cur\`, \`best\`) e lo spazio è \`O(1)\`.`,
 }
 
 /* ------------------------------- Fibonacci ------------------------------- */
 export const fibonacci: Algorithm = {
   id: 'fibonacci',
-  name: 'Fibonacci: ricorsione vs memoization',
+  name: 'Fibonacci, con ricorsione e con memoization',
   chapter: 10,
   blurb: 'Con la ricorsione semplice costa Θ(φⁿ). Se salvi i risultati già calcolati scende a Θ(n).',
   pseudo: (inp) =>
@@ -365,7 +365,7 @@ export const fibonacci: Algorithm = {
       if (mode === 'memo' && cache[k] !== -1) {
         nodes[me].tone = 'path'
         nodes[me].sub = `= ${cache[k]} (cache)`
-        R.push(view(), `F(${k}) è già in cache: nessuna ricorsione.`, 2, { chiamate: calls })
+        R.push(view(), `F(${k}) è già in cache, non serve ricalcolarlo.`, 2, { chiamate: calls })
         return cache[k]
       }
       R.push(view(), `Chiamata F(${k}).`, mode === 'memo' ? 3 : 2, { chiamate: calls })
@@ -396,13 +396,13 @@ export const fibonacci: Algorithm = {
     { op: 'Fib con 3 variabili', worst: 'Θ(n)', note: 'spazio Θ(1)' },
   ],
   explain: `## Il problema della ricorsione
-\`FibRic(n)\` richiama \`FibRic(n−1)\` e \`FibRic(n−2)\`, che a loro volta ricalcolano gli stessi valori: l'albero delle chiamate ha \`Θ(φⁿ)\` nodi, con \`φ ≈ 1.618\`.
+\`FibRic(n)\` richiama \`FibRic(n−1)\` e \`FibRic(n−2)\`, che a loro volta ricalcolano gli stessi valori. L'albero delle chiamate ha \`Θ(φⁿ)\` nodi, con \`φ ≈ 1.618\`.
 
 ## Memoization (top-down)
-Si salva ogni risultato in \`cache[]\`: ogni \`F(k)\` viene calcolato **una sola volta**. Tempo \`Θ(n)\`.
+Si salva ogni risultato in \`cache[]\`, così ogni \`F(k)\` viene calcolato **una sola volta**. Il tempo è \`Θ(n)\`.
 
 ## Iterativa (bottom-up)
-Riempie \`f[1..n]\` da sinistra. Poiché servono solo gli ultimi due valori, bastano **3 variabili**: spazio \`O(1)\`.
+Riempie \`f[1..n]\` da sinistra. Poiché servono solo gli ultimi due valori, bastano **3 variabili** e lo spazio è \`O(1)\`.
 
 ## Quando si usa la programmazione dinamica
 Quando gli stessi sottoproblemi tornano più volte, come qui. Se il problema chiede un massimo o un minimo serve anche la **sottostruttura ottima**.`,
@@ -413,9 +413,9 @@ export const seamCarving: Algorithm = {
   id: 'seam-carving',
   name: 'Seam Carving',
   chapter: 10,
-  blurb: 'Cucitura verticale di peso minimo: W[i, j] = E[i, j] + min dei tre vicini sopra.',
-  pseudo: ['function CalcolaW(Real E[1..M, 1..N])', '  for j = 1, …, N do W[1, j] = E[1, j]', '  for i = 2, …, M do', '    for j = 1, …, N do', '      m = W[i − 1, j]', '      if j > 1 and W[i − 1, j − 1] < m then m = W[i − 1, j − 1]', '      if j < N and W[i − 1, j + 1] < m then m = W[i − 1, j + 1]', '      W[i, j] = E[i, j] + m', '  return W', 'TrovaCucitura: parti dal minimo dell’ultima riga e risali scegliendo il vicino minimo'],
-  fields: [{ key: 'E', label: 'Matrice E (righe separate da ;)', type: 'text' }],
+  blurb: 'Serve a stringere una foto senza rovinare le parti importanti. Si cerca la cucitura verticale di peso minimo con W[i, j] = E[i, j] + min dei tre vicini sopra.',
+  pseudo: ['function CalcolaW(Real E[1..M, 1..N])', '  for j = 1, …, N do W[1, j] = E[1, j]', '  for i = 2, …, M do', '    for j = 1, …, N do', '      m = W[i − 1, j]', '      if j > 1 and W[i − 1, j − 1] < m then m = W[i − 1, j − 1]', '      if j < N and W[i − 1, j + 1] < m then m = W[i − 1, j + 1]', '      W[i, j] = E[i, j] + m', '  return W', 'Per trovare la cucitura parti dal minimo dell’ultima riga e risali scegliendo il vicino minimo'],
+  fields: [{ key: 'E', label: 'Matrice E (righe separate da punto e virgola)', type: 'text' }],
   defaults: { E: '1 0 2 9 8; 9 2 8 4 7; 8 8 1 7 8; 1 0 6 5 7' },
   random: (r) => {
     const M = r.int(4, 5)
@@ -442,7 +442,7 @@ export const seamCarving: Algorithm = {
       ],
     })
     for (let j = 0; j < N; j++) W[0][j] = rows[0][j]
-    R.push(view(Object.fromEntries(rows[0].map((_, j) => [`0,${j}`, 'done' as Tone]))), 'Prima riga: W[1, j] = E[1, j].', 2)
+    R.push(view(Object.fromEntries(rows[0].map((_, j) => [`0,${j}`, 'done' as Tone]))), 'Nella prima riga W[1, j] = E[1, j].', 2)
     let asks = 0
     for (let i = 1; i < M; i++) {
       for (let j = 0; j < N; j++) {
@@ -470,18 +470,18 @@ export const seamCarving: Algorithm = {
       seam.unshift(j)
       path[`${i - 1},${j}`] = 'path'
     }
-    R.push(view(path), `Cucitura di peso minimo ${Math.min(...(W[M - 1] as number[]))}: colonne ${seam.map((c) => c + 1).join(' → ')}.`, 10)
+    R.push(view(path), `La cucitura di peso minimo vale ${Math.min(...(W[M - 1] as number[]))} e passa per le colonne ${seam.map((c) => c + 1).join(' → ')}.`, 10)
     return R.frames
   },
   costs: [{ op: 'Forza bruta', worst: 'O(N · 3^M)' }, { op: 'DP (CalcolaW + TrovaCucitura)', worst: 'Θ(M · N)' }],
   explain: `## Problema
-Ridimensionare un'immagine togliendo una **cucitura verticale**: un pixel per riga, ciascuno nella stessa colonna del precedente o in una adiacente. Si vuole quella di **peso (importanza) minimo**.
+Ridimensionare un'immagine togliendo una **cucitura verticale**, cioè un pixel per riga, ciascuno nella stessa colonna del precedente o in una adiacente. Si vuole quella di **peso (importanza) minimo**.
 
 ## DP
-\`W[i, j]\` = peso minimo di una cucitura che parte dalla prima riga e arriva al pixel \`(i, j)\`:
+\`W[i, j]\` è il peso minimo di una cucitura che parte dalla prima riga e arriva al pixel \`(i, j)\`.
 \`W[1, j] = E[1, j]\`, \`W[i, j] = E[i, j] + min(W[i−1, j−1], W[i−1, j], W[i−1, j+1])\`.
 
-La cucitura ottima termina nel minimo dell'ultima riga; si ricostruisce **risalendo** e scegliendo ogni volta il vicino minimo nella riga sopra.
+La cucitura ottima termina nel minimo dell'ultima riga. Si ricostruisce **risalendo** e scegliendo ogni volta il vicino minimo nella riga sopra.
 
 ## Costo
 \`Θ(MN)\` contro le \`O(3^M)\` cuciture possibili.`,
@@ -519,7 +519,7 @@ export const levenshtein: Algorithm = {
     const L: (number | null)[][] = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : null)))
     const R = new Rec()
     const view = (tn: Record<string, Tone> = {}): View => ({ kind: 'matrix', cells: L.map((r) => [...r]), rowHeads: ['ε', ...a.split('')], colHeads: ['ε', ...b.split('')], tones: tn, corner: 'S \\ T' })
-    R.push(view(), 'Casi base: trasformare un prefisso nella stringa vuota (e viceversa) costa la sua lunghezza.', 2)
+    R.push(view(), 'Si parte dai casi base. Trasformare un prefisso nella stringa vuota (e viceversa) costa la sua lunghezza.', 2)
     let asks = 0
     for (let i = 1; i <= n; i++)
       for (let j = 1; j <= m; j++) {
@@ -550,15 +550,15 @@ export const levenshtein: Algorithm = {
       }
     }
     path['0,0'] = 'path'
-    R.push(view(path), `Distanza = ${L[n][m]}. Operazioni: ${ops.join(', ') || 'nessuna'}.`, 10)
+    R.push(view(path), `La distanza è ${L[n][m]}. ${ops.length ? `Le operazioni sono ${ops.join(', ')}` : 'Non serve nessuna operazione'}.`, 10)
     return R.frames
   },
   costs: [{ op: 'Levenshtein (DP)', worst: 'Θ(n · m)', note: 'spazio riducibile a Θ(min(n, m))' }],
   explain: `## Problema
-Distanza di edit tra \`S\` e \`T\`: minimo numero di **inserimenti**, **cancellazioni** e **sostituzioni** di un carattere.
+È la distanza di edit tra \`S\` e \`T\`, cioè il minimo numero di **inserimenti**, **cancellazioni** e **sostituzioni** di un carattere.
 
 ## Sottoproblemi
-\`L[i, j]\` = distanza tra i prefissi \`S[1..i]\` e \`T[1..j]\`.
+\`L[i, j]\` è la distanza tra i prefissi \`S[1..i]\` e \`T[1..j]\`.
 - \`L[i, 0] = i\` (cancello tutto), \`L[0, j] = j\` (inserisco tutto)
 - \`L[i, j] = min(L[i−1, j] + 1, L[i, j−1] + 1, L[i−1, j−1] + c)\` con \`c = 0\` se \`S[i] = T[j]\`, altrimenti 1.
 
@@ -634,21 +634,21 @@ export const huffman: Algorithm = {
       R.push(view({ [a.id]: 'active', [b.id]: 'compare' }), `Estraggo z1 = ${a.f}${a.c ? ` (${a.c})` : ''} e z2 = ${b.f}${b.c ? ` (${b.c})` : ''}.`, 6)
       nodes[z.id] = { id: z.id, label: z.f, children: [a.id, b.id] }
       roots = roots.filter((x) => x !== a.id && x !== b.id).concat(z.id)
-      R.push(view({ [z.id]: 'done' }), `Nuovo nodo ${z.f} = ${a.f} + ${b.f}: sinistra → 0, destra → 1.`, 9)
+      R.push(view({ [z.id]: 'done' }), `Nasce il nodo ${z.f} = ${a.f} + ${b.f}. A sinistra si scrive 0, a destra 1.`, 9)
     }
     const total = chars.reduce((s, ch, i) => s + fr[i] * codes[ch].length, 0)
-    R.push({ kind: 'stack', views: [view(), { kind: 'text', title: 'Codici', lines: chars.map((ch, i) => `${ch}: ${codes[ch]}  (f = ${fr[i]})`).concat(`Bit totali: Σ f·|codice| = ${total}`) }] }, 'Codici ottenuti leggendo i cammini radice-foglia.', 11)
+    R.push({ kind: 'stack', views: [view(), { kind: 'text', title: 'Codici', lines: chars.map((ch, i) => `${ch}: ${codes[ch]}  (f = ${fr[i]})`).concat(`In tutto i bit sono Σ f·|codice| = ${total}`) }] }, 'Codici ottenuti leggendo i cammini radice-foglia.', 11)
     return R.frames
   },
   costs: [{ op: 'Huffman', worst: 'O(n log n)', note: 'con coda di priorità a heap' }],
   explain: `## Codici prefissi
-Nessun codice è prefisso di un altro, quindi la decodifica è univoca: si scende nell'albero (0 = sinistra, 1 = destra) fino a una foglia e si riparte dalla radice.
+Nessun codice è prefisso di un altro, quindi la decodifica è univoca. Si scende nell'albero (0 = sinistra, 1 = destra) fino a una foglia e si riparte dalla radice.
 
 ## Algoritmo greedy
 Metti tutti i caratteri in una **coda di priorità** min per frequenza. Per \`n−1\` volte estrai i due alberi con frequenza minima, fondili sotto un nuovo nodo con la somma delle frequenze e reinserisci.
 
 ## Ottimalità
-Huffman minimizza \`Σ f(c) · profondità(c)\`. Idea della dimostrazione: i due caratteri meno frequenti possono sempre stare come fratelli al livello più profondo di un albero ottimo.
+Huffman minimizza \`Σ f(c) · profondità(c)\`. Per dimostrarlo si osserva che i due caratteri meno frequenti possono sempre stare come fratelli al livello più profondo di un albero ottimo.
 
 ## Costo
 \`O(n log n)\` con un heap.`,
@@ -657,7 +657,7 @@ Huffman minimizza \`Σ f(c) · profondità(c)\`. Idea della dimostrazione: i due
 /* ------------------------------- SJF ------------------------------------- */
 export const sjf: Algorithm = {
   id: 'sjf',
-  name: 'Scheduling: Shortest Job First',
+  name: 'Shortest Job First',
   chapter: 10,
   blurb: 'Esegue prima i lavori più brevi, così il tempo medio di attesa è il minimo possibile.',
   pseudo: ['function ShortestJobFirst(Int t[1..n]) → Int[1..n]', '  π = OrdinaIndiciCrescente(t)', '  att = 0', '  tot = 0', '  for k = 1, …, n do', '    tot = tot + att', '    att = att + t[π[k]]', '  end for', '  return π'],
@@ -679,7 +679,7 @@ export const sjf: Algorithm = {
       return tot
     }
     const naive = T.map((_, i) => i)
-    R.push({ kind: 'stack', views: [{ kind: 'timeline', title: 'Ordine di arrivo', items: items(-1, naive) }, { kind: 'text', lines: [`Attesa totale nell'ordine di arrivo: ${totFor(naive)}`] }] }, 'Lavori nell’ordine dato.', 1)
+    R.push({ kind: 'stack', views: [{ kind: 'timeline', title: 'Ordine di arrivo', items: items(-1, naive) }, { kind: 'text', lines: [`Nell’ordine di arrivo l’attesa totale sarebbe ${totFor(naive)}`] }] }, 'Lavori nell’ordine dato.', 1)
     R.push({ kind: 'timeline', title: 'Ordine di arrivo', items: items(-1, naive) }, 'Quale eseguire per primo?', 2, undefined, { type: 'choice', prompt: 'Quale lavoro esegue per primo SJF?', options: T.map((x, i) => `J${i + 1} (durata ${x})`), answer: order[0] })
     let att = 0
     let tot = 0
@@ -687,17 +687,17 @@ export const sjf: Algorithm = {
       const wait = att
       tot += att
       att += T[order[k]]
-      R.push({ kind: 'timeline', title: 'Ordine SJF', items: items(k, order) }, `Eseguo J${order[k] + 1} (durata ${T[order[k]]}): ha atteso ${wait}. Attesa totale ${tot}.`, 6, { k: k + 1, att, tot })
+      R.push({ kind: 'timeline', title: 'Ordine SJF', items: items(k, order) }, `Eseguo J${order[k] + 1}, che dura ${T[order[k]]} e ha atteso ${wait}. L’attesa totale sale a ${tot}.`, 6, { k: k + 1, att, tot })
     }
-    R.push({ kind: 'stack', views: [{ kind: 'timeline', title: 'Ordine SJF', items: items(order.length, order) }, { kind: 'text', lines: [`Attesa totale SJF: ${tot} (media ${(tot / T.length).toFixed(2)})`, `Ordine di arrivo: ${totFor(naive)}`] }] }, 'SJF è ottimo.', 9)
+    R.push({ kind: 'stack', views: [{ kind: 'timeline', title: 'Ordine SJF', items: items(order.length, order) }, { kind: 'text', lines: [`Con SJF l’attesa totale è ${tot} (media ${(tot / T.length).toFixed(2)})`, `Nell’ordine di arrivo era ${totFor(naive)}`] }] }, 'SJF è ottimo.', 9)
     return R.frames
   },
   costs: [{ op: 'SJF', worst: 'Θ(n log n)', note: 'domina l’ordinamento' }],
   explain: `## Problema
-\`n\` lavori con durate \`t[i]\` su un'unica risorsa. Il tempo di attesa di un lavoro è la somma delle durate di quelli eseguiti prima. Minimizza l'attesa totale (equivalentemente, media).
+\`n\` lavori con durate \`t[i]\` su un'unica risorsa. Il tempo di attesa di un lavoro è la somma delle durate di quelli eseguiti prima. Si vuole l'attesa totale più piccola possibile, o quella media, che è lo stesso. È la fila alle poste, dove conviene far passare prima chi deve solo ritirare una busta.
 
 ## Greedy
-Esegui i lavori in ordine di **durata crescente**. Il lavoro in posizione \`k\` contribuisce \`t·(n−k)\` all'attesa totale: conviene che i lavori lunghi abbiano un coefficiente piccolo, cioè vengano eseguiti tardi.
+Esegui i lavori in ordine di **durata crescente**. Il lavoro in posizione \`k\` contribuisce \`t·(n−k)\` all'attesa totale. Conviene che i lavori lunghi abbiano un coefficiente piccolo, cioè vengano eseguiti tardi.
 
 ## Dimostrazione (scambio)
 Se in una soluzione un lavoro più lungo precede uno più corto, scambiarli non aumenta l'attesa totale. Ripetendo si arriva all'ordine SJF.`,
@@ -708,7 +708,7 @@ export const karatsuba: Algorithm = {
   id: 'karatsuba',
   name: 'Moltiplicazione di interi (Karatsuba)',
   chapter: 10,
-  blurb: 'Tre moltiplicazioni ricorsive invece di quattro: Θ(n^log₂3) ≈ Θ(n^1.59).',
+  blurb: 'Un modo di moltiplicare numeri molto lunghi facendo tre prodotti al posto di quattro. Costa Θ(n^log₂3) ≈ Θ(n^1.59).',
   pseudo: ['function Karatsuba(Int X, Int Y, Int n) → Int', '  if n = 1 then return X · Y', '  X1, X0 = le n/2 cifre più e meno significative di X', '  Y1, Y0 = le n/2 cifre più e meno significative di Y', '  P2 = Karatsuba(X1, Y1, n/2)', '  P3 = Karatsuba(X0, Y0, n/2)', '  P1 = Karatsuba(X1 + X0, Y1 + Y0, n/2)', '  return P2 · 10ⁿ + (P1 − P2 − P3) · 10^(n/2) + P3'],
   fields: [
     { key: 'X', label: 'X (fino a 4 cifre)', type: 'number', min: 0, max: 9999 },
@@ -736,7 +736,7 @@ export const karatsuba: Algorithm = {
         if (asks++ < 2) R.push(view(), `Caso base ${a}·${b}.`, 2, { n: len }, { type: 'number', prompt: `Quanto vale ${a} · ${b}?`, answer: res })
         nodes[me].tone = 'done'
         nodes[me].sub = `${tag} = ${res}`
-        R.push(view(), `Caso base: ${a}·${b} = ${res}.`, 2, { n: len })
+        R.push(view(), `È il caso base, ${a}·${b} = ${res}.`, 2, { n: len })
         return res
       }
       const half = len / 2
@@ -745,7 +745,7 @@ export const karatsuba: Algorithm = {
       const a0 = a % p
       const b1 = Math.floor(b / p)
       const b0 = b % p
-      R.push(view(), `Divido: X1 = ${a1}, X0 = ${a0}, Y1 = ${b1}, Y0 = ${b0}.`, 3, { n: len })
+      R.push(view(), `Divido e ottengo X1 = ${a1}, X0 = ${a0}, Y1 = ${b1}, Y0 = ${b0}.`, 3, { n: len })
       const P2 = go(a1, b1, half, me, 'P2')
       const P3 = go(a0, b0, half, me, 'P3')
       const P1 = go(a1 + a0, b1 + b0, half, me, 'P1')
@@ -756,7 +756,7 @@ export const karatsuba: Algorithm = {
       return res
     }
     const res = go(x0, y0, n, null, 'X·Y')
-    R.push(view(), `${x0} × ${y0} = ${res}: ${id} chiamate. Con 4 chiamate per livello sarebbero state Θ(n²).`, 8)
+    R.push(view(), `${x0} × ${y0} = ${res}, con ${id} chiamate. Con 4 chiamate per livello sarebbero state Θ(n²).`, 8)
     return R.frames
   },
   costs: [
@@ -766,12 +766,12 @@ export const karatsuba: Algorithm = {
   ],
   explain: `## Divide-et-impera ingenuo
 \`X = X1·10^(n/2) + X0\`, \`Y = Y1·10^(n/2) + Y0\`, quindi
-\`XY = X1Y1·10ⁿ + (X1Y0 + X0Y1)·10^(n/2) + X0Y0\`: 4 prodotti di metà dimensione. \`T(n) = 4T(n/2) + Θ(n)\` → \`α = log₂4 = 2 > 1\` → \`Θ(n²)\`: nessun guadagno!
+\`XY = X1Y1·10ⁿ + (X1Y0 + X0Y1)·10^(n/2) + X0Y0\`. Sono 4 prodotti di metà dimensione. Da \`T(n) = 4T(n/2) + Θ(n)\` si ha \`α = log₂4 = 2 > 1\`, cioè \`Θ(n²)\`, e non si è guadagnato niente.
 
 ## Il trucco di Karatsuba
-\`X1Y0 + X0Y1 = (X1 + X0)(Y1 + Y0) − X1Y1 − X0Y0\`. Bastano **3** prodotti: \`P2 = X1Y1\`, \`P3 = X0Y0\`, \`P1 = (X1+X0)(Y1+Y0)\`.
+\`X1Y0 + X0Y1 = (X1 + X0)(Y1 + Y0) − X1Y1 − X0Y0\`. Bastano **3** prodotti, \`P2 = X1Y1\`, \`P3 = X0Y0\`, \`P1 = (X1+X0)(Y1+Y0)\`.
 
-\`T(n) = 3T(n/2) + Θ(n)\` → \`α = log₂3 ≈ 1.585 > 1\` → \`Θ(n^1.585)\`.`,
+Da \`T(n) = 3T(n/2) + Θ(n)\` si ha \`α = log₂3 ≈ 1.585 > 1\`, quindi \`Θ(n^1.585)\`.`,
 }
 
 export const techniqueAlgorithms = [hanoi, restoGreedy, imbianchino, knapsack, maxSubarray, fibonacci, seamCarving, levenshtein, huffman, sjf, karatsuba]

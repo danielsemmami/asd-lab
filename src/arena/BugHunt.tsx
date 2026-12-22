@@ -15,7 +15,7 @@ import { makeRng } from '../lib/rng'
 
 const ROUNDS = 8
 const LIVES = 3
-const RED = '#dc2434'
+const RED = '#b34d3c'
 const AREAS: { id: string; name: string; ch: number[] }[] = [
   { id: 'tutto', name: 'Tutti i capitoli', ch: [] },
   { id: 'ordine', name: 'Ricerca e ordinamento', ch: [2, 3] },
@@ -123,8 +123,8 @@ export function BugHunt() {
 
   if (phase === 'intro')
     return (
-      <Intro title="Caccia al bug" ink={RED} art={<FormatArt id="bug" play />} onStart={start} cta="Inizia la caccia">
-        <p>Vedrai otto algoritmi, ognuno con una riga sbagliata. Tocca la riga e poi scegli come correggerla. Hai tre vite, e ogni errore te ne toglie una.</p>
+      <Intro title="Caccia al bug" ink={RED} art={<FormatArt id="bug" play />} onStart={start} cta="Comincia">
+        <p>Ti aspettano otto algoritmi, e in ognuno si è nascosta una riga sbagliata. Tocca la riga che non ti convince e scegli come sistemarla. Hai tre tentativi da sprecare.</p>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Argomento">
           {AREAS.map((a) => (
             <button key={a.id} className="chip" aria-pressed={area === a.id} onClick={() => setArea(a.id)}>
@@ -135,7 +135,7 @@ export function BugHunt() {
       </Intro>
     )
   if (phase === 'over')
-    return <GameOver game="bug" score={score} unit="punti" ink={RED} onAgain={() => setPhase('intro')} detail={`${solved} bug corretti su ${rounds.length}, ${Math.max(0, lives)} vite rimaste.`} again="Nuova caccia" xp={0} />
+    return <GameOver game="bug" score={score} unit="punti" onAgain={() => setPhase('intro')} detail={`${solved} bug corretti su ${rounds.length}, ${Math.max(0, lives)} vite rimaste.`} again="Gioca ancora" xp={0} />
 
   const reveal = step !== 'find' || dead
   return (
@@ -143,21 +143,21 @@ export function BugHunt() {
       <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <ol className="flex flex-1 gap-1.5" aria-label={`Bug ${i + 1} di ${rounds.length}`}>
           {rounds.map((r, k) => (
-            <li key={k} className="h-4 min-w-4 flex-1 rounded-full border-2 border-ink transition-colors" style={{ background: k < i || (k === i && step === 'done') ? chInk(algoById[r.bug.algo].chapter) : k === i ? '#ffd60a' : '#fff' }} />
+            <li key={k} className="h-4 min-w-4 flex-1 rounded-full border-[1.5px] border-line transition-colors" style={{ background: k < i || (k === i && step === 'done') ? chInk(algoById[r.bug.algo].chapter) : k === i ? '#f0cb69' : '#fff' }} />
           ))}
         </ol>
         <Lives left={Math.max(0, lives)} total={LIVES} />
-        <motion.span key={score} initial={{ scale: 1.35 }} animate={{ scale: 1 }} className="font-display text-2xl font-black" aria-label={`Punti ${score}`}>
+        <motion.span key={score} initial={{ scale: 1.35 }} animate={{ scale: 1 }} className="font-display text-2xl font-semibold" aria-label={`Punti ${score}`}>
           {score}
         </motion.span>
       </div>
 
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-        <h1 className="font-display text-3xl font-black">{algo!.name}</h1>
-        <p className="flex items-center gap-1.5 font-bold" aria-live="polite">
+        <h1 className="font-display text-3xl font-semibold">{algo!.name}</h1>
+        <p className="flex items-center gap-1.5 font-semibold" aria-live="polite">
           {dead ? (
             <>
-              <BugIcon size={18} /> Vite finite: ecco dov’era
+              <BugIcon size={18} /> Vite finite. Ecco dov’era
             </>
           ) : step === 'find' ? (
             <>
@@ -174,7 +174,7 @@ export function BugHunt() {
       </div>
 
       <motion.div key={`s${shake}`} className={shake ? 'shake' : ''}>
-        <ol key={i} className="mt-3 overflow-x-auto rounded-2xl border-2 border-ink bg-ink py-3 text-white shadow-[5px_5px_0_var(--accent)]" aria-label="Pseudocodice con un errore">
+        <ol key={i} className="mt-3 overflow-x-auto rounded-2xl border-[1.5px] border-line bg-white py-3" aria-label="Pseudocodice con un errore">
           {round.lines.map((l, k) => {
             const isBug = reveal && k === round.at
             const isWrong = wrongLines.includes(k)
@@ -185,21 +185,21 @@ export function BugHunt() {
                 <button
                   disabled={step !== 'find' || dead || isWrong}
                   onClick={() => pickLine(k)}
-                  className={`group/l flex w-full items-baseline gap-3 px-3 py-[5px] text-left font-mono text-[14px] leading-snug whitespace-pre transition-colors sm:text-[15px] ${step === 'find' && !dead && !isWrong ? 'hover:bg-white/15 focus-visible:bg-white/15' : ''} ${isWrong ? 'text-white/40' : ''}`}
+                  className={`group/l flex w-full items-baseline gap-3 px-3 py-[5px] text-left font-mono text-[14px] leading-snug whitespace-pre transition-colors sm:text-[15px] ${step === 'find' && !dead && !isWrong ? 'hover:bg-yellow-soft focus-visible:bg-yellow-soft' : ''} ${isWrong ? 'text-lead' : ''}`}
                 >
-                  <span className={`w-6 shrink-0 select-none text-right text-[12px] ${isBug ? 'text-yellow' : 'text-white/45'}`} aria-hidden>
+                  <span className={`w-6 shrink-0 select-none text-right text-[12px] ${isBug ? 'text-red' : 'text-lead'}`} aria-hidden>
                     {isWrong ? '×' : k + 1}
                   </span>
                   <span>
                     {' '.repeat(ind)}
                     {isBug ? (
-                      <motion.span initial={{ backgroundColor: '#ffd60a' }} animate={{ backgroundColor: fixed ? '#c8f1dc' : '#ffd3d6' }} className="rounded-md px-1.5 py-0.5 font-bold text-ink">
+                      <motion.span initial={{ backgroundColor: '#f0cb69' }} animate={{ backgroundColor: fixed ? '#dcebd5' : '#f4dad3' }} className="rounded-md px-1.5 py-0.5 font-semibold text-ink">
                         {(fixed || dead ? l.replace(round.bug.ko, round.bug.ok) : l).trimStart()}
                       </motion.span>
                     ) : (
                       l.trimStart()
                     )}
-                    {isWrong && <span className="ml-3 rounded bg-white/15 px-1.5 text-[12px] font-bold text-white">questa va bene</span>}
+                    {isWrong && <span className="ml-3 rounded bg-green-soft px-1.5 text-[12.5px] font-medium text-ink">questa va bene</span>}
                   </span>
                 </button>
               </li>
@@ -222,11 +222,11 @@ export function BugHunt() {
           </motion.div>
         )}
         {(step === 'done' || dead) && (
-          <motion.div key="why" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className={`mt-5 rounded-2xl border-2 border-ink p-5 ${dead ? 'bg-yellow-soft' : 'bg-green-soft'}`}>
-            <p className="font-mono text-[14px] font-semibold">
+          <motion.div key="why" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className={`mt-5 rounded-2xl border-[1.5px] border-line p-5 ${dead ? 'bg-yellow-soft' : 'bg-green-soft'}`}>
+            <p className="font-mono text-[14px] font-medium">
               <del className="decoration-red decoration-2">{round.bug.ko}</del>
             </p>
-            <p className="font-mono text-[15px] font-black">{round.bug.ok}</p>
+            <p className="font-mono text-[15px] font-bold">{round.bug.ok}</p>
             <Md text={round.bug.why} className="mt-2 text-[16px]" />
             <div className="mt-4 flex flex-wrap gap-2">
               <button autoFocus onClick={next} className="btn btn-ink">

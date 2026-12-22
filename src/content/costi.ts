@@ -49,7 +49,7 @@ export const COST_OPS: CostOp[] = [
   ...o(3, 'n', 'Una chiamata a Merge su $n$ elementi', 'Una chiamata a Partition su $n$ elementi', 'InsertionSort su un array già ordinato'),
   ...o(5, 'n', 'Cercare in un BST degenere', 'Visita in-ordine di un albero binario'),
   ...o(7, 'n', 'Cercare in una tabella hash, caso pessimo'),
-  ...o(8, 'n', 'Heapify: costruire un heap da un array'),
+  ...o(8, 'n', 'Heapify, costruire un heap da un array'),
   ...o(9, 'n', '~find~ con QuickUnion senza euristiche'),
   ...o(10, 'n', 'Sottovettore massimo con la programmazione dinamica', 'Fibonacci tenendo i valori già calcolati'),
 

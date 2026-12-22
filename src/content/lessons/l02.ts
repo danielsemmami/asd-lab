@@ -2,7 +2,7 @@ import { algo, ex, f, p, q, r, thm, trap, w, type Lesson } from './types'
 
 export const l02: Lesson = {
   n: 2,
-  intro: r`Un algoritmo ricorsivo chiama se stesso, quindi il suo costo si scrive usando il suo costo. Qui impari a sciogliere queste equazioni in due modi: svolgendole a mano o applicando un teorema in tre righe.`,
+  intro: r`Pensa a una matrioska. Per aprirla tutta apri quella che hai in mano, e poi fai la stessa cosa con quella più piccola che trovi dentro. Un algoritmo ricorsivo lavora così, e anche il suo costo si scrive usando il costo del pezzo più piccolo. Qui impari a calcolarlo, prima a mano e poi con un teorema che sta in tre righe.`,
   sections: [
     {
       title: 'Dal codice alla ricorrenza',
@@ -11,28 +11,28 @@ export const l02: Lesson = {
         f(r`T(n) = \ink{a}{a}\; T(\ink{b}{n/b}) + \ink{c}{f(n)}`, [
           ['a', 'a', r`Quante chiamate ricorsive vengono **eseguite** (non quante ne vedi scritte).`],
           ['b', 'n/b', r`Quanto è grande l’input di ogni chiamata.`],
-          ['c', 'f(n)', r`Il lavoro locale: dividere, combinare, cicli, tutto tranne la ricorsione.`],
+          ['c', 'f(n)', r`Il lavoro locale, cioè dividere, combinare, fare cicli. Tutto tranne la ricorsione.`],
         ]),
         ex('La ricerca binaria', r`~BinSearch~ guarda l’elemento centrale e poi cerca in **una sola** delle due metà.`, [
-          [r`T(n) = \begin{cases} 1 & n = 0 \\ T(n/2) + 1 & n > 0 \end{cases}`, r`Nel codice le chiamate scritte sono due, ma stanno in rami diversi di un ~if~: se ne esegue una.`],
+          [r`T(n) = \begin{cases} 1 & n = 0 \\ T(n/2) + 1 & n > 0 \end{cases}`, r`Nel codice le chiamate scritte sono due, ma stanno in rami diversi di un ~if~, quindi se ne esegue una.`],
           [r`T(n) = \Theta(\log n)`, r`Lo dimostri tra poco, in due modi.`],
         ]),
-        trap(r`Due chiamate una dopo l’altra si **sommano**: $T(n/2) + T(n/2) = 2T(n/2)$. Due chiamate nei rami di un ~if~ no: conta la peggiore. Una chiamata dentro un ciclo da $k$ giri vale $k \cdot T(\dots)$.`),
+        trap(r`Due chiamate una dopo l’altra si **sommano**, e infatti $T(n/2) + T(n/2) = 2T(n/2)$. Se invece stanno nei due rami di un ~if~ conta solo la peggiore. Una chiamata dentro un ciclo da $k$ giri vale $k \cdot T(\dots)$.`),
         algo('binary-search'),
       ],
     },
     {
       title: `Metodo dell’iterazione`,
       blocks: [
-        p(r`Sostituisci la ricorrenza dentro se stessa finché vedi lo schema. Poi quattro mosse, sempre le stesse:
-1. scrivi l’espressione dopo $i$ passi;
-2. trova l’$i$ per cui l’argomento di $T$ arriva al caso base;
-3. sostituisci quell’$i$;
-4. risolvi la somma che resta.`),
+        p(r`Sostituisci la ricorrenza dentro se stessa finché vedi lo schema. Poi le mosse sono sempre queste.
+1. Scrivi l’espressione dopo $i$ passi.
+2. Trova l’$i$ per cui l’argomento di $T$ arriva al caso base.
+3. Sostituisci quell’$i$.
+4. Risolvi la somma che resta.`),
         ex('Un ramo solo, lavoro lineare', r`$T(n) = T(n/2) + n$, con $T(1) = 1$.`, [
           [r`T(n) = T(n/2) + n`, r`Passo 1.`],
-          [r`\phantom{T(n)} = T(n/4) + \ink{b}{\tfrac n2 + n}`, r`Passo 2: al posto di $T(n/2)$ metti $T(n/4) + n/2$.`],
-          [r`\phantom{T(n)} = T(n/2^i) + n \sum_{k=0}^{i-1} \frac{1}{2^k}`, r`Passo $i$: lo schema.`],
+          [r`\phantom{T(n)} = T(n/4) + \ink{b}{\tfrac n2 + n}`, r`Passo 2, dove al posto di $T(n/2)$ metti $T(n/4) + n/2$.`],
+          [r`\phantom{T(n)} = T(n/2^i) + n \sum_{k=0}^{i-1} \frac{1}{2^k}`, r`Passo $i$, ecco lo schema.`],
           [r`n/2^i = 1 \iff \ink{d}{i = \log_2 n}`, r`Qui la ricorsione finisce.`],
           [r`T(n) = T(1) + 2n\left(1 - \frac1n\right) = 2n - 1`, r`Somma geometrica, con $2^i = n$.`],
           [r`T(n) = \Theta(n)`],
@@ -50,7 +50,7 @@ export const l02: Lesson = {
 | $\sum_{k=1}^{n} k$ | $\dfrac{n(n+1)}{2}$ | l’input cala di 1 |
 | $\sum_{k=0}^{i} x^k$ | $\dfrac{x^{i+1}-1}{x-1}$ | l’input si divide |
 | $\sum_{k=0}^{\infty} x^k$, con $0 < x < 1$ | $\dfrac{1}{1-x}$ | il costo cala a ogni livello |`),
-        q(r`$T(n) = T(n/2) + 1$. Quanti passi servono per arrivare a $T(1)$?`, [r`$n/2$`, r`$\log_2 n$`, r`$\sqrt n$`, r`$n - 1$`], 1, r`Dopo $i$ passi l’argomento è $n/2^i$, che vale $1$ quando $i = \log_2 n$. Ogni passo costa $1$: $T(n) = \Theta(\log n)$.`),
+        q(r`$T(n) = T(n/2) + 1$. Quanti passi servono per arrivare a $T(1)$?`, [r`$n/2$`, r`$\log_2 n$`, r`$\sqrt n$`, r`$n - 1$`], 1, r`Dopo $i$ passi l’argomento è $n/2^i$, che vale $1$ quando $i = \log_2 n$. Ogni passo costa $1$, quindi $T(n) = \Theta(\log n)$.`),
       ],
     },
     {
@@ -64,30 +64,30 @@ export const l02: Lesson = {
     {
       title: 'Master Theorem',
       blocks: [
-        thm('Master Theorem, versione semplificata', r`Sia $T(n) = a\,T(n/b) + c\,n^\beta$ per $n > 1$ e $T(1) = d$, con $a \ge 1$, $b > 1$ e $c, d$ costanti. Posto $\alpha = \log_b a$:
+        thm('Master Theorem, versione semplificata', r`Sia $T(n) = a\,T(n/b) + c\,n^\beta$ per $n > 1$ e $T(1) = d$, con $a \ge 1$, $b > 1$ e $c, d$ costanti. Posto $\alpha = \log_b a$ si ha
 
 $$T(n) = \begin{cases} \Theta(n^\alpha) & \alpha > \beta \\ \Theta(n^\alpha \log n) & \alpha = \beta \\ \Theta(n^\beta) & \alpha < \beta \end{cases}$$`, [
           r`Prendi $n$ potenza di $b$. Al livello $i$ dell’albero ci sono $a^i$ nodi, ognuno con input $n/b^i$. Il livello costa $a^i \cdot c\,(n/b^i)^\beta = c\,n^\beta \left(\dfrac{a}{b^\beta}\right)^{i}$.`,
           r`Poiché $a = b^\alpha$, la ragione è $\rho = a/b^\beta = b^{\alpha-\beta}$. I livelli sono $\log_b n + 1$ e l’ultimo ha $a^{\log_b n} = n^\alpha$ foglie. Quindi $T(n) = \Theta(n^\alpha) + c\,n^\beta \sum_{i=0}^{\log_b n - 1} \rho^i$.`,
-          r`Se $\alpha < \beta$ allora $\rho < 1$: la somma è limitata da una costante e resta $\Theta(n^\beta)$. Vince la radice.`,
-          r`Se $\alpha = \beta$ allora $\rho = 1$: la somma vale $\log_b n$ e resta $\Theta(n^\alpha \log n)$. Tutti i livelli pesano uguale.`,
-          r`Se $\alpha > \beta$ allora $\rho > 1$: la somma è dell’ordine dell’ultimo termine, $\rho^{\log_b n} = n^{\alpha-\beta}$, e $n^\beta \cdot n^{\alpha-\beta} = n^\alpha$. Vincono le foglie.`,
+          r`Se $\alpha < \beta$ allora $\rho < 1$, la somma è limitata da una costante e resta $\Theta(n^\beta)$. Vince la radice.`,
+          r`Se $\alpha = \beta$ allora $\rho = 1$, la somma vale $\log_b n$ e resta $\Theta(n^\alpha \log n)$. Tutti i livelli pesano uguale.`,
+          r`Se $\alpha > \beta$ allora $\rho > 1$, la somma è dell’ordine dell’ultimo termine, $\rho^{\log_b n} = n^{\alpha-\beta}$, e $n^\beta \cdot n^{\alpha-\beta} = n^\alpha$. Vincono le foglie.`,
         ]),
-        ex('Tre esempi, un caso ciascuno', r`Per ognuno: leggi $a$, $b$, $\beta$, calcola $\alpha$, confronta.`, [
+        ex('Tre esempi, un caso ciascuno', r`Per ognuno leggi $a$, $b$ e $\beta$, calcoli $\alpha$ e lo confronti con $\beta$.`, [
           [r`3T(n/2) + n:\quad \alpha = \log_2 3 \approx 1{,}58 > 1`, r`$\Theta(n^{\log_2 3})$. È Karatsuba.`],
           [r`2T(n/2) + n:\quad \alpha = 1 = \beta`, r`$\Theta(n \log n)$. È MergeSort.`],
           [r`3T(n/4) + n^2:\quad \alpha = \log_4 3 \approx 0{,}79 < 2`, r`$\Theta(n^2)$. Comanda il lavoro della radice.`],
         ]),
         w('master'),
-        q(r`$T(n) = 4\,T(n/2) + n^2$`, [r`$\Theta(n^2)$`, r`$\Theta(n^2 \log n)$`, r`$\Theta(n^4)$`, r`$\Theta(n \log n)$`], 1, r`$\alpha = \log_2 4 = 2$ e $\beta = 2$: sono uguali, quindi compare il logaritmo.`),
+        q(r`$T(n) = 4\,T(n/2) + n^2$`, [r`$\Theta(n^2)$`, r`$\Theta(n^2 \log n)$`, r`$\Theta(n^4)$`, r`$\Theta(n \log n)$`], 1, r`$\alpha = \log_2 4 = 2$ e $\beta = 2$ sono uguali, quindi compare il logaritmo.`),
       ],
     },
     {
       title: 'Quando il teorema non si applica',
       blocks: [
-        p(r`Servono sottoproblemi **tutti della stessa dimensione $n/b$**. Restano fuori:
-- $T(n) = T(n-1) + \dots$, perché l’input cala di una quantità fissa;
-- $T(n) = T(n-1) + T(n-2) + 1$, Fibonacci, per lo stesso motivo;
+        p(r`Servono sottoproblemi **tutti della stessa dimensione $n/b$**, quindi queste restano fuori.
+- $T(n) = T(n-1) + \dots$, perché l’input cala di una quantità fissa.
+- $T(n) = T(n-1) + T(n-2) + 1$, Fibonacci, per lo stesso motivo.
 - $T(n) = T(n/3) + T(2n/3) + n$, perché le due parti sono diverse.
 
 In questi casi si itera, o si disegna l’albero.`),
@@ -119,11 +119,11 @@ In questi casi si itera, o si disegna l’albero.`),
     },
   ],
   cards: [
-    [r`Master Theorem: che cos’è $\alpha$?`, r`$\alpha = \log_b a$, l’esponente del numero di foglie $n^\alpha$ dell’albero di ricorsione.`],
-    [r`I tre casi del Master Theorem`, r`$\alpha > \beta$: $\Theta(n^\alpha)$. $\alpha = \beta$: $\Theta(n^\alpha \log n)$. $\alpha < \beta$: $\Theta(n^\beta)$.`],
-    [r`$T(n) = 2T(n/2) + n$`, r`$\Theta(n \log n)$: $\alpha = \beta = 1$.`],
-    [r`$T(n) = T(n/2) + 1$`, r`$\Theta(\log n)$: $\alpha = \beta = 0$.`],
-    [r`$T(n) = T(n-1) + n$`, r`$\Theta(n^2)$, per iterazione: $1 + 2 + \dots + n$.`],
+    [r`Che cos’è $\alpha$ nel Master Theorem?`, r`$\alpha = \log_b a$, l’esponente del numero di foglie $n^\alpha$ dell’albero di ricorsione.`],
+    [r`I tre casi del Master Theorem`, r`Se $\alpha > \beta$ è $\Theta(n^\alpha)$, se $\alpha = \beta$ è $\Theta(n^\alpha \log n)$, se $\alpha < \beta$ è $\Theta(n^\beta)$.`],
+    [r`$T(n) = 2T(n/2) + n$`, r`$\Theta(n \log n)$, perché $\alpha = \beta = 1$.`],
+    [r`$T(n) = T(n/2) + 1$`, r`$\Theta(\log n)$, perché $\alpha = \beta = 0$.`],
+    [r`$T(n) = T(n-1) + n$`, r`$\Theta(n^2)$. Per iterazione esce $1 + 2 + \dots + n$.`],
     [r`$T(n) = 2T(n-1) + 1$`, r`$2^n - 1 = \Theta(2^n)$. È Hanoi.`],
     [r`Perché il Master Theorem non vale per Fibonacci?`, r`I sottoproblemi $n-1$ e $n-2$ non hanno la forma $n/b$ e non sono della stessa dimensione.`],
     [r`$\displaystyle\sum_{k=0}^{i} x^k$`, r`$\dfrac{x^{i+1} - 1}{x - 1}$, per $x \ne 1$.`],

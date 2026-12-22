@@ -163,7 +163,7 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
 
   const reveal = () => {
     if (!pendingAsk) return
-    setFeedback({ ok: false, text: `Risposta: ${answerText(pendingAsk, frame)}` })
+    setFeedback({ ok: false, text: `La risposta è ${answerText(pendingAsk, frame)}` })
     setAnswered((a) => ({ ...a, [idx]: 'revealed' }))
     if (!attempts[idx]) onAnswer?.(false, false)
   }
@@ -197,13 +197,13 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
       <div className="min-w-0">
         <div className="paper overflow-hidden">
           {/* didascalia */}
-          <div className="flex items-start gap-3 border-b-2 border-ink bg-[var(--accent-soft,#fff3b0)] px-4 py-3">
-            <span className="mt-0.5 shrink-0 rounded-full border-2 border-ink bg-white px-2 py-0.5 font-mono text-[12px] font-bold">
+          <div className="flex items-start gap-3 border-b border-line bg-[var(--accent-soft,#fbf0cd)] px-4 py-3">
+            <span className="mt-0.5 shrink-0 rounded-full border-[1.5px] border-line bg-white px-2 py-0.5 font-mono text-[12px] font-semibold">
               {idx + 1}<span className="text-lead">/{frames.length}</span>
             </span>
             <AnimatePresence mode="wait">
               <motion.p key={idx + (pendingAsk ? 'a' : '')} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.16 }} className="text-[15.5px] font-medium leading-snug" aria-live="polite">
-                {pendingAsk ? <span className="inline-flex items-center gap-1.5 font-display text-lg font-black"><Hand size={18} /> Tocca a te</span> : <T s={frame.msg} />}
+                {pendingAsk ? <span className="inline-flex items-center gap-1.5 font-display text-lg font-semibold"><Hand size={18} /> Tocca a te</span> : <T s={frame.msg} />}
               </motion.p>
             </AnimatePresence>
           </div>
@@ -216,9 +216,9 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
           {/* domanda */}
           <AnimatePresence>
             {mode === 'try' && frame.ask && (pendingAsk || feedback) && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="border-t-2 border-ink bg-yellow-soft">
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="border-t border-line bg-yellow-soft">
                 <div className="px-5 py-4">
-                  <p className="font-display text-[18px] font-extrabold leading-snug"><T s={frame.ask.prompt} /></p>
+                  <p className="font-display text-[18px] font-semibold leading-snug"><T s={frame.ask.prompt} /></p>
                   {pendingAsk?.type === 'choice' && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {pendingAsk.options.map((o, i) => (
@@ -243,38 +243,38 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
                   {pendingAsk?.type === 'pick' && <p className="mt-1 text-sm font-semibold text-ink-soft">Tocca direttamente sulla figura qui sopra.</p>}
                   <div className="mt-3 flex flex-wrap items-center gap-3 text-sm" aria-live="assertive">
                     {feedback && (
-                      <motion.span initial={{ scale: 0.7 }} animate={{ scale: 1 }} className={`inline-flex items-center gap-1 rounded-full border-2 border-ink px-2.5 py-0.5 font-bold ${feedback.ok ? 'bg-green text-ink' : 'bg-white text-red'}`}>
+                      <motion.span initial={{ scale: 0.7 }} animate={{ scale: 1 }} className={`inline-flex items-center gap-1 rounded-full border-[1.5px] border-line px-2.5 py-0.5 font-bold ${feedback.ok ? 'bg-green text-ink' : 'bg-white text-red'}`}>
                         {feedback.ok ? <Check size={16} /> : <X size={16} />} {feedback.text}
                       </motion.span>
                     )}
                     {pendingAsk?.hint && !showHint && (
-                      <button onClick={() => setShowHint(true)} className="inline-flex items-center gap-1 font-semibold text-ink-soft underline decoration-wavy decoration-pink underline-offset-4 hover:text-ink">
+                      <button onClick={() => setShowHint(true)} className="inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-wavy decoration-pink underline-offset-4 hover:text-ink">
                         <Lightbulb size={14} /> Suggerimento
                       </button>
                     )}
                     {pendingAsk && (
-                      <button onClick={reveal} className="inline-flex items-center gap-1 font-semibold text-ink-soft underline decoration-dotted underline-offset-4 hover:text-red">
+                      <button onClick={reveal} className="inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-dotted underline-offset-4 hover:text-red">
                         <Eye size={14} /> Mostra la risposta
                       </button>
                     )}
                   </div>
-                  {showHint && pendingAsk?.hint && <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 rounded-xl border-2 border-ink/20 bg-white px-3 py-2 text-sm">{pendingAsk.hint}</motion.p>}
+                  {showHint && pendingAsk?.hint && <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 rounded-xl border-[1.5px] border-ink/20 bg-white px-3 py-2 text-sm">{pendingAsk.hint}</motion.p>}
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
 
           {/* barra dei passi con le domande segnate */}
-          <div className="relative h-2.5 border-t-2 border-ink bg-paper">
-            <motion.div className="absolute inset-y-0 left-0 bg-[var(--accent,#ff3d9a)]" animate={{ width: `${(idx / Math.max(1, frames.length - 1)) * 100}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} />
+          <div className="relative h-2.5 border-t border-line bg-paper">
+            <motion.div className="absolute inset-y-0 left-0 bg-[var(--accent,#e79cae)]" animate={{ width: `${(idx / Math.max(1, frames.length - 1)) * 100}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} />
             {mode === 'try' &&
               askIdx.map((k) => (
-                <span key={k} className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} style={{ left: `${(k / Math.max(1, frames.length - 1)) * 100}%` }} aria-hidden />
+                <span key={k} className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-line ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} style={{ left: `${(k / Math.max(1, frames.length - 1)) * 100}%` }} aria-hidden />
               ))}
           </div>
 
           {/* controlli */}
-          <div className="flex flex-wrap items-center gap-2 border-t-2 border-ink bg-white px-3 py-2.5">
+          <div className="flex flex-wrap items-center gap-2 border-t border-line bg-white px-3 py-2.5">
             <Ctl label="Dall'inizio (Home)" onClick={() => { setIdx(0); setPlaying(false) }}><ChevronFirst size={18} /></Ctl>
             <Ctl label="Indietro (freccia sinistra)" onClick={prev} disabled={idx === 0}><StepBack size={18} /></Ctl>
             <button onClick={() => setPlaying((p) => !p)} disabled={!!pendingAsk || atEnd} aria-label={playing ? 'Pausa (spazio)' : 'Riproduci (spazio)'} className="btn btn-pink h-11 w-14 !p-0">
@@ -283,19 +283,19 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
             <Ctl label="Avanti (freccia destra)" onClick={next} disabled={!!pendingAsk || atEnd}><StepForward size={18} /></Ctl>
             <Ctl label="Alla fine (Fine)" onClick={() => setIdx(frames.length - 1)} disabled={mode === 'try'}><ChevronLast size={18} /></Ctl>
             <input type="range" min={0} max={frames.length - 1} value={idx} onChange={(e) => mode === 'watch' && setIdx(Number(e.target.value))} disabled={mode === 'try'} aria-label="Passo dell'animazione" className="mx-1 min-w-24 flex-1" />
-            <div role="group" aria-label="Velocità" className="flex overflow-hidden rounded-xl border-2 border-ink text-xs font-bold">
+            <div role="group" aria-label="Velocità" className="flex overflow-hidden rounded-xl border-[1.5px] border-line text-xs font-semibold">
               {[0.5, 1, 2, 4].map((sp) => (
-                <button key={sp} onClick={() => setSpeed(sp)} aria-pressed={speed === sp} className={`tocco px-2 py-1.5 ${speed === sp ? 'bg-ink text-white' : 'bg-white hover:bg-yellow-soft'}`}>
+                <button key={sp} onClick={() => setSpeed(sp)} aria-pressed={speed === sp} className={`tocco px-2 py-1.5 ${speed === sp ? 'bg-pine text-white' : 'bg-white hover:bg-yellow-soft'}`}>
                   {sp}×
                 </button>
               ))}
             </div>
           </div>
         </div>
-        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 px-1 text-xs font-semibold text-ink-soft">
+        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 px-1 text-xs font-medium text-ink-soft">
           {legend.map((l) => (
             <span key={l.tone} className="inline-flex items-center gap-1.5">
-              <span className={`relative inline-grid h-5 w-5 place-items-center rounded-md border-2 text-[10px] ${toneCls[l.tone]}`}>{toneGlyph[l.tone]}</span> {l.label}
+              <span className={`relative inline-grid h-5 w-5 place-items-center rounded-md border-[1.5px] text-[10px] ${toneCls[l.tone]}`}>{toneGlyph[l.tone]}</span> {l.label}
             </span>
           ))}
           <span className="ml-auto hidden items-center gap-1 sm:inline-flex"><kbd className="kbd">←</kbd><kbd className="kbd">→</kbd> passi <kbd className="kbd">spazio</kbd> play</span>
@@ -304,26 +304,26 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
 
       <aside className="flex min-w-0 flex-col gap-4">
         {mode === 'try' && stats.total > 0 && (
-          <div className="paper px-4 py-3" style={{ ['--shadow' as string]: '#00a35c' }}>
+          <div className="paper px-4 py-3">
             <div className="flex items-baseline justify-between">
-              <span className="font-display text-3xl font-black">{stats.firstTry}<span className="text-lg text-lead">/{stats.total}</span></span>
-              <span className="text-xs font-bold text-lead">giuste al primo colpo</span>
+              <span className="font-display text-3xl font-semibold">{stats.firstTry}<span className="text-lg text-lead">/{stats.total}</span></span>
+              <span className="text-xs font-semibold text-lead">giuste al primo colpo</span>
             </div>
             <div className="mt-2 flex gap-1">
               {askIdx.map((k) => (
-                <span key={k} className={`h-2.5 flex-1 rounded-full border-[1.5px] border-ink ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} />
+                <span key={k} className={`h-2.5 flex-1 rounded-full border-[1.5px] border-line ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} />
               ))}
             </div>
-            {atEnd && <p className="mt-2 text-sm font-medium">{stats.firstTry === stats.total ? 'Tutte giuste al primo colpo. Prova con un input casuale più lungo.' : 'Rifallo con un altro input, di solito la seconda volta va meglio.'}</p>}
+            {atEnd && <p className="mt-2 text-sm font-medium">{stats.firstTry === stats.total ? 'Tutte giuste al primo colpo. Puoi provare con un input casuale più lungo.' : 'Prova a rifarlo con altri numeri, di solito la seconda volta va meglio.'}</p>}
           </div>
         )}
         <Pseudocode lines={pseudo} active={frame.line} />
         {frame.vars && Object.keys(frame.vars).length > 0 && (
           <div className="paper-flat px-3 py-2.5">
-            <div className="mb-1.5 text-xs font-extrabold text-lead">Variabili</div>
+            <div className="mb-1.5 text-xs font-bold text-lead">Variabili</div>
             <div className="flex flex-wrap gap-1.5">
               {Object.entries(frame.vars).map(([k, v]) => (
-                <motion.span key={k + String(v)} initial={{ scale: 1.15, backgroundColor: '#fff3b0' }} animate={{ scale: 1, backgroundColor: '#ffffff' }} className="rounded-lg border-2 border-ink/80 px-2 py-0.5 font-mono text-[13px]">
+                <motion.span key={k + String(v)} initial={{ scale: 1.15, backgroundColor: '#fbf0cd' }} animate={{ scale: 1, backgroundColor: '#ffffff' }} className="rounded-lg border-[1.5px] border-ink/80 px-2 py-0.5 font-mono text-[13px]">
                   <span className="text-pink-deep">{k}</span> = <b>{String(v)}</b>
                 </motion.span>
               ))}

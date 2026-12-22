@@ -163,15 +163,15 @@ export function GraphLab() {
             <Player key={run} frames={frames} pseudo={pseudo} mode={mode} />
           </div>
         ) : (
-          <div className="paper overflow-hidden" style={{ ['--shadow' as string]: '#009aa1' }}>
-            <div className="flex flex-wrap items-center gap-2 border-b-2 border-ink bg-teal-soft px-4 py-2 text-sm font-semibold">
-              <span>{sel !== null ? `Vertice ${sel} scelto: tocca un altro vertice per collegarli (peso ${nextW}).` : n >= MAXN ? 'Massimo 10 vertici. Tocca due vertici per aggiungere un arco.' : 'Tocca sul foglio per aggiungere un vertice, su due vertici per un arco. Trascina per spostare.'}</span>
+          <div className="paper overflow-hidden">
+            <div className="flex flex-wrap items-center gap-2 border-b border-line bg-teal-soft px-4 py-2 text-sm font-medium">
+              <span>{sel !== null ? `Hai scelto il vertice ${sel}. Tocca un altro vertice per collegarli (peso ${nextW}).` : n >= MAXN ? 'Si arriva a 10 vertici. Tocca due vertici per collegarli.' : 'Tocca il foglio per aggiungere un vertice, poi tocca due vertici per collegarli. Trascinandoli li sposti.'}</span>
             </div>
             <svg ref={svgRef} viewBox="0 0 100 100" className="block w-full touch-none select-none bg-[radial-gradient(#cdc8e6_0.6px,transparent_0.6px)] [background-size:16px_16px]" style={{ maxHeight: 560 }} onPointerDown={onBg} onPointerMove={onMove} onPointerUp={onUp} role="application" aria-label="Editor del grafo">
               <rect className="bg" x={0} y={0} width={100} height={100} fill="transparent" />
               <defs>
                 <marker id="ed-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
-                  <path d="M0,0 L10,5 L0,10 z" fill="#1d1b4b" />
+                  <path d="M0,0 L10,5 L0,10 z" fill="#21372f" />
                 </marker>
               </defs>
               {edges.map((e, i) => {
@@ -202,11 +202,11 @@ export function GraphLab() {
                     className="cursor-pointer"
                   >
                     <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="transparent" strokeWidth={5} />
-                    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on ? '#ff3d9a' : '#1d1b4b'} strokeWidth={on ? 1.4 : 0.8} markerEnd={effDirected ? 'url(#ed-arr)' : undefined} />
+                    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on ? '#e79cae' : '#21372f'} strokeWidth={on ? 1.4 : 0.8} markerEnd={effDirected ? 'url(#ed-arr)' : undefined} />
                     {weighted && (
                       <g transform={`translate(${(x1 + x2) / 2 + nx * 1.4} ${(y1 + y2) / 2 + ny * 1.4})`}>
-                        <rect x={-3.4} y={-2.6} width={6.8} height={5.2} rx={1.4} fill={on ? '#ff3d9a' : '#ffd60a'} stroke="#1d1b4b" strokeWidth={0.5} />
-                        <text textAnchor="middle" dy="1.15" fontSize={3.3} fontWeight={800} fill="#1d1b4b" style={{ fontFamily: "'Recursive Variable'" }}>
+                        <rect x={-3.4} y={-2.6} width={6.8} height={5.2} rx={1.4} fill={on ? '#e79cae' : '#f0cb69'} stroke="#21372f" strokeWidth={0.5} />
+                        <text textAnchor="middle" dy="1.15" fontSize={3.3} fontWeight={600} fill="#21372f" style={{ fontFamily: "'Atkinson Hyperlegible Next Variable'" }}>
                           {e.w}
                         </text>
                       </g>
@@ -220,9 +220,9 @@ export function GraphLab() {
                 const isS = needsSource && source === v
                 return (
                   <motion.g key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} onPointerDown={(e) => onNodeDown(e, i)} className="cursor-grab active:cursor-grabbing">
-                    <circle cx={p[0] + 0.8} cy={p[1] + 0.8} r={R} fill={on ? '#ff3d9a' : '#009aa1'} />
-                    <circle cx={p[0]} cy={p[1]} r={R} fill={on ? '#ffd6ea' : isS ? '#ffd60a' : 'white'} stroke="#1d1b4b" strokeWidth={0.8} />
-                    <text x={p[0]} y={p[1]} dy="1.3" textAnchor="middle" fontSize={3.8} fontWeight={800} fill="#1d1b4b" style={{ fontFamily: "'Anybody Variable'", pointerEvents: 'none' }}>
+                    <circle cx={p[0] + 0.8} cy={p[1] + 0.8} r={R} fill={on ? '#e79cae' : '#86bfb6'} />
+                    <circle cx={p[0]} cy={p[1]} r={R} fill={on ? '#f8e0e5' : isS ? '#f0cb69' : 'white'} stroke="#21372f" strokeWidth={0.8} />
+                    <text x={p[0]} y={p[1]} dy="1.3" textAnchor="middle" fontSize={3.8} fontWeight={600} fill="#21372f" style={{ fontFamily: "'Literata Variable'", pointerEvents: 'none' }}>
                       {v}
                     </text>
                   </motion.g>
@@ -235,7 +235,7 @@ export function GraphLab() {
 
       <aside className="flex flex-col gap-4" aria-label="Controlli dell'editor">
         <div className="paper-flat p-4">
-          <h3 className="font-display text-lg font-black">Grafo</h3>
+          <h3 className="font-display text-lg font-semibold">Grafo</h3>
           <div className="mt-2 flex flex-wrap gap-2">
             <button onClick={randomize} className="btn btn-sm btn-violet">
               <Shuffle size={14} /> Casuale
@@ -265,7 +265,7 @@ export function GraphLab() {
               <Trash2 size={14} /> Svuota
             </button>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-3 text-sm font-semibold">
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-sm font-medium">
             <label className="inline-flex items-center gap-2">
               <input type="checkbox" checked={directed} onChange={(e) => (edit(), setDirected(e.target.checked))} /> orientato
             </label>
@@ -280,7 +280,7 @@ export function GraphLab() {
             </button>
           )}
           {selEdge !== null && edges[selEdge] && (
-            <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border-2 border-pink bg-pink-soft p-2 text-sm font-bold">
+            <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border-[1.5px] border-pink bg-pink-soft p-2 text-sm font-semibold">
               Arco {edges[selEdge].u}–{edges[selEdge].v}
               <button className="btn btn-sm !px-2" onClick={() => setW(selEdge, edges[selEdge].w - 1)} aria-label="Diminuisci il peso">
                 <Minus size={14} />
@@ -302,8 +302,8 @@ export function GraphLab() {
               </button>
             </div>
           )}
-          <label className="mt-3 block text-xs font-bold text-ink-soft">
-            Archi come testo (u-v:peso), anche da tastiera
+          <label className="mt-3 block text-xs font-semibold text-ink-soft">
+            Oppure scrivi gli archi, nella forma u-v:peso
             <textarea
               value={edgeText}
               onChange={(e) => setEdgeText(e.target.value)}
@@ -318,16 +318,16 @@ export function GraphLab() {
         </div>
 
         <div className="paper-flat p-4">
-          <h3 className="font-display text-lg font-black">Algoritmo</h3>
+          <h3 className="font-display text-lg font-semibold">Algoritmo</h3>
           <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Algoritmo da eseguire">
             {ALGOS.map((id) => (
-              <button key={id} role="radio" aria-checked={algoId === id} aria-pressed={algoId === id} onClick={() => (edit(), setAlgoId(id))} className="chip" style={{ ['--chip' as string]: '#009aa1', ...(algoId === id ? { color: '#1d1b4b' } : {}) }}>
+              <button key={id} role="radio" aria-checked={algoId === id} aria-pressed={algoId === id} onClick={() => (edit(), setAlgoId(id))} className="chip" style={{ ['--chip' as string]: '#86bfb6', ...(algoId === id ? { color: '#21372f' } : {}) }}>
                 {algoById[id].name.replace(/\s*\(.*\)/, '')}
               </button>
             ))}
           </div>
           {needsSource && (
-            <label className="mt-3 flex items-center gap-2 text-sm font-semibold">
+            <label className="mt-3 flex items-center gap-2 text-sm font-medium">
               sorgente
               <select value={source} onChange={(e) => (edit(), setSource(Number(e.target.value)))} className="field !py-1">
                 {pos.map((_, i) => (
@@ -338,8 +338,8 @@ export function GraphLab() {
               </select>
             </label>
           )}
-          {directed && !allowsDirected && <p className="mt-2 rounded-lg bg-yellow-soft p-2 text-xs font-semibold">{algo.name} lavora su grafi non orientati: le frecce verranno ignorate.</p>}
-          {algoId === 'dijkstra' && edges.some((e) => e.w < 0) && <p className="mt-2 rounded-lg bg-red-soft p-2 text-xs font-semibold">Ci sono pesi negativi: Dijkstra può sbagliare. Guarda cosa succede, poi prova Bellman-Ford.</p>}
+          {directed && !allowsDirected && <p className="mt-2 rounded-lg bg-yellow-soft p-2 text-xs font-medium">{algo.name} lavora su grafi non orientati, quindi non terrà conto delle frecce.</p>}
+          {algoId === 'dijkstra' && edges.some((e) => e.w < 0) && <p className="mt-2 rounded-lg bg-red-soft p-2 text-xs font-medium">Con i pesi negativi Dijkstra può sbagliare. Guarda cosa succede, poi prova Bellman-Ford.</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button onClick={() => go('watch')} disabled={n < 2} className="btn btn-teal !bg-teal !text-ink">
               <Sparkles size={15} /> Guarda
