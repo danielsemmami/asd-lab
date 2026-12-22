@@ -185,11 +185,11 @@ function cmpPrefix(steps: SortStep[], k: number) {
   return pre[k] ?? 0
 }
 const RULES: { id: PivotRule; label: string; color: string; marker: Series['marker'] }[] = [
-  { id: 'last', label: 'ultimo', color: '#eaa673', marker: 'circle' },
-  { id: 'first', label: 'primo', color: '#75649f', marker: 'square' },
-  { id: 'middle', label: 'centrale', color: '#3a7396', marker: 'triangle' },
-  { id: 'median3', label: 'mediana di 3', color: '#93bd83', marker: 'diamond' },
-  { id: 'random', label: 'casuale', color: '#e79cae', marker: 'circle' },
+  { id: 'last', label: 'ultimo', color: '#ffa256', marker: 'circle' },
+  { id: 'first', label: 'primo', color: '#7550cf', marker: 'square' },
+  { id: 'middle', label: 'centrale', color: '#1c73b3', marker: 'triangle' },
+  { id: 'median3', label: 'mediana di 3', color: '#7bd06a', marker: 'diamond' },
+  { id: 'random', label: 'casuale', color: '#ff8fab', marker: 'circle' },
 ]
 
 export function PivotLab() {
@@ -222,8 +222,8 @@ export function PivotLab() {
         return [m, tot / runs] as [number, number]
       }),
     }))
-    out.push({ id: 'nlogn', label: 'n log₂ n', color: '#21372f', dash: '5 4', points: ns.map((m) => [m, m * Math.log2(m)]) })
-    out.push({ id: 'n2', label: 'n²/2', color: '#b34d3c', dash: '2 4', points: ns.map((m) => [m, (m * m) / 2]) })
+    out.push({ id: 'nlogn', label: 'n log₂ n', color: '#17362d', dash: '5 4', points: ns.map((m) => [m, m * Math.log2(m)]) })
+    out.push({ id: 'n2', label: 'n²/2', color: '#d03a28', dash: '2 4', points: ns.map((m) => [m, (m * m) / 2]) })
     return out
   }, [rules, shape])
 
@@ -403,17 +403,17 @@ export function HashLab() {
     const theoryU = (a: number) => (method === 'chain' ? 1 + a : 1 / (1 - a))
     const theoryS = (a: number) => (method === 'chain' ? 1 + a / 2 : (1 / a) * Math.log(1 / (1 - a)))
     return [
-      { id: 'u', label: 'senza successo', color: '#b34d3c', marker: 'square', points: meas.map((x) => [x.a, x.u] as [number, number]) },
-      { id: 's', label: 'con successo', color: '#3a7396', marker: 'circle', points: meas.map((x) => [x.a, x.s] as [number, number]) },
-      { id: 'tu', label: method === 'chain' ? 'limite 1 + α' : 'limite 1/(1−α)', color: '#b34d3c', dash: '5 4', points: as.map((a) => [a, theoryU(a)] as [number, number]) },
-      { id: 'ts', label: method === 'chain' ? 'limite 1 + α/2' : 'limite (1/α)ln…', color: '#3a7396', dash: '5 4', points: as.map((a) => [a, theoryS(a)] as [number, number]) },
+      { id: 'u', label: 'senza successo', color: '#d03a28', marker: 'square', points: meas.map((x) => [x.a, x.u] as [number, number]) },
+      { id: 's', label: 'con successo', color: '#1c73b3', marker: 'circle', points: meas.map((x) => [x.a, x.s] as [number, number]) },
+      { id: 'tu', label: method === 'chain' ? 'limite 1 + α' : 'limite 1/(1−α)', color: '#d03a28', dash: '5 4', points: as.map((a) => [a, theoryU(a)] as [number, number]) },
+      { id: 'ts', label: method === 'chain' ? 'limite 1 + α/2' : 'limite (1/α)ln…', color: '#1c73b3', dash: '5 4', points: as.map((a) => [a, theoryS(a)] as [number, number]) },
     ]
   }, [method])
 
   const maxProbe = Math.max(1, ...sim.probes.map((p) => p ?? 0))
   const heat = (p: number) => {
     const t = Math.min(1, (p - 1) / Math.max(1, Math.min(8, maxProbe) - 1))
-    return t < 0.01 ? '#f9e9e4' : t < 0.35 ? '#e9b5a9' : t < 0.7 ? '#b34d3c' : '#7e2f22' // più ispezioni, più scuro
+    return t < 0.01 ? '#ffe9e4' : t < 0.35 ? '#ffb3a4' : t < 0.7 ? '#d03a28' : '#94230f' // più ispezioni, più scuro
   }
   const longest = Math.max(...sim.chains.map((c) => c.length))
 
@@ -448,7 +448,7 @@ export function HashLab() {
               {sim.chains.map((c, i) => (
                 <motion.div key={i} layout className="flex min-w-[8px] flex-1 flex-col-reverse gap-[2px]" title={`slot ${i}, ${c.length} elementi`}>
                   {c.map((_, k) => (
-                    <div key={k} className="h-[10px] rounded-[2px] border border-line" style={{ background: k < 1 ? '#86bfb6' : k < 3 ? '#f0cb69' : '#b34d3c' }} />
+                    <div key={k} className="h-[10px] rounded-[2px] border border-line" style={{ background: k < 1 ? '#55cdbd' : k < 3 ? '#ffcb3d' : '#d03a28' }} />
                   ))}
                 </motion.div>
               ))}
@@ -456,7 +456,7 @@ export function HashLab() {
           ) : (
             <div className="mt-3 grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${m <= 31 ? Math.min(m, 16) : 20}, minmax(0, 1fr))` }} role="img" aria-label="Celle della tabella colorate per numero di ispezioni all'inserimento">
               {sim.T.map((k, i) => (
-                <div key={i} className="grid aspect-square place-items-center rounded-md border-[1.5px] border-line font-mono text-[10px] font-semibold" style={{ background: k === null ? 'white' : heat(sim.probes[i]!), color: k !== null && ['#b34d3c', '#7e2f22'].includes(heat(sim.probes[i]!)) ? '#fff' : undefined }} title={k === null ? `cella ${i} vuota` : `cella ${i} con ${k}, ${sim.probes[i]} ispezioni`}>
+                <div key={i} className="grid aspect-square place-items-center rounded-md border-[1.5px] border-line font-mono text-[10px] font-semibold" style={{ background: k === null ? 'white' : heat(sim.probes[i]!), color: k !== null && ['#d03a28', '#94230f'].includes(heat(sim.probes[i]!)) ? '#fff' : undefined }} title={k === null ? `cella ${i} vuota` : `cella ${i} con ${k}, ${sim.probes[i]} ispezioni`}>
                   {k === null ? '' : sim.probes[i]}
                 </div>
               ))}

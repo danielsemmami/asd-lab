@@ -54,11 +54,11 @@ export function NomeBst({ nome, className = '' }: { nome: string; className?: st
   const molla = { type: 'spring', stiffness: 260, damping: 24 } as const
   return (
     <figure className={className}>
-      <motion.svg initial={false} animate={{ viewBox: `0 0 ${w} ${h}` }} transition={molla} viewBox={`0 0 ${w} ${h}`} className={`block w-full transition-opacity duration-300 ${vuoto ? 'opacity-70' : ''}`} style={{ height: '100%' }} role="img" aria-label={`Albero binario di ricerca con le lettere di ${testo}`}>
+      <motion.svg initial={false} animate={{ viewBox: `0 0 ${w} ${h}` }} transition={molla} viewBox={`0 0 ${w} ${h}`} className={`block w-full transition-opacity duration-300 ${vuoto ? 'opacity-90' : ''}`} style={{ height: '100%' }} role="img" aria-label={`Albero binario di ricerca con le lettere di ${testo}`}>
         <AnimatePresence>
           {ordine.map((c) => {
             const su = nodi[c].su
-            return su && <motion.line key={`l${c}`} initial={{ x1: x(su), y1: y(su), x2: x(su), y2: y(su) }} animate={{ x1: x(su), y1: y(su), x2: x(c), y2: y(c) }} exit={{ opacity: 0 }} transition={molla} stroke="#8a6a4f" strokeWidth="4" strokeLinecap="round" />
+            return su && <motion.line key={`l${c}`} initial={{ x1: x(su), y1: y(su), x2: x(su), y2: y(su) }} animate={{ x1: x(su), y1: y(su), x2: x(c), y2: y(c) }} exit={{ opacity: 0 }} transition={molla} stroke="#996641" strokeWidth="4" strokeLinecap="round" />
           })}
         </AnimatePresence>
         <AnimatePresence>
@@ -66,13 +66,13 @@ export function NomeBst({ nome, className = '' }: { nome: string; className?: st
             const su = nodi[c].su ?? c
             return (
               <motion.g key={c} initial={{ x: x(su), y: y(su), scale: 0 }} animate={{ x: x(c), y: y(c), scale: 1 }} exit={{ scale: 0 }} transition={molla}>
-                <circle r={R} fill={c === ultimo && !vuoto ? '#f0cb69' : '#8fbc7f'} />
-                <text textAnchor="middle" dy="0.34em" fontSize="22" fontWeight="600" fill="#21372f" style={{ fontFamily: 'Atkinson Hyperlegible Next Variable' }}>
+                <circle r={R} fill={c === ultimo && !vuoto ? '#ffcb3d' : '#86cf66'} />
+                <text textAnchor="middle" dy="0.34em" fontSize="22" fontWeight="600" fill="#17362d" style={{ fontFamily: 'Atkinson Hyperlegible Next Variable' }}>
                   {c}
                 </text>
                 {nodi[c].n > 1 && (
                   <g transform={`translate(${R - 3} ${-R + 3})`}>
-                    <circle r="11" fill="#21372f" />
+                    <circle r="11" fill="#17362d" />
                     <text textAnchor="middle" dy="0.36em" fontSize="13" fontWeight="600" fill="#fff" style={{ fontFamily: 'Atkinson Hyperlegible Next Variable' }}>
                       {nodi[c].n}
                     </text>

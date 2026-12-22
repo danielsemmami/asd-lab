@@ -11,7 +11,7 @@ import { bus, celebrate } from '../lib/bus'
 import { makeRng } from '../lib/rng'
 import { COLS, MAX_CALLS, PRIZES, draw, level, newCartella, stamp, type Cartella } from '../lib/tombola'
 
-const INK = '#f0cb69'
+const INK = '#ffcb3d'
 const PACES = [
   { s: 15, name: 'Tranquillo', k: 1 },
   { s: 8, name: 'Vivace', k: 1.5 },
@@ -165,7 +165,7 @@ function Table({ pace, onAgain }: { pace: (typeof PACES)[number]; onAgain: () =>
             </AnimatePresence>
           </div>
           <div className="absolute inset-x-0 bottom-0 h-2 bg-paper-deep">
-            <div className="h-full" style={{ width: `${(g.res ? 0 : left) * 100}%`, background: left < 0.3 ? '#eaa673' : INK }} />
+            <div className="h-full" style={{ width: `${(g.res ? 0 : left) * 100}%`, background: left < 0.3 ? '#ffa256' : INK }} />
           </div>
         </div>
 
@@ -258,7 +258,7 @@ function Bean({ seed }: { seed: number }) {
   const rot = ((seed * 47) % 80) - 40
   return (
     <motion.svg viewBox="0 0 60 48" className="absolute inset-0 m-auto h-[82%] w-[82%]" initial={{ y: -60, rotate: rot + 90 }} animate={{ y: 0, rotate: rot }} transition={{ type: 'spring', stiffness: 420, damping: 20 }} style={{ mixBlendMode: 'multiply' }} aria-hidden>
-      <path d="M12 12 C22 2 46 4 52 18 C57 32 46 44 36 41 C28 39 32 31 24 30 C12 30 3 22 12 12 Z" fill="#e79cae" fillOpacity="0.82" />
+      <path d="M12 12 C22 2 46 4 52 18 C57 32 46 44 36 41 C28 39 32 31 24 30 C12 30 3 22 12 12 Z" fill="#ff8fab" fillOpacity="0.82" />
       <path d="M18 13 C24 8 34 8 40 12" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" opacity="0.75" />
     </motion.svg>
   )

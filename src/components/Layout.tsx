@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BarChart3, CalendarDays, CircleUser, Dumbbell, Flame, FlaskConical, GraduationCap, Home, Layers, Menu, NotebookPen, Palette, Search, Smartphone, Puzzle, Sun, Table2, Vibrate, Volume2, VolumeX, X } from 'lucide-react'
+import { BarChart3, CalendarDays, CircleUser, Dumbbell, Flame, FlaskConical, GraduationCap, Home, Layers, Menu, NotebookPen, Palette, Search, Smartphone, Puzzle, Sun, Table2, Vibrate, Volume2, VolumeX, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom'
 import { ErrorBoundary } from './ErrorBoundary'
 import { algoById, chapters } from '../content/chapters'
 import { DAILY_COUNT, dailyKey } from '../lib/daily'
-import { chInk, chOnInk, chSoft } from '../lib/palette'
+import { chInk, chOnInk, medio } from '../lib/palette'
 import { useAccount } from '../lib/account'
 import { dayKey, useProgress } from '../lib/progress'
 import { dueCards } from '../lib/ripasso'
@@ -13,16 +13,17 @@ import { UpdateToast } from './AppStrips'
 import { CommandPalette } from './CommandPalette'
 import { Cipresso } from './disegno'
 import { FxLayer } from './FxLayer'
+import { Prato } from './Prato'
 
 export function Logo({ size = 40 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" className="shrink-0" style={{ borderRadius: size * 0.27 }} aria-hidden>
-      <rect width="40" height="40" fill="#cfe2e6" />
-      <circle cx="11" cy="12" r="4.6" fill="#f0cb69" />
-      <path d="M0 31 Q20 24 40 30 V40 H0 Z" fill="#8fbc7f" />
+      <rect width="40" height="40" fill="#bfe6fa" />
+      <circle cx="11" cy="12" r="4.6" fill="#ffcb3d" />
+      <path d="M0 31 Q20 24 40 30 V40 H0 Z" fill="#86cf66" />
       {[[11, 31, 11], [20, 30.4, 17], [29, 30.6, 23]].map(([x, y, h]) => (
         <g key={x} transform={`translate(${x} ${y})`}>
-          <Cipresso h={h} w={0.42} fill="#33604c" />
+          <Cipresso h={h} w={0.42} fill="#1a6b4a" />
         </g>
       ))}
     </svg>
@@ -51,9 +52,9 @@ function LevelCard() {
   return (
     <NavLink to="/progressi" className="paper-flat group flex items-center gap-3 px-3 py-2.5 transition" aria-label={`Livello ${level.n}, ${level.name}, ${p.xp} XP. Apri progressi`}>
       <svg width="54" height="54" viewBox="0 0 54 54" className="shrink-0" aria-hidden>
-        <circle cx="27" cy="27" r={R} fill="none" stroke="#e3ebe5" strokeWidth="7" />
-        <motion.circle cx="27" cy="27" r={R} fill="none" stroke="#6fa067" strokeWidth="7" strokeLinecap="round" transform="rotate(-90 27 27)" strokeDasharray={C} initial={false} animate={{ strokeDashoffset: C * (1 - pct) }} transition={{ type: 'spring', stiffness: 80, damping: 16 }} />
-        <text x="27" y="27" textAnchor="middle" dy="0.36em" fontSize="18" fontWeight="600" fill="#21372f" style={{ fontFamily: 'Literata Variable' }}>
+        <circle cx="27" cy="27" r={R} fill="none" stroke="#dcefe5" strokeWidth="7" />
+        <motion.circle cx="27" cy="27" r={R} fill="none" stroke="#57b857" strokeWidth="7" strokeLinecap="round" transform="rotate(-90 27 27)" strokeDasharray={C} initial={false} animate={{ strokeDashoffset: C * (1 - pct) }} transition={{ type: 'spring', stiffness: 80, damping: 16 }} />
+        <text x="27" y="27" textAnchor="middle" dy="0.36em" fontSize="18" fontWeight="600" fill="#17362d" style={{ fontFamily: 'Literata Variable' }}>
           {level.n}
         </text>
       </svg>
@@ -78,7 +79,16 @@ function LevelCard() {
 }
 
 const linkCls = ({ isActive }: { isActive: boolean }) =>
-  `group flex items-center gap-2.5 rounded-xl px-2.5 py-[7px] text-[15.5px] font-medium transition ${isActive ? 'bg-green-soft text-ink' : 'text-ink-soft hover:bg-white hover:text-ink'}`
+  `group flex items-center gap-2.5 rounded-xl px-2 py-[4.5px] text-[15.5px] font-medium transition ${isActive ? 'bg-white font-semibold text-ink' : 'text-ink-soft hover:bg-white hover:text-ink'}`
+
+/** Icona su un tassello colorato, si inclina quando ci passi sopra. */
+function Ico({ i: I, c }: { i: LucideIcon; c: string }) {
+  return (
+    <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] text-ink transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110" style={{ background: c }} aria-hidden>
+      <I size={17} />
+    </span>
+  )
+}
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -111,8 +121,8 @@ function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
               onBlur={() => setHover(null)}
               aria-label={`Capitolo ${c.n}, ${c.title}`}
               aria-current={here === c.n ? 'page' : undefined}
-              className={`grid aspect-square place-items-center rounded-lg text-[14px] transition ${here === c.n ? 'font-bold' : 'font-medium hover:outline hover:outline-[1.5px] hover:outline-ink'}`}
-              style={here === c.n ? { background: chInk(c.n), color: chOnInk(c.n) } : { background: chSoft(c.n) }}
+              className={`grid aspect-square place-items-center rounded-lg text-[14px] transition hover:-translate-y-0.5 ${here === c.n ? 'font-bold' : 'font-semibold'}`}
+              style={here === c.n ? { background: chInk(c.n), color: chOnInk(c.n) } : { background: medio(chInk(c.n)) }}
             >
               {c.n}
             </Link>
@@ -136,22 +146,22 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
       <Group title="Studia">
         <ChapterGrid onNavigate={onNavigate} />
         <NavLink to="/carte" className={linkCls} onClick={onNavigate}>
-          <Layers size={17} /> Carte da ripassare
+          <Ico i={Layers} c="#d6c8fc" /> Carte da ripassare
           {due > 0 && <span className="ml-auto rounded-full bg-yellow px-1.5 text-[12.5px] font-semibold leading-[1.5] text-ink">{due}</span>}
         </NavLink>
         <NavLink to="/piano" className={linkCls} onClick={onNavigate}>
-          <CalendarDays size={17} /> Piano di studio
+          <Ico i={CalendarDays} c="#8fd3f4" /> Piano di studio
         </NavLink>
         <NavLink to="/costi" className={linkCls} onClick={onNavigate}>
-          <Table2 size={17} /> Tabella dei costi
+          <Ico i={Table2} c="#9be6da" /> Tabella dei costi
         </NavLink>
         <NavLink to="/laboratorio" className={linkCls} onClick={onNavigate}>
-          <FlaskConical size={17} /> Laboratori
+          <Ico i={FlaskConical} c="#ffb8ca" /> Laboratori
         </NavLink>
       </Group>
       <Group title="Prova tu">
         <NavLink to="/sfida" className={linkCls} onClick={onNavigate}>
-          <Sun size={17} /> Esercizi di oggi
+          <Ico i={Sun} c="#ffdf80" /> Esercizi di oggi
           {todo && (
             <span className="ml-auto h-2.5 w-2.5 rounded-full bg-yellow">
               <span className="sr-only">da fare</span>
@@ -159,32 +169,32 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
           )}
         </NavLink>
         <NavLink to="/esercizi" className={linkCls} onClick={onNavigate}>
-          <Dumbbell size={17} /> Esercizi
+          <Ico i={Dumbbell} c="#ffc795" /> Esercizi
         </NavLink>
         <NavLink to="/arena" className={linkCls} onClick={onNavigate}>
-          <Puzzle size={17} /> Giochi
+          <Ico i={Puzzle} c="#ff9fb8" /> Giochi
         </NavLink>
       </Group>
       <Group title="A che punto sei">
         <NavLink to="/libretto" className={linkCls} onClick={onNavigate}>
-          <NotebookPen size={17} /> Libretto
+          <Ico i={NotebookPen} c="#c9b6f7" /> Libretto
         </NavLink>
         <NavLink to="/esame" className={linkCls} onClick={onNavigate}>
-          <GraduationCap size={17} /> Prova d’esame
+          <Ico i={GraduationCap} c="#b3e79c" /> Prova d’esame
         </NavLink>
         <NavLink to="/progressi" className={linkCls} onClick={onNavigate}>
-          <BarChart3 size={17} /> I tuoi progressi
+          <Ico i={BarChart3} c="#8fd3f4" /> I tuoi progressi
         </NavLink>
       </Group>
       <Group title="Altro">
         <NavLink to="/account" className={linkCls} onClick={onNavigate}>
-          <CircleUser size={17} className="shrink-0" /> <span className="truncate">Account di {conto?.nome}</span>
+          <Ico i={CircleUser} c="#dcefe5" /> <span className="truncate">Account di {conto?.nome}</span>
         </NavLink>
         <NavLink to="/arte" className={linkCls} onClick={onNavigate}>
-          <Palette size={17} /> Disegno che cresce
+          <Ico i={Palette} c="#ffb8ca" /> Disegno che cresce
         </NavLink>
         <NavLink to="/telefono" className={linkCls} onClick={onNavigate}>
-          <Smartphone size={17} /> App per il telefono
+          <Ico i={Smartphone} c="#bfe6fa" /> App per il telefono
         </NavLink>
       </Group>
     </nav>
@@ -196,11 +206,11 @@ function TabBar() {
   const { p } = useProgress()
   const due = dueCards(p, dayKey()).length
   const tabs = [
-    { to: '/', icon: Home, label: 'Home' },
-    { to: '/carte', icon: Layers, label: 'Carte', n: due },
-    { to: '/esercizi', icon: Dumbbell, label: 'Esercizi' },
-    { to: '/sfida', icon: Sun, label: 'Oggi' },
-    { to: '/arena', icon: Puzzle, label: 'Giochi' },
+    { to: '/', icon: Home, label: 'Home', c: '#b3e79c' },
+    { to: '/carte', icon: Layers, label: 'Carte', n: due, c: '#d6c8fc' },
+    { to: '/esercizi', icon: Dumbbell, label: 'Esercizi', c: '#ffc795' },
+    { to: '/sfida', icon: Sun, label: 'Oggi', c: '#ffdf80' },
+    { to: '/arena', icon: Puzzle, label: 'Giochi', c: '#ffb8ca' },
   ]
   return (
     <nav aria-label="Sezioni principali" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
@@ -210,7 +220,7 @@ function TabBar() {
             <NavLink to={t.to} end={t.to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[12.5px] font-medium ${isActive ? 'text-ink' : 'text-lead'}`}>
               {({ isActive }) => (
                 <>
-                  <span className={`relative grid h-7 w-12 place-items-center rounded-full transition-colors ${isActive ? 'bg-green-soft' : ''}`}>
+                  <span className={`relative grid h-8 w-14 place-items-center rounded-full transition duration-300 ease-[cubic-bezier(0.3,1.8,0.5,1)] ${isActive ? '-translate-y-0.5 scale-110' : 'scale-95'}`} style={{ background: isActive ? t.c : undefined }}>
                     <t.icon size={20} strokeWidth={isActive ? 2.6 : 2} />
                     {!!t.n && (
                       <span className="absolute -right-0.5 -top-1 min-w-5 rounded-full bg-pink px-1 text-center text-[11px] font-bold leading-[1.55] text-ink">
@@ -286,7 +296,7 @@ export function Layout() {
         <Brand />
         <Sidebar onSearch={() => setFind(true)} />
       </aside>
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-ink/10 bg-paper/90 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] backdrop-blur lg:hidden">
           <Brand />
           <span className="flex gap-2">
@@ -320,13 +330,14 @@ export function Layout() {
             </>
           )}
         </AnimatePresence>
-        <main id="contenuto" tabIndex={-1} className="px-4 pb-28 pt-6 outline-none lg:pb-16 sm:px-6 lg:px-10 lg:pt-8">
+        <main id="contenuto" tabIndex={-1} className="px-4 pb-10 pt-6 outline-none sm:px-6 lg:px-10 lg:pt-8">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
               <ErrorBoundary resetKey={loc.pathname}>{outlet}</ErrorBoundary>
             </motion.div>
           </AnimatePresence>
         </main>
+        <Prato />
       </div>
       <TabBar />
       <CommandPalette open={find} setOpen={setFind} />

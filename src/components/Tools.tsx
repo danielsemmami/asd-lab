@@ -70,8 +70,8 @@ export function GrowthChart() {
         <desc id="gc-d">{active.map((f) => `${f.label} vale ${fmt(Math.round(f.f(N)))}`).join(', ')}.</desc>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} stroke="#cfdbd2" strokeDasharray="2 4" />
-            <text x={m.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="#5a6e65">
+            <line x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} stroke="#cfe6da" strokeDasharray="2 4" />
+            <text x={m.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="#4b675c">
               {fmt(t)}
             </text>
           </g>
@@ -79,7 +79,7 @@ export function GrowthChart() {
         <line x1={m.l} y1={H - m.b} x2={W - m.r} y2={H - m.b} stroke={INK.ink} strokeWidth={2} />
         <line x1={m.l} y1={m.t} x2={m.l} y2={H - m.b} stroke={INK.ink} strokeWidth={2} />
         {x.ticks(6).map((t) => (
-          <text key={t} x={x(t)} y={H - m.b + 18} textAnchor="middle" fontSize={11} fill="#5a6e65">
+          <text key={t} x={x(t)} y={H - m.b + 18} textAnchor="middle" fontSize={11} fill="#4b675c">
             {t}
           </text>
         ))}
@@ -321,11 +321,11 @@ export function CircularQueue() {
             const isT = k === tail - 1
             return (
               <g key={k}>
-                <motion.rect x={x - 22} y={y - 22} width={44} height={44} rx={10} stroke={INK.ink} strokeWidth={2.5} initial={false} animate={{ fill: v === null ? '#ffffff' : '#dcebd5' }} />
+                <motion.rect x={x - 22} y={y - 22} width={44} height={44} rx={10} stroke={INK.ink} strokeWidth={2.5} initial={false} animate={{ fill: v === null ? '#ffffff' : '#d9f5cd' }} />
                 <text x={x} y={y} dy="0.35em" textAnchor="middle" fontSize={16} fontWeight={600} fill={INK.ink} style={{ fontFamily: "'Atkinson Hyperlegible Next Variable'" }}>
                   {v ?? ''}
                 </text>
-                <text x={Math.cos(a) * (R + 36)} y={Math.sin(a) * (R + 36)} dy="0.35em" textAnchor="middle" fontSize={11} fill="#5a6e65">
+                <text x={Math.cos(a) * (R + 36)} y={Math.sin(a) * (R + 36)} dy="0.35em" textAnchor="middle" fontSize={11} fill="#4b675c">
                   {k + 1}
                 </text>
                 {(isH || isT) && (
@@ -339,7 +339,7 @@ export function CircularQueue() {
           <text textAnchor="middle" dy="-0.2em" fontSize={34} fontWeight={600} fill={INK.ink} style={{ fontFamily: "'Literata Variable'" }}>
             {size}
           </text>
-          <text textAnchor="middle" dy="1.6em" fontSize={11} fill="#5a6e65">
+          <text textAnchor="middle" dy="1.6em" fontSize={11} fill="#4b675c">
             size
           </text>
         </svg>

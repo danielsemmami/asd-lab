@@ -1,3 +1,4 @@
+import { Testata } from '../components/Testata'
 import { motion } from 'framer-motion'
 import { Dices, GraduationCap } from 'lucide-react'
 import { useState } from 'react'
@@ -66,11 +67,10 @@ function ArenaIndex() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-        <div>
-          <h1 className="font-display text-[clamp(36px,7vw,54px)] font-semibold leading-[1.12]">
-            Giochi
-          </h1>
-          <p className="mt-3 max-w-[52ch] text-[17px] text-ink-soft">Un modo leggero per ripassare. Ogni gioco prende una cosa che hai studiato e te la fa ritrovare con carte, tombole e indovinelli.</p>
+        <div className="min-w-0 flex-1 basis-full lg:basis-[480px]">
+          <Testata titolo="Giochi" oggetto="dadi" frasi={['Se non sai scegliere, premi Scegli per me.', 'Testa a testa si gioca in due sullo stesso telefono. Trova qualcuno da sfidare.', 'Perdere qui non toglie niente, quindi prova quello che non conosci.']}>
+        Un modo leggero per ripassare. Ogni gioco prende una cosa che hai studiato e te la fa ritrovare con carte, tombole e indovinelli.
+      </Testata>
         </div>
       </div>
 

@@ -5,42 +5,43 @@
 @import '@fontsource-variable/literata/wght-italic.css';
 
 /*
-  Un paesaggio di collina: carta appena verde, linee sottili, colori di campo.
-  I colori pieni stanno nelle illustrazioni, l'interfaccia resta chiara.
+  Lo stesso paesaggio di collina in una giornata di sole. La pagina è il cielo
+  che scende sul prato. Chi ha uno spessore sotto si può premere, chi non ce
+  l'ha è solo da leggere.
 */
 @theme {
-  --color-paper: #f2f6f3;
-  --color-paper-deep: #e3ebe5;
-  --color-ink: #21372f;
-  --color-ink-soft: #465c53;
-  --color-lead: #5a6e65;
-  --color-rule: #cfdbd2;
-  --color-line: #b7c6bc; /* bordi di schede e divisori */
-  --color-edge: #83968b; /* bordi di campi e bottoni, 3:1 sul bianco */
-  --color-pine: #2f6650; /* azioni principali */
-  --color-sky: #dfecee;
+  --color-paper: #eff9f4;
+  --color-paper-deep: #dcefe5;
+  --color-ink: #17362d;
+  --color-ink-soft: #3a584d;
+  --color-lead: #4b675c;
+  --color-rule: #cfe6da;
+  --color-line: #bcdccd; /* bordi di schede e divisori */
+  --color-edge: #6f9484; /* bordi di campi e bottoni, 3:1 sul bianco */
+  --color-pine: #0f7a55; /* azioni principali */
+  --color-sky: #cdebfb;
 
-  --color-pink: #e79cae;
-  --color-pink-soft: #f8e0e5;
+  --color-pink: #ff8fab;
+  --color-pink-soft: #ffe0e8;
   /* versioni scure per il testo piccolo (contrasto AA su carta) */
-  --color-pink-deep: #9c3a57;
-  --color-green-deep: #3a6b3c;
-  --color-orange-deep: #96501f;
-  --color-teal-deep: #2a6a63;
-  --color-blue: #3a7396;
-  --color-blue-soft: #d5e5ee;
-  --color-yellow: #f0cb69;
-  --color-yellow-soft: #fbf0cd;
-  --color-green: #93bd83;
-  --color-green-soft: #dcebd5;
-  --color-orange: #eaa673;
-  --color-orange-soft: #f9e5d5;
-  --color-violet: #75649f;
-  --color-violet-soft: #e4def0;
-  --color-teal: #86bfb6;
-  --color-teal-soft: #d7eae6;
-  --color-red: #b34d3c;
-  --color-red-soft: #f4dad3;
+  --color-pink-deep: #b0244f;
+  --color-green-deep: #20702c;
+  --color-orange-deep: #a34708;
+  --color-teal-deep: #0b6b64;
+  --color-blue: #1c73b3;
+  --color-blue-soft: #d3ecfc;
+  --color-yellow: #ffcb3d;
+  --color-yellow-soft: #fff1c4;
+  --color-green: #7bd06a;
+  --color-green-soft: #d9f5cd;
+  --color-orange: #ffa256;
+  --color-orange-soft: #ffe6d1;
+  --color-violet: #7550cf;
+  --color-violet-soft: #e8dffd;
+  --color-teal: #55cdbd;
+  --color-teal-soft: #cdf3ec;
+  --color-red: #d03a28;
+  --color-red-soft: #ffddd6;
 
   /* Literata per titoli e lezioni; Atkinson Hyperlegible distingue bene i, l, 1 e 0, O */
   --font-display: 'Literata Variable', Georgia, serif;
@@ -63,6 +64,7 @@
   }
   body {
     min-height: 100dvh;
+    background: linear-gradient(180deg, #cdebfb 0, #e3f5fb 260px, var(--color-paper) 620px) no-repeat;
   }
   /* al tocco: niente riquadro grigio, niente zoom col doppio tocco */
   html {
@@ -134,56 +136,82 @@
   }
   /* solo per ciò che sta sopra la pagina: avvisi, finestre, suggerimenti */
   .sopra {
-    box-shadow: 0 14px 34px -18px rgb(33 55 47 / 0.55);
+    box-shadow: 0 14px 34px -18px rgb(23 54 45 / 0.55);
   }
 
+  /* il bordo sotto è lo spessore del tasto: premendo, il tasto scende */
   .btn {
+    --alto: 4px;
+    --btn-sotto: color-mix(in srgb, var(--btn-line, var(--color-line)) 78%, var(--color-ink));
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border: 1.5px solid var(--btn-line, var(--color-edge));
-    border-radius: 12px;
-    padding: 0.6rem 1.1rem;
-    font-weight: 600;
+    border: 1.5px solid var(--btn-line, var(--color-line));
+    border-radius: 14px;
+    padding: 0.6rem 1.15rem;
+    margin-bottom: var(--alto);
+    font-weight: 650;
     background: var(--btn-bg, #fff);
     color: var(--btn-fg, var(--color-ink));
+    box-shadow: 0 var(--alto) 0 var(--btn-sotto);
     transition:
       background-color 0.15s ease,
-      border-color 0.15s ease;
+      transform 0.09s ease,
+      box-shadow 0.09s ease;
     white-space: nowrap;
   }
   .btn:hover:not(:disabled) {
-    border-color: var(--color-ink);
-    background: color-mix(in srgb, var(--btn-bg, #fff) 92%, var(--color-ink));
+    background: color-mix(in srgb, var(--btn-bg, var(--color-yellow-soft)) 90%, var(--color-yellow));
+    transform: translateY(-1px);
+    box-shadow: 0 calc(var(--alto) + 1px) 0 var(--btn-sotto);
   }
-  .btn:active:not(:disabled) {
-    background: color-mix(in srgb, var(--btn-bg, #fff) 84%, var(--color-ink));
+  .btn:active:not(:disabled),
+  .btn[aria-checked='true'] {
+    transform: translateY(var(--alto));
+    box-shadow: 0 0 0 var(--btn-sotto);
   }
   .btn:disabled {
-    opacity: 0.45;
+    opacity: 0.5;
+  }
+  .btn svg {
+    transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+  .btn:hover:not(:disabled) svg {
+    transform: rotate(-8deg) scale(1.14);
   }
   .btn-sm {
-    padding: 0.3rem 0.7rem;
-    border-radius: 10px;
+    --alto: 3px;
+    padding: 0.3rem 0.75rem;
+    border-radius: 11px;
     font-size: 0.9rem;
   }
-  /* un solo colore per l'azione principale */
+  /* verde per andare avanti, blu per controllare, giallo per i premi */
   .btn-pink,
   .btn-ink,
-  .btn-blue,
   .btn-orange {
     --btn-bg: var(--color-pine);
     --btn-fg: #fff;
     --btn-line: var(--color-pine);
   }
+  .btn-blue {
+    --btn-bg: var(--color-blue);
+    --btn-fg: #fff;
+    --btn-line: var(--color-blue);
+  }
+  .btn-pink:hover:not(:disabled),
+  .btn-ink:hover:not(:disabled),
+  .btn-orange:hover:not(:disabled),
+  .btn-blue:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--btn-bg) 92%, var(--color-ink));
+  }
   .btn-yellow {
-    --btn-bg: var(--color-yellow-soft);
-    --btn-line: #c9a548;
+    --btn-bg: var(--color-yellow);
+    --btn-line: #eab01c;
   }
   .btn-green {
     --btn-bg: var(--color-green-soft);
-    --btn-line: #7ba16c;
+    --btn-line: #a5dc93;
   }
 
   /* chip/filtro */
@@ -195,12 +223,18 @@
     border-radius: 999px;
     padding: 0.2rem 0.8rem;
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 550;
     background: #fff;
-    transition: background-color 0.15s;
+    transition:
+      background-color 0.15s,
+      transform 0.18s cubic-bezier(0.3, 1.8, 0.5, 1);
   }
   .chip:hover {
-    background: var(--color-green-soft);
+    background: var(--color-yellow-soft);
+    transform: translateY(-2px);
+  }
+  .chip:active {
+    transform: scale(0.95);
   }
   .chip[aria-pressed='true'] {
     background: var(--color-pine);
@@ -237,6 +271,22 @@
   /* righe diagonali, usate come seconda codifica oltre al colore */
   .hatch {
     background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 7px);
+  }
+
+  /* schede che portano da qualche parte */
+  .salta {
+    transition:
+      transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1),
+      box-shadow 0.22s ease;
+  }
+  .salta:hover,
+  .salta:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 26px -18px rgb(15 90 110 / 0.55);
+  }
+  .salta:active {
+    transform: scale(0.985);
+    box-shadow: none;
   }
 
   .link {
@@ -392,13 +442,23 @@
   }
 }
 /* il paesaggio della home: un anello compare solo da tastiera */
-.casa .anello,
-.cipressi .anello {
+.tocca {
+  cursor: pointer;
+  outline: none;
+}
+.tocca .anello {
   opacity: 0;
 }
-.casa:focus-visible .anello,
-.cipressi:focus-visible .anello {
+.tocca:focus-visible .anello {
   opacity: 1;
+}
+.tocca .su {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.25s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+.tocca:hover .su {
+  transform: scale(1.09);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -425,14 +485,86 @@ input[type='checkbox'] {
   height: 1.05rem;
 }
 
-/* locandine dei giochi */
+/* locandine dei giochi: si sollevano come una carta */
 .poster {
-  transition: border-color 0.16s ease;
+  transition:
+    transform 0.24s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.24s ease;
 }
 .poster:hover,
 .poster:focus-visible {
-  border-color: var(--color-ink);
   border-radius: 16px;
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: 0 20px 30px -20px rgb(15 90 110 / 0.6);
+}
+.poster:active {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+/* ------------------------------------------- il vento, l'acqua, la papera */
+/* le papere del prato attraversano la pagina, partendo già a metà strada */
+.passeggio {
+  transform: translateX(640px);
+  animation: passeggio 80s linear -34s infinite;
+}
+@keyframes passeggio {
+  from { transform: translateX(1230px); }
+  to { transform: translateX(-140px); }
+}
+@keyframes vento {
+  0%, 100% { transform: rotate(-1.3deg); }
+  50% { transform: rotate(1.6deg); }
+}
+@keyframes galleggia {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-1.6px) rotate(2deg); }
+}
+@keyframes onda {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(5px); }
+}
+@keyframes nuvola {
+  from { transform: translateX(-14%); }
+  to { transform: translateX(10%); }
+}
+@keyframes raggi {
+  to { transform: rotate(360deg); }
+}
+@keyframes occhio {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes lucciola {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.vento {
+  transform-origin: 0 0;
+  animation: vento 4.6s ease-in-out infinite;
+}
+.galleggia {
+  transform-origin: 0 0;
+  animation: galleggia 2.8s ease-in-out infinite;
+}
+.onda {
+  animation: onda 5s ease-in-out infinite;
+}
+.nuvola {
+  animation: nuvola 46s ease-in-out infinite alternate;
+}
+.raggi {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: raggi 60s linear infinite;
+}
+.occhio {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: occhio 5.2s infinite;
+}
+.lucciola {
+  animation: lucciola 2.4s ease-in-out infinite;
 }
 
 /* mappa dei capitoli: i puntini scorrono lungo la strada verso il capitolo scelto */
@@ -448,17 +580,21 @@ input[type='checkbox'] {
 /* algoritmi importanti: al passaggio prendono il colore del capitolo */
 .exam-chip {
   background: linear-gradient(var(--c), var(--c)) no-repeat left / 0% 100% #fff;
-  transition: background-size 0.22s ease-out, color 0.12s;
+  transition: background-size 0.22s ease-out, color 0.12s, transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
 .exam-chip:hover,
 .exam-chip:focus-visible {
   background-size: 100% 100%;
   color: var(--on);
+  transform: translateY(-3px) rotate(-1deg);
 }
 
 @media (min-width: 640px) {
-  .prose-asd code {
-    white-space: nowrap;
+  /* un codice corto non si spezza, uno più largo della riga va a capo */
+  .prose-asd :not(pre) > code {
+    display: inline-block;
+    max-width: 100%;
+    line-height: 1.35;
   }
 }
 
@@ -492,11 +628,11 @@ input[type='checkbox'] {
 
 /* gli inchiostri delle formule: abbastanza scuri per il testo su bianco */
 :root {
-  --ink-a: #2f6587;
-  --ink-b: #9c3a57;
-  --ink-c: #3a6b3c;
-  --ink-d: #96501f;
-  --ink-e: #66559a;
+  --ink-a: #17669f;
+  --ink-b: #b0244f;
+  --ink-c: #20702c;
+  --ink-d: #a34708;
+  --ink-e: #6843bd;
 }
 .katex .ink {
   transition: color 0.15s;
@@ -523,7 +659,7 @@ input[type='checkbox'] {
 }
 .formula[data-hot] .katex,
 .formula[data-hot] .math-block .ink {
-  color: #b4c2b9;
+  color: #a9c4b8;
 }
 .formula[data-hot='a'] .math-block .ink-a, .formula[data-hot='a'] .math-block .ink-a .katex { color: var(--ink-a); }
 .formula[data-hot='b'] .math-block .ink-b { color: var(--ink-b); }

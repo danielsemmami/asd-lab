@@ -7,7 +7,7 @@ import { inline } from '../components/Md'
 import { chapters } from '../content/chapters'
 import { LESSONS, readingMinutes } from '../content/lessons'
 import { BlockView } from '../lesson/Blocks'
-import { chVars } from '../lib/palette'
+import { chInk, chVars, medio } from '../lib/palette'
 import { readKey, useProgress } from '../lib/progress'
 
 export default function Study() {
@@ -91,7 +91,7 @@ function LessonView({ num }: { num: number }) {
       {lesson.sections.map((s, i) => (
         <li key={i}>
           <button onClick={() => go(i)} aria-current={cur === i ? 'true' : undefined} className={`flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-[15px] leading-snug transition hover:bg-white ${cur === i ? 'font-semibold' : 'text-ink-soft'}`}>
-            <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-[1.5px] ${cur === i ? 'border-ink' : 'border-lead'}`} style={{ background: read[i] ? 'var(--accent)' : cur === i ? '#f0cb69' : '#fff', color: 'var(--on-accent)' }}>
+            <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-[1.5px] ${cur === i ? 'border-ink' : 'border-lead'}`} style={{ background: read[i] ? 'var(--accent)' : cur === i ? '#ffcb3d' : '#fff', color: 'var(--on-accent)' }}>
               {read[i] && <Check size={11} strokeWidth={4} aria-label="letta" />}
             </span>
             <span className="min-w-0">{inline(s.title, '', false)}</span>
@@ -126,18 +126,18 @@ function LessonView({ num }: { num: number }) {
         <ArrowLeft size={17} /> {ch.short}, pagina del capitolo
       </Link>
 
-      <header className="mt-4 grid grid-cols-1 items-end gap-6 border-b border-line pb-7 md:grid-cols-[minmax(0,1fr)_260px]">
-        <div>
+      <header className="mt-4 grid grid-cols-1 overflow-hidden rounded-[28px] md:grid-cols-[minmax(0,1fr)_minmax(260px,36%)]" style={{ background: medio(chInk(num)) }}>
+        <div className="relative z-10 p-6 sm:p-9 md:pb-24">
           <h1 className="font-display text-[clamp(36px,6vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">
             {ch.title}
           </h1>
           <p className="lettura mt-5 !text-[1.25rem] !leading-[1.6]">{inline(lesson.intro, '', false)}</p>
-          <p className="mt-4 text-[15.5px] font-semibold text-ink-soft">
+          <p className="mt-4 text-[15.5px] font-semibold">
             Si legge in circa {readingMinutes(lesson)} minuti, e le figure si possono toccare. {doneCount > 0 && `Hai letto ${doneCount} sezioni su ${lesson.sections.length}.`}
           </p>
         </div>
-        <div className="relative hidden h-52 overflow-hidden rounded-2xl border-[1.5px] border-line md:block" style={{ background: 'var(--accent-soft)' }}>
-          <ChapterCover n={num} className="absolute inset-0 h-full w-full p-4" />
+        <div className="relative h-44 md:h-auto">
+          <ChapterCover n={num} basso className="absolute inset-0 h-full w-full" />
         </div>
       </header>
 

@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { Campo, CodiceRecupero, Errore, FRASI } from '../components/Campi'
 import { Logo } from '../components/Layout'
+import { Sole } from '../components/disegno'
+import { Paperella } from '../components/Paperella'
 import { NomeBst, alberoDi } from '../components/NomeBst'
 import { useAccount } from '../lib/account'
 import { NOME, Problema, configurato } from '../lib/cloud'
@@ -68,8 +70,11 @@ export default function Accesso() {
     <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <aside className="relative flex flex-col overflow-hidden border-line bg-sky px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] max-lg:border-b lg:border-r lg:px-12 lg:py-9">
         <svg viewBox="0 0 600 200" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[34%] w-full" aria-hidden>
-          <path d="M0 60 C120 10 220 40 330 62 S 520 20 600 48 V200 H0 Z" fill="#c6dbd8" />
-          <path d="M0 104 C160 60 320 128 600 84 V200 H0 Z" fill="#bcd8ae" />
+          <path d="M0 60 C120 10 220 40 330 62 S 520 20 600 48 V200 H0 Z" fill="#a9dcee" />
+          <path d="M0 104 C160 60 320 128 600 84 V200 H0 Z" fill="#86cf66" />
+        </svg>
+        <svg viewBox="-60 -60 120 120" className="absolute right-4 top-3 w-20 overflow-visible lg:right-12 lg:top-9 lg:w-32" aria-hidden>
+          <Sole />
         </svg>
         <div className="relative flex items-center gap-3">
           <Logo size={44} />
@@ -78,7 +83,10 @@ export default function Accesso() {
           </span>
         </div>
         <NomeBst nome={NOME.test(nome) || !/[^a-z0-9_]/.test(nome) ? nome.slice(0, 20) : ''} className="relative mx-auto mt-2 h-[clamp(120px,21dvh,190px)] w-full max-w-[620px] lg:my-auto lg:h-[min(56dvh,520px)]" />
-        <p className="relative mt-2 text-[16px] leading-snug lg:text-[17px]">{didascalia}</p>
+        <div className="relative mt-2 flex items-end gap-3">
+          <p className="min-w-0 flex-1 text-[16px] leading-snug lg:text-[17px]">{didascalia}</p>
+          <Paperella umore={errore ? 'triste' : !eNome && password && !ePassword ? 'felice' : 'calma'} frasi={['Va benissimo un soprannome, purché tu te lo ricordi.', 'Per la password prendi tre parole che non c’entrano niente tra loro.', 'Prova a scrivere abcdef come nome e guarda che albero storto viene.']} className="-mb-2 w-20 lg:w-32" />
+        </div>
       </aside>
 
       <main className="flex flex-col justify-center px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7 sm:px-10 lg:px-16">

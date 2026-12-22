@@ -1,3 +1,4 @@
+import { Testata } from '../components/Testata'
 import { motion } from 'framer-motion'
 import { EyeOff, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
@@ -8,13 +9,13 @@ import { chInk, chOnInk, chVars } from '../lib/palette'
 
 // classe di crescita di una stringa di costo → colore (il testo resta la codifica principale)
 const CLASSES: { re: RegExp; label: string; bg: string; fg: string }[] = [
-  { re: /n\s*!|\dⁿ|2\^|[23]ⁿ|exp/i, label: 'esponenziale', bg: '#b34d3c', fg: '#fff' },
-  { re: /n³|n\^3/, label: 'cubico', bg: '#eaa673', fg: '#21372f' },
-  { re: /n²|n\^2|nm|n\s*·\s*m/, label: 'quadratico', bg: '#f0cb69', fg: '#21372f' },
-  { re: /n\s*log|m\s*log|n\^1\.|n\^log/, label: 'quasi lineare', bg: '#75649f', fg: '#fff' },
-  { re: /n\s*\+\s*m|n\s*\+\s*k|d\(n|\bn\b|\bm\b|\bk\b/, label: 'lineare', bg: '#3a7396', fg: '#fff' },
-  { re: /log/, label: 'logaritmico', bg: '#86bfb6', fg: '#21372f' },
-  { re: /1|α/, label: 'costante', bg: '#93bd83', fg: '#21372f' },
+  { re: /n\s*!|\dⁿ|2\^|[23]ⁿ|exp/i, label: 'esponenziale', bg: '#d03a28', fg: '#fff' },
+  { re: /n³|n\^3/, label: 'cubico', bg: '#ffa256', fg: '#17362d' },
+  { re: /n²|n\^2|nm|n\s*·\s*m/, label: 'quadratico', bg: '#ffcb3d', fg: '#17362d' },
+  { re: /n\s*log|m\s*log|n\^1\.|n\^log/, label: 'quasi lineare', bg: '#7550cf', fg: '#fff' },
+  { re: /n\s*\+\s*m|n\s*\+\s*k|d\(n|\bn\b|\bm\b|\bk\b/, label: 'lineare', bg: '#1c73b3', fg: '#fff' },
+  { re: /log/, label: 'logaritmico', bg: '#55cdbd', fg: '#17362d' },
+  { re: /1|α/, label: 'costante', bg: '#7bd06a', fg: '#17362d' },
 ]
 const classOf = (s?: string) => (s ? (CLASSES.find((c) => c.re.test(s)) ?? null) : null)
 
@@ -54,11 +55,10 @@ export default function Costs() {
   return (
     <div>
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-[clamp(34px,4.6vw,52px)] font-semibold leading-[1.12]">
-            Tabella dei costi
-          </h1>
-          <p className="mt-2 max-w-[60ch] text-[17px] text-ink-soft">Quanta fatica fa ogni algoritmo, tutto in una pagina sola. Per ripassare puoi coprire i costi e scoprirli uno alla volta, come le risposte di un quaderno.</p>
+        <div className="min-w-0 flex-1 basis-full lg:basis-[640px]">
+          <Testata titolo="Tabella dei costi" oggetto="lente" frasi={['Copri la colonna e prova a ricordarla. Funziona meglio che rileggere.', 'Quando vedi un logaritmo, chiediti cosa si sta dimezzando.', 'Due cicli uno dentro l’altro fanno spesso n², ma controlla sempre dove finiscono.']}>
+        Quanta fatica fa ogni algoritmo, tutto in una pagina sola. Per ripassare puoi coprire i costi e scoprirli uno alla volta, come le risposte di un quaderno.
+      </Testata>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative">

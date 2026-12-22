@@ -7,7 +7,7 @@ import { AchIcon } from './AchIcon'
 
 /* ------------------------------------------------------------------ suoni */
 let actx: AudioContext | null = null
-function blip(kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop') {
+function blip(kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop' | 'qua') {
   try {
     actx ??= new AudioContext()
     const ctx = actx
@@ -22,6 +22,10 @@ function blip(kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop') {
       ],
       tick: [[880, 0]],
       pop: [[520, 0]],
+      qua: [
+        [430, 0],
+        [350, 0.12],
+      ],
       win: [
         [523, 0],
         [659, 0.09],
@@ -32,11 +36,12 @@ function blip(kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop') {
     for (const [f, t] of seq[kind]) {
       const o = ctx.createOscillator()
       const g = ctx.createGain()
-      o.type = kind === 'ko' ? 'sawtooth' : 'triangle'
+      o.type = kind === 'ko' || kind === 'qua' ? 'sawtooth' : 'triangle'
       o.frequency.value = f
       const t0 = ctx.currentTime + t
+      if (kind === 'qua') o.frequency.exponentialRampToValueAtTime(f * 0.66, t0 + 0.13)
       g.gain.setValueAtTime(0.0001, t0)
-      g.gain.exponentialRampToValueAtTime(kind === 'ko' ? 0.05 : 0.09, t0 + 0.01)
+      g.gain.exponentialRampToValueAtTime(kind === 'ko' ? 0.05 : kind === 'qua' ? 0.035 : 0.09, t0 + 0.01)
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16)
       o.connect(g).connect(ctx.destination)
       o.start(t0)
@@ -48,10 +53,10 @@ function blip(kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop') {
 }
 
 // vibrazioni brevi: una per il giusto, due colpi per l'errore
-const BUZZ = { ok: 14, ko: [26, 50, 26], tick: 6, pop: 9, win: [14, 50, 14, 50, 45] }
+const BUZZ = { ok: 14, ko: [26, 50, 26], tick: 6, pop: 9, win: [14, 50, 14, 50, 45], qua: 10 }
 
 /* ------------------------------------------------- foglie e petali che cadono */
-const FOGLIE = [INK.green, '#6fa067', INK.yellow, INK.pink, INK.orange]
+const FOGLIE = [INK.green, '#57b857', INK.yellow, INK.pink, INK.orange, INK.teal, '#c9b6f7']
 interface Bit {
   x: number
   y: number
@@ -111,7 +116,7 @@ function Confetti() {
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
       const x = e.x ?? window.innerWidth / 2
       const y = e.y ?? window.innerHeight / 3
-      const n = Math.round(20 * (e.power ?? 1))
+      const n = Math.round(28 * (e.power ?? 1))
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1
         const sp = 3 + Math.random() * 5 * (e.power ?? 1)

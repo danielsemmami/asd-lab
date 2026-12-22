@@ -1,3 +1,4 @@
+import { Testata } from '../components/Testata'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Clock, Flag, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
@@ -80,12 +81,10 @@ export default function Exam() {
     const last = p.exams.slice(-6).reverse()
     return (
       <div className="mx-auto max-w-4xl">
-        <header className="paper relative overflow-hidden p-6 sm:p-8">
-          <div className="hatch pointer-events-none absolute -right-10 top-0 h-full w-40 text-orange/25" aria-hidden />
-          <h1 className="relative font-display text-[clamp(34px,5vw,54px)] font-semibold leading-[1.12]">
-            Prova d’esame
-          </h1>
-          <p className="relative mt-3 max-w-[60ch] text-[17px] text-ink-soft">Un po’ di esercizi da tutti i capitoli, con un orologio che scorre come in un esame vero. Alla fine trovi le soluzioni, un voto e gli argomenti da rivedere. Conviene arrivarci dopo aver studiato con calma.</p>
+        <header className="rounded-[28px] bg-[#b3e79c] p-6 sm:p-8">
+          <Testata titolo="Prova d’esame" oggetto="tocco" frasi={['Leggi tutte le domande prima di cominciare. Parti da quella più facile.', 'Se ti blocchi per cinque minuti, passa oltre e torna dopo.', 'Tieni gli ultimi minuti per ricontrollare i conti.']}>
+        Un po’ di esercizi da tutti i capitoli, con un orologio che scorre come in un esame vero. Alla fine trovi le soluzioni, un voto e gli argomenti da rivedere. Conviene arrivarci dopo aver studiato con calma.
+      </Testata>
         </header>
         <div className="paper-flat mt-6 flex flex-col gap-6 p-6">
           <fieldset>

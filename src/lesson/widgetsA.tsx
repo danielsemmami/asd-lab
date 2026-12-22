@@ -54,13 +54,13 @@ export function BoundsLab() {
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full touch-pan-y select-none" onPointerDown={drag} onPointerMove={drag} role="img" aria-label={`Grafico di f e di c per g. ${fail === null ? 'La disuguaglianza vale da n zero in poi' : `Falsa in n = ${fail}`}`}>
         <defs>
           <pattern id="bl-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="8" height="8" fill="#f4dad3" />
-            <line x1="0" y1="0" x2="0" y2="8" stroke="#b34d3c" strokeWidth="2.5" />
+            <rect width="8" height="8" fill="#ffddd6" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#d03a28" strokeWidth="2.5" />
           </pattern>
         </defs>
         {/* fasce: vera o falsa a destra di n₀ */}
         {Array.from({ length: X - n0 }, (_, i) => n0 + i).map((n) => (
-          <rect key={n} x={x(n)} y={m.t} width={x(1) - x(0) + 0.5} height={H - m.b - m.t} fill={holds(n) && holds(n + 1) ? '#dcebd5' : 'url(#bl-h)'} opacity={0.75} />
+          <rect key={n} x={x(n)} y={m.t} width={x(1) - x(0) + 0.5} height={H - m.b - m.t} fill={holds(n) && holds(n + 1) ? '#d9f5cd' : 'url(#bl-h)'} opacity={0.75} />
         ))}
         <line x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} stroke={INKS.ink} strokeWidth="2" />
         <line x1={m.l} x2={m.l} y1={m.t} y2={H - m.b} stroke={INKS.ink} strokeWidth="2" />
@@ -82,7 +82,7 @@ export function BoundsLab() {
           ))}
         <g className="cursor-ew-resize">
           <line x1={x(n0)} x2={x(n0)} y1={m.t - 6} y2={H - m.b} stroke={INKS.ink} strokeWidth="2.5" />
-          <circle cx={x(n0)} cy={H - m.b} r="9" fill="#f0cb69" stroke={INKS.ink} strokeWidth="2.5" />
+          <circle cx={x(n0)} cy={H - m.b} r="9" fill="#ffcb3d" stroke={INKS.ink} strokeWidth="2.5" />
           <text x={x(n0)} y={H - 4} textAnchor="middle" fontSize="16" fontWeight="600" fill={INKS.ink} style={serifI} />
           <text x={x(n0) + 14} y={H - 8} fontSize="17" fontWeight="600" fill={INKS.ink} style={serifI}>
             n₀ = {n0}
@@ -252,7 +252,7 @@ export function DecisionTree() {
         </g>)}
         {nodes.map(({ n, key, on }) => (
           <g key={key}>
-            {n.q ? <ellipse cx={n.x} cy={n.y} rx="42" ry="20" fill={n === cur ? '#f0cb69' : '#fff'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" /> : <rect x={n.x - 40} y={n.y - 17} width="80" height="34" rx="8" fill={on ? 'var(--accent)' : 'var(--accent-soft)'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" />}
+            {n.q ? <ellipse cx={n.x} cy={n.y} rx="42" ry="20" fill={n === cur ? '#ffcb3d' : '#fff'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" /> : <rect x={n.x - 40} y={n.y - 17} width="80" height="34" rx="8" fill={on ? 'var(--accent)' : 'var(--accent-soft)'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" />}
             <text x={n.x} y={n.y} dy="0.33em" textAnchor="middle" fontSize="17" fontWeight="600" fill={n.leaf && on ? 'var(--on-accent)' : INKS.ink} style={serifI}>
               {n.q ? `${n.q[0]} < ${n.q[1]} ?` : n.leaf!.split(' ').join(', ')}
             </text>
@@ -289,7 +289,7 @@ export function StableDemo() {
       <Pick label="Algoritmo" value={id} onChange={(v) => { setId(v); setK(0) }} options={Object.entries(RUNS).map(([i, r]) => ({ id: i, label: r.name }))} />
       <ul className="mt-5 flex justify-center gap-3 sm:gap-5">
         {R.st[k].map((c) => (
-          <motion.li key={c} layout transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="grid h-24 w-16 place-items-center rounded-xl border-[1.5px] border-line text-4xl font-bold sm:h-28 sm:w-20" style={{ ...serif, background: c === '7a' ? '#e79cae' : c === '7b' ? '#3a7396' : '#fff', color: c === '7b' ? '#fff' : '#21372f', boxShadow: '4px 4px 0 #21372f' }}>
+          <motion.li key={c} layout transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="grid h-24 w-16 place-items-center rounded-xl border-[1.5px] border-line text-4xl font-bold sm:h-28 sm:w-20" style={{ ...serif, background: c === '7a' ? '#ff8fab' : c === '7b' ? '#1c73b3' : '#fff', color: c === '7b' ? '#fff' : '#17362d', boxShadow: '4px 4px 0 #17362d' }}>
             {c[0]}
           </motion.li>
         ))}

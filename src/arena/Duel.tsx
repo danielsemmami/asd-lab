@@ -14,8 +14,8 @@ import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 import type { Rng } from '../lib/types'
 
-const PINK = '#e79cae'
-const BLUE = '#3a7396'
+const PINK = '#ff8fab'
+const BLUE = '#1c73b3'
 const TOPICS = [
   { name: 'Tutti i capitoli', ch: [1, 14] },
   { name: 'Costi e ordinamenti', ch: [1, 3] },
@@ -183,7 +183,7 @@ function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: num
   const half = (who: 0 | 1) => {
     const mine = s.locked[who]
     return (
-      <section className={`relative flex min-h-0 flex-1 flex-col justify-between gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 ${!desk && who === 0 ? 'rotate-180' : ''}`} style={{ background: who === 0 ? PINK : BLUE, color: who === 0 ? '#21372f' : '#fff' }} aria-label={who === 0 ? 'Giocatore rosa' : 'Giocatore blu'}>
+      <section className={`relative flex min-h-0 flex-1 flex-col justify-between gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 ${!desk && who === 0 ? 'rotate-180' : ''}`} style={{ background: who === 0 ? PINK : BLUE, color: who === 0 ? '#17362d' : '#fff' }} aria-label={who === 0 ? 'Giocatore rosa' : 'Giocatore blu'}>
         {winner !== null ? (
           <div className="m-auto text-center">
             {winner === who ? (

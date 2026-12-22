@@ -49,7 +49,7 @@ function makeLampo(r = makeRng()): LampoQ {
 }
 
 function Lampo() {
-  const ink = '#e79cae'
+  const ink = '#ff8fab'
   const [phase, setPhase] = useState<'intro' | 'play' | 'over'>('intro')
   const [q, setQ] = useState<LampoQ>(() => makeLampo())
   const [score, setScore] = useState(0)
@@ -135,7 +135,7 @@ const ROUNDS = 5
 const Bars = SortBars
 
 function Indovina() {
-  const ink = '#eaa673'
+  const ink = '#ffa256'
   const [phase, setPhase] = useState<'intro' | 'play' | 'over'>('intro')
   const [round, setRound] = useState(0)
   const [score, setScore] = useState(0)
@@ -274,7 +274,7 @@ const SwipeCard = forwardRef<HTMLDivElement, { fact: Fact; onAnswer: (v: boolean
 })
 
 function VeroFalso() {
-  const ink = '#93bd83'
+  const ink = '#7bd06a'
   const [phase, setPhase] = useState<'intro' | 'play' | 'over'>('intro')
   const [deck, setDeck] = useState<Fact[]>([])
   const [i, setI] = useState(0)

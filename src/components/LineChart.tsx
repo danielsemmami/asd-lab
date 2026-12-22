@@ -28,7 +28,7 @@ interface Props {
 const fmt = (v: number) => (Math.abs(v) >= 10000 ? `${Math.round(v / 1000)}k` : Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100))
 
 function Marker({ kind, x, y, color }: { kind: Series['marker']; x: number; y: number; color: string }) {
-  const p = { fill: color, stroke: '#21372f', strokeWidth: 1.5 }
+  const p = { fill: color, stroke: '#17362d', strokeWidth: 1.5 }
   if (kind === 'square') return <rect x={x - 4} y={y - 4} width={8} height={8} {...p} />
   if (kind === 'triangle') return <path d={`M${x},${y - 5} L${x + 5},${y + 4} L${x - 5},${y + 4} Z`} {...p} />
   if (kind === 'diamond') return <path d={`M${x},${y - 5} L${x + 5},${y} L${x},${y + 5} L${x - 5},${y} Z`} {...p} />
@@ -75,30 +75,30 @@ export const LineChart = memo(function LineChart({ series, title, desc, xLabel, 
         <desc id={`${id}-d`}>{desc}</desc>
         {yt.map((t) => (
           <g key={t}>
-            <line x1={M.l} x2={W - M.r} y1={y(t)} y2={y(t)} stroke="#cfdbd2" strokeDasharray="2 4" />
-            <text x={M.l - 8} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="#465c53" fontWeight={600}>
+            <line x1={M.l} x2={W - M.r} y1={y(t)} y2={y(t)} stroke="#cfe6da" strokeDasharray="2 4" />
+            <text x={M.l - 8} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="#3a584d" fontWeight={600}>
               {fmt(t)}
             </text>
           </g>
         ))}
         {xt.map((t) => (
-          <text key={t} x={x(t)} y={H - M.b + 18} textAnchor="middle" fontSize={11} fill="#465c53" fontWeight={600}>
+          <text key={t} x={x(t)} y={H - M.b + 18} textAnchor="middle" fontSize={11} fill="#3a584d" fontWeight={600}>
             {fmtX(t)}
           </text>
         ))}
-        <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="#21372f" strokeWidth={2} />
-        <line x1={M.l} x2={M.l} y1={M.t} y2={H - M.b} stroke="#21372f" strokeWidth={2} />
-        <text x={(M.l + W - M.r) / 2} y={H - 6} textAnchor="middle" fontSize={12} fontWeight={600} fill="#21372f">
+        <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="#17362d" strokeWidth={2} />
+        <line x1={M.l} x2={M.l} y1={M.t} y2={H - M.b} stroke="#17362d" strokeWidth={2} />
+        <text x={(M.l + W - M.r) / 2} y={H - 6} textAnchor="middle" fontSize={12} fontWeight={600} fill="#17362d">
           {xLabel}
         </text>
-        <text transform={`translate(14 ${(M.t + H - M.b) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fontWeight={600} fill="#21372f">
+        <text transform={`translate(14 ${(M.t + H - M.b) / 2}) rotate(-90)`} textAnchor="middle" fontSize={12} fontWeight={600} fill="#17362d">
           {yLabel}
           {logY ? ' (scala log)' : ''}
         </text>
         {hline && (
           <g>
-            <line x1={M.l} x2={W - M.r} y1={y(hline.y)} y2={y(hline.y)} stroke="#b34d3c" strokeWidth={2} strokeDasharray="6 4" />
-            <text x={M.l + 6} y={y(hline.y) - 6} fontSize={11} fontWeight={600} fill="#b34d3c">
+            <line x1={M.l} x2={W - M.r} y1={y(hline.y)} y2={y(hline.y)} stroke="#d03a28" strokeWidth={2} strokeDasharray="6 4" />
+            <text x={M.l + 6} y={y(hline.y) - 6} fontSize={11} fontWeight={600} fill="#d03a28">
               {hline.label}
             </text>
           </g>
@@ -120,7 +120,7 @@ export const LineChart = memo(function LineChart({ series, title, desc, xLabel, 
           <g key={s.id} onMouseEnter={() => setHover(s.id)} onMouseLeave={() => setHover(null)} style={{ cursor: 'default' }}>
             <Marker kind={s.dash ? 'none' : s.marker} x={W - M.r + 10} y={ly} color={s.color} />
             {s.dash && <line x1={W - M.r + 3} x2={W - M.r + 17} y1={ly} y2={ly} stroke={s.color} strokeWidth={2.5} strokeDasharray="4 3" />}
-            <text x={W - M.r + 22} y={ly} dy="0.32em" fontSize={12} fontWeight={600} fill="#21372f" opacity={hover && hover !== s.id ? 0.3 : 1}>
+            <text x={W - M.r + 22} y={ly} dy="0.32em" fontSize={12} fontWeight={600} fill="#17362d" opacity={hover && hover !== s.id ? 0.3 : 1}>
               {s.label}
             </text>
           </g>

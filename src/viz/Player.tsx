@@ -197,7 +197,7 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
       <div className="min-w-0">
         <div className="paper overflow-hidden">
           {/* didascalia */}
-          <div className="flex items-start gap-3 border-b border-line bg-[var(--accent-soft,#fbf0cd)] px-4 py-3">
+          <div className="flex items-start gap-3 border-b border-line bg-[var(--accent-soft,#fff1c4)] px-4 py-3">
             <span className="mt-0.5 shrink-0 rounded-full border-[1.5px] border-line bg-white px-2 py-0.5 font-mono text-[12px] font-semibold">
               {idx + 1}<span className="text-lead">/{frames.length}</span>
             </span>
@@ -266,7 +266,7 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
 
           {/* barra dei passi con le domande segnate */}
           <div className="relative h-2.5 border-t border-line bg-paper">
-            <motion.div className="absolute inset-y-0 left-0 bg-[var(--accent,#e79cae)]" animate={{ width: `${(idx / Math.max(1, frames.length - 1)) * 100}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} />
+            <motion.div className="absolute inset-y-0 left-0 bg-[var(--accent,#ff8fab)]" animate={{ width: `${(idx / Math.max(1, frames.length - 1)) * 100}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} />
             {mode === 'try' &&
               askIdx.map((k) => (
                 <span key={k} className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-line ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} style={{ left: `${(k / Math.max(1, frames.length - 1)) * 100}%` }} aria-hidden />
@@ -323,7 +323,7 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
             <div className="mb-1.5 text-xs font-bold text-lead">Variabili</div>
             <div className="flex flex-wrap gap-1.5">
               {Object.entries(frame.vars).map(([k, v]) => (
-                <motion.span key={k + String(v)} initial={{ scale: 1.15, backgroundColor: '#fbf0cd' }} animate={{ scale: 1, backgroundColor: '#ffffff' }} className="rounded-lg border-[1.5px] border-ink/80 px-2 py-0.5 font-mono text-[13px]">
+                <motion.span key={k + String(v)} initial={{ scale: 1.15, backgroundColor: '#fff1c4' }} animate={{ scale: 1, backgroundColor: '#ffffff' }} className="rounded-lg border-[1.5px] border-ink/80 px-2 py-0.5 font-mono text-[13px]">
                   <span className="text-pink-deep">{k}</span> = <b>{String(v)}</b>
                 </motion.span>
               ))}

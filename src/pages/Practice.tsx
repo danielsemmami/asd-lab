@@ -6,18 +6,19 @@ import { ExerciseCard } from '../components/ExerciseCard'
 import { chapters } from '../content/chapters'
 import { generators } from '../exercises'
 import type { Exercise, Generator } from '../exercises/types'
-import { chInk, chOnInk } from '../lib/palette'
+import { INK, chInk, chOnInk } from '../lib/palette'
+import { Testata } from '../components/Testata'
 import { mastery, useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 
-function Ring({ pct, size = 86, color = '#93bd83', label }: { pct: number; size?: number; color?: string; label: string }) {
+function Ring({ pct, size = 86, color = '#7bd06a', label }: { pct: number; size?: number; color?: string; label: string }) {
   const R = size / 2 - 7
   const C = 2 * Math.PI * R
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label}>
-      <circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke="#e3ebe5" strokeWidth={9} />
+      <circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke="#dcefe5" strokeWidth={9} />
       <motion.circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke={color} strokeWidth={9} strokeLinecap="round" transform={`rotate(-90 ${size / 2} ${size / 2})`} strokeDasharray={C} initial={false} animate={{ strokeDashoffset: C * (1 - pct) }} transition={{ type: 'spring', stiffness: 90, damping: 18 }} />
-      <text x="50%" y="50%" dy="0.35em" textAnchor="middle" fontSize={size / 4.2} fontWeight={600} fill="#21372f" style={{ fontFamily: "'Literata Variable'" }}>
+      <text x="50%" y="50%" dy="0.35em" textAnchor="middle" fontSize={size / 4.2} fontWeight={600} fill="#17362d" style={{ fontFamily: "'Literata Variable'" }}>
         {Math.round(pct * 100)}%
       </text>
     </svg>
@@ -88,10 +89,9 @@ export default function Practice() {
   return (
     <div className="grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_330px]">
       <div className="min-w-0">
-        <h1 className="font-display text-[clamp(34px,4.6vw,52px)] font-semibold leading-[1.12]">
-          Esercizi
-        </h1>
-        <p className="mt-2 max-w-[62ch] text-[17px] text-ink-soft">I numeri cambiano ogni volta, così puoi rifare lo stesso esercizio finché ti viene naturale. Se ti blocchi apri la soluzione, che ti spiega come si fa, e poi riprova.</p>
+        <Testata titolo="Esercizi">
+          I numeri cambiano ogni volta, così puoi rifare lo stesso esercizio finché ti viene naturale. Se ti blocchi apri la soluzione, che ti spiega come si fa, e poi riprova.
+        </Testata>
 
         <div className="mt-5 flex flex-wrap gap-1.5" role="group" aria-label="Filtra per capitolo">
           <button onClick={() => setFilters([], null)} aria-pressed={!selCh.length && !genId} className="chip">
@@ -99,7 +99,7 @@ export default function Practice() {
           </button>
           {chapters.map((c) => (
             <button key={c.n} onClick={() => toggleCh(c.n)} aria-pressed={selCh.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(selCh.includes(c.n) ? { background: chInk(c.n), color: chOnInk(c.n) } : {}) }} title={c.title}>
-              <span className="font-mono text-xs opacity-70">{c.n}</span> {c.short}
+              <span className="-ml-1.5 grid h-6 w-6 place-items-center rounded-full text-[12.5px] font-bold" style={selCh.includes(c.n) ? { background: 'rgb(255 255 255 / 0.9)', color: INK.ink } : { background: chInk(c.n), color: chOnInk(c.n) }}>{c.n}</span> {c.short}
             </button>
           ))}
         </div>
@@ -118,7 +118,7 @@ export default function Practice() {
           </button>
         </div>
 
-        <div className="mt-5">
+        <div className="mt-1">
           <AnimatePresence mode="wait">
             {current && (
               <motion.div key={current.key} initial={{ opacity: 0, x: 40, rotate: 1 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -40, rotate: -1 }} transition={{ type: 'spring', stiffness: 300, damping: 28 }}>

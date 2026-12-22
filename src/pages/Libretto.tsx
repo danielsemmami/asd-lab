@@ -1,3 +1,4 @@
+import { Testata } from '../components/Testata'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, Clock, Gavel, PenLine, Play, RotateCcw, ThumbsDown, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -69,13 +70,10 @@ function Booklet() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <div>
-          <h1 className="font-display text-[clamp(36px,7vw,54px)] font-semibold leading-[1.12]">
-            Libretto
-          </h1>
-          <p className="mt-3 max-w-[54ch] text-[17px] text-ink-soft">
-            Ogni capitolo ha una piccola prova con {PROVA_COUNT} esercizi e {PROVA_MINUTES} minuti di tempo. Le soluzioni arrivano dopo la consegna. Se il voto non ti convince puoi rifiutarlo e riprovare quando vuoi.
-          </p>
+        <div className="min-w-0 flex-1 basis-full lg:basis-[640px]">
+          <Testata titolo="Libretto" oggetto="libro" frasi={['Un voto rifiutato non se lo ricorda nessuno.', 'Comincia dal capitolo che ti fa meno paura.', 'Quattro giusti su sei e la prova è passata.']}>
+        Ogni capitolo ha una piccola prova con {PROVA_COUNT} esercizi e {PROVA_MINUTES} minuti di tempo. Le soluzioni arrivano dopo la consegna. Se il voto non ti convince puoi rifiutarlo e riprovare quando vuoi.
+      </Testata>
         </div>
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
           <div>

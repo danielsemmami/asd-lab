@@ -1,3 +1,4 @@
+import { Testata } from '../components/Testata'
 import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion'
 import { ArrowLeft, BookOpen, Layers, RotateCcw } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -28,12 +29,9 @@ function Decks() {
     <div>
       <header className="grid grid-cols-1 items-end gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <h1 className="font-display text-[clamp(36px,7vw,54px)] font-semibold leading-[1.12]">
-            Carte
-          </h1>
-          <p className="mt-3 max-w-[56ch] text-[17px] text-ink-soft">
-            Ci sono {CARDS.length} domande brevi da ripassare quando hai cinque minuti. Quelle che sai tornano dopo qualche giorno e poi dopo qualche settimana, mentre quelle che non ricordi tornano subito.{k > 0 && ` Ne sai già ${k}.`}
-          </p>
+          <Testata titolo="Carte" oggetto="carte" frasi={['Rispondi ad alta voce prima di girare la carta. Vale il doppio.', 'Cinque carte al giorno battono cinquanta la sera prima.', 'Se una carta torna spesso, riscrivila con parole tue.']}>
+        Ci sono {CARDS.length} domande brevi da ripassare quando hai cinque minuti. Quelle che sai tornano dopo qualche giorno e poi dopo qualche settimana, mentre quelle che non ricordi tornano subito.{k > 0 && ` Ne sai già ${k}.`}
+      </Testata>
         </div>
         <Link to="/carte?oggi=1" className="btn btn-ink !px-6 !py-3 text-[17px]">
           <Layers size={19} /> {due ? `Ripassa oggi, ${due} da rivedere` : 'Ripasso di oggi'}
@@ -57,7 +55,7 @@ function Decks() {
                     <span>
                       <span className="flex gap-[3px]" aria-hidden>
                         {all.map((x) => (
-                          <span key={x.id} className="h-3.5 flex-1 rounded-[3px] border-[1.5px] border-line" style={{ background: (p.carte[x.id]?.b ?? 0) >= KNOWN ? '#21372f' : p.carte[x.id] ? '#f0cb69' : '#fff' }} />
+                          <span key={x.id} className="h-3.5 flex-1 rounded-[3px] border-[1.5px] border-line" style={{ background: (p.carte[x.id]?.b ?? 0) >= KNOWN ? '#17362d' : p.carte[x.id] ? '#ffcb3d' : '#fff' }} />
                         ))}
                       </span>
                       <span className="mt-1.5 block text-[14px] font-semibold leading-snug">{d ? `${d} da ripassare` : fresh === all.length ? `${all.length} carte nuove` : ok === all.length ? 'Tutte imparate' : `${ok} su ${all.length} imparate`}</span>
@@ -71,8 +69,8 @@ function Decks() {
       </ul>
       <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-soft">
         {[
-          ['#21372f', 'imparata'],
-          ['#f0cb69', 'in ripasso'],
+          ['#17362d', 'imparata'],
+          ['#ffcb3d', 'in ripasso'],
           ['#fff', 'mai vista'],
         ].map(([c, t]) => (
           <span key={t} className="inline-flex items-center gap-2">
@@ -86,9 +84,9 @@ function Decks() {
 
 /* -------------------------------------------------------------- la seduta */
 const GRADES: { g: Grade; label: string; key: string; bg: string; fg: string }[] = [
-  { g: 0, label: 'Non la sapevo', key: '1', bg: '#b34d3c', fg: '#fff' },
-  { g: 1, label: 'Così così', key: '2', bg: '#f0cb69', fg: '#21372f' },
-  { g: 2, label: 'La sapevo', key: '3', bg: '#93bd83', fg: '#21372f' },
+  { g: 0, label: 'Non la sapevo', key: '1', bg: '#d03a28', fg: '#fff' },
+  { g: 1, label: 'Così così', key: '2', bg: '#ffcb3d', fg: '#17362d' },
+  { g: 2, label: 'La sapevo', key: '3', bg: '#7bd06a', fg: '#17362d' },
 ]
 
 function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; onClose: () => void }) {

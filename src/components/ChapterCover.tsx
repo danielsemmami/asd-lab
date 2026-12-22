@@ -11,7 +11,7 @@ const Acqua = ({ y = 58 }: { y?: number }) => (
   <>
     <rect x="-600" y={y} width="1400" height="900" fill={T.acqua} />
     {[8, 20, 32].map((k, i) => (
-      <path key={k} d={`M${14 + i * 46} ${y + k} h22 M${128 - i * 30} ${y + k + 4} h16`} stroke={T.bianco} strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
+      <path key={k} d={`M${14 + i * 46} ${y + k} h22 M${128 - i * 30} ${y + k + 4} h16`} stroke={T.bianco} strokeWidth="1.6" strokeLinecap="round" opacity="0.8" className="onda" style={{ animationDelay: `${-i * 1.3}s` }} />
     ))}
   </>
 )
@@ -21,6 +21,7 @@ function Pianta({ x, h, c }: { x: number; h: number; c: string }) {
   const coppie = Math.max(1, Math.floor(h / 13))
   return (
     <g transform={`translate(${x} 78)`}>
+      <g className="vento" style={{ animationDelay: `${-x / 40}s` }}>
       <path d={`M0 0 C3 ${-h * 0.3} -3 ${-h * 0.7} 0 ${-h}`} stroke={T.pino} strokeWidth="2.6" fill="none" strokeLinecap="round" />
       {Array.from({ length: coppie }, (_, i) => (
         <g key={i} transform={`translate(0 ${-h * ((i + 1) / coppie)})`} fill={c}>
@@ -28,6 +29,7 @@ function Pianta({ x, h, c }: { x: number; h: number; c: string }) {
           <path d="M0 0 C3 -9 12 -9 15 -5 C10 1 4 2 0 0 Z" />
         </g>
       ))}
+      </g>
     </g>
   )
 }
@@ -51,7 +53,7 @@ const SCENE: Record<number, () => ReactNode> = {
       <Terra />
       <Pianta x={30} h={13} c={T.foglia} />
       <Pianta x={68} h={30} c={T.foglia} />
-      <Pianta x={108} h={54} c="#7aab70" />
+      <Pianta x={108} h={54} c="#7acb63" />
       <Pianta x={150} h={240} c={T.pratoS} />
     </>
   ),
@@ -69,7 +71,7 @@ const SCENE: Record<number, () => ReactNode> = {
       <Terra />
       {[18, 26, 34, 43, 52, 60, 68].map((h, i) => (
         <g key={h} transform={`translate(${24 + i * 22} 78)`}>
-          <Cipresso h={h} w={0.72} fill={i % 2 ? T.pino : '#4c7d5f'} />
+          <Cipresso h={h} w={0.72} fill={i % 2 ? T.pino : '#3a9c69'} />
         </g>
       ))}
     </>
@@ -93,7 +95,7 @@ const SCENE: Record<number, () => ReactNode> = {
     <>
       <Terra y={80} />
       {[[62, 40, 17], [90, 26, 21], [118, 40, 17], [76, 34, 17], [104, 34, 17]].map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r} fill={i % 2 ? '#7aab70' : T.foglia} />
+        <circle key={i} cx={x} cy={y} r={r} fill={i % 2 ? '#7acb63' : T.foglia} />
       ))}
       <path d="M90 86 V50 M90 60 L68 42 M90 60 L112 42 M68 42 L57 30 M68 42 L79 28 M112 42 L101 28 M112 42 L123 30" stroke={T.legno} strokeWidth="4" strokeLinecap="round" fill="none" />
       {[[90, 48], [68, 42], [112, 42], [57, 30], [79, 27], [101, 27], [123, 30]].map(([x, y], i) => (
@@ -109,7 +111,7 @@ const SCENE: Record<number, () => ReactNode> = {
       <rect x="30" y="50" width="120" height="6" rx="3" fill={T.grano} />
       {[[44, 1], [136, -1]].map(([x, s]) => (
         <g key={x} transform={`translate(${x} 50) scale(${-s} 1)`}>
-          <Papera s={1.15} fill={s > 0 ? T.bianco : '#e4def0'} />
+          <Papera s={1.15} fill={s > 0 ? T.bianco : '#e8dffd'} />
         </g>
       ))}
       <circle cx="146" cy="16" r="8" fill={T.grano} />
@@ -126,7 +128,7 @@ const SCENE: Record<number, () => ReactNode> = {
       {[T.blu, T.mela, T.viola, T.pino, T.granoS].map((c, i) => (
         <g key={i} transform={`translate(${14 + i * 32} 58)`}>
           {[1, 0, 2, 0, 1][i] > 0 && <rect x="6" y="-38" width="13" height="16" fill={T.bianco} transform="rotate(-6 12 -30)" />}
-          {i === 2 && <rect x="10" y="-41" width="13" height="16" fill="#fbf0cd" transform="rotate(9 14 -30)" />}
+          {i === 2 && <rect x="10" y="-41" width="13" height="16" fill="#fff1c4" transform="rotate(9 14 -30)" />}
           <path d="M0 0 V-17 a12 12 0 0 1 24 0 V0 Z" fill={c} />
           <rect x="6" y="-16" width="12" height="2.6" rx="1.3" fill={T.ink} opacity="0.55" />
         </g>
@@ -149,13 +151,13 @@ const SCENE: Record<number, () => ReactNode> = {
       <Acqua y={44} />
       {[[38, 66, 27], [98, 70, 25], [152, 60, 20]].map(([x, y, r], i) => (
         <g key={i}>
-          <ellipse cx={x} cy={y + 3} rx={r} ry={r * 0.32} fill="#f3e3b5" />
+          <ellipse cx={x} cy={y + 3} rx={r} ry={r * 0.32} fill="#ffe9ab" />
           <ellipse cx={x} cy={y} rx={r * 0.88} ry={r * 0.27} fill={T.pratoS} />
         </g>
       ))}
       <path d="M56 65 Q68 53 82 68" stroke={T.legno} strokeWidth="4.5" fill="none" strokeLinecap="round" />
       <g transform="translate(30 65)"><Cipresso h={42} w={0.75} /></g>
-      <g transform="translate(43 67)"><Cipresso h={25} w={0.65} fill="#4c7d5f" /></g>
+      <g transform="translate(43 67)"><Cipresso h={25} w={0.65} fill="#3a9c69" /></g>
       <g transform="translate(100 70)"><Casa s={0.85} /></g>
       <g transform="translate(152 60)"><Cipresso h={33} w={0.72} fill={T.pinoS} /></g>
     </>
@@ -167,7 +169,7 @@ const SCENE: Record<number, () => ReactNode> = {
       <path d="M58 26 C58 10 86 10 86 26" stroke={T.legno} strokeWidth="4" fill="none" />
       <path d="M42 82 V42 C42 22 102 22 102 42 V82 Z" fill={T.tetto} />
       <path d="M42 48 C50 58 94 58 102 48 V42 C102 22 42 22 42 42 Z" fill={T.mela} />
-      <rect x="54" y="60" width="36" height="22" rx="5" fill="#d98a72" />
+      <rect x="54" y="60" width="36" height="22" rx="5" fill="#ff9478" />
       <rect x="68" y="51" width="8" height="12" rx="2" fill={T.grano} />
       <rect x="116" y="52" width="11" height="30" rx="3.5" fill={T.blu} />
       <rect x="118.5" y="45" width="6" height="8" fill={T.sasso} />
@@ -180,14 +182,14 @@ const SCENE: Record<number, () => ReactNode> = {
   11: () => (
     <>
       <Terra y={34} />
-      <path d="M32 48 Q60 66 86 52 T146 46 M32 48 Q36 76 66 82 M86 52 Q80 74 66 82 M66 82 Q104 92 128 78 M146 46 Q150 66 128 78 M86 52 Q104 70 128 78" stroke="#eef0d6" strokeWidth="4.4" fill="none" strokeLinecap="round" />
+      <path d="M32 48 Q60 66 86 52 T146 46 M32 48 Q36 76 66 82 M86 52 Q80 74 66 82 M66 82 Q104 92 128 78 M146 46 Q150 66 128 78 M86 52 Q104 70 128 78" stroke="#fdf5d8" strokeWidth="4.4" fill="none" strokeLinecap="round" />
       {[[32, 50, T.tetto], [86, 54, T.viola], [146, 48, T.tetto], [66, 84, T.blu], [128, 80, T.tetto]].map(([x, y, c], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <Casa s={0.74} tetto={c as string} />
         </g>
       ))}
       <g transform="translate(112 44)"><Cipresso h={26} w={0.6} /></g>
-      <g transform="translate(166 86)"><Cipresso h={32} w={0.65} fill="#4c7d5f" /></g>
+      <g transform="translate(166 86)"><Cipresso h={32} w={0.65} fill="#3a9c69" /></g>
     </>
   ),
   // onde nello stagno
@@ -195,13 +197,13 @@ const SCENE: Record<number, () => ReactNode> = {
     <>
       <rect x="-600" y="-600" width="1400" height="1500" fill={T.acqua} />
       {[62, 46, 30, 15].map((r, i) => (
-        <ellipse key={r} cx="84" cy="52" rx={r * 1.25} ry={r * 0.6} fill={i % 2 ? '#bddae5' : '#b2d3e0'} stroke={T.bianco} strokeWidth="1.6" />
+        <ellipse key={r} cx="84" cy="52" rx={r * 1.25} ry={r * 0.6} fill={i % 2 ? '#b0e2f8' : '#a0dbf6'} stroke={T.bianco} strokeWidth="1.6" />
       ))}
       <circle cx="84" cy="51" r="4" fill={T.sassoS} />
       {[[26, 26, 11], [150, 72, 13], [152, 24, 9], [36, 80, 9]].map(([x, y, r], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <path d={`M0 0 L${r} ${-r * 0.28} A${r} ${r * 0.55} 0 1 1 ${r * 0.8} ${-r * 0.36} Z`} fill={i % 2 ? T.foglia : T.pratoS} />
-          {i < 2 && <circle cx={-r * 0.2} cy={-r * 0.2} r="3.2" fill="#f0b8c5" />}
+          {i < 2 && <circle cx={-r * 0.2} cy={-r * 0.2} r="3.2" fill="#ff9db8" />}
         </g>
       ))}
     </>
@@ -224,22 +226,22 @@ const SCENE: Record<number, () => ReactNode> = {
   ),
   14: () => (
     <>
-      <path d="M-600 40 C-200 34 40 44 90 34 S 300 22 780 36 V900 H-600 Z" fill="#c3dcc0" />
+      <path d="M-600 40 C-200 34 40 44 90 34 S 300 22 780 36 V900 H-600 Z" fill="#b8e8ac" />
       <Terra y={48} />
-      <path d="M30 104 C60 92 126 92 122 76 C118 62 66 70 72 56 C76 48 112 50 132 42" stroke="#eef0d6" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <path d="M30 104 C60 92 126 92 122 76 C118 62 66 70 72 56 C76 48 112 50 132 42" stroke="#fdf5d8" strokeWidth="9" fill="none" strokeLinecap="round" />
       <path d="M30 104 C60 92 126 92 122 76 C118 62 66 70 72 56 C76 48 112 50 132 42" stroke={T.mela} strokeWidth="1.8" strokeDasharray="5 5" fill="none" />
       <path d="M134 43 V14" stroke={T.legno} strokeWidth="2.8" strokeLinecap="round" />
       <path d="M134 14 L156 20 L134 28 Z" fill={T.mela} />
       <g transform="translate(40 74)"><Cipresso h={36} w={0.72} /></g>
-      <g transform="translate(26 78)"><Cipresso h={24} w={0.62} fill="#4c7d5f" /></g>
+      <g transform="translate(26 78)"><Cipresso h={24} w={0.62} fill="#3a9c69" /></g>
       <g transform="translate(158 84)"><Cipresso h={30} w={0.68} fill={T.pinoS} /></g>
     </>
   ),
 }
 
-export function ChapterCover({ n, className = '' }: { n: number; className?: string }) {
+export function ChapterCover({ n, className = '', basso }: { n: number; className?: string; basso?: boolean }) {
   return (
-    <svg viewBox="0 0 180 96" className={`overflow-visible ${className}`} aria-hidden preserveAspectRatio="xMidYMid meet" fill="none">
+    <svg viewBox="0 0 180 96" className={`overflow-visible ${className}`} aria-hidden preserveAspectRatio={basso ? 'xMidYMax meet' : 'xMidYMid meet'} fill="none">
       {(SCENE[n] ?? SCENE[11])()}
     </svg>
   )

@@ -1,3 +1,4 @@
+import { Testata } from '../components/Testata'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
@@ -9,7 +10,7 @@ import { chapters } from '../content/chapters'
 import { mysteryKey } from '../lib/arena'
 import { bus, celebrate } from '../lib/bus'
 import { ARCHIVE_DAYS, DAILY_COUNT, dailyKey, dailyResults, dailySet, dailyStreak, dayDate } from '../lib/daily'
-import { chInk, chOnInk } from '../lib/palette'
+import { chInk, chOnInk, medio } from '../lib/palette'
 import { dayKey, useProgress } from '../lib/progress'
 
 const fmtDay = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('it-IT', o)
@@ -121,7 +122,7 @@ function Challenge({ day, isToday }: { day: string; isToday: boolean }) {
           const r = results[i]
           const cur = i === idx
           return (
-            <li key={i} className={`relative flex h-14 flex-col items-center justify-center overflow-hidden rounded-xl border-[1.5px] border-line text-center transition-transform ${cur ? '-translate-y-1' : ''}`} style={r !== undefined || cur ? { background: r === 0 ? '#fff' : chInk(q.gen.chapter), color: r === 0 ? undefined : chOnInk(q.gen.chapter) } : { background: '#fff' }}>
+            <li key={i} className={`relative flex h-14 flex-col items-center justify-center overflow-hidden rounded-xl text-center transition-transform ${cur ? '-translate-y-1.5' : ''}`} style={r !== undefined || cur ? { background: r === 0 ? '#fff' : chInk(q.gen.chapter), color: r === 0 ? undefined : chOnInk(q.gen.chapter) } : { background: medio(chInk(q.gen.chapter)) }}>
               <span className="text-[12.5px] font-semibold leading-tight max-sm:hidden">{chapters[q.gen.chapter - 1].short}</span>
               <span className="font-display text-lg font-semibold leading-[1.12] sm:hidden">{i + 1}</span>
               {r !== undefined && (
@@ -200,18 +201,15 @@ export default function Daily() {
   return (
     <div>
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-        <div>
-          <h1 className="font-display text-[clamp(36px,6.4vw,54px)] font-semibold leading-[1.12]">
-            {isToday ? 'Esercizi di oggi' : cap(fmtDay(d, { day: 'numeric', month: 'long' }))}
-          </h1>
-          <p className="mt-3 max-w-[54ch] text-[17px] text-ink-soft">
-            {isToday ? `${cap(fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' }))}. Sei esercizi da sei argomenti diversi, gli stessi per tutti. Prenditi il tempo che ti serve.` : 'Questi sono di un altro giorno. '}
+        <div className="min-w-0 flex-1 basis-full lg:basis-[480px]">
+          <Testata titolo={isToday ? 'Esercizi di oggi' : cap(fmtDay(d, { day: 'numeric', month: 'long' }))}>
+        {isToday ? `${cap(fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' }))}. Sei esercizi da sei argomenti diversi, gli stessi per tutti. Prenditi il tempo che ti serve.` : 'Questi sono di un altro giorno. '}
             {!isToday && (
               <button onClick={() => setSp({})} className="font-semibold text-ink underline decoration-pink decoration-2 underline-offset-4">
                 Torna a quelli di oggi
               </button>
             )}
-          </p>
+      </Testata>
         </div>
         <p className="font-display text-[22px] font-semibold">
           <motion.span key={streak} initial={{ scale: 1.5 }} animate={{ scale: 1 }} className="mr-2 inline-block text-[56px] leading-none">

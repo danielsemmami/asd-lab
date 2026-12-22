@@ -2,9 +2,17 @@
 
 **Apri l'app:** https://danielsemmami.github.io/asd-lab/
 
-Un posto tranquillo dove imparare **algoritmi e strutture dati**. Si comincia da capo, si guarda un algoritmo mentre lavora e poi si prova a farlo da soli. Ci sono 14 capitoli, 38 algoritmi animati ed esercizi con numeri sempre diversi, ognuno con la sua spiegazione.
+![La pagina iniziale di ASD Lab, un paesaggio al sole con cipressi, case, un melo e uno stagno di papere](public/schermate/pc.webp)
+
+Un posto allegro dove imparare **algoritmi e strutture dati**. Si comincia da capo, si guarda un algoritmo mentre lavora e poi si prova a farlo da soli. Ci sono 14 capitoli, 38 algoritmi animati ed esercizi con numeri sempre diversi, ognuno con la sua spiegazione.
 
 ## Cosa ci trovi
+
+**Per cominciare**
+
+- La pagina iniziale è un paesaggio da toccare, e dentro ci sono nascosti cinque algoritmi veri. I cipressi si mettono in fila con InsertionSort, le strade tra le case le sceglie Dijkstra, le papere sono una coda, il melo è uno heap e la sera le finestre si accendono una dopo l'altra con una visita in ampiezza.
+- *Una al volo* è una frase da giudicare vera o falsa trascinando una carta. La spiegazione arriva subito.
+- In giro per l'app c'è una paperella di gomma. Chi programma ne tiene una sulla scrivania per spiegarle il codice ad alta voce, e questa ogni tanto risponde con un consiglio.
 
 **Per imparare**
 
@@ -23,7 +31,7 @@ Un posto tranquillo dove imparare **algoritmi e strutture dati**. Si comincia da
 
 **Per arrivare pronti all'esame**
 
-- Il piano di studio parte dalla data dell'esame e divide lezioni, esercizi e prove nei giorni che restano. Si aggiorna ogni mattina.
+- Il piano di studio parte dalla data dell'esame e divide lezioni, esercizi e prove nei giorni che restano. Si aggiorna ogni mattina. Se la data non c'è ancora, un cursore fa vedere come cambierebbero le giornate.
 - Nel libretto c'è una prova a tempo per ognuno dei 14 capitoli, con un voto in trentesimi che puoi accettare o rifiutare.
 - La prova d'esame ha il numero di esercizi e la durata che scegli, e alla fine mostra la correzione e i capitoli da rivedere.
 - I progressi si salvano nel tuo account e sul dispositivo.

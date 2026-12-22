@@ -4,7 +4,7 @@ import { INK, SOFT } from '../lib/palette'
 // Classi per celle HTML (colore + forma del bordo: mai solo il colore)
 export const toneCls: Record<Tone, string> = {
   idle: 'bg-white border-edge text-ink',
-  active: 'bg-yellow border-[#c79a2b] text-ink',
+  active: 'bg-yellow border-[#c98a00] text-ink',
   compare: 'bg-blue-soft border-blue text-ink',
   swap: 'bg-pink-soft border-pink text-ink',
   pivot: 'bg-violet border-violet text-white',
@@ -28,26 +28,26 @@ export const toneGlyph: Partial<Record<Tone, string>> = {
 
 // Colori per SVG: [riempimento, bordo, testo]
 export const toneSvg: Record<Tone, [string, string, string]> = {
-  idle: ['#ffffff', '#83968b', INK.ink],
-  active: [INK.yellow, '#c79a2b', INK.ink],
+  idle: ['#ffffff', '#6f9484', INK.ink],
+  active: [INK.yellow, '#c98a00', INK.ink],
   compare: [SOFT.blue, INK.blue, INK.ink],
   swap: [SOFT.pink, INK.pink, INK.ink],
   pivot: [INK.violet, INK.violet, '#ffffff'],
   done: [SOFT.green, INK.green, INK.ink],
-  muted: ['#f2f6f3', '#cfdbd2', '#8a9c92'],
+  muted: ['#eff9f4', '#cfe6da', '#7a978a'],
   bad: [INK.red, INK.red, '#ffffff'],
   path: [INK.blue, INK.blue, '#ffffff'],
   frontier: [SOFT.orange, INK.orange, INK.ink],
 }
 
 export const edgeColor: Record<Tone, string> = {
-  idle: '#a3b3a9',
-  active: '#c79a2b',
+  idle: '#8bb3a2',
+  active: '#c98a00',
   compare: INK.blue,
   swap: INK.pink,
   pivot: INK.violet,
   done: INK.green,
-  muted: '#dfe7e1',
+  muted: '#d8ebe1',
   bad: INK.red,
   path: INK.blue,
   frontier: INK.orange,
@@ -55,7 +55,7 @@ export const edgeColor: Record<Tone, string> = {
 
 // Barre degli ordinamenti
 export const barCls: Record<Tone, string> = {
-  idle: 'bg-[#c3d3c8]',
+  idle: 'bg-[#a6dbf6]',
   active: 'bg-yellow',
   compare: 'bg-blue',
   swap: 'bg-pink',

@@ -9,7 +9,7 @@ import { LESSONS } from '../content/lessons'
 import { directPrereqs, unlocks } from '../content/map'
 import { PUZZLES } from '../content/puzzles'
 import { gensForChapter } from '../exercises'
-import { chInk, chOnInk, chSoft, chVars } from '../lib/palette'
+import { chInk, chInk2, chOnInk, chVars, medio } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { mastery, readKey, useProgress } from '../lib/progress'
 
@@ -65,13 +65,13 @@ export default function ChapterPage() {
   return (
     <div style={chVars(num)}>
       {/* testata */}
-      <header className="paper overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px]">
-          <div className="p-6 sm:p-8">
+      <header className="overflow-hidden rounded-[28px]" style={{ background: medio(chInk(num)) }}>
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(300px,42%)]">
+          <div className="relative z-10 p-6 sm:p-8 md:pb-24">
             <h1 className="font-display text-[clamp(34px,5.4vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">
               {num}. {ch.title}
             </h1>
-            <p className="mt-3 max-w-[56ch] text-lg text-ink-soft">{ch.hook}</p>
+            <p className="mt-3 max-w-[56ch] text-lg">{ch.hook}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link to={`/studia/${num}${started && firstNew > 0 ? `?s=${firstNew}` : ''}`} className="btn btn-ink text-[16px]">
                 <BookOpen size={18} /> {started ? (firstNew < 0 ? 'Rileggi la lezione' : 'Continua a leggere') : 'Leggi la lezione'}
@@ -92,8 +92,8 @@ export default function ChapterPage() {
               </div>
             </div>
           </div>
-          <div className="relative border-line max-md:h-40 max-md:border-t md:border-l" style={{ background: chSoft(num) }}>
-            <ChapterCover n={num} className="absolute inset-0 h-full w-full p-5" />
+          <div className="relative max-md:h-52">
+            <ChapterCover n={num} basso className="absolute inset-0 h-full w-full" />
           </div>
         </div>
       </header>
@@ -122,7 +122,7 @@ export default function ChapterPage() {
             ))}
           </ol>
         </div>
-        <Link to={`/carte?cap=${num}`} className="group relative self-start rounded-2xl lg:mt-[52px] border-[1.5px] border-line p-5 pt-6 transition" style={{ background: 'var(--accent-soft)' }}>
+        <Link to={`/carte?cap=${num}`} className="salta group relative self-start rounded-3xl p-6 lg:mt-[52px]" style={{ background: medio(chInk2(num)) }}>
           <Layers size={30} className="transition " />
           <span className="mt-3 block font-display text-[26px] font-semibold leading-tight">{lesson.cards.length} carte da ricordare</span>
           <span className="mt-1 block text-[16px] leading-snug">Domande brevi su quello che hai letto. Quelle che non ricordi tornano prima delle altre.</span>
@@ -139,7 +139,7 @@ export default function ChapterPage() {
               const st = p.topics[`algo:${a.id}`]
               const pz = PUZZLES.find((x) => x.algo === a.id)
               return (
-                <article key={a.id} className={`paper flex flex-col p-5 ${algos.length === 1 ? 'sm:col-span-2 xl:col-span-3' : ''}`}>
+                <article key={a.id} className={`paper salta flex flex-col p-5 ${algos.length === 1 ? 'sm:col-span-2 xl:col-span-3' : ''}`}>
                   <div className="flex items-start justify-between gap-2">
                     <h3 className={`font-display font-semibold leading-tight ${algos.length === 1 ? 'text-3xl' : 'text-xl'}`}>
                       <Link to={`/algoritmo/${a.id}`} className="decoration-[var(--accent)] decoration-4 underline-offset-4 hover:underline">
@@ -197,7 +197,7 @@ export default function ChapterPage() {
               const m = mastery(p.topics[g.id])
               return (
                 <li key={g.id}>
-                  <Link to={`/esercizi?tipo=${g.id}`} className="paper-flat block px-3 py-2.5 text-sm transition">
+                  <Link to={`/esercizi?tipo=${g.id}`} className="paper-flat salta block px-3.5 py-3 text-sm">
                     <div className="flex justify-between gap-2 font-medium">
                       <span>{g.name}</span>
                       <span className="flex shrink-0 items-center gap-0.5" role="img" aria-label={`difficoltà ${g.level} su 3`}>
@@ -218,7 +218,7 @@ export default function ChapterPage() {
 
       <nav className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Altri capitoli">
         {prev ? (
-          <Link to={`/capitolo/${prev.n}`} className="paper group flex items-center gap-3 p-4 transition" style={chVars(prev.n)}>
+          <Link to={`/capitolo/${prev.n}`} className="paper salta group flex items-center gap-3 p-4" style={chVars(prev.n)}>
             <ArrowLeft className="transition group-hover:-translate-x-1" />
             <span>
               <span className="block text-xs font-semibold text-lead">Capitolo {prev.n}</span>
@@ -229,7 +229,7 @@ export default function ChapterPage() {
           <span />
         )}
         {next && (
-          <Link to={`/capitolo/${next.n}`} className="paper group flex items-center justify-end gap-3 p-4 text-right transition" style={chVars(next.n)}>
+          <Link to={`/capitolo/${next.n}`} className="paper salta group flex items-center justify-end gap-3 p-4 text-right" style={chVars(next.n)}>
             <span>
               <span className="block text-xs font-semibold text-lead">Capitolo {next.n}</span>
               <span className="block font-display text-lg font-semibold">{next.title}</span>

@@ -5,11 +5,26 @@ import { Link } from 'react-router-dom'
 import type { Exercise, Generator } from '../exercises/types'
 import { ORDER_SEP, checkExercise, splitSeq } from '../exercises/types'
 import { celebrate } from '../lib/bus'
-import { chInk, chOnInk, chVars } from '../lib/palette'
+import { chInk, chOnInk, chVars, medio } from '../lib/palette'
 import type { View } from '../lib/types'
 import { PickCtx, type PickState } from '../viz/PickContext'
 import { ViewRender } from '../viz/Views'
 import { Md } from './Md'
+import { Paperella } from './Paperella'
+
+const CONSIGLI = [
+  'Prova a spiegarmi il problema ad alta voce. Sembra una sciocchezza, ma funziona.',
+  'Rifallo con tre numeri soltanto e guarda cosa succede.',
+  'Cosa sai già di sicuro? Parti da lì.',
+  'Disegna la situazione su un foglio, anche storta.',
+  'Pensa al caso più piccolo possibile, poi aggiungi un elemento.',
+  'Se sei a metà strada, rileggi la domanda. A volte chiede una cosa più semplice.',
+]
+const CONSIGLI_KO = [
+  'Capita. Rifai un passo indietro e controlla solo l’ultimo conto.',
+  'Prova a dirmi perché quella risposta ti sembrava giusta.',
+  'Se ti va, guarda la soluzione. Poi rifanne uno uguale con altri numeri.',
+]
 
 export function answerString(ex: Exercise): string {
   if (ex.kind === 'choice') return ex.options![ex.answer as number]
@@ -66,7 +81,7 @@ export function labelFor(v: View, id: string): string | null {
 function OrderItem({ item, idx, total, move, disabled, tone }: { item: string; idx: number; total: number; move: (from: number, to: number) => void; disabled: boolean; tone?: 'ok' | 'ko' }) {
   const controls = useDragControls()
   return (
-    <Reorder.Item value={item} dragListener={false} dragControls={controls} className={`flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white px-2 py-2 ${tone === 'ok' ? '!bg-green-soft' : tone === 'ko' ? '!bg-red-soft' : ''}`} whileDrag={{ scale: 1.03, rotate: -1, boxShadow: '6px 6px 0 #21372f' }}>
+    <Reorder.Item value={item} dragListener={false} dragControls={controls} className={`flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white px-2 py-2 ${tone === 'ok' ? '!bg-green-soft' : tone === 'ko' ? '!bg-red-soft' : ''}`} whileDrag={{ scale: 1.03, rotate: -1, boxShadow: '0 16px 26px -14px rgb(23 54 45 / 0.5)' }}>
       <button type="button" disabled={disabled} onPointerDown={(e) => controls.start(e)} className="grid h-8 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-md text-lead hover:bg-paper active:cursor-grabbing" aria-label="Trascina">
         <GripVertical size={18} />
       </button>
@@ -132,7 +147,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
     if (ok) {
       setState('ok')
       onResult?.(true)
-      celebrate(cardRef.current, 0.8)
+      celebrate(cardRef.current, 1.1)
     } else {
       setShake(true)
       window.setTimeout(() => setShake(false), 420)
@@ -195,16 +210,23 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
   const correctOrder = ex.kind === 'order' ? (ex.answer as string[]) : []
 
   return (
+    <div className={examMode ? '' : 'relative pt-[74px]'}>
+      {/* la papera guarda da sopra la scheda e reagisce alle risposte */}
+      {!examMode && (
+        <div className="absolute right-5 top-0 z-10 w-[104px]">
+          <Paperella frasi={state === 'ko' ? CONSIGLI_KO : CONSIGLI} umore={state === 'ok' ? 'felice' : state === 'ko' ? 'triste' : 'calma'} className="w-full" />
+        </div>
+      )}
     <motion.div ref={cardRef} layout className="paper overflow-hidden" style={chVars(gen.chapter)}>
-      <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-2.5" style={{ background: `color-mix(in srgb, ${chInk(gen.chapter)} 12%, white)` }}>
+      <div className="flex flex-wrap items-center gap-2 px-5 py-3" style={{ background: chInk(gen.chapter), color: chOnInk(gen.chapter) }}>
         {index !== undefined && <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-xs font-semibold text-white">{index}</span>}
-        <span className="rounded-full border-[1.5px] border-line px-2 py-0.5 text-xs font-bold" style={{ background: chInk(gen.chapter), color: chOnInk(gen.chapter) }}>
+        <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-ink">
           cap. {gen.chapter}
         </span>
         <span className="text-sm font-semibold">{gen.name}</span>
         <span aria-label={`difficoltà ${gen.level} su 3`} className="ml-auto flex gap-0.5">
           {[1, 2, 3].map((k) => (
-            <span key={k} className={`h-2.5 w-2.5 rounded-full border-[1.5px] border-line ${k <= gen.level ? '' : 'bg-white'}`} style={k <= gen.level ? { background: chInk(gen.chapter) } : undefined} />
+            <span key={k} className="h-2.5 w-2.5 rounded-full border-[1.5px] border-current" style={k <= gen.level ? { background: 'currentColor' } : undefined} />
           ))}
         </span>
       </div>
@@ -231,7 +253,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
               {ex.options!.map((o, i) => {
                 const chosen = String(i) === val
                 const isAns = i === ex.answer
-                const cls = finished && isAns ? '!bg-green-soft' : chosen && (state === 'ko' || (reveal && !isAns)) ? '!bg-red-soft' : chosen ? '!bg-yellow-soft' : ''
+                const cls = finished && isAns ? '!bg-green !opacity-100' : chosen && (state === 'ko' || (reveal && !isAns)) ? '!bg-red-soft' : chosen ? '!bg-yellow-soft' : ''
                 return (
                   <button
                     key={i}
@@ -284,7 +306,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                 <div className="flex flex-wrap items-center gap-1.5" aria-label="Risposta finora">
                   <AnimatePresence initial={false}>
                     {tokens.map((t, i) => (
-                      <motion.span key={`${i}-${t}`} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} className="rounded-lg border-[1.5px] border-line bg-white px-2 py-0.5 font-mono text-sm font-semibold" style={{ boxShadow: `2px 2px 0 ${chInk(gen.chapter)}` }}>
+                      <motion.span key={`${i}-${t}`} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} className="rounded-lg border-[1.5px] border-line bg-white px-2 py-0.5 font-mono text-sm font-semibold" style={{ background: medio(chInk(gen.chapter)) }}>
                         {t}
                       </motion.span>
                     ))}
@@ -356,5 +378,6 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
         )}
       </AnimatePresence>
     </motion.div>
+    </div>
   )
 }

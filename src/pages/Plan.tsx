@@ -1,8 +1,10 @@
+import { Testata } from '../components/Testata'
 import { Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { ProvaPiano } from '../components/ProvaPiano'
 import { ExamDate, TaskList, leftText, useTodayPlan } from '../components/PlanToday'
 import { buildPlan, type Task } from '../lib/piano'
-import { chInk, chOnInk } from '../lib/palette'
+import { chInk, chOnInk, medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 
 const dt = (day: string, o: Intl.DateTimeFormatOptions) => new Date(`${day}T12:00:00`).toLocaleDateString('it-IT', o)
@@ -11,9 +13,9 @@ const hours = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h$
 function Tag({ t }: { t: Task }) {
   const verb = { lezione: 'Lezione', esercizi: 'Esercizi', prova: 'Prova', carte: 'Carte', simulazione: 'Simulazione' }[t.kind]
   return (
-    <span className="inline-flex items-center overflow-hidden rounded-lg border-[1.5px] border-line text-[14px] font-semibold" style={{ background: t.kind === 'simulazione' ? '#f0cb69' : '#fff' }}>
+    <span className="inline-flex items-center overflow-hidden rounded-lg text-[14px] font-semibold" style={{ background: t.kind === 'simulazione' ? '#ffcb3d' : t.ch ? medio(chInk(t.ch)) : '#e8dffd' }}>
       {t.ch && (
-        <span className="border-r border-line px-1.5 py-0.5" style={{ background: chInk(t.ch), color: chOnInk(t.ch) }}>
+        <span className="px-1.5 py-0.5" style={{ background: chInk(t.ch), color: chOnInk(t.ch) }}>
           {t.ch}
         </span>
       )}
@@ -34,17 +36,14 @@ export default function Plan() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <header className="grid grid-cols-1 items-end gap-x-10 gap-y-6 border-b border-line pb-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <header className="grid grid-cols-1 items-end gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <h1 className="font-display text-[clamp(36px,6.6vw,54px)] font-semibold leading-[1.12]">
-            {active ? leftText(left) : 'Piano di studio'}
-          </h1>
-          <p className="mt-4 max-w-[56ch] text-[17.5px] text-ink-soft">
-            {active
+          <Testata titolo={active ? leftText(left) : 'Piano di studio'} oggetto="calendario" frasi={['Poco ogni giorno è più facile di tanto tutto insieme.', 'Se salti un giorno, il piano si sistema da solo.', 'Lascia l’ultimo giorno per dormire.']}>
+        {active
               ? `L’esame è ${dt(p.esame, { weekday: 'long', day: 'numeric', month: 'long' })}. ${left > 0 ? `Ti bastano circa ${hours(avg)} al giorno.` : ''}`
               : 'Scegli il giorno dell’esame e troverai poche cose da fare ogni giorno. Prima le lezioni e gli esercizi, poi il ripasso, e verso la fine qualche prova completa.'}{' '}
             {active && left > 0 && 'Se salti un giorno non succede niente, il piano si riorganizza da solo.'}
-          </p>
+      </Testata>
           {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È parecchio. Se non ci sta tutto, parti dagli algoritmi segnati come da sapere e dalle prove d’esame.</p>}
         </div>
         <div className="flex flex-wrap items-end gap-3">
@@ -56,6 +55,8 @@ export default function Plan() {
           )}
         </div>
       </header>
+
+      {!active && <ProvaPiano />}
 
       {active && left > 0 && (
         <>

@@ -26,7 +26,7 @@ export function RankTrees() {
     <Fig title="Quanti nodi servono per salire di rango?" hint="Il rango cresce solo quando si uniscono due alberi dello **stesso** rango. Quindi per salire bisogna ogni volta raddoppiare." say={`Rango $${k}$, almeno $2^${k} = ${2 ** k}$ nodi. Se i nodi sono $n$, il rango non può superare $\\log_2 n$, e nemmeno il costo di una find.`}>
       <svg viewBox="0 0 600 260" className="w-full" role="img" aria-label={`Albero di rango ${k} con ${2 ** k} nodi`}>
         {nodes.map((n, i) => n.px !== undefined && <motion.line key={`${k}l${i}`} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} x1={X(n.x)} y1={Y(n.y)} x2={X(n.px)} y2={Y(n.py!)} stroke={INKS.ink} strokeWidth="2.5" />)}
-        {nodes.map((n, i) => <motion.circle key={`${k}c${i}`} initial={{ scale: 0.4 }} animate={{ scale: 1 }} cx={X(n.x)} cy={Y(n.y)} r="15" fill={i === 0 ? '#f0cb69' : n.g ? 'var(--accent)' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />)}
+        {nodes.map((n, i) => <motion.circle key={`${k}c${i}`} initial={{ scale: 0.4 }} animate={{ scale: 1 }} cx={X(n.x)} cy={Y(n.y)} r="15" fill={i === 0 ? '#ffcb3d' : n.g ? 'var(--accent)' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />)}
         <text x={X(0)} y={Y(0)} dy="0.34em" textAnchor="middle" fontSize="16" fontWeight="600" fill={INKS.ink} style={serif}>{k}</text>
       </svg>
       <div className="flex gap-3">
@@ -100,7 +100,7 @@ export function Waves() {
         {WV.map(([x, y], i) => { const on = dist[i] <= kk; return (
           <g key={i} role="button" tabIndex={0} aria-label={`Vertice ${'ABCDEFGHI'[i]}, distanza ${dist[i]}`} onClick={() => { setS(i); setK(1) }} onKeyDown={(e) => { if (e.key === 'Enter') { setS(i); setK(1) } }} className="cursor-pointer">
             {dist[i] === kk && <motion.circle cx={x} cy={y} initial={{ r: 22, opacity: 0.8 }} animate={{ r: 40, opacity: 0 }} transition={{ duration: 0.9 }} fill="none" stroke="var(--accent)" strokeWidth="5" key={`${s}-${kk}`} />}
-            <motion.circle cx={x} cy={y} r="22" initial={false} animate={{ fill: i === s ? '#f0cb69' : '#ffffff' }} stroke={INKS.ink} strokeWidth="2.5" />
+            <motion.circle cx={x} cy={y} r="22" initial={false} animate={{ fill: i === s ? '#ffcb3d' : '#ffffff' }} stroke={INKS.ink} strokeWidth="2.5" />
             {on && i !== s && <motion.circle cx={x} cy={y} initial={{ r: 4 }} animate={{ r: 21 }} fill={`color-mix(in srgb, var(--accent) ${100 - (dist[i] - 1) * 24}%, white)`} />}
             <text x={x} y={y} dy="0.34em" textAnchor="middle" fontSize="18" fontWeight="700" fill={INKS.ink} style={serif}>{'ABCDEFGHI'[i]}</text>
             {on && <text x={x + 23} y={y - 19} fontSize="18" fontWeight="600" fill={INKS.ink} stroke="#fff" strokeWidth="5" paintOrder="stroke">{dist[i]}</text>}
@@ -128,7 +128,7 @@ export function Relax() {
         <text x="380" y="134" textAnchor="middle" fontSize="22" fontWeight="700" fill={INKS.d} style={serif}>{w}</text>
         {[['s', 42, 85, 0], ['u', 222, 108, du], ['v', 542, 88, dv]].map(([n, x, y, d]) => (
           <g key={n}>
-            <circle cx={x} cy={y} r="25" fill={n === 's' ? '#f0cb69' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />
+            <circle cx={x} cy={y} r="25" fill={n === 's' ? '#ffcb3d' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />
             <text x={x} y={y} dy="0.3em" textAnchor="middle" fontSize="21" fontWeight="600" fill={INKS.ink} style={serifI}>{n}</text>
             <text x={x} y={Number(y) + 48} textAnchor="middle" fontSize="18" fontWeight="600" fill={INKS.ink}>D = {d}</text>
           </g>
@@ -178,7 +178,7 @@ export function Brackets() {
       say += ` L’arco (${u}, ${v}) è ${kind}.`
     }
   }
-  const col = (k: string) => (k === a ? '#f0cb69' : k === b ? 'var(--accent)' : '#fff')
+  const col = (k: string) => (k === a ? '#ffcb3d' : k === b ? 'var(--accent)' : '#fff')
   return (
     <Fig title="Ogni vertice è una parentesi" hint="In alto il grafo, con l’albero della DFS più spesso. In basso ogni vertice dura da $dt$ a $ft$. Tocca due vertici." say={say}>
       <svg viewBox="0 0 600 220" className="w-full" role="group" aria-label="Grafo orientato con otto vertici">

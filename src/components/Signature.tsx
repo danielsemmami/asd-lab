@@ -23,7 +23,7 @@ export function Signature({ seed, draw = false, className }: { seed: number; dra
   }, [seed])
   return (
     <svg viewBox="0 0 120 40" className={className} aria-hidden>
-      <motion.path d={d} fill="none" stroke="#3a7396" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" initial={draw ? { pathLength: 0 } : false} animate={{ pathLength: 1 }} transition={{ delay: 0.7, duration: 1.1, ease: 'easeInOut' }} />
+      <motion.path d={d} fill="none" stroke="#1c73b3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" initial={draw ? { pathLength: 0 } : false} animate={{ pathLength: 1 }} transition={{ delay: 0.7, duration: 1.1, ease: 'easeInOut' }} />
     </svg>
   )
 }

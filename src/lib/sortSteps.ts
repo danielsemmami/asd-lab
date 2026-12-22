@@ -13,12 +13,12 @@ export interface SortStep {
 export type SortGen = (a: number[]) => Generator<SortStep, void, unknown>
 
 export const SORTS: { id: string; name: string; gen: SortGen; color: string }[] = [
-  { id: 'selection', name: 'SelectionSort', color: '#e79cae', gen: selection },
-  { id: 'insertion', name: 'InsertionSort', color: '#3a7396', gen: insertion },
-  { id: 'merge', name: 'MergeSort', color: '#93bd83', gen: merge },
-  { id: 'quick', name: 'QuickSort', color: '#eaa673', gen: quick },
-  { id: 'heap', name: 'HeapSort', color: '#75649f', gen: heap },
-  { id: 'counting', name: 'CountingSort', color: '#86bfb6', gen: counting },
+  { id: 'selection', name: 'SelectionSort', color: '#ff8fab', gen: selection },
+  { id: 'insertion', name: 'InsertionSort', color: '#1c73b3', gen: insertion },
+  { id: 'merge', name: 'MergeSort', color: '#7bd06a', gen: merge },
+  { id: 'quick', name: 'QuickSort', color: '#ffa256', gen: quick },
+  { id: 'heap', name: 'HeapSort', color: '#7550cf', gen: heap },
+  { id: 'counting', name: 'CountingSort', color: '#55cdbd', gen: counting },
 ]
 
 function* selection(a0: number[]): Generator<SortStep> {

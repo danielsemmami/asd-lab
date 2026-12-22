@@ -12,10 +12,10 @@ import { ViewRender } from '../viz/Views'
 
 type Kind = 'bst' | 'avl' | 'heap' | 'uf'
 const TABS: { id: Kind; label: string; ink: string }[] = [
-  { id: 'bst', label: 'BST', ink: '#75649f' },
-  { id: 'avl', label: 'AVL', ink: '#86bfb6' },
-  { id: 'heap', label: 'Max-heap', ink: '#b34d3c' },
-  { id: 'uf', label: 'Union-Find', ink: '#3a7396' },
+  { id: 'bst', label: 'BST', ink: '#7550cf' },
+  { id: 'avl', label: 'AVL', ink: '#55cdbd' },
+  { id: 'heap', label: 'Max-heap', ink: '#d03a28' },
+  { id: 'uf', label: 'Union-Find', ink: '#1c73b3' },
 ]
 
 interface Log {
@@ -54,7 +54,7 @@ export function StructLab() {
     <div>
       <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Struttura">
         {TABS.map((t) => (
-          <button key={t.id} role="tab" aria-selected={kind === t.id} onClick={() => setKind(t.id)} className="relative rounded-xl border-[1.5px] border-line px-4 py-2 font-display text-lg font-semibold" style={kind === t.id ? { background: t.ink, color: 'white', boxShadow: '3px 3px 0 #21372f' } : { background: 'white' }}>
+          <button key={t.id} role="tab" aria-selected={kind === t.id} onClick={() => setKind(t.id)} className="relative rounded-xl border-[1.5px] border-line px-4 py-2 font-display text-lg font-semibold" style={kind === t.id ? { background: t.ink, color: 'white', boxShadow: '3px 3px 0 #17362d' } : { background: 'white' }}>
             {t.label}
           </button>
         ))}

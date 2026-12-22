@@ -1,3 +1,4 @@
+import { Testata } from '../components/Testata'
 import { ChevronLeft, ChevronRight, Dices, Download, ExternalLink, Plus, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -30,10 +31,10 @@ const SLIDERS: { key: keyof P; label: string; min: number; max: number; step: nu
 ]
 
 const PALETTES: { name: string; inks: string[]; paper: string; ink: string }[] = [
-  { name: 'Risograph', inks: ['#e79cae', '#3a7396', '#f0cb69', '#93bd83', '#eaa673', '#75649f', '#86bfb6'], paper: '#f2f6f3', ink: '#21372f' },
-  { name: 'Due passaggi', inks: ['#e79cae', '#3a7396'], paper: '#fbf7f2', ink: '#21372f' },
-  { name: 'Laguna', inks: ['#86bfb6', '#3a7396', '#93bd83', '#75649f'], paper: '#eef5f0', ink: '#0d2b3a' },
-  { name: 'Brace', inks: ['#b34d3c', '#eaa673', '#f0cb69'], paper: '#fff6ec', ink: '#3a1420' },
+  { name: 'Risograph', inks: ['#ff8fab', '#1c73b3', '#ffcb3d', '#7bd06a', '#ffa256', '#7550cf', '#55cdbd'], paper: '#eff9f4', ink: '#17362d' },
+  { name: 'Due passaggi', inks: ['#ff8fab', '#1c73b3'], paper: '#fbf7f2', ink: '#17362d' },
+  { name: 'Laguna', inks: ['#55cdbd', '#1c73b3', '#7bd06a', '#7550cf'], paper: '#eef5f0', ink: '#0d2b3a' },
+  { name: 'Brace', inks: ['#d03a28', '#ffa256', '#ffcb3d'], paper: '#fff6ec', ink: '#3a1420' },
 ]
 
 export default function Art() {
@@ -66,11 +67,10 @@ export default function Art() {
   return (
     <div>
       <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-[clamp(34px,4.6vw,52px)] font-semibold leading-[1.12]">
-            Disegno che cresce
-          </h1>
-          <p className="mt-2 max-w-[64ch] text-[17px] text-ink-soft">Tocca il foglio e da quel punto partirà un’onda. A disegnarla è l’algoritmo di Dijkstra, che va a cercare la strada più corta verso tutti gli altri punti e lascia una traccia di dove è passato. Più un punto è lontano, più diventa piccolo.</p>
+        <div className="min-w-0 flex-1 basis-full lg:basis-[480px]">
+          <Testata titolo="Disegno che cresce" oggetto="pennello" frasi={['Prova a toccare due punti vicini e guarda dove si incontrano le onde.', 'Con la viscosità a zero le onde diventano quasi tonde.', 'Ogni seme fa un disegno diverso, e puoi ritrovarlo scrivendo lo stesso numero.']}>
+        Tocca il foglio e da quel punto partirà un’onda. A disegnarla è l’algoritmo di Dijkstra, che va a cercare la strada più corta verso tutti gli altri punti e lascia una traccia di dove è passato. Più un punto è lontano, più diventa piccolo.
+      </Testata>
         </div>
         <a href="./arte/rilassamento.html" target="_blank" rel="noopener" className="btn btn-sm">
           <ExternalLink size={14} /> Versione a schermo intero

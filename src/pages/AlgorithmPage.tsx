@@ -11,7 +11,7 @@ import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 import { Player, type Mode } from '../viz/Player'
 import { Pseudocode } from '../viz/Pseudocode'
-import { chInk, chOnInk, chSoft, chVars } from '../lib/palette'
+import { chInk, chOnInk, chSoft, chVars, medio } from '../lib/palette'
 
 function fieldToString(f: Field, v: any): string {
   if (f.type === 'numbers') return Array.isArray(v) ? v.join(', ') : String(v ?? '')
@@ -121,17 +121,18 @@ export default function AlgorithmPage() {
 
   return (
     <div style={chVars(ch.n)}>
-      <Link to={`/capitolo/${ch.n}`} className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-line bg-white px-3 py-1 text-sm font-semibold transition">
+      <header className="rounded-[26px] px-5 py-5 sm:px-7 sm:py-6" style={{ background: medio(chInk(ch.n)) }}>
+      <Link to={`/capitolo/${ch.n}`} className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">
         <span className="grid h-5 w-5 place-items-center rounded-md text-[11px] font-semibold" style={{ background: chInk(ch.n), color: chOnInk(ch.n) }}>{ch.n}</span>
         {ch.title}
       </Link>
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+      <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <h1 className="font-display text-[clamp(32px,4.6vw,54px)] font-semibold leading-[1.12]">
             {algo.name}
             {algo.important && <Star size={28} className="ml-2 inline -translate-y-1 fill-yellow text-ink" aria-label="Tra quelli che conviene conoscere bene" />}
           </h1>
-          <p className="mt-2 max-w-[70ch] text-[17px] text-ink-soft">{algo.blurb}</p>
+          <p className="mt-2 max-w-[70ch] text-[17px]">{algo.blurb}</p>
         </div>
         {related.length > 0 && (
           <Link to={`/esercizi?tipo=${related[0].id}`} className="btn">
@@ -139,8 +140,9 @@ export default function AlgorithmPage() {
           </Link>
         )}
       </div>
+      </header>
 
-      <div role="tablist" aria-label="Modalità" className="mt-6 grid grid-cols-3 gap-1 rounded-2xl border-[1.5px] border-line bg-white p-1 sm:inline-flex">
+      <div role="tablist" aria-label="Modalità" className="mt-5 grid grid-cols-3 gap-1 rounded-2xl border-[1.5px] border-line bg-white p-1 sm:inline-flex">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`relative inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-[15px] font-semibold transition sm:px-4 ${tab === t.id ? '' : 'hover:bg-paper'}`}>
             {tab === t.id && <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-xl border-[1.5px] border-line" style={{ background: chInk(ch.n) }} transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}

@@ -153,6 +153,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'scala15', title: 'In cima', desc: '15 funzioni a posto sulla scala di crescita.', icon: 'Mountain', goal: 15, got: (p) => (p.best.scala ?? 0) },
   { id: 'duello', title: 'Rivali', desc: 'Una partita a Testa a testa.', icon: 'Swords', goal: 1, got: (p) => (p.best.duello ?? 0) },
   { id: 'artist', title: 'Occhio da artista', desc: 'Hai fatto partire un’onda nel disegno che cresce.', icon: 'Palette', goal: 1, got: (p) => (p.flags.art ?? 0) },
+  { id: 'paesaggio', title: 'Passeggiata', desc: 'Hai trovato i cinque algoritmi nascosti nel paesaggio.', icon: 'Compass', goal: 5, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('segreto:')).length },
   { id: 'level5', title: 'A metà strada', desc: 'Sei al livello 5.', icon: 'Mountain', goal: 5, got: (p) => (p.xp > 0 ? levelFor(p.xp).n : 0) },
   { id: 'level10', title: 'Leggenda', desc: 'Sei al livello 10.', icon: 'Gem', goal: 10, got: (p) => (p.xp > 0 ? levelFor(p.xp).n : 0) },
 ]
@@ -201,6 +202,8 @@ export function ProgressProvider({ conto, children }: { conto: string; children:
   const prevRef = useRef<Progress>(p)
   const pRef = useRef<Progress>(p)
   pRef.current = p
+  // con più schede aperte un salvataggio vecchio può togliere un traguardo: l'annuncio resta uno solo
+  const annunciati = useRef(new Set<string>())
 
   useEffect(() => {
     try {
@@ -219,7 +222,9 @@ export function ProgressProvider({ conto, children }: { conto: string; children:
     if (fresh.length) {
       const now = Date.now()
       setP((q) => ({ ...q, ach: { ...q.ach, ...Object.fromEntries(fresh.map((a) => [a.id, now])) } }))
-      fresh.forEach((a, i) => window.setTimeout(() => bus.emit({ type: 'achievement', id: a.id, title: a.title, desc: a.desc, icon: a.icon }), 400 + i * 900))
+      const nuovi = fresh.filter((a) => !annunciati.current.has(a.id))
+      nuovi.forEach((a) => annunciati.current.add(a.id))
+      nuovi.forEach((a, i) => window.setTimeout(() => bus.emit({ type: 'achievement', id: a.id, title: a.title, desc: a.desc, icon: a.icon }), 400 + i * 900))
     }
   }, [p, KEY])
 
@@ -305,7 +310,10 @@ export function ProgressProvider({ conto, children }: { conto: string; children:
     return x
   }), [])
   const setSound = useCallback((on: boolean) => setP((q) => ({ ...q, sound: on })), [])
-  const reset = useCallback(() => setP((q) => ({ ...empty, sound: q.sound, vibra: q.vibra, azzerato: Date.now() })), [])
+  const reset = useCallback(() => {
+    annunciati.current.clear()
+    setP((q) => ({ ...empty, sound: q.sound, vibra: q.vibra, azzerato: Date.now() }))
+  }, [])
 
   const streakDays = useMemo(() => streakOf(p.days), [p.days])
   const level = useMemo(() => levelFor(p.xp), [p.xp])

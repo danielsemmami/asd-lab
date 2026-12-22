@@ -2,43 +2,43 @@ import type { CSSProperties } from 'react'
 
 // Colori condivisi da interfaccia, visualizzazioni e disegni.
 export const INK = {
-  ink: '#21372f',
-  paper: '#f2f6f3',
-  pink: '#e79cae',
-  blue: '#3a7396',
-  yellow: '#f0cb69',
-  green: '#93bd83',
-  orange: '#eaa673',
-  violet: '#75649f',
-  teal: '#86bfb6',
-  red: '#b34d3c',
+  ink: '#17362d',
+  paper: '#eff9f4',
+  pink: '#ff8fab',
+  blue: '#1c73b3',
+  yellow: '#ffcb3d',
+  green: '#7bd06a',
+  orange: '#ffa256',
+  violet: '#7550cf',
+  teal: '#55cdbd',
+  red: '#d03a28',
 } as const
 
 /** Versione chiara e piena dei colori, per i fondi delle illustrazioni. Il testo sopra è sempre scuro. */
 const MEDIO: Record<string, string> = {
-  [INK.pink]: '#f0bcc8',
-  [INK.blue]: '#a9cddb',
-  [INK.yellow]: '#f6dd97',
-  [INK.green]: '#bcd8ae',
-  [INK.orange]: '#f3c9a6',
-  [INK.violet]: '#c3b8db',
-  [INK.teal]: '#b3d8d1',
-  [INK.red]: '#e6b0a3',
-  [INK.ink]: '#cfe2e6',
+  [INK.pink]: '#ffb8ca',
+  [INK.blue]: '#8fd3f4',
+  [INK.yellow]: '#ffdf80',
+  [INK.green]: '#b3e79c',
+  [INK.orange]: '#ffc795',
+  [INK.violet]: '#d6c8fc',
+  [INK.teal]: '#9be6da',
+  [INK.red]: '#ffab9b',
+  [INK.ink]: '#bfe6fa',
 }
 export const medio = (hex: string) => MEDIO[hex] ?? hex
 
 export type InkName = Exclude<keyof typeof INK, 'ink' | 'paper'>
 
 export const SOFT: Record<InkName, string> = {
-  pink: '#f8e0e5',
-  blue: '#d5e5ee',
-  yellow: '#fbf0cd',
-  green: '#dcebd5',
-  orange: '#f9e5d5',
-  violet: '#e4def0',
-  teal: '#d7eae6',
-  red: '#f4dad3',
+  pink: '#ffe0e8',
+  blue: '#d3ecfc',
+  yellow: '#fff1c4',
+  green: '#d9f5cd',
+  orange: '#ffe6d1',
+  violet: '#e8dffd',
+  teal: '#cdf3ec',
+  red: '#ffddd6',
 }
 
 // Ogni capitolo ha un colore principale e uno d'accompagnamento.

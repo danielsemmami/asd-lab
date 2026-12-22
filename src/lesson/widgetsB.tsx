@@ -77,7 +77,7 @@ export function Tour() {
     <Fig title="Un solo giro, tre visite" hint="La penna gira intorno all’albero tenendolo sempre alla sua sinistra. Passa da ogni nodo tre volte, e conta *quando* lo scrivi." say={t === EV.length ? 'Il giro è lo stesso per tutte e tre. L’in-ordine di un albero binario di ricerca esce già ordinato.' : undefined}>
       <svg viewBox="0 0 600 336" className="w-full" role="img" aria-label="Giro intorno a un albero binario di nove nodi">
         {Object.values(TT).flatMap((n) => [n.l, n.r].map((c) => c && <line key={n.k + c} x1={n.x} y1={n.y} x2={TT[c].x} y2={TT[c].y} stroke={INKS.lead} strokeWidth="2.5" />))}
-        <motion.path d={d} fill="none" stroke="#f0cb69" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
+        <motion.path d={d} fill="none" stroke="#ffcb3d" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
         {Object.values(TT).map((n) => (
           <g key={n.k}>
             <circle cx={n.x} cy={n.y} r="21" fill="#fff" stroke={INKS.ink} strokeWidth="2.5" />
@@ -186,9 +186,9 @@ export function Rotations() {
               </>
             ) : (
               <>
-                <circle r="22" fill={s.b[n]?.includes('2') ? '#f0cb69' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />
+                <circle r="22" fill={s.b[n]?.includes('2') ? '#ffcb3d' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2.5" />
                 <text dy="0.32em" textAnchor="middle" fontSize="20" fontWeight="600" fill={INKS.ink} style={serifI}>{n}</text>
-                {s.b[n] && <text x="30" y="-12" fontSize="17" fontWeight="600" fill={s.b[n].includes('2') ? '#b34d3c' : INKS.c}>{s.b[n]}</text>}
+                {s.b[n] && <text x="30" y="-12" fontSize="17" fontWeight="600" fill={s.b[n].includes('2') ? '#d03a28' : INKS.c}>{s.b[n]}</text>}
               </>
             )}
           </motion.g>
@@ -225,7 +225,7 @@ export function HashLoad() {
   return (
     <Fig title="Quando la tabella si riempie" hint="In orizzontale il fattore di carico $\\alpha$, in verticale il numero medio di celle da guardare." say={a > 0.75 ? `Con $\\alpha = ${a.toFixed(2).replace('.', '{,}')}$ una ricerca a vuoto guarda in media fino a $${fail(a).toFixed(1).replace('.', '{,}')}$ celle. Di solito oltre $0{,}75$ si passa a una tabella più grande.` : undefined}>
       <div className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]" aria-hidden>
-        {Array.from({ length: 20 }, (_, i) => <motion.span key={i} className="h-7 rounded-[5px] border-[1.5px] border-line" animate={{ backgroundColor: full.has(i) ? '#21372f' : '#ffffff' }} />)}
+        {Array.from({ length: 20 }, (_, i) => <motion.span key={i} className="h-7 rounded-[5px] border-[1.5px] border-line" animate={{ backgroundColor: full.has(i) ? '#17362d' : '#ffffff' }} />)}
       </div>
       <div className="mt-3"><Slide label="Fattore di carico $\\alpha = n/m$" value={a} min={0} max={0.95} step={0.05} onChange={setA} show={a.toFixed(2).replace('.', ',')} /></div>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full" role="img" aria-label={`Celle esaminate in media con alfa ${a}`}>
@@ -265,7 +265,7 @@ export function HeapIndex() {
     for (let q = 0; q < l; q++) start += d ** q
     return [((k - start + 0.5) / d ** l) * 600, 34 + l * (210 / maxL)]
   }
-  const tone = (k: number) => (k === i ? '#f0cb69' : kids.includes(k) ? 'var(--accent)' : i > 1 && k === par(i) ? 'var(--accent-2)' : '#fff')
+  const tone = (k: number) => (k === i ? '#ffcb3d' : kids.includes(k) ? 'var(--accent)' : i > 1 && k === par(i) ? 'var(--accent-2)' : '#fff')
   const fg = (k: number) => (kids.includes(k) ? 'var(--on-accent)' : INKS.ink)
   return (
     <Fig title="Un albero dentro un array" hint="Tocca un nodo o una cella. Gli indici del padre e dei figli si calcolano, non serve nessun puntatore.">
