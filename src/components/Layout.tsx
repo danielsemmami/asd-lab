@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BarChart3, CalendarDays, CircleUser, Dumbbell, Flame, FlaskConical, GraduationCap, Home, Layers, Menu, NotebookPen, Palette, Search, Smartphone, Puzzle, Sun, Table2, Vibrate, Volume2, VolumeX, X, type LucideIcon } from 'lucide-react'
+import { BarChart3, CalendarDays, CircleUser, Dumbbell, Flame, FlaskConical, GraduationCap, Home, Layers, Menu, NotebookPen, Palette, PlayCircle, Search, Smartphone, Puzzle, Sun, Table2, Vibrate, Volume2, VolumeX, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom'
 import { ErrorBoundary } from './ErrorBoundary'
@@ -136,13 +136,20 @@ function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
+const sonoAlgoritmi = (path: string) => /^\/algoritm[io]/.test(path)
+
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
+  const { pathname } = useLocation()
   const { p } = useProgress()
   const { conto } = useAccount()
   const due = dueCards(p, dayKey()).length
   const todo = (p.flags[dailyKey()] ?? 0) < DAILY_COUNT
   return (
     <nav aria-label="Navigazione principale" className="flex flex-col gap-5">
+      <Link to="/algoritmi" onClick={onNavigate} aria-current={sonoAlgoritmi(pathname) ? 'page' : undefined} className="btn btn-yellow group !justify-start !px-3 text-[17px]">
+        <PlayCircle size={22} /> Algoritmi
+        <span className="ml-auto text-[14px] font-medium">da giocare</span>
+      </Link>
       <Group title="Studia">
         <ChapterGrid onNavigate={onNavigate} />
         <NavLink to="/carte" className={linkCls} onClick={onNavigate}>
@@ -204,12 +211,13 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
 /** Barra in basso sul telefono: le cinque destinazioni di ogni giorno a portata di pollice. */
 function TabBar() {
   const { p } = useProgress()
+  const { pathname } = useLocation()
   const due = dueCards(p, dayKey()).length
   const tabs = [
     { to: '/', icon: Home, label: 'Home', c: '#b3e79c' },
-    { to: '/carte', icon: Layers, label: 'Carte', n: due, c: '#d6c8fc' },
+    { to: '/algoritmi', icon: PlayCircle, label: 'Algoritmi', c: '#ffdf80' },
     { to: '/esercizi', icon: Dumbbell, label: 'Esercizi', c: '#ffc795' },
-    { to: '/sfida', icon: Sun, label: 'Oggi', c: '#ffdf80' },
+    { to: '/carte', icon: Layers, label: 'Carte', n: due, c: '#d6c8fc' },
     { to: '/arena', icon: Puzzle, label: 'Giochi', c: '#ffb8ca' },
   ]
   return (
@@ -218,7 +226,9 @@ function TabBar() {
         {tabs.map((t) => (
           <li key={t.to}>
             <NavLink to={t.to} end={t.to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[12.5px] font-medium ${isActive ? 'text-ink' : 'text-lead'}`}>
-              {({ isActive }) => (
+              {({ isActive: qui }) => {
+                const isActive = qui || (t.to === '/algoritmi' && sonoAlgoritmi(pathname))
+                return (
                 <>
                   <span className={`relative grid h-8 w-14 place-items-center rounded-full transition duration-300 ease-[cubic-bezier(0.3,1.8,0.5,1)] ${isActive ? '-translate-y-0.5 scale-110' : 'scale-95'}`} style={{ background: isActive ? t.c : undefined }}>
                     <t.icon size={20} strokeWidth={isActive ? 2.6 : 2} />
@@ -231,7 +241,8 @@ function TabBar() {
                   </span>
                   {t.label}
                 </>
-              )}
+                )
+              }}
             </NavLink>
           </li>
         ))}

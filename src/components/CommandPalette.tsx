@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { algorithms, chapters } from '../content/chapters'
 import { LESSONS } from '../content/lessons'
 import { generators } from '../exercises'
+import { GIOCHI } from '../giocattoli/tipi'
 import { FORMATS } from '../lib/arena'
 
 interface Item {
@@ -21,7 +22,9 @@ const ITEMS: Item[] = [
   ...algorithms.map((a) => ({ label: a.name, kind: 'Algoritmo', to: `/algoritmo/${a.id}?vista=prova`, icon: Hand, extra: a.blurb })),
   ...FORMATS.map((f) => ({ label: f.name, kind: 'Gioco', to: f.to, icon: Swords, extra: f.desc })),
   { label: 'Prova della settimana', kind: 'Gioco', to: '/arena/settimana', icon: Swords },
+  ...GIOCHI.map((g) => ({ label: g.nome, kind: 'Giochino', to: `/algoritmi?gioco=${g.id}`, icon: Hand, extra: `${g.invito} ${g.algo}` })),
   ...[
+    ['Tutti gli algoritmi', '/algoritmi', 'animazioni giochini guarda interattivo'],
     ['Esercizi di oggi', '/sfida', 'missioni calendario'],
     ['Libretto', '/libretto', 'prove voto media trentesimi'],
     ['Prova d’esame', '/esame', 'voto'],

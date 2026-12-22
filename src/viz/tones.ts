@@ -28,7 +28,7 @@ export const toneGlyph: Partial<Record<Tone, string>> = {
 
 // Colori per SVG: [riempimento, bordo, testo]
 export const toneSvg: Record<Tone, [string, string, string]> = {
-  idle: ['#ffffff', '#6f9484', INK.ink],
+  idle: ['#c9eafb', '#5aa3cc', INK.ink],
   active: [INK.yellow, '#c98a00', INK.ink],
   compare: [SOFT.blue, INK.blue, INK.ink],
   swap: [SOFT.pink, INK.pink, INK.ink],

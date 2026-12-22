@@ -121,6 +121,13 @@
       "type": "image/webp",
       "form_factor": "wide",
       "label": "La pagina iniziale sul computer"
+    },
+    {
+      "src": "schermate/algoritmi.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Dieci giochini, e dietro ognuno un algoritmo famoso"
     }
   ]
 }

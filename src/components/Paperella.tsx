@@ -114,9 +114,9 @@ const COSE: Record<Oggetto, JSX.Element> = {
 }
 
 /** Solo il disegno, rivolto verso sinistra. */
-export function DisegnoPapera({ umore = 'calma', oggetto, className = '' }: { umore?: Umore; oggetto?: Oggetto; className?: string }) {
+export function DisegnoPapera({ umore = 'calma', oggetto, className = '', segno, box }: { umore?: Umore; oggetto?: Oggetto; className?: string; segno?: string | number; box?: { x: number; y: number; width: number; height: number } }) {
   return (
-    <svg viewBox="-10 -4 130 114" className={`overflow-visible ${className}`} aria-hidden fill="none">
+    <svg viewBox="-10 -4 130 114" className={`overflow-visible ${className}`} aria-hidden fill="none" {...box}>
       <ellipse cx="63" cy="103" rx="42" ry="6" fill="rgb(23 54 45 / 0.13)" />
       <path d="M102 60 C113 45 109 38 98 47 C88 55 76 54 68 50 C56 45 32 48 24 64 C16 84 36 102 62 102 C88 102 105 84 102 60 Z" fill={giallo} />
       <path d="M24 70 C18 88 38 102 62 102 C84 102 99 90 102 73 C92 90 74 94 58 93 C42 92 29 85 24 70 Z" fill={ambra} opacity="0.55" />
@@ -139,6 +139,11 @@ export function DisegnoPapera({ umore = 'calma', oggetto, className = '' }: { um
           <path d="M34 21 l9 -3" stroke={T.ink} strokeWidth="2.4" strokeLinecap="round" />
           <motion.path d="M52 33 q-4 7 0 8 q4 -1 0 -8 z" fill="#56b3e0" initial={{ y: 0, opacity: 0 }} animate={{ y: 14, opacity: [0, 1, 0] }} transition={{ duration: 1.1, repeat: 1 }} />
         </>
+      )}
+      {segno !== undefined && (
+        <text x="70" y="90" textAnchor="middle" fontSize="31" fill={T.ink} style={testo}>
+          {segno}
+        </text>
       )}
       {oggetto && COSE[oggetto]}
     </svg>

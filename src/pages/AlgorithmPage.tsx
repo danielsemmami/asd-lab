@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { BookOpen, Dices, Dumbbell, Eye, Hand, Play, Star } from 'lucide-react'
+import { BookOpen, Dices, Dumbbell, Eye, Hand, Play, Puzzle, Star } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Md } from '../components/Md'
@@ -9,6 +9,9 @@ import { generators } from '../exercises'
 import type { Algorithm, Field, Input } from '../lib/types'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
+import { Tavolo } from '../giocattoli/Banco'
+import { giocoDi } from '../giocattoli/tipi'
+import { Dati } from '../viz/Dati'
 import { Player, type Mode } from '../viz/Player'
 import { Pseudocode } from '../viz/Pseudocode'
 import { chInk, chOnInk, chSoft, chVars, medio } from '../lib/palette'
@@ -82,7 +85,7 @@ export default function AlgorithmPage() {
   const { id } = useParams()
   const algo = algoById[id ?? '']
   const [params, setParams] = useSearchParams()
-  const tab = (params.get('vista') as 'teoria' | 'guarda' | 'prova') || 'guarda'
+  const tab = (params.get('vista') as 'teoria' | 'guarda' | 'prova' | 'gioca') || 'guarda'
   const setTab = (t: string) => setParams({ vista: t }, { replace: true })
   const [input, setInput] = useState<Input>(() => (algo ? { ...algo.defaults } : {}))
   const { markSeen, record, p } = useProgress()
@@ -113,17 +116,41 @@ export default function AlgorithmPage() {
   const tried = Object.keys(p.topics).some((k) => k.startsWith('algo:'))
   const mode: Mode = tab === 'prova' ? 'try' : 'watch'
 
+  const gioco = giocoDi(algo.id)
   const tabs = [
-    { id: 'teoria', label: 'Spiegazione', icon: BookOpen },
     { id: 'guarda', label: 'Guarda', icon: Eye },
     { id: 'prova', label: 'Prova tu', icon: Hand, badge: asks },
+    ...(gioco ? [{ id: 'gioca', label: 'Gioca', icon: Puzzle }] : []),
+    { id: 'teoria', label: 'Leggi', icon: BookOpen },
   ]
+  const dati = (
+    <section className="paper mt-5 px-4 py-4 sm:px-6 sm:py-5" aria-labelledby="dati">
+      <div className="mb-4 flex flex-wrap items-center gap-2.5">
+        <h2 id="dati" className="mr-auto font-display text-[23px] font-semibold">
+          {algo.fields.some((f) => f.key === 'edges') ? 'Cambia il grafo' : 'Cambia i numeri'}
+        </h2>
+        <button type="button" onClick={() => setInput(algo.random(makeRng()))} className="btn btn-sm btn-yellow">
+          <Dices size={17} /> Sorprendimi
+        </button>
+        <button type="button" onClick={() => setInput({ ...algo.defaults })} className="btn btn-sm">
+          Com’era prima
+        </button>
+      </div>
+      <Dati algo={algo} input={input} cambia={setInput} />
+      <details className="mt-4">
+        <summary className="w-fit cursor-pointer py-1 text-[15px] font-semibold text-pine">Preferisco scriverli</summary>
+        <div className="mt-2">
+          <InputEditor algo={algo} input={input} onApply={setInput} />
+        </div>
+      </details>
+    </section>
+  )
 
   return (
     <div style={chVars(ch.n)}>
       <header className="rounded-[26px] px-5 py-5 sm:px-7 sm:py-6" style={{ background: medio(chInk(ch.n)) }}>
       <Link to={`/capitolo/${ch.n}`} className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">
-        <span className="grid h-5 w-5 place-items-center rounded-md text-[11px] font-semibold" style={{ background: chInk(ch.n), color: chOnInk(ch.n) }}>{ch.n}</span>
+        <span className="grid h-5 w-5 place-items-center rounded-md text-[12.5px] font-semibold" style={{ background: chInk(ch.n), color: chOnInk(ch.n) }}>{ch.n}</span>
         {ch.title}
       </Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
@@ -142,19 +169,23 @@ export default function AlgorithmPage() {
       </div>
       </header>
 
-      <div role="tablist" aria-label="Modalità" className="mt-5 grid grid-cols-3 gap-1 rounded-2xl border-[1.5px] border-line bg-white p-1 sm:inline-flex">
+      <div role="tablist" aria-label="Modalità" className="mt-5 flex gap-1 rounded-2xl bg-white p-1 sm:inline-flex">
         {tabs.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`relative inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-[15px] font-semibold transition sm:px-4 ${tab === t.id ? '' : 'hover:bg-paper'}`}>
-            {tab === t.id && <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-xl border-[1.5px] border-line" style={{ background: chInk(ch.n) }} transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`relative inline-flex min-h-[46px] flex-auto items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-[15px] font-semibold transition sm:px-4 ${tab === t.id ? '' : 'hover:bg-paper'}`}>
+            {tab === t.id && <motion.span layoutId="tab-bg" className="absolute inset-0 rounded-xl" style={{ background: chInk(ch.n) }} transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
             <span className={`relative inline-flex items-center gap-1.5 ${tab === t.id ? '' : ''}`} style={tab === t.id ? { color: chOnInk(ch.n) } : undefined}>
               <t.icon size={17} className="max-sm:hidden" /> {t.label}
-              {t.badge ? <span className="rounded-full border-[1.5px] border-current px-1.5 text-[11px] leading-4">{t.badge}</span> : null}
+              {t.badge ? <span className="rounded-full border-[1.5px] border-current px-1.5 text-[12.5px] leading-[17px]">{t.badge}</span> : null}
             </span>
           </button>
         ))}
       </div>
 
-      {tab === 'teoria' ? (
+      {tab === 'gioca' && gioco ? (
+        <div className="mt-5 overflow-hidden rounded-[28px]" style={{ background: gioco.c }}>
+          <Tavolo id={gioco.id} titolo="h2" />
+        </div>
+      ) : tab === 'teoria' ? (
         <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div>
             <Md text={algo.explain} />
@@ -191,26 +222,14 @@ export default function AlgorithmPage() {
           </div>
         </div>
       ) : (
-        <div className="mt-5 flex flex-col sm:mt-6">
-          {/* sul telefono prima si gioca, i dati si cambiano sotto */}
-          <div className="paper-flat flex flex-col gap-3 px-4 py-3 max-md:order-last max-md:mt-6 md:mb-5 md:flex-row md:items-end">
-            <div className="flex-1">
-              <InputEditor algo={algo} input={input} onApply={setInput} />
-            </div>
-            <div className="flex gap-2">
-              <button onClick={() => setInput(algo.random(makeRng()))} className="btn btn-sm btn-violet">
-                <Dices size={16} /> Input casuale
-              </button>
-              <button onClick={() => setInput({ ...algo.defaults })} className="btn btn-sm">Esempio</button>
-            </div>
-          </div>
+        <div className="mt-5 sm:mt-6">
           {mode === 'try' && (
             <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className={`mb-4 flex max-w-[80ch] items-start gap-2 rounded-2xl border-[1.5px] border-line bg-yellow-soft px-4 py-2.5 text-[15px] font-medium ${tried ? 'max-md:hidden' : ''}`}>
               <Hand size={18} className="mt-0.5 shrink-0" />
               <span>L'animazione si ferma {asks ? `${asks} volte` : 'nei punti chiave'} e ti chiede cosa succede dopo. Tocca l’elemento giusto oppure scrivi la risposta. Se sbagli non perdi niente, puoi riprovare quante volte vuoi.</span>
             </motion.p>
           )}
-          <Player key={`${algo.id}-${mode}`} frames={frames} pseudo={pseudo} mode={mode} onAnswer={(ok, first) => record(`algo:${algo.id}`, ok && first, 6, algo.chapter)} />
+          <Player key={`${algo.id}-${mode}`} frames={frames} pseudo={pseudo} mode={mode} onAnswer={(ok, first) => record(`algo:${algo.id}`, ok && first, 6, algo.chapter)} sotto={dati} />
         </div>
       )}
     </div>

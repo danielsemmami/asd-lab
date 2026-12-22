@@ -132,6 +132,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'exam18', title: 'Passato', desc: 'Una prova d’esame con almeno 18.', icon: 'BadgeCheck', goal: 18, got: (p) => Math.max(0, ...p.exams.map((e) => Math.round((e.score / e.total) * 30))) },
   { id: 'exam27', title: 'Da 27 in su', desc: 'Una prova d’esame con almeno 27.', icon: 'Crown', goal: 27, got: (p) => Math.max(0, ...p.exams.map((e) => Math.round((e.score / e.total) * 30))) },
   { id: 'lab', title: 'Curiosità', desc: 'Hai provato 3 laboratori diversi.', icon: 'FlaskConical', goal: 3, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('lab:')).length },
+  { id: 'mani', title: 'Mani in pasta', desc: 'Una partita perfetta in ognuno dei dieci giochini.', icon: 'Bean', goal: 10, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('gioco:')).length },
   { id: 'gamer', title: 'Sala giochi', desc: 'Una partita a ciascuno dei tre minigiochi a tempo.', icon: 'Gamepad2', goal: 3, got: (p) => ['lampo', 'indovina', 'verofalso'].filter((g) => p.best[g] !== undefined).length },
   { id: 'daily', title: 'Un po’ ogni giorno', desc: 'Hai finito gli esercizi di un giorno.', icon: 'Sun', goal: 1, got: (p) => (p.flags.dailyDone ?? 0) },
   { id: 'daily7', title: 'Abbonato', desc: 'Hai finito gli esercizi di 7 giorni.', icon: 'CalendarCheck', goal: 7, got: (p) => (p.flags.dailyDone ?? 0) },

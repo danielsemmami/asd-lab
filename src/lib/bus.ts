@@ -5,6 +5,7 @@ export type FxEvent =
   | { type: 'level'; n: number; name: string }
   | { type: 'achievement'; id: string; title: string; desc: string; icon: string }
   | { type: 'confetti'; x?: number; y?: number; power?: number }
+  | { type: 'nota'; f: number }
   | { type: 'sound'; kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop' | 'qua' }
 
 type Fn = (e: FxEvent) => void

@@ -1,8 +1,10 @@
 import { T } from '../components/Tex'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Check, ChevronFirst, ChevronLast, Eye, Hand, Lightbulb, Pause, Play, StepBack, StepForward, X } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { Ask, Frame } from '../lib/types'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { Check, ChevronFirst, ChevronLast, Eye, Lightbulb, Pause, Play, RotateCcw, StepBack, StepForward, Volume2, VolumeX, X } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { DisegnoPapera } from '../components/Paperella'
+import { useProgress } from '../lib/progress'
+import type { Ask, Frame, View } from '../lib/types'
 import { PickCtx } from './PickContext'
 import { Pseudocode } from './Pseudocode'
 import { ViewRender } from './Views'
@@ -16,6 +18,24 @@ interface Props {
   pseudo: string[]
   mode: Mode
   onAnswer?: (correct: boolean, firstTry: boolean) => void
+  /** Va sotto la scena, per esempio i dati da cambiare. */
+  sotto?: ReactNode
+}
+
+/** Il numero su cui si sta lavorando diventa una nota, da grave ad acuta. */
+function altezzaNota(v: View): number | null {
+  if (v.kind === 'stack') {
+    for (const x of v.views) {
+      const n = altezzaNota(x)
+      if (n) return n
+    }
+    return null
+  }
+  if (v.kind !== 'array') return null
+  const num = v.cells.map((c) => Number(c.v))
+  const i = (['swap', 'compare', 'active', 'path', 'done'] as const).map((t) => Object.entries(v.tones ?? {}).find(([, x]) => x === t)?.[0]).find((x) => x !== undefined)
+  if (i === undefined || !Number.isFinite(num[+i])) return null
+  return 220 + (640 * Math.abs(num[+i])) / Math.max(1, ...num.filter(Number.isFinite).map(Math.abs))
 }
 
 function checkAnswer(ask: Ask, value: string | number): boolean {
@@ -63,7 +83,9 @@ function answerText(ask: Ask, frame: Frame): string {
   return find(frame.view) ?? id
 }
 
-export function Player({ frames, pseudo, mode, onAnswer }: Props) {
+export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
+  const fermo = useReducedMotion()
+  const { p: prog, setSound } = useProgress()
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
@@ -80,10 +102,11 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
   // reset quando cambiano i frame
   useEffect(() => {
     setIdx(0)
-    setPlaying(mode === 'watch' ? false : false)
+    setPlaying(mode === 'watch' && !fermo) // guardando parte da sola
     setAnswered({})
     setAttempts({})
     setFeedback(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [frames, mode])
 
   const frame = frames[Math.min(idx, frames.length - 1)]
@@ -95,6 +118,11 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
     setNumVal('')
     setShowHint(false)
     if (!frames[idx]?.ask) setFeedback(null)
+  }, [idx, frames])
+
+  useEffect(() => {
+    const f = idx ? altezzaNota(frames[idx]?.view ?? { kind: 'text', lines: [] }) : null
+    if (f) bus.emit({ type: 'nota', f })
   }, [idx, frames])
 
   const next = useCallback(() => {
@@ -188,27 +216,31 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
     return { total, firstTry, done }
   }, [frames, answered, attempts])
 
-  if (!frame) return null
   const atEnd = idx === frames.length - 1
+  if (!frame) return null
+  const ricomincia = () => {
+    setIdx(0)
+    setPlaying(true)
+  }
   const askIdx = frames.map((f, k) => (f.ask ? k : -1)).filter((k) => k >= 0)
 
   return (
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
       <div className="min-w-0">
         <div className="paper overflow-hidden">
-          {/* didascalia */}
-          <div className="flex items-start gap-3 border-b border-line bg-[var(--accent-soft,#fff1c4)] px-4 py-3">
-            <span className="mt-0.5 shrink-0 rounded-full border-[1.5px] border-line bg-white px-2 py-0.5 font-mono text-[12px] font-semibold">
-              {idx + 1}<span className="text-lead">/{frames.length}</span>
-            </span>
-            <AnimatePresence mode="wait">
-              <motion.p key={idx + (pendingAsk ? 'a' : '')} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.16 }} className="text-[15.5px] font-medium leading-snug" aria-live="polite">
-                {pendingAsk ? <span className="inline-flex items-center gap-1.5 font-display text-lg font-semibold"><Hand size={18} /> Tocca a te</span> : <T s={frame.msg} />}
+          {/* la papera racconta quello che succede */}
+          <div className="flex items-end gap-2.5 bg-[var(--accent-soft,#fff1c4)] px-3 pt-3 sm:gap-3.5 sm:px-5">
+            <motion.span className="block w-[62px] shrink-0 -scale-x-100 sm:w-[84px]" animate={fermo ? undefined : { y: feedback?.ok || atEnd ? [0, -18, 0] : 0 }} transition={{ duration: 0.45 }}>
+              <DisegnoPapera umore={feedback ? (feedback.ok ? 'felice' : 'triste') : atEnd ? 'felice' : 'calma'} className="block w-full" />
+            </motion.span>
+            <div className="mb-3.5 flex min-h-[58px] min-w-0 flex-1 items-center rounded-2xl rounded-bl-sm bg-white px-4 py-2.5">
+            <motion.p key={idx + (pendingAsk ? 'a' : '')} initial={{ opacity: 0.35, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.14 }} className="text-[16px] font-medium leading-snug sm:text-[17px]" aria-live="polite">
+                {pendingAsk ? <span className="font-display text-lg font-semibold">Tocca a te</span> : <T s={frame.msg} />}
               </motion.p>
-            </AnimatePresence>
+            </div>
           </div>
           <PickCtx.Provider value={{ enabled: !!pendingAsk && pendingAsk.type === 'pick', target: pendingAsk?.type === 'pick' ? pendingAsk.target : undefined, onPick: (id) => submit(id), wrong: wrongPick, right: rightPick }}>
-            <div ref={stageRef} className="relative min-h-[270px] overflow-x-auto px-4 py-6 sm:px-6">
+            <div ref={stageRef} onClick={(e) => mode === 'watch' && !(e.target as Element).closest('a,input') && (atEnd ? ricomincia() : setPlaying((p) => !p))} className={`relative grid min-h-[270px] items-center overflow-x-auto px-4 py-6 sm:min-h-[320px] sm:px-6 ${mode === 'watch' ? 'cursor-pointer' : ''}`}>
               <ViewRender v={frame.view} />
             </div>
           </PickCtx.Provider>
@@ -277,12 +309,16 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
           <div className="flex flex-wrap items-center gap-2 border-t border-line bg-white px-3 py-2.5">
             <Ctl label="Dall'inizio (Home)" onClick={() => { setIdx(0); setPlaying(false) }}><ChevronFirst size={18} /></Ctl>
             <Ctl label="Indietro (freccia sinistra)" onClick={prev} disabled={idx === 0}><StepBack size={18} /></Ctl>
-            <button onClick={() => setPlaying((p) => !p)} disabled={!!pendingAsk || atEnd} aria-label={playing ? 'Pausa (spazio)' : 'Riproduci (spazio)'} className="btn btn-pink h-11 w-14 !p-0">
-              {playing ? <Pause size={20} /> : <Play size={20} />}
+            <button onClick={() => (atEnd ? ricomincia() : setPlaying((p) => !p))} disabled={!!pendingAsk || (atEnd && mode === 'try')} aria-label={playing ? 'Pausa (spazio)' : atEnd ? 'Rivedi dall’inizio' : 'Riproduci (spazio)'} className="btn btn-pink h-11 w-14 !p-0">
+              {playing ? <Pause size={20} /> : atEnd && mode === 'watch' ? <RotateCcw size={20} /> : <Play size={20} />}
             </button>
             <Ctl label="Avanti (freccia destra)" onClick={next} disabled={!!pendingAsk || atEnd}><StepForward size={18} /></Ctl>
             <Ctl label="Alla fine (Fine)" onClick={() => setIdx(frames.length - 1)} disabled={mode === 'try'}><ChevronLast size={18} /></Ctl>
+            <span className="font-mono text-[13px] font-semibold text-ink-soft">
+              {idx + 1}/{frames.length}
+            </span>
             <input type="range" min={0} max={frames.length - 1} value={idx} onChange={(e) => mode === 'watch' && setIdx(Number(e.target.value))} disabled={mode === 'try'} aria-label="Passo dell'animazione" className="mx-1 min-w-24 flex-1" />
+            <Ctl label={prog.sound ? 'Spegni i suoni' : 'Accendi i suoni, ogni numero ha la sua nota'} onClick={() => setSound(!prog.sound)}>{prog.sound ? <Volume2 size={18} /> : <VolumeX size={18} />}</Ctl>
             <div role="group" aria-label="Velocità" className="flex overflow-hidden rounded-xl border-[1.5px] border-line text-xs font-semibold">
               {[0.5, 1, 2, 4].map((sp) => (
                 <button key={sp} onClick={() => setSpeed(sp)} aria-pressed={speed === sp} className={`tocco px-2 py-1.5 ${speed === sp ? 'bg-pine text-white' : 'bg-white hover:bg-yellow-soft'}`}>
@@ -295,11 +331,12 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
         <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 px-1 text-xs font-medium text-ink-soft">
           {legend.map((l) => (
             <span key={l.tone} className="inline-flex items-center gap-1.5">
-              <span className={`relative inline-grid h-5 w-5 place-items-center rounded-md border-[1.5px] text-[10px] ${toneCls[l.tone]}`}>{toneGlyph[l.tone]}</span> {l.label}
+              <span className={`relative inline-grid h-5 w-5 place-items-center rounded-md border-[1.5px] text-[12px] ${toneCls[l.tone]}`}>{toneGlyph[l.tone]}</span> {l.label}
             </span>
           ))}
           <span className="ml-auto hidden items-center gap-1 sm:inline-flex"><kbd className="kbd">←</kbd><kbd className="kbd">→</kbd> passi <kbd className="kbd">spazio</kbd> play</span>
         </div>
+        {sotto}
       </div>
 
       <aside className="flex min-w-0 flex-col gap-4">
@@ -314,7 +351,7 @@ export function Player({ frames, pseudo, mode, onAnswer }: Props) {
                 <span key={k} className={`h-2.5 flex-1 rounded-full border-[1.5px] border-line ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} />
               ))}
             </div>
-            {atEnd && <p className="mt-2 text-sm font-medium">{stats.firstTry === stats.total ? 'Tutte giuste al primo colpo. Puoi provare con un input casuale più lungo.' : 'Prova a rifarlo con altri numeri, di solito la seconda volta va meglio.'}</p>}
+            {atEnd && <p className="mt-2 text-sm font-medium">{stats.firstTry === stats.total ? 'Tutte giuste al primo colpo. Tocca Sorprendimi qui sotto e provane un’altra.' : 'Prova a rifarlo con altri numeri, di solito la seconda volta va meglio.'}</p>}
           </div>
         )}
         <Pseudocode lines={pseudo} active={frame.line} />

@@ -8,6 +8,14 @@ Un posto allegro dove imparare **algoritmi e strutture dati**. Si comincia da ca
 
 ## Cosa ci trovi
 
+**Gli algoritmi, da giocare e da guardare**
+
+![La pagina Algoritmi con dieci giochini, qui le papere da mettere in fila](public/schermate/algoritmi.webp)
+
+- Nella pagina *Algoritmi* ci sono dieci giochini e dietro ognuno c'è un algoritmo famoso. Si mettono in fila le papere, si apre la porta giusta, si porta la papera allo stagno per la strada più corta, si sposta una torre, si riempie uno zaino, si appendono le mele a un ramo, si costruiscono ponti tra le isole, si uniscono gocce di colore, si dà il resto e si cerca il tratto che vale di più. Funzionano col mouse, col dito e con la tastiera.
+- Sotto ci sono tutti i 38 algoritmi, ognuno con una piccola anteprima che si muove. Aprendone uno parte da solo e una papera racconta ogni passo.
+- I dati si cambiano con le mani. Le barre si trascinano, i nodi di un grafo si spostano e si collegano toccandoli, e la scena riparte subito con i numeri nuovi. Con i suoni accesi ogni numero ha la sua nota.
+
 **Per cominciare**
 
 - La pagina iniziale è un paesaggio da toccare, e dentro ci sono nascosti cinque algoritmi veri. I cipressi si mettono in fila con InsertionSort, le strade tra le case le sceglie Dijkstra, le papere sono una coda, il melo è uno heap e la sera le finestre si accendono una dopo l'altra con una visita in ampiezza.
@@ -17,7 +25,7 @@ Un posto allegro dove imparare **algoritmi e strutture dati**. Si comincia da ca
 **Per imparare**
 
 - Ogni capitolo ha una lezione con esempi presi dalla vita di tutti i giorni, figure da toccare e dimostrazioni che si aprono un passo alla volta. Le formule si possono far leggere simbolo per simbolo.
-- Gli algoritmi si guardano passo passo accanto allo pseudocodice. Con *Prova tu* l'animazione si ferma e chiede a te la mossa successiva. Dentro trovi gli ordinamenti e la ricerca binaria, pile, code e array dinamici, alberi di ricerca e AVL, tabelle hash, heap e Union-Find, Hanoi, algoritmi greedy e programmazione dinamica, Huffman, Karatsuba, le visite dei grafi, gli alberi di copertura e i cammini minimi.
+- Accanto a ogni animazione c'è lo pseudocodice, con la riga in corso evidenziata. Con *Prova tu* l'animazione si ferma e chiede a te la mossa successiva. Dentro trovi gli ordinamenti e la ricerca binaria, pile, code e array dinamici, alberi di ricerca e AVL, tabelle hash, heap e Union-Find, Hanoi, algoritmi greedy e programmazione dinamica, Huffman, Karatsuba, le visite dei grafi, gli alberi di copertura e i cammini minimi.
 - Le carte sono 107 domande di teoria. Quelle che sai tornano dopo 1, 3, 7, 16 e 35 giorni, quelle che sbagli il giorno dopo.
 - Nei laboratori disegni un grafo e ci fai girare sopra un algoritmo, costruisci alberi e heap, fai correre gli ordinamenti uno contro l'altro e riempi una tabella hash.
 - La tabella dei costi si può anche coprire, per vedere se te li ricordi.

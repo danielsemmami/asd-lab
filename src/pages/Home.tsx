@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Check, X } from 'lucide-react'
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { InstallStrip } from '../components/AppStrips'
 import { Paesaggio } from '../components/Colline'
@@ -9,6 +9,7 @@ import { Missions } from '../components/Missions'
 import { PlanBand } from '../components/PlanToday'
 import { Poster } from '../components/Poster'
 import { ProgramMap } from '../components/ProgramMap'
+import { SchedaAlgo } from '../components/SchedaAlgo'
 import { UnaAlVolo } from '../components/UnaAlVolo'
 import { algoById, algorithms, chapters } from '../content/chapters'
 import { FORMATS, dailyMystery, formatById, mysteryKey, type FormatId } from '../lib/arena'
@@ -16,6 +17,8 @@ import { DAILY_COUNT, dailyResults, hashStr, dailySet, dailyStreak } from '../li
 import { INK, chInk, chOnInk } from '../lib/palette'
 import { dayKey, useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
+
+const Banco = lazy(() => import('../giocattoli/Banco'))
 
 function Hero() {
   const { p } = useProgress()
@@ -37,9 +40,9 @@ function Hero() {
             Comincia dal primo capitolo
           </Link>
         )}
-        <Link to="/sfida" className="btn btn-yellow text-[17px]">
-          Esercizi di oggi
-        </Link>
+        <button type="button" onClick={() => document.getElementById('mani')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="btn btn-yellow text-[17px]">
+          Gioca con un algoritmo
+        </button>
       </div>
     </Paesaggio>
   )
@@ -158,37 +161,38 @@ function Formats() {
   )
 }
 
-/* ---------------------------------------------------------------- ripasso */
-function Important() {
-  const { p } = useProgress()
-  const list = algorithms.filter((a) => a.important)
-  const seen = list.filter((a) => (p.topics[`algo:${a.id}`]?.correct ?? 0) > 0).length
+/* ------------------------------------------------------------- algoritmi */
+const VETRINA = ['quick-sort', 'dijkstra', 'heapify', 'bst-insert', 'knapsack', 'kruskal', 'hanoi', 'bfs']
+function Algoritmi() {
   return (
-    <section className="mt-20" aria-labelledby="esame-top">
-      <h2 id="esame-top" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
-        Quelli che conviene conoscere bene
-      </h2>
-      <p className="mt-2 text-[17px] text-ink-soft">
-        {seen ? `Finora ne hai provati ${seen} su ${list.length}.` : 'Li ritrovi in tantissimi programmi che usi ogni giorno.'} Scegline uno e ti guidiamo passo dopo passo.
-      </p>
-      <ul className="mt-5 flex flex-wrap gap-2.5">
-        {list.map((a) => {
-          const ok = (p.topics[`algo:${a.id}`]?.correct ?? 0) > 0
-          return (
-            <li key={a.id}>
-              <Link
-                to={`/algoritmo/${a.id}?vista=prova`}
-                className="exam-chip inline-flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white px-3.5 py-2 text-[16px] font-semibold"
-                style={{ ['--c' as string]: chInk(a.chapter), ['--on' as string]: chOnInk(a.chapter), ...(ok ? { background: chInk(a.chapter), color: chOnInk(a.chapter) } : {}) }}
-              >
-                {ok ? <Check size={16} strokeWidth={3} aria-label="provato" /> : <span className="h-3 w-3 rounded-full" style={{ background: chInk(a.chapter) }} aria-hidden />}
-                {a.name}
-              </Link>
+    <>
+      <section className="mt-14" aria-labelledby="mani">
+        <h2 id="mani" className="scroll-mt-20 font-display text-[clamp(28px,4vw,40px)] font-semibold">
+          Prova con le tue mani
+        </h2>
+        <p className="mb-3 mt-1 max-w-[62ch] text-[17px] text-ink-soft">Dietro ognuno di questi giochini c’è un algoritmo famoso. Trascina, tocca e guarda se riesci a fare come lui.</p>
+        <Suspense fallback={<div className="min-h-[640px]" />}>
+          <Banco />
+        </Suspense>
+      </section>
+      <section className="mt-16" aria-labelledby="lavorano">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="lavorano" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
+            Guardali lavorare
+          </h2>
+          <Link to="/algoritmi" className="btn btn-pink">
+            Aprili tutti e {algorithms.length}
+          </Link>
+        </div>
+        <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+          {VETRINA.map((id) => (
+            <li key={id}>
+              <SchedaAlgo a={algoById[id]} />
             </li>
-          )
-        })}
-      </ul>
-    </section>
+          ))}
+        </ul>
+      </section>
+    </>
   )
 }
 
@@ -197,6 +201,7 @@ export default function Home() {
     <div>
       <InstallStrip />
       <Hero />
+      <Algoritmi />
       <Today />
       <div className="mt-16">
         <UnaAlVolo />
@@ -210,10 +215,9 @@ export default function Home() {
         <ProgramMap />
       </section>
       <Formats />
-      <Important />
       <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 text-[15px] text-ink-soft">
         <span>Qui sotto c’è un prato. Dove tocchi, nasce un fiore.</span>
-        <Link to="/arte" className="link">
+        <Link to="/arte" className="link !text-ink">
           Disegna con un algoritmo
         </Link>
       </footer>

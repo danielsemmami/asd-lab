@@ -16,6 +16,7 @@ const Study = lazy(() => import('./pages/Study'))
 const Cards = lazy(() => import('./pages/Cards'))
 const Plan = lazy(() => import('./pages/Plan'))
 const Phone = lazy(() => import('./pages/Phone'))
+const Algorithms = lazy(() => import('./pages/Algorithms'))
 const AlgorithmPage = lazy(() => import('./pages/AlgorithmPage'))
 const Practice = lazy(() => import('./pages/Practice'))
 const Daily = lazy(() => import('./pages/Daily'))
@@ -71,6 +72,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="carte" element={<Cards />} />
                 <Route path="piano" element={<Plan />} />
                 <Route path="telefono" element={<Phone />} />
+                <Route path="algoritmi" element={<Algorithms />} />
                 <Route path="algoritmo/:id" element={<AlgorithmPage />} />
                 <Route path="esercizi" element={<Practice />} />
                 <Route path="sfida" element={<Daily />} />

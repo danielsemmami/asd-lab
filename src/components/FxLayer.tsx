@@ -52,6 +52,26 @@ function blip(kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop' | 'qua') {
   }
 }
 
+/** Una nota sola, più acuta se il numero è più grande. */
+function nota(f: number) {
+  try {
+    actx ??= new AudioContext()
+    const o = actx.createOscillator()
+    const g = actx.createGain()
+    const t = actx.currentTime
+    o.type = 'triangle'
+    o.frequency.value = f
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.exponentialRampToValueAtTime(0.07, t + 0.01)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15)
+    o.connect(g).connect(actx.destination)
+    o.start(t)
+    o.stop(t + 0.17)
+  } catch {
+    /* audio non disponibile */
+  }
+}
+
 // vibrazioni brevi: una per il giusto, due colpi per l'errore
 const BUZZ = { ok: 14, ko: [26, 50, 26], tick: 6, pop: 9, win: [14, 50, 14, 50, 45], qua: 10 }
 
@@ -164,6 +184,8 @@ export function FxLayer() {
       if (e.type === 'sound') {
         if (soundOn.current) blip(e.kind)
         if (buzzOn.current && navigator.maxTouchPoints > 0) navigator.vibrate?.(BUZZ[e.kind])
+      } else if (e.type === 'nota') {
+        if (soundOn.current) nota(e.f)
       } else if (e.type === 'xp') {
         const f = { id: ++id, amount: e.amount, combo: e.combo }
         setFloats((a) => [...a.slice(-4), f])

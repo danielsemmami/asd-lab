@@ -12,6 +12,7 @@ import { gensForChapter } from '../exercises'
 import { chInk, chInk2, chOnInk, chVars, medio } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { mastery, readKey, useProgress } from '../lib/progress'
+import { Anteprima } from '../viz/Mini'
 
 export const LABS_FOR: Record<number, { id: string; label: string }[]> = {
   3: [
@@ -134,12 +135,16 @@ export default function ChapterPage() {
           <h2 id="anim" className="font-display text-3xl font-semibold">
             Da guardare e da rifare
           </h2>
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className={'mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 ' + (algos.length === 2 ? '' : 'xl:grid-cols-3')}>
             {algos.map((a) => {
               const st = p.topics[`algo:${a.id}`]
               const pz = PUZZLES.find((x) => x.algo === a.id)
               return (
-                <article key={a.id} className={`paper salta flex flex-col p-5 ${algos.length === 1 ? 'sm:col-span-2 xl:col-span-3' : ''}`}>
+                <article key={a.id} className={`paper salta flex flex-col p-5 ${algos.length === 1 ? 'md:flex-row md:items-center md:gap-7' : ''} ${algos.length === 1 ? 'sm:col-span-2 xl:col-span-3' : ''}`}>
+                  <Link to={`/algoritmo/${a.id}`} tabIndex={-1} aria-hidden className={`mb-4 block overflow-hidden rounded-2xl px-2 py-2 ${algos.length === 1 ? 'md:mb-0 md:w-[380px] md:shrink-0' : ''}`} style={{ background: `color-mix(in srgb, ${medio(chInk(num))} 34%, #fff)` }}>
+                    <Anteprima algo={a} />
+                  </Link>
+                  <div className="flex flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className={`font-display font-semibold leading-tight ${algos.length === 1 ? 'text-3xl' : 'text-xl'}`}>
                       <Link to={`/algoritmo/${a.id}`} className="decoration-[var(--accent)] decoration-4 underline-offset-4 hover:underline">
@@ -170,6 +175,7 @@ export default function ChapterPage() {
                         <Puzzle size={15} /> Ricomponi
                       </Link>
                     )}
+                  </div>
                   </div>
                 </article>
               )
