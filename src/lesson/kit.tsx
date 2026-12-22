@@ -1,0 +1,48 @@
+import type { ReactNode } from 'react'
+import { inline } from '../components/Md'
+
+export const INKS = { a: '#0a6fd6', b: '#c4156b', c: '#007a45', d: '#b83c05', e: '#7445e8', ink: '#1d1b4b', rule: '#cdc8e6', lead: '#6d6a96' }
+export const serif = { fontFamily: "'Literata Variable', serif" }
+export const serifI = { fontFamily: "'Literata Variable', serif", fontStyle: 'italic' as const }
+
+/** Figura da muovere: titolo, disegno, comandi, e una riga che dice cosa si vede. */
+export function Fig({ title, hint, children, say }: { title: string; hint?: string; children: ReactNode; say?: string }) {
+  return (
+    <figure className="overflow-hidden rounded-[18px] border-2 border-ink bg-white">
+      <div className="px-4 pt-4 sm:px-6">
+        <h3 className="font-display text-[1.3rem] font-black">{title}</h3>
+        {hint && <p className="mt-1 max-w-[62ch] text-[15.5px] text-ink-soft">{inline(hint, '', false)}</p>}
+      </div>
+      <div className="px-3 py-4 sm:px-6">{children}</div>
+      {say && (
+        <figcaption aria-live="polite" className="border-t-2 border-ink px-4 py-3 text-[16px] font-medium leading-snug sm:px-6" style={{ background: 'var(--accent-soft)' }}>
+          {inline(say, '', false)}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+export function Slide({ label, value, min, max, step = 1, onChange, show }: { label: string; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; show?: string }) {
+  return (
+    <div className="flex min-w-[180px] flex-1 flex-col gap-1">
+      <span className="flex items-baseline justify-between text-[15px] font-semibold">
+        <span>{inline(label, '', false)}</span>
+        <output className="text-[17px] font-black">{show ?? value}</output>
+      </span>
+      <input type="range" aria-label={label.replace(/\$/g, '')} min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="h-8 w-full" style={{ ['--fill' as string]: `linear-gradient(90deg, var(--accent) ${((value - min) / (max - min)) * 100}%, #fff 0)` }} />
+    </div>
+  )
+}
+
+export function Pick<T extends string | number>({ value, options, onChange, label }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void; label: string }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button key={String(o.id)} role="radio" aria-checked={value === o.id} onClick={() => onChange(o.id)} className={`rounded-xl border-2 border-ink px-3 py-1.5 text-[15.5px] font-bold transition ${value === o.id ? 'bg-ink text-white' : 'bg-white hover:bg-paper'}`}>
+          {inline(o.label, '', false)}
+        </button>
+      ))}
+    </div>
+  )
+}

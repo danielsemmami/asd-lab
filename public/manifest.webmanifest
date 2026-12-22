@@ -1,0 +1,119 @@
+{
+  "id": "./",
+  "name": "ASD Lab",
+  "short_name": "ASD Lab",
+  "description": "Algoritmi e Strutture Dati da studiare e da giocare: lezioni, animazioni, esercizi, carte e sfide.",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f1fb",
+  "theme_color": "#f3f1fb",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "icons": [
+    {
+      "src": "icone/icona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone/icona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone/icona-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icone/icona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Carte da ripassare",
+      "short_name": "Carte",
+      "url": "./#/carte?oggi=1",
+      "icons": [
+        {
+          "src": "icone/icona-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Sfida del giorno",
+      "short_name": "Sfida",
+      "url": "./#/sfida",
+      "icons": [
+        {
+          "src": "icone/icona-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Arena",
+      "short_name": "Arena",
+      "url": "./#/arena",
+      "icons": [
+        {
+          "src": "icone/icona-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "schermate/studio.webp",
+      "sizes": "800x1600",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Lezioni con le formule scritte bene"
+    },
+    {
+      "src": "schermate/arena.webp",
+      "sizes": "800x1600",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Dodici formati di gioco"
+    },
+    {
+      "src": "schermate/carte.webp",
+      "sizes": "800x1600",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Carte che tornano quando stai per dimenticarle"
+    },
+    {
+      "src": "schermate/algoritmo.webp",
+      "sizes": "800x1600",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Algoritmi animati in cui la mossa la fai tu"
+    },
+    {
+      "src": "schermate/pc.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Lezione sul computer"
+    }
+  ]
+}
