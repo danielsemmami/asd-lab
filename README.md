@@ -52,9 +52,9 @@ Sul computer `Ctrl K` (o `/`) apre la ricerca.
 
 L'app si installa dal browser, senza passare da uno store.
 
-- Su **Android** con Chrome apri l'indirizzo e tocca *Installa*, nella pagina iniziale o nella pagina dedicata al telefono. Se non lo vedi, apri il menu con i tre puntini, poi *Aggiungi a schermata Home* e *Installa*.
+- Su **Android** con Chrome apri l'indirizzo e tocca *Installa*, nella pagina iniziale o nella pagina *Installa l'app*. Se non lo vedi, apri il menu con i tre puntini, poi *Aggiungi a schermata Home* e *Installa*.
 - Su **iPhone** con Safari tocca *Condividi* e poi *Aggiungi alla schermata Home*.
-- Sul **PC** con Chrome o Edge c'è l'icona di installazione nella barra degli indirizzi.
+- Sul **PC** con Chrome, Chromium o Edge apri *Installa l'app* dal menu a sinistra e tocca *Installa qui*.
 
 Dopo la prima apertura funziona anche senza connessione. Quando esce una versione nuova l'app se ne accorge e propone di aggiornarsi.
 

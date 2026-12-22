@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BarChart3, CalendarDays, CircleUser, Dumbbell, Flame, FlaskConical, GraduationCap, Home, Layers, Menu, NotebookPen, Palette, PlayCircle, Search, Smartphone, Puzzle, Sun, Table2, Vibrate, Volume2, VolumeX, X, type LucideIcon } from 'lucide-react'
+import { BarChart3, CalendarDays, CircleUser, Download, Dumbbell, Flame, FlaskConical, GraduationCap, Home, Layers, Menu, NotebookPen, Palette, PlayCircle, Search, Puzzle, Sun, Table2, Vibrate, Volume2, VolumeX, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom'
 import { ErrorBoundary } from './ErrorBoundary'
@@ -194,7 +194,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
           <Ico i={Palette} c="#f5c9d3" /> Disegno che cresce
         </NavLink>
         <NavLink to="/telefono" className={linkCls} onClick={onNavigate}>
-          <Ico i={Smartphone} c="#d1e5f4" /> App per il telefono
+          <Ico i={Download} c="#d1e5f4" /> Installa l’app
         </NavLink>
       </Group>
     </nav>

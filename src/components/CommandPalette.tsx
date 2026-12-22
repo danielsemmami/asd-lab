@@ -32,7 +32,7 @@ const ITEMS: Item[] = [
     ['Giochi', '/arena', 'arena sfide'],
     ['Carte da ripassare', '/carte', 'flashcard memoria teoria'],
     ['Piano di studio', '/piano', 'data calendario giorni'],
-    ['App per il telefono', '/telefono', 'installa android iphone qr'],
+    ['Installa l’app', '/telefono', 'telefono computer pc android iphone qr'],
     ['Account', '/account', 'password esci logout codice recupero elimina sincronizza salva'],
     ['Tabella dei costi', '/costi', 'complessità'],
     ['I tuoi progressi', '/progressi', 'livello xp'],

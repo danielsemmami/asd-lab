@@ -13,9 +13,16 @@ export default function Phone() {
   return (
     <div className="mx-auto max-w-5xl">
       <h1 className="font-display text-[clamp(34px,6.4vw,54px)] font-semibold leading-[1.12]">
-        {kind === 'desktop' ? 'Portala sul telefono' : 'Mettila sul telefono'}
+        Installa l’app
       </h1>
-      {kind === 'desktop' ? <FromDesktop /> : <InstallHere kind={kind} />}
+      {kind === 'desktop' ? (
+        <>
+          <SuQuestoPc />
+          <FromDesktop />
+        </>
+      ) : (
+        <InstallHere kind={kind} />
+      )}
       <section className="mt-12 border-t border-line pt-6" aria-labelledby="ovunque">
         <h2 id="ovunque" className="font-display text-[clamp(24px,3.6vw,36px)] font-semibold">
           Riprendi da dove eri
@@ -33,8 +40,34 @@ export default function Phone() {
 }
 
 /* ------------------------------------------------------------ dal computer */
+function SuQuestoPc() {
+  const { can, installed } = usePwa()
+  return (
+    <section className="paper mt-8 p-6 sm:p-9" aria-labelledby="qui">
+      <h2 id="qui" className="font-display text-[clamp(24px,3.6vw,34px)] font-semibold leading-tight">
+        Su questo computer
+      </h2>
+      {isApp() || installed ? (
+        <p className="mt-3 flex items-center gap-2.5 text-[17px] font-medium">
+          <Check size={22} strokeWidth={3} className="shrink-0 text-pine" /> {isApp() ? 'La stai già usando come app.' : 'Installata. Cerca ASD Lab tra le applicazioni del computer.'}
+        </p>
+      ) : can ? (
+        <>
+          <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-ink-soft">Avrà la sua finestra e la sua icona tra le applicazioni, e funziona anche senza connessione.</p>
+          <button onClick={() => void install()} className="btn btn-pink mt-5 text-[17px]">
+            <Download size={19} /> Installa qui
+          </button>
+        </>
+      ) : (
+        <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-ink-soft">
+          Apri questa pagina con Chrome, Chromium o Edge e qui compare il bottone per installarla. Se lo stai già facendo, apri il menu del browser e cerca <strong className="text-ink">Installa ASD Lab</strong>, che in inglese è <strong className="text-ink">Install ASD Lab</strong>.
+        </p>
+      )}
+    </section>
+  )
+}
+
 function FromDesktop() {
-  const pwa = usePwa()
   const [big, setBig] = useState(false)
   useEffect(() => {
     if (!big) return
@@ -44,7 +77,7 @@ function FromDesktop() {
   }, [big])
   const label = 'Codice QR con il link all’app'
   return (
-    <section className="paper mt-8 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+    <section className="paper mt-6 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <div className="grid content-center justify-items-center border-line bg-sky px-6 py-8 max-md:border-b md:border-r">
         <div className="w-full max-w-[330px] rounded-[34px] border-[1.5px] border-line bg-ink p-3 pt-7">
           <button onClick={() => setBig(true)} aria-label="Ingrandisci il codice" className="block w-full cursor-zoom-in overflow-hidden rounded-[18px] bg-white p-1.5">
@@ -67,6 +100,7 @@ function FromDesktop() {
           )}
       </div>
       <div className="flex flex-col justify-center gap-6 p-6 sm:p-9">
+        <h2 className="font-display text-[clamp(24px,3.6vw,34px)] font-semibold leading-tight">Sul telefono</h2>
         {isLocal() && (
           <p className="rounded-xl border-[1.5px] border-line bg-red-soft px-4 py-3 text-[15.5px] font-medium leading-snug">Stai usando la copia che gira sul tuo computer, e il telefono non la vede. Il codice funziona quando apri questa pagina dal sito pubblicato.</p>
         )}
@@ -78,14 +112,6 @@ function FromDesktop() {
             </li>
           ))}
         </ol>
-        {pwa.can && (
-          <p className="text-[16px] text-ink-soft">
-            Puoi installarla anche su questo computer.{' '}
-            <button onClick={() => void install()} className="btn btn-sm ml-1">
-              <Download size={15} /> Installa qui
-            </button>
-          </p>
-        )}
       </div>
     </section>
   )
