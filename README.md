@@ -67,7 +67,7 @@ Il codice e i contenuti dell'app sono pubblici come il repository: l'account pro
 
 1. Crea un progetto su Supabase, regione europea.
 2. In **SQL Editor** esegui tutto `supabase/schema.sql`.
-3. In **Authentication**, provider **Email**: togli *Confirm email* e porta la lunghezza minima della password a 10.
+3. In **Authentication**, provider **Email**: togli *Confirm email*, accendi *Require current password when updating* e porta la lunghezza minima della password a 10.
 4. Copia l'indirizzo del progetto e la chiave *publishable* in `supabase/config.json`.
 
 Il piano gratuito mette in pausa i progetti senza attività da una settimana: si riattivano dal pannello di Supabase. Nel frattempo chi è già entrato continua a studiare sul dispositivo.
