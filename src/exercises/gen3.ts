@@ -19,14 +19,14 @@ const tf = (r: Rng, truth: boolean, prompt: string, explain: string, view?: Exer
 
 /* ================================================================ cap. 1 */
 const STATEMENTS: [string, boolean, string][] = [
-  ['n² = O(n³)', true, 'O è un limite superiore: n² cresce più lentamente di n³.'],
-  ['2ⁿ⁺¹ = O(2ⁿ)', true, '2ⁿ⁺¹ = 2·2ⁿ: è solo una costante moltiplicativa.'],
-  ['2²ⁿ = O(2ⁿ)', false, '2²ⁿ = 4ⁿ e 4ⁿ/2ⁿ = 2ⁿ → ∞: non basta nessuna costante.'],
-  ['n log n = Ω(n)', true, 'n log n ≥ n per n ≥ 2: è un limite inferiore valido.'],
-  ['log(n!) = Θ(n log n)', true, 'Dall’approssimazione di Stirling: log(n!) ≈ n log n − n.'],
+  ['n² = O(n³)', true, 'O è un limite superiore, e n² cresce più lentamente di n³.'],
+  ['2ⁿ⁺¹ = O(2ⁿ)', true, '2ⁿ⁺¹ = 2·2ⁿ, cambia solo una costante moltiplicativa.'],
+  ['2²ⁿ = O(2ⁿ)', false, '2²ⁿ = 4ⁿ e 4ⁿ/2ⁿ = 2ⁿ → ∞, quindi non basta nessuna costante.'],
+  ['n log n = Ω(n)', true, 'n log n ≥ n per n ≥ 2, quindi è un limite inferiore valido.'],
+  ['log(n!) = Θ(n log n)', true, 'Per l’approssimazione di Stirling log(n!) ≈ n log n − n.'],
   ['n = o(n)', false, 'o richiede f/g → 0, ma n/n = 1.'],
   ['√n = O(log n)', false, 'Ogni potenza positiva di n batte qualsiasi logaritmo.'],
-  ['3ⁿ = O(2ⁿ)', false, '(3/2)ⁿ → ∞: basi diverse danno ordini diversi.'],
+  ['3ⁿ = O(2ⁿ)', false, '(3/2)ⁿ → ∞, quindi basi diverse danno ordini diversi.'],
   ['√n = ω(log n)', true, 'lim √n / log n = ∞.'],
   ['n² + 1000n = Θ(n²)', true, 'Il termine di grado inferiore si ignora.'],
   ['log₂ n = Θ(log₁₀ n)', true, 'Cambiare base moltiplica per la costante log₂ 10.'],
@@ -42,7 +42,7 @@ const STATEMENTS: [string, boolean, string][] = [
 const bigOTF: Generator = {
   id: 'big-o-tf',
   chapter: 1,
-  name: 'Vero o falso: notazione asintotica',
+  name: 'Vero o falso sulla notazione asintotica',
   level: 1,
   gen(r) {
     const [s, t, why] = r.pick(STATEMENTS)
@@ -88,7 +88,7 @@ const loopCount: Generator = {
     const L = r.pick(LOOPS)
     const n = r.int(5, 16)
     const c = L.count(n)
-    return { prompt: `Quante volte viene eseguita l'istruzione \`x = x + 1\`?\n\n\`\`\`\n${L.code(n)}\n\`\`\``, kind: 'number', answer: c, explain: `Contando le iterazioni esatte si ottiene **${c}**. In generale il codice ha lo stesso ordine di crescita della formula chiusa che lo descrive.` }
+    return { prompt: `Quante volte si esegue l'istruzione \`x = x + 1\`?\n\n\`\`\`\n${L.code(n)}\n\`\`\``, kind: 'number', answer: c, explain: `Contando le iterazioni esatte si ottiene **${c}**. In generale il codice ha lo stesso ordine di crescita della formula chiusa che lo descrive.` }
   },
 }
 
@@ -96,15 +96,15 @@ const loopCount: Generator = {
 const recLeaves: Generator = {
   id: 'rec-leaves',
   chapter: 2,
-  name: 'Albero di ricorsione: livelli e foglie',
+  name: 'Albero di ricorsione, livelli e foglie',
   level: 2,
   gen(r) {
     const a = r.int(2, 4)
     const b = r.pick([2, 3])
     const k = r.int(2, 4)
     const n = b ** k
-    if (r.next() < 0.5) return { prompt: `\`T(n) = ${a}T(n/${b}) + n\`, con \`T(1)\` caso base. Per \`n = ${n}\`, quante **foglie** ha l'albero di ricorsione?`, kind: 'number', answer: a ** k, explain: `Ogni livello moltiplica le chiamate per a = ${a} e divide n per b = ${b}: si arriva a 1 dopo log_${b} ${n} = ${k} livelli, quindi le foglie sono ${a}^${k} = **${a ** k}**.` }
-    return { prompt: `\`T(n) = ${a}T(n/${b}) + 1\`. Per \`n = ${n}\`, quanti **livelli** ha l'albero di ricorsione (radice compresa)?`, kind: 'number', answer: k + 1, explain: `n si divide per ${b} a ogni livello: da ${n} a 1 servono ${k} divisioni, quindi i livelli sono ${k} + 1 = **${k + 1}**.` }
+    if (r.next() < 0.5) return { prompt: `\`T(n) = ${a}T(n/${b}) + n\`, con \`T(1)\` caso base. Per \`n = ${n}\`, quante **foglie** ha l'albero di ricorsione?`, kind: 'number', answer: a ** k, explain: `Ogni livello moltiplica le chiamate per a = ${a} e divide n per b = ${b}. Si arriva a 1 dopo log_${b} ${n} = ${k} livelli, quindi le foglie sono ${a}^${k} = **${a ** k}**.` }
+    return { prompt: `\`T(n) = ${a}T(n/${b}) + 1\`. Per \`n = ${n}\`, quanti **livelli** ha l'albero di ricorsione (radice compresa)?`, kind: 'number', answer: k + 1, explain: `n si divide per ${b} a ogni livello. Da ${n} a 1 servono ${k} divisioni, quindi i livelli sono ${k} + 1 = **${k + 1}**.` }
   },
 }
 
@@ -121,7 +121,7 @@ const recValue: Generator = {
     const n = b ** k
     const T = (m: number): number => (m <= 1 ? 1 : a * T(m / b) + (c ? m : 1))
     const f = c ? 'n' : '1'
-    return { prompt: `Con \`T(1) = 1\` e \`T(n) = ${a === 1 ? '' : a}T(n/2) + ${f}\`, quanto vale **T(${n})**?`, kind: 'number', answer: T(n), explain: `Sviluppando: ${Array.from({ length: k + 1 }, (_, i) => `T(${2 ** i}) = ${T(2 ** i)}`).join(', ')}. Quindi T(${n}) = **${T(n)}**.` }
+    return { prompt: `Con \`T(1) = 1\` e \`T(n) = ${a === 1 ? '' : a}T(n/2) + ${f}\`, quanto vale **T(${n})**?`, kind: 'number', answer: T(n), explain: `Sviluppando si ha ${Array.from({ length: k + 1 }, (_, i) => `T(${2 ** i}) = ${T(2 ** i)}`).join(', ')}. Quindi T(${n}) = **${T(n)}**.` }
   },
 }
 
@@ -145,7 +145,7 @@ const insertionK: Generator = {
       }
       b[j + 1] = x
     }
-    return { prompt: `Esegui le prime **${k}** iterazioni del ciclo esterno di InsertionSort (i = 2, …, ${k + 1}) e scrivi l'array.`, view: { kind: 'array', cells: toCells(a) }, kind: 'sequence', answer: b, explain: `Dopo ${k} iterazioni le prime ${k + 1} posizioni sono ordinate tra loro, il resto è intatto: ${seq(b)}.` }
+    return { prompt: `Esegui le prime **${k}** iterazioni del ciclo esterno di InsertionSort (i = 2, …, ${k + 1}) e scrivi l'array.`, view: { kind: 'array', cells: toCells(a) }, kind: 'sequence', answer: b, explain: `Dopo ${k} iterazioni le prime ${k + 1} posizioni sono ordinate tra loro e il resto è intatto. Viene ${seq(b)}.` }
   },
 }
 
@@ -166,7 +166,7 @@ const inversions: Generator = {
 const mergePairs: Generator = {
   id: 'merge-pairs',
   chapter: 3,
-  name: 'MergeSort: dopo i merge di coppie',
+  name: 'MergeSort, dopo i merge di coppie',
   level: 1,
   algo: 'merge-sort',
   gen(r) {
@@ -174,14 +174,14 @@ const mergePairs: Generator = {
     const level = r.pick([2, 4])
     const b: number[] = []
     for (let i = 0; i < 8; i += level) b.push(...a.slice(i, i + level).sort((x, y) => x - y))
-    return { prompt: `MergeSort su 8 elementi: scrivi l'array quando sono stati completati tutti i merge che producono blocchi ordinati di **${level}** elementi (e nessuno di dimensione maggiore).`, view: { kind: 'array', cells: toCells(a) }, kind: 'sequence', answer: b, explain: `Ogni blocco consecutivo di ${level} elementi è ordinato, i blocchi non sono ancora stati fusi tra loro: ${seq(b)}.` }
+    return { prompt: `MergeSort sta ordinando 8 elementi. Scrivi l'array quando tutti i merge che producono blocchi ordinati di **${level}** elementi sono finiti e nessuno più grande è ancora partito.`, view: { kind: 'array', cells: toCells(a) }, kind: 'sequence', answer: b, explain: `Ogni blocco di ${level} elementi vicini è ordinato, ma i blocchi non sono ancora stati fusi tra loro. Viene ${seq(b)}.` }
   },
 }
 
 const quickCalls: Generator = {
   id: 'quick-calls',
   chapter: 3,
-  name: 'QuickSort: quante chiamate a Partition',
+  name: 'QuickSort, quante chiamate a Partition',
   level: 3,
   algo: 'quick-sort',
   gen(r) {
@@ -206,7 +206,7 @@ const quickCalls: Generator = {
       qs(i + 2, q, d + 1)
     }
     qs(0, a.length - 1, 1)
-    return { prompt: `QuickSort con Partition di Lomuto (pivot = ultimo elemento). Quante volte viene chiamata **Partition** su questo array? (Le chiamate con p ≥ r non la invocano.)`, view: { kind: 'array', cells: toCells(a) }, kind: 'number', answer: calls, explain: `Simulando le chiamate ricorsive, Partition viene eseguita **${calls}** volte (profondità massima ${depth}).${[...a].sort((x, y) => x - y).join() === a.join() ? ' L’array è già ordinato: il pivot finisce sempre in fondo e le partizioni sono sbilanciate, è il caso pessimo Θ(n²).' : ''}` }
+    return { prompt: `QuickSort usa la Partition di Lomuto, con l'ultimo elemento come pivot. Quante volte si chiama **Partition** su questo array? Le chiamate con p ≥ r non la usano.`, view: { kind: 'array', cells: toCells(a) }, kind: 'number', answer: calls, explain: `Simulando le chiamate ricorsive, Partition viene eseguita **${calls}** volte (profondità massima ${depth}).${[...a].sort((x, y) => x - y).join() === a.join() ? ' L’array è già ordinato, quindi il pivot finisce sempre in fondo e le partizioni sono sbilanciate. È il caso pessimo Θ(n²).' : ''}` }
   },
 }
 
@@ -232,7 +232,7 @@ const stableInPlace: Generator = {
     const correct = r.pick(wantNo ? no : yes)
     const distract = r.sample(wantNo ? yes : no, 3)
     const what = askStable ? 'stabile' : 'in loco (in place)'
-    return choice(r, correct, distract, `Quale di questi algoritmi ${wantNo ? '**non** è' : 'è'} ${what}?`, `Sono stabili InsertionSort, MergeSort e RadixSort (tra i CountingSort lo è quello per chiavi, non la versione base). Lavorano in loco SelectionSort, InsertionSort, QuickSort e HeapSort. Risposta: **${correct}**.`)
+    return choice(r, correct, distract, `Quale di questi algoritmi ${wantNo ? '**non** è' : 'è'} ${what}?`, `Sono stabili InsertionSort, MergeSort e RadixSort (tra i CountingSort lo è quello per chiavi, non la versione base). Lavorano in loco SelectionSort, InsertionSort, QuickSort e HeapSort. La risposta giusta è **${correct}**.`)
   },
 }
 
@@ -240,7 +240,7 @@ const stableInPlace: Generator = {
 const circularQueue: Generator = {
   id: 'circular-queue',
   chapter: 4,
-  name: 'Coda su array circolare: head e tail',
+  name: 'Coda su array circolare, head e tail',
   level: 2,
   gen(r) {
     const L = r.int(5, 7)
@@ -260,7 +260,7 @@ const circularQueue: Generator = {
         size--
       }
     }
-    return { prompt: `Coda su array circolare di lunghezza **${L}** (indici 1..${L}), all'inizio head = tail = 1. Dopo le operazioni\n\n\`${ops.join(', ')}\`\n\nscrivi **head, tail** separati da virgola.`, kind: 'sequence', answer: [head, tail], placeholder: 'es. 3, 6', explain: `Ogni enqueue fa tail = (tail % ${L}) + 1, ogni dequeue fa head = (head % ${L}) + 1. Alla fine head = **${head}**, tail = **${tail}**, size = ${size}.` }
+    return { prompt: `Una coda sta in un array circolare di lunghezza **${L}**, con indici 1..${L}, e all'inizio head = tail = 1. Dopo le operazioni\n\n\`${ops.join(', ')}\`\n\nscrivi **head, tail** separati da virgola.`, kind: 'sequence', answer: [head, tail], placeholder: 'es. 3, 6', explain: `Ogni enqueue fa tail = (tail % ${L}) + 1, ogni dequeue fa head = (head % ${L}) + 1. Alla fine head = **${head}**, tail = **${tail}**, size = ${size}.` }
   },
 }
 
@@ -281,7 +281,7 @@ const listCosts: Generator = {
   level: 1,
   gen(r) {
     const [op, c] = r.pick(LIST_COSTS)
-    return choice(r, c, ['Θ(n)', 'O(1)', 'Θ(log n)', 'Θ(n²)'], `Qual è il costo (caso pessimo) di **${op}**?`, `Search e delete costano sempre Θ(n), perché prima bisogna trovare il nodo. Insert in testa costa O(1). Append costa O(1) solo se si raggiunge la coda in tempo costante, cioè con una lista circolare o con un puntatore alla coda. Risposta: **${c}**.`)
+    return choice(r, c, ['Θ(n)', 'O(1)', 'Θ(log n)', 'Θ(n²)'], `Qual è il costo (caso pessimo) di **${op}**?`, `Search e delete costano sempre Θ(n), perché prima bisogna trovare il nodo. Insert in testa costa O(1). Append costa O(1) solo se si raggiunge la coda in tempo costante, cioè con una lista circolare o con un puntatore alla coda. La risposta giusta è **${c}**.`)
   },
 }
 
@@ -304,10 +304,10 @@ const bstHeight: Generator = {
     const all = T.all()
     if (r.next() < 0.5) {
       const h = T.root?.height ?? -1
-      return { prompt: `Inserisci in un BST vuoto, in ordine: \`${keys.join(', ')}\`. Qual è l'**altezza** dell'albero? (Un albero con il solo nodo radice ha altezza 0.)`, kind: 'number', answer: h, explain: `L'altezza è la massima profondità di un nodo: **${h}**.`, view: undefined }
+      return { prompt: `Parti da un BST vuoto e inserisci \`${keys.join(', ')}\` in quest'ordine. Qual è l'**altezza** dell'albero? Un albero con la sola radice ha altezza 0.`, kind: 'number', answer: h, explain: `L'altezza è la massima profondità di un nodo, qui **${h}**.`, view: undefined }
     }
     const leaves = all.filter((n) => !n.left && !n.right).length
-    return { prompt: `Quante **foglie** ha il BST ottenuto inserendo \`${keys.join(', ')}\` in quest'ordine?`, kind: 'number', answer: leaves, explain: `Le foglie sono i nodi senza figli: ${all.filter((n) => !n.left && !n.right).map((n) => n.key).join(', ')}, cioè **${leaves}**.` }
+    return { prompt: `Quante **foglie** ha il BST ottenuto inserendo \`${keys.join(', ')}\` in quest'ordine?`, kind: 'number', answer: leaves, explain: `Le foglie sono i nodi senza figli. Qui sono ${all.filter((n) => !n.left && !n.right).map((n) => n.key).join(', ')}, cioè **${leaves}**.` }
   },
 }
 
@@ -330,7 +330,7 @@ const bstPath: Generator = {
       if (t.key === k) break
       t = k < t.key ? t.left : t.right
     }
-    return { prompt: `Cerca la chiave **${k}** nel BST. Scrivi (o tocca) le chiavi dei nodi visitati, dalla radice.`, view: snapshot(T), kind: 'sequence', answer: path, explain: `Si scende a sinistra se k < chiave, a destra altrimenti: ${seq(path)}${hit ? ', trovata.' : ', poi si arriva a NIL: chiave assente.'}` }
+    return { prompt: `Cerca la chiave **${k}** nel BST. Scrivi (o tocca) le chiavi dei nodi visitati, dalla radice.`, view: snapshot(T), kind: 'sequence', answer: path, explain: `Si scende a sinistra se k < chiave, a destra altrimenti. Si passa da ${seq(path)}${hit ? ' e la chiave c’è.' : ' e poi si arriva a NIL, quindi la chiave non c’è.'}` }
   },
 }
 
@@ -358,7 +358,7 @@ const isBST: Generator = {
     }
     go(T.root)
     const ok = inorder.every((x, i) => i === 0 || inorder[i - 1] <= x)
-    return { prompt: 'Questo albero binario rispetta la proprietà dei **BST**?', view: snapshot(T), kind: 'choice', options: ['Sì, è un BST', 'No'], answer: ok ? 0 : 1, explain: `Un albero binario è un BST se e solo se la visita in-ordine è ordinata. Qui la visita in-ordine è ${seq(inorder)}: ${ok ? 'ordinata, quindi è un BST.' : 'non ordinata, quindi non è un BST.'}` }
+    return { prompt: 'Questo albero binario rispetta la proprietà dei **BST**?', view: snapshot(T), kind: 'choice', options: ['Sì, è un BST', 'No'], answer: ok ? 0 : 1, explain: `Un albero binario è un BST se e solo se la visita in-ordine è ordinata. Qui la visita in-ordine dà ${seq(inorder)}, che ${ok ? 'è ordinata, quindi è un BST.' : 'non è ordinata, quindi non è un BST.'}` }
   },
 }
 
@@ -366,7 +366,7 @@ const isBST: Generator = {
 const fibNodes: Generator = {
   id: 'fib-nodes',
   chapter: 6,
-  name: 'Alberi di Fibonacci: nodi minimi',
+  name: 'Alberi di Fibonacci, nodi minimi',
   level: 2,
   gen(r) {
     const h = r.int(2, 9)
@@ -377,14 +377,14 @@ const fibNodes: Generator = {
       return a
     }
     const n = F(h + 3) - 1
-    return { prompt: `Qual è il **numero minimo di nodi** di un albero AVL di altezza **${h}**?`, kind: 'number', answer: n, explain: `È l'albero di Fibonacci Tₕ: nₕ = 1 + nₕ₋₁ + nₕ₋₂, cioè nₕ = F(h+3) − 1 = F(${h + 3}) − 1 = **${n}**.` }
+    return { prompt: `Qual è il **numero minimo di nodi** di un albero AVL di altezza **${h}**?`, kind: 'number', answer: n, explain: `È l'albero di Fibonacci Tₕ, con nₕ = 1 + nₕ₋₁ + nₕ₋₂, cioè nₕ = F(h+3) − 1 = F(${h + 3}) − 1 = **${n}**.` }
   },
 }
 
 const avlRotations: Generator = {
   id: 'avl-rotations',
   chapter: 6,
-  name: 'AVL: quante rotazioni',
+  name: 'AVL, quante rotazioni',
   level: 3,
   algo: 'avl',
   gen(r) {
@@ -398,7 +398,7 @@ const avlRotations: Generator = {
         if (kind === 'unbalanced') bal++
       }),
     )
-    return { prompt: `Inserisci in un AVL vuoto \`${keys.join(', ')}\`. Quanti **ribilanciamenti** (interventi di Balance, ognuno SS, SD, DS o DD) avvengono?`, kind: 'number', answer: bal, explain: `Si contano i nodi trovati con |β| = 2 durante la risalita: **${bal}** ribilanciamenti, per un totale di ${rot} rotazioni semplici (le doppie ne contano due).` }
+    return { prompt: `Inserisci in un AVL vuoto \`${keys.join(', ')}\`. Quanti **ribilanciamenti** servono? Ogni intervento di Balance (SS, SD, DS o DD) conta uno.`, kind: 'number', answer: bal, explain: `Si contano i nodi trovati con |β| = 2 durante la risalita. I ribilanciamenti sono **${bal}**, con ${rot} rotazioni semplici in tutto (le doppie ne contano due).` }
   },
 }
 
@@ -413,7 +413,7 @@ const nodeBF: Generator = {
     const inner = T.all().filter((n) => n.left || n.right)
     const u = r.pick(inner.length ? inner : T.all())
     const b = bf(u)
-    return { prompt: `Qual è il fattore di bilanciamento **β(${u.key}) = h(sinistro) − h(destro)** nel BST? (Altezza dell'albero vuoto: −1.)`, view: snapshot(T, { [u.id]: 'active' }), kind: 'number', answer: b, explain: `h(sinistro di ${u.key}) = ${u.left ? u.left.height : -1}, h(destro) = ${u.right ? u.right.height : -1}, quindi β = **${b}**.${Math.abs(b) >= 2 ? ' In un AVL questo nodo andrebbe ribilanciato.' : ''}` }
+    return { prompt: `Qual è il fattore di bilanciamento **β(${u.key}) = h(sinistro) − h(destro)** nel BST? L'albero vuoto ha altezza −1.`, view: snapshot(T, { [u.id]: 'active' }), kind: 'number', answer: b, explain: `h(sinistro di ${u.key}) = ${u.left ? u.left.height : -1}, h(destro) = ${u.right ? u.right.height : -1}, quindi β = **${b}**.${Math.abs(b) >= 2 ? ' In un AVL questo nodo andrebbe ribilanciato.' : ''}` }
   },
 }
 
@@ -450,7 +450,7 @@ const hashDelete: Generator = {
       if (T[j] === null || T[j] === x) break
     }
     const view = { kind: 'hash' as const, slots: T.map((s) => (s === 'DEL' ? 'DEL' : s)) as (number | string | null)[], tones: { [T.indexOf('DEL')]: 'muted' as const }, title: `h(k, i) = (k + i) mod ${m}` }
-    return { prompt: `Tabella con ispezione lineare \`h(k, i) = (k + i) mod ${m}\`: sono state inserite \`${keys.join(', ')}\`, poi è stata cancellata **${del}** (la cella è marcata DELETED). Quante celle ispeziona la ricerca di **${x}**, contando anche l'ultima?`, view, kind: 'number', answer: probes, explain: `La ricerca parte da ${x} mod ${m} = ${x % m} e **non si ferma su DELETED**: si ferma solo su NIL o sulla chiave cercata. Celle ispezionate: **${probes}**.${rest.includes(x) ? '' : ' La chiave non c’è: la ricerca termina su una cella NIL.'}` }
+    return { prompt: `In una tabella con ispezione lineare \`h(k, i) = (k + i) mod ${m}\` si inseriscono \`${keys.join(', ')}\` e poi si cancella **${del}**, la cui cella diventa DELETED. Quante celle ispeziona la ricerca di **${x}**, contando anche l'ultima?`, view, kind: 'number', answer: probes, explain: `La ricerca parte da ${x} mod ${m} = ${x % m} e **non si ferma su DELETED**, ma solo su NIL o sulla chiave cercata. Le celle ispezionate sono **${probes}**.${rest.includes(x) ? '' : ' La chiave non c’è, e la ricerca finisce su una cella NIL.'}` }
   },
 }
 
@@ -466,14 +466,14 @@ const probeSequence: Generator = {
     const meth = r.pick(['linear', 'quadratic', 'double'] as const)
     const s = [0, 1, 2, 3].map((i) => probeSeq(k, i, m, meth))
     const desc = meth === 'linear' ? `ispezione lineare h(k, i) = (k + i) mod ${m}` : meth === 'quadratic' ? `ispezione quadratica h(k, i) = (k + i²) mod ${m}` : `doppio hashing h(k, i) = (k mod ${m} + i·h₂(k)) mod ${m}, h₂(k) = (k mod ${m - 1}) + 1`
-    return { prompt: `Con ${desc}, scrivi le prime **4 posizioni** ispezionate per la chiave **${k}** (i = 0, 1, 2, 3).`, kind: 'sequence', answer: s, explain: `Si calcola h(${k}, i) per i = 0..3: ${seq(s)}.${meth === 'double' ? ` Qui h₂(${k}) = ${(k % (m - 1)) + 1}.` : ''}` }
+    return { prompt: `Con ${desc}, scrivi le prime **4 posizioni** ispezionate per la chiave **${k}** (i = 0, 1, 2, 3).`, kind: 'sequence', answer: s, explain: `Si calcola h(${k}, i) per i = 0..3 e viene ${seq(s)}.${meth === 'double' ? ` Qui h₂(${k}) = ${(k % (m - 1)) + 1}.` : ''}` }
   },
 }
 
 const chainLen: Generator = {
   id: 'chain-length',
   chapter: 7,
-  name: 'Concatenamento: lunghezza delle liste',
+  name: 'Concatenamento, lunghezza delle liste',
   level: 1,
   gen(r) {
     const m = r.int(5, 8)
@@ -481,7 +481,7 @@ const chainLen: Generator = {
     const L = Array(m).fill(0)
     keys.forEach((k) => L[k % m]++)
     const mx = Math.max(...L)
-    return { prompt: `Tabella hash con liste di trabocco, \`h(k) = k mod ${m}\`. Inserisci \`${keys.join(', ')}\`. Quanto è lunga la **lista più lunga**?`, kind: 'number', answer: mx, explain: `Lunghezze per slot: ${L.map((x, i) => `${i}:${x}`).join('  ')}. La massima è **${mx}**; il fattore di carico è α = ${keys.length}/${m} ≈ ${(keys.length / m).toFixed(2)}.` }
+    return { prompt: `In una tabella hash con liste di trabocco e \`h(k) = k mod ${m}\` inserisci \`${keys.join(', ')}\`. Quanto è lunga la **lista più lunga**?`, kind: 'number', answer: mx, explain: `Dallo slot 0 allo slot ${m - 1} le lunghezze sono ${L.join(', ')}. La massima è **${mx}** e il fattore di carico è α = ${keys.length}/${m} ≈ ${(keys.length / m).toFixed(2)}.` }
   },
 }
 
@@ -507,7 +507,7 @@ const dHeapInsert: Generator = {
       ;[H[i - 1], H[p - 1]] = [H[p - 1], H[i - 1]]
       i = p
     }
-    return { prompt: `Il ${d}-heap **minimo** è memorizzato nell'array qui sotto. Inserisci la chiave **${k}** (in fondo, poi MuoviAlto) e scrivi l'array finale.`, view: { kind: 'stack', views: [heapTree(toCells(a), a.length, d), { kind: 'array', cells: toCells(a) }] }, kind: 'sequence', answer: H, explain: `Il padre della posizione i è ⌈(i − 1)/${d}⌉. La nuova chiave risale finché è minore del padre e si ferma in posizione ${i}: ${seq(H)}.` }
+    return { prompt: `Il ${d}-heap **minimo** è memorizzato nell'array qui sotto. Inserisci la chiave **${k}** (in fondo, poi MuoviAlto) e scrivi l'array finale.`, view: { kind: 'stack', views: [heapTree(toCells(a), a.length, d), { kind: 'array', cells: toCells(a) }] }, kind: 'sequence', answer: H, explain: `Il padre della posizione i è ⌈(i − 1)/${d}⌉. La nuova chiave risale finché è minore del padre e si ferma in posizione ${i}. L'array diventa ${seq(H)}.` }
   },
 }
 
@@ -527,7 +527,7 @@ const heapHeight: Generator = {
       tot += cap
       h++
     }
-    return { prompt: `Qual è l'altezza di un ${d === 2 ? 'heap binario' : `${d}-heap`} con **${n}** nodi? (Solo la radice: altezza 0.)`, kind: 'number', answer: h, explain: `Un ${d}-heap è completo fino al penultimo livello: i livelli 0..${h - 1} contengono ${tot - cap} nodi, non bastano, serve il livello ${h}. Altezza **${h}** = O(log_${d} n).` }
+    return { prompt: `Qual è l'altezza di un ${d === 2 ? 'heap binario' : `${d}-heap`} con **${n}** nodi? Con la sola radice l'altezza è 0.`, kind: 'number', answer: h, explain: `Un ${d}-heap è completo fino al penultimo livello. I livelli 0..${h - 1} contengono ${tot - cap} nodi e non bastano, quindi serve il livello ${h}. L'altezza è **${h}**, che è O(log_${d} n).` }
   },
 }
 
@@ -572,7 +572,7 @@ const ufParents: Generator = {
       ops.push(`union(${A}, ${B})`)
     }
     const par = Array.from({ length: n }, (_, i) => u.parent[i + 1])
-    return { prompt: `QuickUnion${kind === 'qur' ? ' con **euristica sul rango**' : ''} su {1..${n}}. Le union ricevono due **radici**: \`${ops.join(', ')}\`. Scrivi il vettore dei padri p[1..${n}] (una radice è padre di sé stessa).`, kind: 'sequence', answer: par, explain: kind === 'qur' ? `Con il rango la radice di rango minore va sotto l'altra; a parità vince la prima e il suo rango cresce di 1. Risultato: ${seq(par)}.` : `Senza euristica union(A, B) mette B sotto A: p[B] = A. Risultato: ${seq(par)}.` }
+    return { prompt: `Usa QuickUnion${kind === 'qur' ? ' con **euristica sul rango**' : ''} su {1..${n}} ed esegui \`${ops.join(', ')}\`, dove ogni union riceve due **radici**. Scrivi il vettore dei padri p[1..${n}]. Una radice è padre di sé stessa.`, kind: 'sequence', answer: par, explain: kind === 'qur' ? `Con il rango la radice di rango minore va sotto l'altra. A parità resta la prima e il suo rango cresce di 1. Il risultato è ${seq(par)}.` : `Senza euristica union(A, B) mette B sotto A, cioè p[B] = A. Il risultato è ${seq(par)}.` }
   },
 }
 
@@ -580,7 +580,7 @@ const ufParents: Generator = {
 const hanoiKth: Generator = {
   id: 'hanoi-kth',
   chapter: 10,
-  name: 'Hanoi: la k-esima mossa',
+  name: 'Hanoi, la k-esima mossa',
   level: 3,
   algo: 'hanoi',
   gen(r) {
@@ -595,7 +595,7 @@ const hanoiKth: Generator = {
     go(n, 1, 3, 2)
     const k = r.int(1, moves.length)
     const [disk, f, t] = moves[k - 1]
-    return { prompt: `Torre di Hanoi con **${n}** dischi dal piolo 1 al piolo 3. Qual è la mossa numero **${k}** (su ${moves.length})? Scrivila come \`da-a\`, per esempio \`1-3\`.`, kind: 'text', answer: `${f}-${t}`, placeholder: 'es. 1-3', explain: `Le mosse sono 2ⁿ − 1 = ${moves.length}. La numero ${k} sposta il disco ${disk} dal piolo ${f} al piolo ${t}. Sequenza completa: ${moves.map((m) => `${m[1]}-${m[2]}`).join(', ')}.` }
+    return { prompt: `Sposta una Torre di Hanoi di **${n}** dischi dal piolo 1 al piolo 3. Qual è la mossa numero **${k}** su ${moves.length}? Scrivila come \`da-a\`, per esempio \`1-3\`.`, kind: 'text', answer: `${f}-${t}`, placeholder: 'es. 1-3', explain: `Le mosse sono 2ⁿ − 1 = ${moves.length}. La numero ${k} sposta il disco ${disk} dal piolo ${f} al piolo ${t}. La sequenza completa è ${moves.map((m) => `${m[1]}-${m[2]}`).join(', ')}.` }
   },
 }
 
@@ -626,21 +626,21 @@ const greedyCoins: Generator = {
     dp[0] = 0
     for (let x = 1; x <= R; x++) for (const c of coins) if (c <= x) dp[x] = Math.min(dp[x], dp[x - c] + 1)
     const ok = g === dp[R]
-    return { prompt: `Monete disponibili: \`${coins.join(', ')}\` (infinite di ogni tipo). Per dare un resto di **${R}**, l'algoritmo greedy (prendi sempre la moneta più grande possibile) usa il numero minimo di monete?`, kind: 'choice', options: ['Sì, è ottimo', 'No'], answer: ok ? 0 : 1, explain: `Greedy: ${g} monete. Ottimo (programmazione dinamica): ${dp[R]} monete. ${ok ? 'Qui coincidono.' : 'Qui il greedy sbaglia: la scelta localmente migliore non porta all’ottimo.'}` }
+    return { prompt: `Hai monete da \`${coins.join(', ')}\`, quante ne vuoi di ogni tipo, e devi dare **${R}** di resto. L'algoritmo greedy, che prende sempre la moneta più grande possibile, usa il numero minimo di monete?`, kind: 'choice', options: ['Sì, è ottimo', 'No'], answer: ok ? 0 : 1, explain: `Il greedy usa ${g} monete, l'ottimo trovato con la programmazione dinamica ne usa ${dp[R]}. ${ok ? 'Qui coincidono.' : 'Qui il greedy sbaglia, perché la scelta migliore del momento non porta all’ottimo.'}` }
   },
 }
 
 const karatsubaCount: Generator = {
   id: 'karatsuba-count',
   chapter: 10,
-  name: 'Karatsuba: quante moltiplicazioni',
+  name: 'Karatsuba, quante moltiplicazioni',
   level: 2,
   algo: 'karatsuba',
   gen(r) {
     const k = r.int(1, 5)
     const n = 2 ** k
     const kar = r.next() < 0.6
-    return { prompt: `Moltiplicando due numeri di **${n}** cifre con ${kar ? "l'algoritmo di **Karatsuba**" : 'il divide-et-impera **classico** (4 sottoprodotti)'}, quante moltiplicazioni tra singole cifre si eseguono (dividendo fino a 1 cifra)?`, kind: 'number', answer: kar ? 3 ** k : 4 ** k, explain: kar ? `Ogni livello fa 3 sottoprodotti di metà dimensione: 3^${k} = **${3 ** k}**, cioè Θ(n^log₂3) ≈ Θ(n^1.585).` : `Ogni livello fa 4 sottoprodotti: 4^${k} = **${4 ** k}** = n², nessun guadagno rispetto alla moltiplicazione scolastica.` }
+    return { prompt: `Moltiplicando due numeri di **${n}** cifre con ${kar ? "l'algoritmo di **Karatsuba**" : 'il divide-et-impera **classico** (4 sottoprodotti)'}, quante moltiplicazioni tra singole cifre si eseguono (dividendo fino a 1 cifra)?`, kind: 'number', answer: kar ? 3 ** k : 4 ** k, explain: kar ? `Ogni livello fa 3 sottoprodotti di metà dimensione. In tutto 3^${k} = **${3 ** k}**, cioè Θ(n^log₂3) ≈ Θ(n^1.585).` : `Ogni livello fa 4 sottoprodotti. In tutto 4^${k} = **${4 ** k}** = n², come con la moltiplicazione che si impara a scuola.` }
   },
 }
 
@@ -655,14 +655,14 @@ const degreeSum: Generator = {
     if (t === 0) {
       const n = r.int(4, 30)
       const dir = r.next() < 0.4
-      return { prompt: `Quanti archi ha un grafo ${dir ? 'orientato' : 'non orientato'} **completo** (senza cappi) con **${n}** vertici?`, kind: 'number', answer: dir ? n * (n - 1) : (n * (n - 1)) / 2, explain: dir ? `Ogni coppia ordinata (u, v) con u ≠ v: n(n − 1) = **${n * (n - 1)}**.` : `Ogni coppia non ordinata: n(n − 1)/2 = **${(n * (n - 1)) / 2}**.` }
+      return { prompt: `Quanti archi ha un grafo ${dir ? 'orientato' : 'non orientato'} **completo** (senza cappi) con **${n}** vertici?`, kind: 'number', answer: dir ? n * (n - 1) : (n * (n - 1)) / 2, explain: dir ? `C'è un arco per ogni coppia ordinata (u, v) con u ≠ v, quindi n(n − 1) = **${n * (n - 1)}**.` : `C'è un arco per ogni coppia non ordinata, quindi n(n − 1)/2 = **${(n * (n - 1)) / 2}**.` }
     }
     const g = toGraph(randomGraph(r, { weighted: false, n: r.int(5, 7) }))
-    if (t === 1) return { prompt: 'Qual è la **somma dei gradi** di tutti i vertici di questo grafo non orientato?', view: graphView(g, { weighted: false }), kind: 'number', answer: 2 * g.edges.length, explain: `Ogni arco contribuisce 2 alla somma dei gradi (uno per estremo): 2m = 2·${g.edges.length} = **${2 * g.edges.length}**.` }
+    if (t === 1) return { prompt: 'Qual è la **somma dei gradi** di tutti i vertici di questo grafo non orientato?', view: graphView(g, { weighted: false }), kind: 'number', answer: 2 * g.edges.length, explain: `Ogni arco conta 2 nella somma dei gradi, uno per estremo. Quindi 2m = 2·${g.edges.length} = **${2 * g.edges.length}**.` }
     const A = adj(g)
     const v = r.int(1, g.n)
     const row = Array.from({ length: g.n }, (_, j) => (A[v].some((x) => x.v === j + 1) ? 1 : 0))
-    return { prompt: `Scrivi la **riga ${v}** della matrice di adiacenza (colonne 1..${g.n}, valori 0/1).`, view: graphView(g, { weighted: false }), kind: 'sequence', answer: row, explain: `Il vertice ${v} è adiacente a ${A[v].map((x) => x.v).join(', ') || 'nessuno'}: ${seq(row)}.` }
+    return { prompt: `Scrivi la **riga ${v}** della matrice di adiacenza (colonne 1..${g.n}, valori 0/1).`, view: graphView(g, { weighted: false }), kind: 'sequence', answer: row, explain: `Il vertice ${v} è adiacente a ${A[v].map((x) => x.v).join(', ') || 'nessuno'}, quindi la riga è ${seq(row)}.` }
   },
 }
 
@@ -700,14 +700,14 @@ const sccOf: Generator = {
       if (comp.length >= 2) break
       g = toGraph(randomGraph(r, { directed: true, weighted: false, n: r.int(5, 7), extra: 5 }))
     }
-    return { prompt: `Scrivi in ordine crescente i vertici della **componente fortemente connessa** che contiene **${x}**.`, view: graphView(g, { weighted: false, nodeTones: { [x]: 'active' } }), kind: 'sequence', answer: comp, explain: `Sono i vertici raggiungibili da ${x} (visita su G) che a loro volta raggiungono ${x} (visita sul trasposto Gᵀ). Risultato: ${seq(comp)}.` }
+    return { prompt: `Scrivi in ordine crescente i vertici della **componente fortemente connessa** che contiene **${x}**.`, view: graphView(g, { weighted: false, nodeTones: { [x]: 'active' } }), kind: 'sequence', answer: comp, explain: `Sono i vertici raggiungibili da ${x} (visita su G) che a loro volta raggiungono ${x} (visita sul trasposto Gᵀ). Il risultato è ${seq(comp)}.` }
   },
 }
 
 const bfsParents: Generator = {
   id: 'bfs-parents',
   chapter: 12,
-  name: "Albero BFS: il vettore dei padri",
+  name: "Albero BFS, il vettore dei padri",
   level: 2,
   algo: 'bfs',
   gen(r) {
@@ -727,7 +727,7 @@ const bfsParents: Generator = {
         }
     }
     const ans = par.slice(1)
-    return { prompt: `BFS da **${s}** (vicini in ordine crescente). Scrivi il padre di ogni vertice 1..${g.n} nell'albero BFS; per la sorgente e per i non raggiunti scrivi \`/\`.`, view: graphView(g, { weighted: false, nodeTones: { [s]: 'active' } }), kind: 'sequence', answer: ans, explain: `Un vertice prende come padre chi lo scopre per primo: ${ans.map((p, i) => `${i + 1}←${p}`).join('  ')}.` }
+    return { prompt: `Esegui la BFS da **${s}** guardando i vicini in ordine crescente. Scrivi il padre di ogni vertice 1..${g.n} nell'albero BFS. Per la sorgente e per i vertici non raggiunti scrivi \`/\`.`, view: graphView(g, { weighted: false, nodeTones: { [s]: 'active' } }), kind: 'sequence', answer: ans, explain: `Un vertice prende come padre chi lo scopre per primo. Viene ${ans.map((p, i) => `${i + 1}←${p}`).join('  ')}.` }
   },
 }
 
@@ -757,14 +757,14 @@ const mstWeight: Generator = {
     const g = toGraph(randomGraph(r, { weighted: true, n: r.int(5, 7), extra: 4 }))
     const t = mstOf(g)
     const w = t.reduce((s, e) => s + e.w, 0)
-    return { prompt: "Qual è il **peso totale** di un minimo albero di copertura di questo grafo?", view: graphView(g), kind: 'number', answer: w, explain: `Un MST ha n − 1 = ${g.n - 1} archi: ${t.map((e) => `{${e.u},${e.v}}:${e.w}`).join(', ')}. Peso **${w}** (anche se l'MST non è unico, il peso minimo lo è).` }
+    return { prompt: "Qual è il **peso totale** di un minimo albero di copertura di questo grafo?", view: graphView(g), kind: 'number', answer: w, explain: `Un MST ha n − 1 = ${g.n - 1} archi. Qui sono ${t.map((e) => `{${e.u},${e.v}} di peso ${e.w}`).join(', ')}, in tutto **${w}**. L'MST può non essere unico, ma il peso minimo sì.` }
   },
 }
 
 const cutLight: Generator = {
   id: 'cut-light',
   chapter: 13,
-  name: "Regola del taglio: l'arco leggero",
+  name: "Regola del taglio, l'arco leggero",
   level: 2,
   gen(r) {
     for (;;) {
@@ -778,7 +778,7 @@ const cutLight: Generator = {
       const e = light[0]
       const tones: Record<number, 'pivot'> = {}
       S.forEach((v) => (tones[v] = 'pivot'))
-      return { prompt: `Considera il taglio con **S = {${[...S].sort((a, b) => a - b).join(', ')}}** (vertici viola) e V \\ S. Qual è l'**arco leggero** del taglio? Scrivilo come \`u-v\` o tocca i suoi estremi.`, view: graphView(g, { nodeTones: tones }), kind: 'sequence', edges: true, answer: [`${e.u}-${e.v}`], placeholder: 'es. 2-5', explain: `Archi che attraversano il taglio: ${cross.map((c) => `{${c.u},${c.v}}:${c.w}`).join(', ')}. Il più leggero è {${e.u},${e.v}} di peso ${e.w}: per la regola del taglio appartiene a un MST.` }
+      return { prompt: `Considera il taglio con **S = {${[...S].sort((a, b) => a - b).join(', ')}}** (vertici viola) e V \\ S. Qual è l'**arco leggero** del taglio? Scrivilo come \`u-v\` o tocca i suoi estremi.`, view: graphView(g, { nodeTones: tones }), kind: 'sequence', edges: true, answer: [`${e.u}-${e.v}`], placeholder: 'es. 2-5', explain: `Il taglio è attraversato da ${cross.map((c) => `{${c.u},${c.v}} di peso ${c.w}`).join(', ')}. Il più leggero è {${e.u},${e.v}} di peso ${e.w}, che per la regola del taglio appartiene a un MST.` }
     }
   },
 }
@@ -796,7 +796,7 @@ const negCycle: Generator = {
     D[1] = 0
     for (let k = 1; k < g.n; k++) for (const e of g.edges) if (D[e.u] + e.w < D[e.v]) D[e.v] = D[e.u] + e.w
     const neg = g.edges.some((e) => D[e.u] !== Infinity && D[e.u] + e.w < D[e.v])
-    return { prompt: "Esiste un **ciclo di peso negativo raggiungibile dal vertice 1**?", view: graphView(g), kind: 'choice', options: ['Sì', 'No'], answer: neg ? 0 : 1, explain: neg ? 'Dopo n − 1 passate di Bellman-Ford qualche arco si può ancora rilassare: c’è un ciclo negativo raggiungibile, le distanze non sono definite.' : `Dopo n − 1 passate nessun arco si rilassa più: niente cicli negativi raggiungibili. Distanze da 1: ${D.slice(1).map((d) => (d === Infinity ? '∞' : d)).join(', ')}.` }
+    return { prompt: "Esiste un **ciclo di peso negativo raggiungibile dal vertice 1**?", view: graphView(g), kind: 'choice', options: ['Sì', 'No'], answer: neg ? 0 : 1, explain: neg ? 'Dopo n − 1 passate di Bellman-Ford qualche arco si può ancora rilassare. C’è un ciclo negativo raggiungibile e le distanze non sono definite.' : `Dopo n − 1 passate nessun arco si rilassa più, quindi non ci sono cicli negativi raggiungibili. Le distanze da 1 sono ${D.slice(1).map((d) => (d === Infinity ? '∞' : d)).join(', ')}.` }
   },
 }
 
@@ -836,7 +836,7 @@ const spPath: Generator = {
       const t = r.pick(far)
       const path: number[] = []
       for (let v = t; v !== -1; v = P[v]) path.unshift(v)
-      return { prompt: `Scrivi (o tocca) il **cammino minimo** da **${s}** a **${t}**, vertice per vertice.`, view: graphView(g, { nodeTones: { [s]: 'active', [t]: 'pivot' } }), kind: 'sequence', answer: path, explain: `Con Dijkstra D[${t}] = ${D[t]}; seguendo pred[] all'indietro da ${t}: ${path.join(' → ')}.` }
+      return { prompt: `Scrivi (o tocca) il **cammino minimo** da **${s}** a **${t}**, vertice per vertice.`, view: graphView(g, { nodeTones: { [s]: 'active', [t]: 'pivot' } }), kind: 'sequence', answer: path, explain: `Con Dijkstra D[${t}] = ${D[t]}. Seguendo pred[] all'indietro da ${t} si trova il cammino ${path.join(' → ')}.` }
     }
   },
 }

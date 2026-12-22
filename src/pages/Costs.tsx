@@ -19,7 +19,7 @@ const CLASSES: { re: RegExp; label: string; bg: string; fg: string }[] = [
 const classOf = (s?: string) => (s ? (CLASSES.find((c) => c.re.test(s)) ?? null) : null)
 
 function Cost({ s, hidden, onReveal }: { s?: string; hidden: boolean; onReveal: () => void }) {
-  if (!s) return <span className="text-lead/50">—</span>
+  if (!s) return <span className="text-lead">—</span>
   const c = classOf(s)
   if (hidden)
     return (

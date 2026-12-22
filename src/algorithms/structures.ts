@@ -19,11 +19,11 @@ export const stackQueue: Algorithm = {
   name: 'Pile e code',
   chapter: 4,
   important: true,
-  blurb: 'LIFO e FIFO su array: pila con top, coda circolare con head e tail.',
+  blurb: 'Nella pila di piatti esce per primo l’ultimo arrivato, nella coda dal panettiere il primo. Qui le vedi tutte e due dentro un array.',
   pseudo: (inp) =>
     inp.kind === 'stack'
       ? ['push(x): S[top + 1] = x; top = top + 1     ▷ O(1)', 'pop(): top = top − 1; return S[top + 1]   ▷ O(1)', 'top(): return S[top]', 'isEmpty(): return top == 0']
-      : ['enqueue(x): Q[tail] = x; tail = (tail mod n) + 1   ▷ O(1)', 'dequeue(): x = Q[head]; head = (head mod n) + 1; return x', 'isEmpty(): return size == 0', '▷ array circolare: gli indici "girano" con il modulo'],
+      : ['enqueue(x): Q[tail] = x; tail = (tail mod n) + 1   ▷ O(1)', 'dequeue(): x = Q[head]; head = (head mod n) + 1; return x', 'isEmpty(): return size == 0', '▷ array circolare, gli indici girano con il modulo'],
   fields: [
     { key: 'kind', label: 'Struttura', type: 'select', options: [{ value: 'stack', label: 'Pila (LIFO)' }, { value: 'queue', label: 'Coda circolare (FIFO)' }] },
     { key: 'cap', label: 'Capacità array', type: 'number', min: 3, max: 10 },
@@ -59,43 +59,43 @@ export const stackQueue: Algorithm = {
       const ptr = kind === 'stack' ? (top > 0 ? [{ i: top - 1, label: 'top' }] : []) : head === tail ? [{ i: head, label: 'head/tail' }] : [{ i: head, label: 'head' }, { i: tail, label: 'tail' }]
       return { kind: 'stack', views: [{ kind: 'array', cells, tones: tn, pointers: ptr, showIndex: true }, ...(out !== undefined ? [{ kind: 'text' as const, lines: [`Restituito: ${out}`] }] : [])] }
     }
-    R.push(view(), kind === 'stack' ? 'Pila vuota (top = 0).' : 'Coda vuota: head = tail.', 1)
+    R.push(view(), kind === 'stack' ? 'Pila vuota (top = 0).' : 'La coda è vuota e head = tail.', 1)
     for (const o of list) {
       if (o.t === 'push') {
         if (kind === 'stack') {
           if (top === C) {
-            R.push(view(), `push(${o.v}): pila piena (overflow). Con un array dinamico raddoppieremmo.`, 1)
+            R.push(view(), `Per push(${o.v}) non c’è più posto, è un overflow. Con un array dinamico si raddoppierebbe.`, 1)
             continue
           }
           arr[top++] = o.v!
-          R.push(view({ [top - 1]: 'done' }), `push(${o.v}): top = ${top}.`, 1, { top })
+          R.push(view({ [top - 1]: 'done' }), `Dopo push(${o.v}) top = ${top}.`, 1, { top })
         } else {
           if (size === C) {
-            R.push(view(), `enqueue(${o.v}): coda piena.`, 1)
+            R.push(view(), `Per enqueue(${o.v}) non c’è più posto nella coda.`, 1)
             continue
           }
           arr[tail] = o.v!
           const at = tail
           tail = (tail + 1) % C
           size++
-          R.push(view({ [at]: 'done' }), `enqueue(${o.v}) in posizione ${at + 1}; tail avanza${tail === 0 ? ' e torna all’inizio (circolare)' : ''}.`, 1, { head: head + 1, tail: tail + 1, size })
+          R.push(view({ [at]: 'done' }), `enqueue(${o.v}) lo mette in posizione ${at + 1} e tail avanza${tail === 0 ? ', tornando all’inizio dell’array' : ''}.`, 1, { head: head + 1, tail: tail + 1, size })
         }
       } else {
         if ((kind === 'stack' && top === 0) || (kind === 'queue' && size === 0)) {
-          R.push(view(), 'Struttura vuota: underflow.', 2)
+          R.push(view(), 'È vuota, non c’è niente da togliere. È un underflow.', 2)
           continue
         }
         const expected = kind === 'stack' ? arr[top - 1]! : arr[head]!
         const ask = asks++ < 5
-        R.push(view({ [kind === 'stack' ? top - 1 : head]: 'active' }), kind === 'stack' ? 'pop()' : 'dequeue()', 2, undefined, ask ? { type: 'number', prompt: kind === 'stack' ? 'Quale valore restituisce pop()?' : 'Quale valore restituisce dequeue()?', answer: expected, hint: kind === 'stack' ? 'LIFO: l’ultimo inserito.' : 'FIFO: il primo inserito ancora presente.' } : undefined)
+        R.push(view({ [kind === 'stack' ? top - 1 : head]: 'active' }), kind === 'stack' ? 'pop()' : 'dequeue()', 2, undefined, ask ? { type: 'number', prompt: kind === 'stack' ? 'Quale valore restituisce pop()?' : 'Quale valore restituisce dequeue()?', answer: expected, hint: kind === 'stack' ? 'Nella pila esce l’ultimo inserito.' : 'Nella coda esce chi è dentro da più tempo.' } : undefined)
         if (kind === 'stack') {
           arr[--top] = null
-          R.push(view({}, expected), `pop() = ${expected}; top = ${top}.`, 2, { top })
+          R.push(view({}, expected), `pop() restituisce ${expected} e top = ${top}.`, 2, { top })
         } else {
           arr[head] = null
           head = (head + 1) % C
           size--
-          R.push(view({}, expected), `dequeue() = ${expected}; head avanza.`, 2, { head: head + 1, tail: tail + 1, size })
+          R.push(view({}, expected), `dequeue() restituisce ${expected} e head avanza.`, 2, { head: head + 1, tail: tail + 1, size })
         }
       }
     }
@@ -106,10 +106,10 @@ export const stackQueue: Algorithm = {
     { op: 'enqueue / dequeue (coda)', worst: 'O(1)', note: 'array circolare o lista con puntatore alla coda' },
   ],
   explain: `## Pila (LIFO)
-Last In, First Out. Con un array statico basta l'indice \`top\`: \`push\` e \`pop\` in \`O(1)\`. Si usa per la ricorsione, la visita DFS iterativa, la valutazione di espressioni.
+Last In, First Out. Con un array statico basta l'indice \`top\`, e \`push\` e \`pop\` costano \`O(1)\`. La ritrovi nella ricorsione, nella visita DFS iterativa e nella valutazione di espressioni.
 
 ## Coda (FIFO)
-First In, First Out. Con un array **circolare** si tengono \`head\` (prossimo da estrarre) e \`tail\` (prossima posizione libera): gli indici avanzano con il modulo, così non serve spostare elementi. Con una **lista** servono i puntatori a testa e coda.
+First In, First Out. Con un array **circolare** si tengono \`head\` (prossimo da estrarre) e \`tail\` (prossima posizione libera). Gli indici avanzano con il modulo, così non serve spostare elementi. Con una **lista** servono i puntatori a testa e coda.
 
 ## Negli esercizi
 Di solito ti danno una sequenza di operazioni e devi scrivere lo stato finale o i valori restituiti.`,
@@ -119,7 +119,7 @@ export const dynArray: Algorithm = {
   id: 'dynamic-array',
   name: 'Array dinamico e analisi ammortizzata',
   chapter: 4,
-  blurb: 'Raddoppia quando è pieno, dimezza quando è a ¼: push/pop in O(1) ammortizzato.',
+  blurb: 'Un array che si allarga da solo quando non c’è più posto e si restringe quando è quasi vuoto. In media ogni operazione resta O(1).',
   pseudo: ['function push(x)', '  if size == capacity then', '    alloca un array di dimensione 2 · capacity e copia   ▷ Θ(size)', '  S[size + 1] = x; size = size + 1', 'function pop()', '  size = size − 1', '  if size ≤ capacity / 4 then', '    alloca un array di dimensione capacity / 2 e copia'],
   fields: [{ key: 'ops', label: 'Operazioni (push x, pop)', type: 'text' }],
   defaults: { ops: 'push 1 push 2 push 3 push 4 push 5 push 6 push 7 push 8 push 9 pop pop pop pop pop pop' },
@@ -145,11 +145,11 @@ export const dynArray: Algorithm = {
           if (asks++ < 3) R.push(view(), `push(${o.v}) su array pieno.`, 2, undefined, { type: 'number', prompt: `Quanti elementi vanno copiati per raddoppiare l'array?`, answer: data.length, hint: 'Tutti quelli presenti.' })
           total += data.length
           cap *= 2
-          R.push(view(Object.fromEntries(data.map((_, i) => [i, 'swap' as Tone]))), `Pieno: raddoppio a ${cap} e copio ${data.length} elementi.`, 3)
+          R.push(view(Object.fromEntries(data.map((_, i) => [i, 'swap' as Tone]))), `È pieno, quindi raddoppio a ${cap} e copio ${data.length === 1 ? '1 elemento' : `${data.length} elementi`}.`, 3)
         }
         data.push(o.v!)
         total += 1
-        R.push(view({ [data.length - 1]: 'done' }), `push(${o.v}). Costo totale finora: ${total}, medio ${(total / count).toFixed(2)} per operazione.`, 4, { size: data.length, capacity: cap })
+        R.push(view({ [data.length - 1]: 'done' }), `push(${o.v}). Finora il costo totale è ${total}, in media ${(total / count).toFixed(2)} per operazione.`, 4, { size: data.length, capacity: cap })
       } else {
         if (!data.length) continue
         data = data.slice(0, -1)
@@ -157,11 +157,11 @@ export const dynArray: Algorithm = {
         if (cap > 1 && data.length <= cap / 4) {
           cap = cap / 2
           total += data.length
-          R.push(view(), `size ≤ capacità/4: dimezzo a ${cap} (copio ${data.length}).`, 8, { size: data.length, capacity: cap })
+          R.push(view(), `size ≤ capacità/4, quindi dimezzo a ${cap} e copio ${data.length === 1 ? '1 elemento' : `${data.length} elementi`}.`, 8, { size: data.length, capacity: cap })
         } else R.push(view(), `pop(). Costo medio ${(total / count).toFixed(2)}.`, 6, { size: data.length, capacity: cap })
       }
     }
-    R.push(view(), `Costo totale ${total} per ${count} operazioni: medio ${(total / Math.max(1, count)).toFixed(2)} = O(1) ammortizzato.`, 4)
+    R.push(view(), `In tutto ${total} per ${count} operazioni, in media ${(total / Math.max(1, count)).toFixed(2)}. È O(1) ammortizzato.`, 4)
     return R.frames
   },
   costs: [{ op: 'push / pop', worst: 'O(n) singola, O(1) ammortizzato' }],
@@ -169,10 +169,10 @@ export const dynArray: Algorithm = {
 Quando l'array è pieno se ne alloca uno **di dimensione doppia** e si copiano gli elementi. Una singola push può costare \`Θ(n)\`, ma dopo una copia di \`n\` elementi servono \`n\` push "economiche" prima della prossima.
 
 ## Analisi ammortizzata
-Con \`n\` push partendo da capacità 1 le copie costano \`1 + 2 + 4 + … + n/2 < n\`. Totale \`< 3n\` → **\`O(1)\` ammortizzato** per operazione.
+Con \`n\` push partendo da capacità 1 le copie costano \`1 + 2 + 4 + … < 2n\`. Contando anche le \`n\` scritture il totale è \`< 3n\`, quindi **\`O(1)\` ammortizzato** per operazione.
 
 ## Perché dimezzare a ¼ e non a ½
-Se dimezzassi a metà, alternando push e pop sul confine pagherei \`Θ(n)\` a ogni operazione. Con la soglia ¼ dopo un ridimensionamento l'array è pieno a metà: servono \`Θ(n)\` operazioni prima del successivo.`,
+Se dimezzassi a metà, alternando push e pop sul confine pagherei \`Θ(n)\` a ogni operazione. Con la soglia ¼ dopo un ridimensionamento l'array è pieno a metà, e servono \`Θ(n)\` operazioni prima del successivo.`,
 }
 
 export const structureAlgorithms = [stackQueue, dynArray]

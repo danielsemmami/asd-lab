@@ -44,7 +44,7 @@ const asymCompare: Generator = {
       kind: 'choice',
       options: opts,
       answer: ans,
-      explain: f.r === g.r ? `Hanno lo stesso ordine di crescita: costanti moltiplicative, termini di ordine inferiore e base del logaritmo non contano.` : `${f.r < g.r ? 'f cresce più lentamente di g' : 'f cresce più velocemente di g'}. Ordine di riferimento: 1 < log n < √n < n < n log n < n² < n³ < 2ⁿ < 3ⁿ < n!. Ricorda: log(n!) = Θ(n log n) e 2ⁿ⁺¹ = 2·2ⁿ = Θ(2ⁿ).`,
+      explain: f.r === g.r ? `Crescono allo stesso modo. Le costanti moltiplicative, i termini di ordine inferiore e la base del logaritmo non contano.` : `${f.r < g.r ? 'f cresce più lentamente di g' : 'f cresce più velocemente di g'}. L’ordine da ricordare è 1 < log n < √n < n < n log n < n² < n³ < 2ⁿ < 3ⁿ < n!. Attenzione a log(n!) = Θ(n log n) e 2ⁿ⁺¹ = 2·2ⁿ = Θ(2ⁿ).`,
     }
   },
 }
@@ -65,21 +65,21 @@ const asymOrder: Generator = {
       kind: 'order',
       items: fs.map((f) => `\`${f.t}\``),
       answer: sorted.map((f) => `\`${f.t}\``),
-      explain: `Ordine corretto: ${sorted.map((f) => `\`${f.t}\``).join(' < ')}.`,
+      explain: `L’ordine giusto è ${sorted.map((f) => `\`${f.t}\``).join(' < ')}.`,
     }
   },
 }
 
 const CODE: { code: string; ans: string; why: string }[] = [
-  { code: 'for i = 1 to n do\n  for j = 1 to n do\n    x = x + 1', ans: 'Θ(n²)', why: 'Due cicli annidati da n iterazioni ciascuno: n · n.' },
+  { code: 'for i = 1 to n do\n  for j = 1 to n do\n    x = x + 1', ans: 'Θ(n²)', why: 'I due cicli annidati fanno n iterazioni ciascuno, in tutto n · n.' },
   { code: 'for i = 1 to n do\n  for j = 1 to i do\n    x = x + 1', ans: 'Θ(n²)', why: 'Σ i = n(n+1)/2 = Θ(n²).' },
-  { code: 'i = n\nwhile i > 1 do\n  i = ⌊i / 2⌋', ans: 'Θ(log n)', why: 'i si dimezza a ogni passo: log₂ n iterazioni.' },
-  { code: 'for i = 1 to n do\n  j = 1\n  while j < n do\n    j = 2 · j', ans: 'Θ(n log n)', why: 'Il ciclo interno raddoppia j: log n iterazioni, ripetute n volte.' },
+  { code: 'i = n\nwhile i > 1 do\n  i = ⌊i / 2⌋', ans: 'Θ(log n)', why: 'i si dimezza a ogni passo, quindi le iterazioni sono log₂ n.' },
+  { code: 'for i = 1 to n do\n  j = 1\n  while j < n do\n    j = 2 · j', ans: 'Θ(n log n)', why: 'Il ciclo interno raddoppia j e fa log n iterazioni, ripetute n volte.' },
   { code: 'for i = 1 to n do\n  for j = 1 to n do\n    for k = 1 to n do\n      x = x + 1', ans: 'Θ(n³)', why: 'Tre cicli annidati da n.' },
   { code: 'i = 1\nwhile i · i ≤ n do\n  i = i + 1', ans: 'Θ(√n)', why: 'Si ferma quando i supera √n.' },
-  { code: 'for i = 1 to n do\n  x = x + 1\nfor j = 1 to n do\n  y = y + 1', ans: 'Θ(n)', why: 'Cicli in sequenza si sommano: n + n = Θ(n).' },
+  { code: 'for i = 1 to n do\n  x = x + 1\nfor j = 1 to n do\n  y = y + 1', ans: 'Θ(n)', why: 'I cicli uno dopo l’altro si sommano, n + n = Θ(n).' },
   { code: 'for i = 1 to n do\n  for j = i to n step i do\n    x = x + 1', ans: 'Θ(n log n)', why: 'Σ n/i = n·Hₙ = Θ(n log n) (serie armonica).' },
-  { code: 'i = 1\nwhile i < n do\n  i = 3 · i', ans: 'Θ(log n)', why: 'i triplica: log₃ n iterazioni, e la base non conta.' },
+  { code: 'i = 1\nwhile i < n do\n  i = 3 · i', ans: 'Θ(log n)', why: 'i triplica, quindi le iterazioni sono log₃ n, e la base non conta.' },
   { code: 'for i = 1 to 100 do\n  x = x + i', ans: 'Θ(1)', why: 'Il numero di iterazioni non dipende da n.' },
   { code: 'for i = 1 to n do\n  for j = 1 to n · n do\n    x = x + 1', ans: 'Θ(n³)', why: 'n · n² iterazioni.' },
   { code: 'for i = 1 to n do\n  j = n\n  while j > 1 do\n    j = ⌊j / 2⌋', ans: 'Θ(n log n)', why: 'n volte un ciclo logaritmico.' },
@@ -125,21 +125,21 @@ const masterTheorem: Generator = {
     const res = eq ? `Θ(${powTxt(alpha) === '1' ? 'log n' : `${powTxt(alpha)} log n`})` : alpha > beta ? `Θ(${powTxt(alpha)})` : `Θ(${powTxt(beta)})`
     const alphaTxt = Number.isInteger(alpha) ? String(alpha) : `log${b === 2 ? '₂' : b === 3 ? '₃' : '₄'}${a} ≈ ${alpha.toFixed(2)}`
     const d = [`Θ(${powTxt(alpha)})`, `Θ(${powTxt(beta)})`, `Θ(${powTxt(beta) === '1' ? 'log n' : `${powTxt(beta)} log n`})`, `Θ(${powTxt(Math.max(alpha, beta) + 1)})`, 'Θ(n log n)', 'Θ(n²)', 'Θ(log n)']
-    return choice(r, res, d, `Risolvi con il Master Theorem:\n\n\`T(n) = ${a === 1 ? '' : a}T(n/${b}) + ${fTxt(beta)}\``, `a = ${a}, b = ${b}, α = log_b a = ${alphaTxt}, β = ${beta}. ${eq ? 'α = β → Θ(n^α log n)' : alpha > beta ? 'α > β → Θ(n^α)' : 'α < β → Θ(n^β)'} = ${res}.`)
+    return choice(r, res, d, `Risolvi questa ricorrenza con il Master Theorem.\n\n\`T(n) = ${a === 1 ? '' : a}T(n/${b}) + ${fTxt(beta)}\``, `a = ${a}, b = ${b}, α = log_b a = ${alphaTxt}, β = ${beta}. ${eq ? 'α = β → Θ(n^α log n)' : alpha > beta ? 'α > β → Θ(n^α)' : 'α < β → Θ(n^β)'} = ${res}.`)
   },
 }
 
 const REC: { t: string; ans: string; why: string }[] = [
-  { t: 'T(n) = T(n − 1) + 1', ans: 'Θ(n)', why: 'Iterando: T(n) = T(n − k) + k → n passi.' },
+  { t: 'T(n) = T(n − 1) + 1', ans: 'Θ(n)', why: 'Iterando si ha T(n) = T(n − k) + k, e servono n passi.' },
   { t: 'T(n) = T(n − 1) + n', ans: 'Θ(n²)', why: 'T(n) = n + (n−1) + … + 1 = n(n+1)/2 (è il caso pessimo di QuickSort).' },
-  { t: 'T(n) = 2T(n − 1) + 1', ans: 'Θ(2ⁿ)', why: 'È la Torre di Hanoi: T(n) = 2ⁿ − 1.' },
-  { t: 'T(n) = T(n − 1) + T(n − 2) + 1', ans: 'Θ(φⁿ)', why: 'Fibonacci ricorsivo: cresce come i numeri di Fibonacci, φ ≈ 1.618. Il Master Theorem non si applica.' },
-  { t: 'T(n) = T(n/2) + 1', ans: 'Θ(log n)', why: 'Ricerca binaria: α = 0 = β.' },
-  { t: 'T(n) = 2T(n/2) + n', ans: 'Θ(n log n)', why: 'MergeSort: α = 1 = β.' },
+  { t: 'T(n) = 2T(n − 1) + 1', ans: 'Θ(2ⁿ)', why: 'È la Torre di Hanoi, dove T(n) = 2ⁿ − 1.' },
+  { t: 'T(n) = T(n − 1) + T(n − 2) + 1', ans: 'Θ(φⁿ)', why: 'È Fibonacci ricorsivo e cresce come i numeri di Fibonacci, φ ≈ 1.618. Il Master Theorem non si applica.' },
+  { t: 'T(n) = T(n/2) + 1', ans: 'Θ(log n)', why: 'È la ricerca binaria, con α = 0 = β.' },
+  { t: 'T(n) = 2T(n/2) + n', ans: 'Θ(n log n)', why: 'È MergeSort, con α = 1 = β.' },
   { t: 'T(n) = T(n − 1) + log n', ans: 'Θ(n log n)', why: 'Σ log k = log(n!) = Θ(n log n).' },
-  { t: 'T(n) = 3T(n/2) + n', ans: 'Θ(n^1.58)', why: 'Karatsuba: α = log₂3 ≈ 1.58 > 1.' },
-  { t: 'T(n) = 4T(n/2) + n', ans: 'Θ(n²)', why: 'Moltiplicazione divide-et-impera ingenua: α = 2 > 1.' },
-  { t: 'T(n) = 2T(n/2) + log n', ans: 'Θ(n)', why: 'Heapify: log n cresce meno di n^α = n.' },
+  { t: 'T(n) = 3T(n/2) + n', ans: 'Θ(n^1.58)', why: 'È Karatsuba, con α = log₂3 ≈ 1.58 > 1.' },
+  { t: 'T(n) = 4T(n/2) + n', ans: 'Θ(n²)', why: 'È la moltiplicazione divide-et-impera ingenua, con α = 2 > 1.' },
+  { t: 'T(n) = 2T(n/2) + log n', ans: 'Θ(n)', why: 'È Heapify, dove log n cresce meno di n^α = n.' },
 ]
 const recurrence: Generator = {
   id: 'recurrence',
@@ -176,7 +176,7 @@ const binSearchSteps: Generator = {
       view: arrView(A, 'A'),
       kind: 'sequence',
       answer: checked,
-      explain: `Valori confrontati: ${seq(checked)}. ${A.includes(x) ? 'Trovato.' : 'Spazio vuoto: restituisce −1.'}`,
+      explain: `I valori confrontati sono ${seq(checked)}. ${A.includes(x) ? 'Trovato.' : 'Non resta niente da guardare e la funzione restituisce −1.'}`,
     }
   },
 }
@@ -231,7 +231,7 @@ const sortPasses: Generator = {
       view: arrView(a, 'A'),
       kind: 'sequence',
       answer: res,
-      explain: kind === 'SelectionSort' ? `Dopo k iterazioni le prime k posizioni contengono i k minimi, in ordine (definitivi). Risultato: ${seq(res)}.` : `Dopo k iterazioni i primi k+1 elementi sono ordinati tra loro, il resto è invariato. Risultato: ${seq(res)}.`,
+      explain: kind === 'SelectionSort' ? `Dopo k iterazioni le prime k posizioni contengono i k minimi, in ordine (definitivi). Il risultato è ${seq(res)}.` : `Dopo k iterazioni i primi k+1 elementi sono ordinati tra loro, il resto è invariato. Il risultato è ${seq(res)}.`,
     }
   },
 }
@@ -250,7 +250,7 @@ const partitionEx: Generator = {
       view: arrView(a, 'A'),
       kind: 'sequence',
       answer: b,
-      explain: `Pivot x = ${a[a.length - 1]}. Gli elementi ≤ x vengono spostati in testa nell'ordine in cui li incontra j, poi Swap(A, i+1, r). Il pivot finisce in posizione q = ${q + 1}. Risultato: ${seq(b)}.`,
+      explain: `Pivot x = ${a[a.length - 1]}. Gli elementi ≤ x vengono spostati in testa nell'ordine in cui li incontra j, poi Swap(A, i+1, r). Il pivot finisce in posizione q = ${q + 1}. Il risultato è ${seq(b)}.`,
     }
   },
 }
@@ -276,7 +276,7 @@ const mergeCompare: Generator = {
       prompt: `Quanti confronti \`A[i] ≤ A[j]\` esegue Merge per fondere [${L.join(', ')}] e [${Rr.join(', ')}]?`,
       kind: 'number',
       answer: c,
-      explain: `Si confronta finché una delle due sequenze si esaurisce; il resto si copia senza confronti. Confronti: ${c} (al massimo n₁ + n₂ − 1 = ${L.length + Rr.length - 1}).`,
+      explain: `Si confronta finché una delle due sequenze finisce, poi il resto si copia senza confronti. In tutto i confronti sono ${c}, e al massimo potevano essere n₁ + n₂ − 1 = ${L.length + Rr.length - 1}.`,
     }
   },
 }
@@ -284,7 +284,7 @@ const mergeCompare: Generator = {
 const countingPrefix: Generator = {
   id: 'counting',
   chapter: 3,
-  name: 'CountingSort per chiavi: array B',
+  name: 'CountingSort per chiavi, array B',
   level: 2,
   algo: 'counting-sort',
   gen(r) {
@@ -301,7 +301,7 @@ const countingPrefix: Generator = {
       view: arrView(A, 'A'),
       kind: 'sequence',
       answer: B,
-      explain: `a = ${a}, b = ${b}, k = ${b - a + 1}. ${pref ? 'Prima conti, poi B[i] = B[i] + B[i−1].' : 'B[i] = occorrenze del valore i + a − 1.'} Risultato: ${seq(B)}.`,
+      explain: `a = ${a}, b = ${b}, k = ${b - a + 1}. ${pref ? 'Prima conti, poi B[i] = B[i] + B[i−1].' : 'B[i] = occorrenze del valore i + a − 1.'} Il risultato è ${seq(B)}.`,
     }
   },
 }
@@ -322,7 +322,7 @@ const radixPass: Generator = {
       view: arrView(A, 'A'),
       kind: 'sequence',
       answer: b,
-      explain: `Ogni passata ordina stabilmente sulla cifra corrente: a parità di cifra si mantiene l'ordine precedente. Risultato: ${seq(b)}.`,
+      explain: `Ogni passata ordina stabilmente sulla cifra corrente. A parità di cifra resta l'ordine di prima. Il risultato è ${seq(b)}.`,
     }
   },
 }
@@ -344,23 +344,23 @@ const sortProps: Generator = {
     const q = r.int(0, 4)
     if (q === 0) {
       const s = r.pick(SORTS)
-      return choice(r, s.worst, ['Θ(n)', 'Θ(n log n)', 'Θ(n²)', 'Θ(n + k)', 'Θ(log n)'], `Costo nel **caso pessimo** di ${s.n}?`, `${s.n}: ottimo ${s.best}, pessimo ${s.worst}.`)
+      return choice(r, s.worst, ['Θ(n)', 'Θ(n log n)', 'Θ(n²)', 'Θ(n + k)', 'Θ(log n)'], `Costo nel **caso pessimo** di ${s.n}?`, `${s.n} costa ${s.best} nel caso ottimo e ${s.worst} nel pessimo.`)
     }
     if (q === 1) {
       const s = r.pick(SORTS)
-      return choice(r, s.best, ['Θ(n)', 'Θ(n log n)', 'Θ(n²)', 'Θ(n + k)', 'Θ(1)'], `Costo nel **caso ottimo** di ${s.n}?`, `${s.n}: ottimo ${s.best}. InsertionSort è l'unico adattivo che scende a Θ(n) su array già ordinato.`)
+      return choice(r, s.best, ['Θ(n)', 'Θ(n log n)', 'Θ(n²)', 'Θ(n + k)', 'Θ(1)'], `Costo nel **caso ottimo** di ${s.n}?`, `${s.n} nel caso ottimo costa ${s.best}. InsertionSort è l'unico adattivo che scende a Θ(n) su array già ordinato.`)
     }
     if (q === 2) {
       const yes = r.pick(SORTS.filter((s) => s.stable))
-      return choice(r, yes.n, SORTS.filter((s) => !s.stable).map((s) => s.n), 'Quale di questi algoritmi è **stabile**?', 'Stabili: InsertionSort, MergeSort, CountingSort (versione per chiavi), RadixSort. Non stabili: SelectionSort, QuickSort, HeapSort.')
+      return choice(r, yes.n, SORTS.filter((s) => !s.stable).map((s) => s.n), 'Quale di questi algoritmi è **stabile**?', 'Sono stabili InsertionSort, MergeSort, CountingSort nella versione per chiavi e RadixSort. Non lo sono SelectionSort, QuickSort e HeapSort.')
     }
     if (q === 3) {
       const no = SORTS.find((s) => s.n === 'MergeSort')!
       return choice(r, no.n, SORTS.filter((s) => s.inplace).map((s) => s.n), 'Quale di questi algoritmi **non** è in place?', 'MergeSort usa l’array ausiliario B di dimensione Θ(n).')
     }
     const scen = r.pick([
-      { q: 'QuickSort (pivot = ultimo elemento) su un array **già ordinato**', a: 'Θ(n²)', w: 'Partizioni completamente sbilanciate a ogni chiamata: T(n) = T(n−1) + Θ(n).' },
-      { q: 'InsertionSort su un array **ordinato al contrario**', a: 'Θ(n²)', w: 'Ogni elemento scorre fino in testa: Σ(i−1) scambi.' },
+      { q: 'QuickSort (pivot = ultimo elemento) su un array **già ordinato**', a: 'Θ(n²)', w: 'Le partizioni sono sbilanciate a ogni chiamata, e T(n) = T(n−1) + Θ(n).' },
+      { q: 'InsertionSort su un array **ordinato al contrario**', a: 'Θ(n²)', w: 'Ogni elemento scorre fino in testa, con Σ(i−1) scambi.' },
       { q: 'InsertionSort su un array **già ordinato**', a: 'Θ(n)', w: 'Il while fa un solo confronto per iterazione.' },
       { q: 'MergeSort su un array **già ordinato**', a: 'Θ(n log n)', w: 'MergeSort divide sempre a metà, indipendentemente dai valori.' },
       { q: 'SelectionSort su un array **già ordinato**', a: 'Θ(n²)', w: 'La ricerca del minimo scorre comunque tutta la parte non ordinata.' },
@@ -373,7 +373,7 @@ const sortProps: Generator = {
 const stackQueueEx: Generator = {
   id: 'stack-queue',
   chapter: 4,
-  name: 'Pile e code: valori restituiti',
+  name: 'Pile e code, valori restituiti',
   level: 1,
   algo: 'stack-queue',
   gen(r) {
@@ -398,10 +398,10 @@ const stackQueueEx: Generator = {
       out.push(kind === 'pila' ? ds.pop()! : ds.shift()!)
     }
     return {
-      prompt: `Su una ${kind} inizialmente vuota si eseguono:\n\n\`${ops.join(', ')}\`\n\nScrivi, in ordine, i valori restituiti dalle ${kind === 'pila' ? 'pop' : 'dequeue'}.`,
+      prompt: `Parti da una ${kind} vuota ed esegui queste operazioni.\n\n\`${ops.join(', ')}\`\n\nScrivi, in ordine, i valori restituiti dalle ${kind === 'pila' ? 'pop' : 'dequeue'}.`,
       kind: 'sequence',
       answer: out,
-      explain: `${kind === 'pila' ? 'LIFO: esce l’ultimo entrato.' : 'FIFO: esce il primo entrato.'} Valori: ${seq(out)}.`,
+      explain: `${kind === 'pila' ? 'Dalla pila esce l’ultimo entrato.' : 'Dalla coda esce il primo entrato.'} I valori sono ${seq(out)}.`,
     }
   },
 }
@@ -423,14 +423,14 @@ const dictCosts: Generator = {
     const d = r.pick(DICT)
     const op = r.pick(['search', 'insert', 'del'] as const)
     const name = { search: 'search', insert: 'insert', del: 'delete' }[op]
-    return choice(r, d[op], ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], `Costo (caso pessimo, salvo diversa indicazione) di **${name}** in un dizionario realizzato con **${d.s}**?`, `${d.s}: search ${d.search}, insert ${d.insert}, delete ${d.del}. Nell'array ordinato l'inserimento deve spostare gli elementi; nella lista/array non ordinato si inserisce in coda/testa (senza controllo duplicati).`)
+    return choice(r, d[op], ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], `Costo (caso pessimo, salvo diversa indicazione) di **${name}** in un dizionario realizzato con **${d.s}**?`, `Nel caso di ${d.s} search costa ${d.search}, insert ${d.insert} e delete ${d.del}. Nell'array ordinato chi inserisce deve spostare gli elementi. Nella lista e nell'array non ordinato si inserisce in testa o in coda, senza controllare i duplicati.`)
   },
 }
 
 const dynArrayEx: Generator = {
   id: 'dyn-array',
   chapter: 4,
-  name: 'Array dinamico: costo delle copie',
+  name: 'Array dinamico, costo delle copie',
   level: 2,
   algo: 'dynamic-array',
   gen(r) {
@@ -447,7 +447,7 @@ const dynArrayEx: Generator = {
       prompt: `Un array dinamico parte con capacità 1 e **raddoppia** quando è pieno (copiando tutti gli elementi). Quanti elementi vengono copiati in totale con **${n}** push consecutive?`,
       kind: 'number',
       answer: copies,
-      explain: `Le copie avvengono alle capacità 1, 2, 4, …: totale ${copies} < ${n}. Per questo il costo ammortizzato è O(1).`,
+      explain: `Le copie avvengono alle capacità 1, 2, 4, … e in tutto sono ${copies}, meno del doppio delle ${n} push. Per questo il costo ammortizzato è O(1).`,
     }
   },
 }
@@ -491,7 +491,7 @@ const traversalEx: Generator = {
     const T = buildBST(distinctInts(r, r.int(7, 10), 1, 50))
     const kind = r.pick(['pre', 'post', 'bfs', 'pre', 'post'])
     const ans = orderOf(T, kind)
-    return { prompt: `Scrivi la visita in **${VNAME[kind]}** dell'albero.`, view: snapshot(T), kind: 'sequence', answer: ans, explain: `${kind === 'pre' ? 'Radice, sinistro, destro.' : kind === 'post' ? 'Sinistro, destro, radice.' : 'Livello per livello, da sinistra.'} Risultato: ${seq(ans)}.` }
+    return { prompt: `Scrivi la visita in **${VNAME[kind]}** dell'albero.`, view: snapshot(T), kind: 'sequence', answer: ans, explain: `${kind === 'pre' ? 'Radice, sinistro, destro.' : kind === 'post' ? 'Sinistro, destro, radice.' : 'Livello per livello, da sinistra.'} Il risultato è ${seq(ans)}.` }
   },
 }
 
@@ -507,10 +507,10 @@ const bstBuild: Generator = {
     const ask = r.pick(['pre', 'post', 'height'])
     if (ask === 'height') {
       const h = recomputeHeights(T.root)
-      return { prompt: `Inserisci in un BST inizialmente vuoto le chiavi ${keys.join(', ')}. Qual è l'altezza dell'albero (un solo nodo = altezza 0)?`, kind: 'number', answer: h, explain: `Disegna l'albero: il cammino più lungo radice-foglia ha ${h} archi.` }
+      return { prompt: `Inserisci in un BST inizialmente vuoto le chiavi ${keys.join(', ')}. Qual è l'altezza dell'albero (un solo nodo = altezza 0)?`, kind: 'number', answer: h, explain: `Se disegni l'albero, il cammino più lungo dalla radice a una foglia ha ${h} archi.` }
     }
     const ans = orderOf(T, ask)
-    return { prompt: `Inserisci in un BST inizialmente vuoto le chiavi, in quest'ordine:\n\n\`${keys.join(', ')}\`\n\nScrivi la visita in **${VNAME[ask]}** dell'albero ottenuto.`, kind: 'sequence', answer: ans, explain: `La prima chiave (${keys[0]}) è la radice; ogni chiave scende a sinistra se minore, a destra se maggiore. ${VNAME[ask]}: ${seq(ans)}.` }
+    return { prompt: `Parti da un BST vuoto e inserisci le chiavi in quest'ordine.\n\n\`${keys.join(', ')}\`\n\nScrivi la visita in **${VNAME[ask]}** dell'albero ottenuto.`, kind: 'sequence', answer: ans, explain: `La prima chiave (${keys[0]}) è la radice. Ogni altra chiave scende a sinistra se è minore, a destra se è maggiore. La visita in ${VNAME[ask]} è ${seq(ans)}.` }
   },
 }
 
@@ -540,7 +540,7 @@ const bstDeleteEx: Generator = {
     else if (p.left === target) p.left = c
     else p.right = c
     const ans = preorderKeys(T.root)
-    return { prompt: `Cancella **${k}** dal BST (se ha due figli usa il **predecessore**) e scrivi la visita in pre-ordine del risultato.`, view, kind: 'sequence', answer: ans, explain: `${twoKids.includes(v) ? `${k} ha due figli: lo sostituisce il predecessore (massimo del sottoalbero sinistro), che viene poi staccato.` : `${k} ha al più un figlio: il figlio prende il suo posto.`} Pre-ordine: ${seq(ans)}.` }
+    return { prompt: `Cancella **${k}** dal BST (se ha due figli usa il **predecessore**) e scrivi la visita in pre-ordine del risultato.`, view, kind: 'sequence', answer: ans, explain: `${twoKids.includes(v) ? `${k} ha due figli. Al suo posto va il predecessore, cioè il massimo del sottoalbero sinistro, che poi si stacca.` : `${k} ha al più un figlio, che prende il suo posto.`} In pre-ordine si legge ${seq(ans)}.` }
   },
 }
 
@@ -557,7 +557,7 @@ const bstSuccPred: Generator = {
     const cand = nodes.filter((n) => (which === 'successore' ? successor(n) : predecessor(n)))
     const v = r.pick(cand)
     const ans = (which === 'successore' ? successor(v) : predecessor(v))!.key
-    return { prompt: `Qual è il **${which}** di ${v.key} nel BST?`, view: snapshot(T, { [v.id]: 'active' as Tone }), kind: 'number', answer: ans, explain: which === 'successore' ? (v.right ? 'Ha un figlio destro: minimo del sottoalbero destro.' : 'Nessun figlio destro: risali finché arrivi da un figlio sinistro.') + ` Risposta: ${ans}.` : (v.left ? 'Ha un figlio sinistro: massimo del sottoalbero sinistro.' : 'Nessun figlio sinistro: risali finché arrivi da un figlio destro.') + ` Risposta: ${ans}.` }
+    return { prompt: `Qual è il **${which}** di ${v.key} nel BST?`, view: snapshot(T, { [v.id]: 'active' as Tone }), kind: 'number', answer: ans, explain: which === 'successore' ? (v.right ? 'Ha un figlio destro, quindi è il minimo del sottoalbero destro.' : 'Non ha un figlio destro, quindi risali finché arrivi da un figlio sinistro.') + ` È ${ans}.` : (v.left ? 'Ha un figlio sinistro, quindi è il massimo del sottoalbero sinistro.' : 'Non ha un figlio sinistro, quindi risali finché arrivi da un figlio destro.') + ` È ${ans}.` }
   },
 }
 
@@ -578,7 +578,7 @@ const reconstruct: Generator = {
     for (const key of pre) name.set(key, perm[k++])
     const lab = (arr: number[]) => arr.map((x) => name.get(x)!)
     const post = lab(orderOf(T, 'post'))
-    return { prompt: `Un albero binario (non di ricerca) ha:\n\n- pre-ordine: \`${lab(pre).join(' ')}\`\n- in-ordine: \`${lab(orderOf(T, 'in')).join(' ')}\`\n\nScrivi la visita in **post-ordine**.`, kind: 'sequence', answer: post, explain: `Il primo del pre-ordine è la radice; nell'in-ordine separa i due sottoalberi; ricorri. Post-ordine: ${seq(post)}.` }
+    return { prompt: `Di un albero binario (non di ricerca) conosci due visite.\n\n- in pre-ordine \`${lab(pre).join(' ')}\`\n- in in-ordine \`${lab(orderOf(T, 'in')).join(' ')}\`\n\nScrivi la visita in **post-ordine**.`, kind: 'sequence', answer: post, explain: `Il primo del pre-ordine è la radice, che nell'in-ordine separa i due sottoalberi. Poi si ripete su ciascuno. In post-ordine viene ${seq(post)}.` }
   },
 }
 
@@ -603,7 +603,7 @@ const avlImbalance: Generator = {
       let type = ''
       avlInsert(T, keys[keys.length - 1], (k, d) => { if (k === 'unbalanced') type = imbalanceType(d) })
       if (!type || !ok) continue
-      return choice(r, type, ['SS', 'SD', 'DS', 'DD'], `Nell'AVL in figura (i numeri sono i fattori di bilanciamento) si inserisce **${keys[keys.length - 1]}**. Che sbilanciamento si crea?`, `Dopo l'inserimento il primo antenato con |β| = 2 ha uno sbilanciamento ${type}: ${type === 'SS' ? 'rotazione destra' : type === 'DD' ? 'rotazione sinistra' : type === 'SD' ? 'rotazione sinistra sul figlio, poi destra' : 'rotazione destra sul figlio, poi sinistra'}.`, before)
+      return choice(r, type, ['SS', 'SD', 'DS', 'DD'], `Nell'AVL in figura (i numeri sono i fattori di bilanciamento) si inserisce **${keys[keys.length - 1]}**. Che sbilanciamento si crea?`, `Dopo l'inserimento il primo antenato con |β| = 2 ha uno sbilanciamento ${type}, e serve una ${type === 'SS' ? 'rotazione destra' : type === 'DD' ? 'rotazione sinistra' : type === 'SD' ? 'rotazione sinistra sul figlio, poi destra' : 'rotazione destra sul figlio, poi sinistra'}.`, before)
     }
     return choice(r, 'SS', ['SD', 'DS', 'DD'], 'Inserendo 30, 20, 10 in un AVL vuoto, che sbilanciamento si crea?', 'β(30) = 2 e β(20) = 1: SS.')
   },
@@ -620,7 +620,7 @@ const avlFinal: Generator = {
     const T = new BST()
     keys.forEach((k) => avlInsert(T, k))
     const ans = preorderKeys(T.root)
-    return { prompt: `Inserisci in un AVL inizialmente vuoto: \`${keys.join(', ')}\`. Scrivi la visita in **pre-ordine** dell'albero finale.`, kind: 'sequence', answer: ans, explain: `Dopo ogni inserimento risali e bilancia il primo nodo con |β| = 2. Pre-ordine finale: ${seq(ans)}.` }
+    return { prompt: `Parti da un AVL vuoto e inserisci \`${keys.join(', ')}\`. Scrivi la visita in **pre-ordine** dell'albero finale.`, kind: 'sequence', answer: ans, explain: `Dopo ogni inserimento risali e bilancia il primo nodo con |β| = 2. Alla fine il pre-ordine è ${seq(ans)}.` }
   },
 }
 
@@ -639,7 +639,7 @@ const fibTree: Generator = {
     const n = r.int(N[h], N[h + 1] - 1)
     let maxH = 0
     while (N[maxH + 1] <= n) maxH++
-    return { prompt: `Qual è l'altezza **massima** che può avere un AVL con **${n}** nodi?`, kind: 'number', answer: maxH, explain: `Serve la massima h con N(h) ≤ ${n}, dove N(h) = N(h−1) + N(h−2) + 1: ${N.slice(0, maxH + 2).join(', ')} → h = ${maxH}.` }
+    return { prompt: `Qual è l'altezza **massima** che può avere un AVL con **${n}** nodi?`, kind: 'number', answer: maxH, explain: `Serve la massima h con N(h) ≤ ${n}, dove N(h) = N(h−1) + N(h−2) + 1. I valori sono ${N.slice(0, maxH + 2).join(', ')}, quindi h = ${maxH}.` }
   },
 }
 
@@ -663,7 +663,7 @@ const hashFinal: Generator = {
       const { T } = hashInsertAll(keys, m, meth.m)
       if (T.filter((x) => x !== null).length !== keys.length) continue
       const ans = T.map((x) => (x === null ? '/' : x))
-      return { prompt: `Tabella di dimensione m = ${m} con ${meth.name}. Inserisci in ordine \`${keys.join(', ')}\` e scrivi il contenuto degli slot 0..${m - 1} (usa / per gli slot vuoti).`, kind: 'sequence', answer: ans, placeholder: 'es. 10, /, /, 53, …', explain: `Tabella finale: ${seq(ans)}.` }
+      return { prompt: `Tabella di dimensione m = ${m} con ${meth.name}. Inserisci in ordine \`${keys.join(', ')}\` e scrivi il contenuto degli slot 0..${m - 1} (usa / per gli slot vuoti).`, kind: 'sequence', answer: ans, placeholder: 'es. 10, /, /, 53, …', explain: `Alla fine la tabella è ${seq(ans)}.` }
     }
   },
 }
@@ -682,7 +682,7 @@ const hashSlot: Generator = {
     const last = keys.length - 1
     const prev: (number | null)[] = hashInsertAll(keys.slice(0, last), m, meth.m).T
     void T
-    return { prompt: `Tabella con m = ${m} e ${meth.name}. Lo stato attuale è in figura. In quale slot viene inserita la chiave **${keys[last]}**?`, view: { kind: 'hash', slots: prev }, kind: 'number', answer: pos[last], explain: `h'(${keys[last]}) = ${keys[last] % m}${meth.m === 'double' ? `, h₂ = ${(keys[last] % (m - 1)) + 1}` : ''}. Servono ${probes[last]} ispezioni: slot ${pos[last]}.` }
+    return { prompt: `Tabella con m = ${m} e ${meth.name}. Lo stato attuale è in figura. In quale slot viene inserita la chiave **${keys[last]}**?`, view: { kind: 'hash', slots: prev }, kind: 'number', answer: pos[last], explain: `h'(${keys[last]}) = ${keys[last] % m}${meth.m === 'double' ? `, h₂ = ${(keys[last] % (m - 1)) + 1}` : ''}. ${probes[last] === 1 ? 'Basta 1 ispezione' : `Servono ${probes[last]} ispezioni`} e si arriva allo slot ${pos[last]}.` }
   },
 }
 
@@ -695,8 +695,8 @@ const hashLoad: Generator = {
     const m = r.pick([10, 20, 50, 100])
     const n = Math.round(m * r.pick([0.5, 0.75, 0.8, 0.9]))
     const a = n / m
-    if (r.next() < 0.5) return { prompt: `Una tabella hash a indirizzamento aperto ha m = ${m} e n = ${n} chiavi. Con hashing uniforme, qual è il limite superiore al numero medio di ispezioni per una **ricerca senza successo**? (arrotonda a 1 decimale)`, kind: 'number', answer: Math.round((1 / (1 - a)) * 10) / 10, tolerance: 0.051, explain: `α = ${a}; 1/(1 − α) = ${(1 / (1 - a)).toFixed(2)}.` }
-    return { prompt: `Concatenamento con m = ${m} liste e n = ${n} chiavi. Qual è il fattore di carico α? (2 decimali)`, kind: 'number', answer: a, tolerance: 0.006, explain: `α = n/m = ${a.toFixed(2)}: lunghezza media di una lista. Ricerca media Θ(1 + α).` }
+    if (r.next() < 0.5) return { prompt: `Una tabella hash a indirizzamento aperto ha m = ${m} e n = ${n} chiavi. Con hashing uniforme, qual è il limite superiore al numero medio di ispezioni per una **ricerca senza successo**? (arrotonda a 1 decimale)`, kind: 'number', answer: Math.round((1 / (1 - a)) * 10) / 10, tolerance: 0.051, explain: `α = ${a} e 1/(1 − α) = ${(1 / (1 - a)).toFixed(2)}.` }
+    return { prompt: `Concatenamento con m = ${m} liste e n = ${n} chiavi. Qual è il fattore di carico α? (2 decimali)`, kind: 'number', answer: a, tolerance: 0.006, explain: `α = n/m = ${a.toFixed(2)} è la lunghezza media di una lista. In media una ricerca costa Θ(1 + α).` }
   },
 }
 
@@ -709,7 +709,7 @@ const hashFn: Generator = {
     if (r.next() < 0.5) {
       const k = r.int(100, 9999)
       const m = r.pick([7, 11, 13, 17, 31])
-      return { prompt: `Metodo della divisione: quanto vale h(${k}) con m = ${m}?`, kind: 'number', answer: k % m, explain: `${k} mod ${m} = ${k % m}.` }
+      return { prompt: `Con il metodo della divisione, quanto vale h(${k}) se m = ${m}?`, kind: 'number', answer: k % m, explain: `${k} mod ${m} = ${k % m}.` }
     }
     const s = r.pick(['CANE', 'SOLE', 'ALGO', 'HASH', 'DATI', 'NODO'])
     const b = r.pick([10, 26, 31])
@@ -717,7 +717,7 @@ const hashFn: Generator = {
     const val = (c: string) => c.charCodeAt(0) - 64
     let h = 0
     for (const c of s) h = (h * b + val(c)) % m
-    return { prompt: `Codifica algebrica con la regola di Horner: lettere A=1, B=2, …, Z=26, base ${b}, modulo ${m}. Calcola h("${s}") = (Σ val(cᵢ)·${b}^(L−i)) mod ${m}.`, kind: 'number', answer: h, explain: `Horner: h = 0; per ogni lettera h = (h·${b} + val) mod ${m}. Valori: ${s.split('').map(val).join(', ')} → ${h}.` }
+    return { prompt: `Usa la codifica algebrica con la regola di Horner, dove A=1, B=2, …, Z=26, la base è ${b} e il modulo è ${m}. Calcola h("${s}") = (Σ val(cᵢ)·${b}^(L−i)) mod ${m}.`, kind: 'number', answer: h, explain: `Con Horner si parte da h = 0 e per ogni lettera h = (h·${b} + val) mod ${m}. I valori delle lettere sono ${s.split('').map(val).join(', ')} e si arriva a ${h}.` }
   },
 }
 

@@ -122,7 +122,7 @@ export function Relax() {
       <svg viewBox="0 0 600 170" className="w-full" role="img" aria-label={`Arco da u a v di peso ${w}`}>
         <defs><marker id="rx-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill={INKS.ink} /></marker></defs>
         <path d="M60 85 C120 10 480 10 526 62" fill="none" stroke={INKS.lead} strokeWidth="3" strokeDasharray="4 7" />
-        <text x="300" y="24" textAnchor="middle" fontSize="16" fill={INKS.lead} fontWeight="600">strada nota finora, {dv}</text>
+        <text x="300" y="15" textAnchor="middle" fontSize="16" fill={INKS.lead} fontWeight="600">strada nota finora, {dv}</text>
         <path d="M60 85 H200" stroke={INKS.lead} strokeWidth="3" strokeDasharray="4 7" />
         <motion.line x1="248" y1="110" x2="512" y2="92" stroke={better ? INKS.ink : INKS.rule} animate={{ strokeWidth: better ? 6 : 3 }} markerEnd="url(#rx-a)" />
         <text x="380" y="134" textAnchor="middle" fontSize="22" fontWeight="700" fill={INKS.d} style={serif}>{w}</text>

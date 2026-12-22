@@ -108,7 +108,7 @@ export default function Exam() {
             <legend className="mb-2 font-display text-lg font-semibold">Capitoli <span className="text-sm font-semibold text-lead">(se non ne scegli nessuno li usiamo tutti)</span></legend>
             <div className="flex flex-wrap gap-1.5">
               {chapters.map((c) => (
-                <button key={c.n} onClick={() => setChs((s) => (s.includes(c.n) ? s.filter((x) => x !== c.n) : [...s, c.n]))} aria-pressed={chs.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(chs.includes(c.n) ? { color: chOnInk(c.n) } : {}) }}>
+                <button key={c.n} onClick={() => setChs((s) => (s.includes(c.n) ? s.filter((x) => x !== c.n) : [...s, c.n]))} aria-pressed={chs.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(chs.includes(c.n) ? { background: chInk(c.n), color: chOnInk(c.n) } : {}) }}>
                   <span className="font-mono text-xs opacity-70">{c.n}</span> {c.short}
                 </button>
               ))}

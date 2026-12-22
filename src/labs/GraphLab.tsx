@@ -321,7 +321,7 @@ export function GraphLab() {
           <h3 className="font-display text-lg font-semibold">Algoritmo</h3>
           <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Algoritmo da eseguire">
             {ALGOS.map((id) => (
-              <button key={id} role="radio" aria-checked={algoId === id} aria-pressed={algoId === id} onClick={() => (edit(), setAlgoId(id))} className="chip" style={{ ['--chip' as string]: '#86bfb6', ...(algoId === id ? { color: '#21372f' } : {}) }}>
+              <button key={id} role="radio" aria-checked={algoId === id} aria-pressed={algoId === id} onClick={() => (edit(), setAlgoId(id))} className="chip" style={{ ['--chip' as string]: '#86bfb6', ...(algoId === id ? { background: '#86bfb6', color: '#21372f' } : {}) }}>
                 {algoById[id].name.replace(/\s*\(.*\)/, '')}
               </button>
             ))}

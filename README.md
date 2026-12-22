@@ -2,49 +2,47 @@
 
 **Apri l'app:** https://danielsemmami.github.io/asd-lab/
 
-App per studiare **algoritmi e strutture dati**. Ci sono 14 capitoli con le lezioni, 38 algoritmi animati passo passo sullo pseudocodice ed esercizi con dati sempre diversi e la soluzione spiegata.
+Un posto tranquillo dove imparare **algoritmi e strutture dati**. Si comincia da capo, si guarda un algoritmo mentre lavora e poi si prova a farlo da soli. Ci sono 14 capitoli, 38 algoritmi animati ed esercizi con numeri sempre diversi, ognuno con la sua spiegazione.
 
-## Cosa c'è dentro
+## Cosa ci trovi
 
-- **14 lezioni** con formule composte in KaTeX, lettura delle formule simbolo per simbolo, figure da toccare, esempi svolti e dimostrazioni che si aprono un passo alla volta.
-- **Carte da ripassare**: 107 domande di teoria che tornano dopo 1, 3, 7, 16 e 35 giorni se le sai, il giorno dopo se le sbagli.
-- **Piano d'esame**: data dell'esame, poi lezioni, esercizi, prove e simulazioni divisi nei giorni che restano. Si ricalcola ogni mattina.
-- **38 algoritmi animati**: ordinamento (Selection, Insertion, Merge, Quick, Counting, Radix, ricerca binaria), pile/code e array dinamici, visite di alberi, BST, AVL, hash (lineare, quadratica, doppio hashing, liste), heap, HeapSort, d-heap, Union-Find, Hanoi, greedy, programmazione dinamica (zaino, Levenshtein, seam carving, sottovettore massimo, Fibonacci), Huffman, SJF, Karatsuba, BFS, DFS, componenti connesse, Kruskal, Prim, Dijkstra, Bellman-Ford, Floyd-Warshall.
-- **Tre modalità per ogni algoritmo**: spiegazione, animazione con pseudocodice evidenziato, e "Prova tu", in cui l'animazione si ferma e chiede a te il passo successivo (cliccando sulla figura).
-- **92 tipi di esercizio** generati con dati casuali e soluzione calcolata, divisi per capitolo. Le risposte a sequenza si possono costruire cliccando nodi, celle e archi; alcuni esercizi si risolvono trascinando gli elementi nell'ordine giusto. Si può chiedere di insistere su quelli che si sbagliano.
-- **Sfida del giorno**: sei esercizi da capitoli diversi, uguali per tutti nello stesso giorno, con calendario, serie di giorni consecutivi e recupero degli ultimi 60 giorni. Ogni giorno ci sono anche tre missioni con XP da riscuotere.
-- **Sfida della settimana**: dieci esercizi a tempo su un tema che cambia ogni lunedì.
-- **Arena**, dodici giochi per ripassare:
-  - *Testa a testa*: due giocatori sullo stesso telefono, uno di fronte all'altro (sul PC, due mani sulla stessa tastiera).
-  - *Tombola dei costi*: il banco chiama un'operazione, tu segni il costo sulla cartella.
-  - *Scala di crescita*: ogni funzione va infilata al gradino giusto.
-  - *Dimostrazioni a pezzi*: 20 dimostrazioni da rimettere in ordine, con passi falsi da riconoscere.
-  - *Caccia al bug*: una riga dello pseudocodice è sbagliata, va trovata e corretta.
-  - *Codice a pezzi*: le righe di un algoritmo sono in disordine, con qualche intrusa, e vanno rimontate.
-  - *La pila*: ogni risposta giusta fa push, ogni errore fa pop di tre fogli.
-  - *Contro il fantasma*: otto esercizi per battere il proprio tempo migliore.
-  - *Algoritmo misterioso*: cinque indizi, uno nuovo ogni giorno.
-  - *Complessità lampo*, *Indovina l'ordinamento* e *Vero o falso a raffica*.
-- **Libretto**: una prova a tempo per ognuno dei 14 capitoli, voto in trentesimi da accettare o rifiutare, media e voto di partenza su 110.
-- **Simulazione d'esame** a tempo, con voto in trentesimi, correzione e risultati per capitolo.
-- **Laboratori**: editor di grafi su cui far girare gli algoritmi sui grafi, playground di BST/AVL/heap/Union-Find, gara degli ordinamenti con grafico delle operazioni, esperimento sul pivot di QuickSort, collisioni hash misurate contro i limiti teorici.
-- **Mappa dei capitoli**: i 14 capitoli come grafo dei prerequisiti, con la padronanza raggiunta e il prossimo capitolo consigliato.
-- **Ricerca rapida**: `Ctrl K` (o `/`) apre algoritmi, esercizi, capitoli, giochi e laboratori.
-- **Strumenti nei capitoli**: crescita delle funzioni, Master Theorem, coda circolare, alberi di Fibonacci, rappresentazioni dei grafi, regole del taglio e del ciclo; tabella dei costi con modalità ripasso.
-- **Rilassamento**: tavola generativa (p5.js) fatta di onde di Dijkstra, con parametri, semi e download PNG. La filosofia è in [`arte/RILASSAMENTO.md`](arte/RILASSAMENTO.md); `public/arte/rilassamento.html` è la versione autonoma, generata da `npm run art`.
-- **Progressi**: XP, livelli, serie, traguardi, calendario di studio e padronanza per capitolo, salvati nel proprio account e sul dispositivo.
+**Per imparare**
+
+- Ogni capitolo ha una lezione con esempi presi dalla vita di tutti i giorni, figure da toccare e dimostrazioni che si aprono un passo alla volta. Le formule si possono far leggere simbolo per simbolo.
+- Gli algoritmi si guardano passo passo accanto allo pseudocodice. Con *Prova tu* l'animazione si ferma e chiede a te la mossa successiva. Dentro trovi gli ordinamenti e la ricerca binaria, pile, code e array dinamici, alberi di ricerca e AVL, tabelle hash, heap e Union-Find, Hanoi, algoritmi greedy e programmazione dinamica, Huffman, Karatsuba, le visite dei grafi, gli alberi di copertura e i cammini minimi.
+- Le carte sono 107 domande di teoria. Quelle che sai tornano dopo 1, 3, 7, 16 e 35 giorni, quelle che sbagli il giorno dopo.
+- Nei laboratori disegni un grafo e ci fai girare sopra un algoritmo, costruisci alberi e heap, fai correre gli ordinamenti uno contro l'altro e riempi una tabella hash.
+- La tabella dei costi si può anche coprire, per vedere se te li ricordi.
+
+**Per esercitarti**
+
+- I tipi di esercizio sono 92, divisi per capitolo. Molte risposte si danno toccando nodi, celle e archi, altre trascinando i pezzi nell'ordine giusto. Si può chiedere di insistere su quelli che sbagli.
+- Ogni giorno ci sono sei esercizi uguali per tutti e tre piccole missioni. Se salti un giorno puoi recuperarlo entro 60.
+- Ogni lunedì cambia il tema della sfida della settimana, che ha dieci esercizi a tempo.
+- I giochi sono dodici. In *Testa a testa* si gioca in due con un telefono solo, nella *Tombola dei costi* si segnano i costi sulla cartella, in *Caccia al bug* si cerca la riga sbagliata, in *Dimostrazioni a pezzi* si rimettono in ordine 20 dimostrazioni. Gli altri sono *La pila*, *Codice a pezzi*, *Scala di crescita*, *Contro il fantasma*, *Complessità lampo*, *Algoritmo misterioso*, *Indovina l'ordinamento* e *Vero o falso*.
+
+**Per arrivare pronti all'esame**
+
+- Il piano di studio parte dalla data dell'esame e divide lezioni, esercizi e prove nei giorni che restano. Si aggiorna ogni mattina.
+- Nel libretto c'è una prova a tempo per ognuno dei 14 capitoli, con un voto in trentesimi che puoi accettare o rifiutare.
+- La prova d'esame ha il numero di esercizi e la durata che scegli, e alla fine mostra la correzione e i capitoli da rivedere.
+- I progressi si salvano nel tuo account e sul dispositivo.
+
+C'è anche un *Disegno che cresce*, un quadro fatto con le onde dell'algoritmo di Dijkstra. È costruito con p5.js, si può regolare e scaricare come immagine. L'idea da cui nasce è raccontata in [`arte/RILASSAMENTO.md`](arte/RILASSAMENTO.md), e `npm run art` genera la versione che funziona da sola, `public/arte/rilassamento.html`.
+
+Sul computer `Ctrl K` (o `/`) apre la ricerca.
 
 ## Sul telefono
 
-L'app si installa dal browser, senza passare da uno store. Una volta pubblicato il sito:
+L'app si installa dal browser, senza passare da uno store.
 
-- **Android, Chrome**: apri l'indirizzo e tocca *Installa*, nella pagina iniziale o in *App per il telefono*. In alternativa: menu con i tre puntini, *Aggiungi a schermata Home*, *Installa*.
-- **iPhone, Safari**: *Condividi*, *Aggiungi alla schermata Home*.
-- **PC, Chrome o Edge**: l'icona di installazione nella barra degli indirizzi.
+- Su **Android** con Chrome apri l'indirizzo e tocca *Installa*, nella pagina iniziale o nella pagina dedicata al telefono. Se non lo vedi, apri il menu con i tre puntini, poi *Aggiungi a schermata Home* e *Installa*.
+- Su **iPhone** con Safari tocca *Condividi* e poi *Aggiungi alla schermata Home*.
+- Sul **PC** con Chrome o Edge c'è l'icona di installazione nella barra degli indirizzi.
 
-Dopo la prima apertura funziona anche senza connessione. Quando pubblichi una versione nuova, l'app se ne accorge e propone di aggiornarsi.
+Dopo la prima apertura funziona anche senza connessione. Quando esce una versione nuova l'app se ne accorge e propone di aggiornarsi.
 
-Al primo avvio si entra con il proprio account e i progressi sono già lì. Senza connessione si studia lo stesso: al ritorno della rete le due copie si uniscono.
+Al primo avvio si entra con il proprio account e i progressi sono già lì. Senza connessione si studia lo stesso, e quando torna la rete le due copie si uniscono.
 
 ## Account
 
@@ -115,4 +113,4 @@ Non aprire `dist/index.html` con un doppio clic: serve un server, per esempio `n
 
 ## Tecnologie
 
-React 18, TypeScript, Vite, Tailwind CSS 4, Framer Motion, Lucide React, KaTeX, d3-scale/d3-shape/d3-force, p5.js, qrcode-generator, Vitest. Caratteri: Anybody, Recursive e Literata (via Fontsource, inclusi nel build). Il service worker è generato da `scripts/offline.mjs`.
+React 18, TypeScript, Vite, Tailwind CSS 4, Framer Motion, Lucide React, KaTeX, d3-scale/d3-shape/d3-force, p5.js, qrcode-generator, Vitest. I caratteri sono Literata e Atkinson Hyperlegible, presi da Fontsource e inclusi nel build. Il service worker è generato da `scripts/offline.mjs`.

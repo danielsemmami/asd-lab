@@ -527,7 +527,7 @@ export const levenshtein: Algorithm = {
         const val = Math.min((L[i - 1][j] as number) + 1, (L[i][j - 1] as number) + 1, (L[i - 1][j - 1] as number) + c)
         const ask = asks < 8 && (i * 7 + j * 3) % 4 === 0
         if (ask) asks++
-        R.push(view({ [`${i},${j}`]: 'active', [`${i - 1},${j}`]: 'compare', [`${i},${j - 1}`]: 'compare', [`${i - 1},${j - 1}`]: 'compare' }), `L[${i},${j}]: ${a[i - 1]} ${c ? '≠' : '='} ${b[j - 1]} → c = ${c}.`, 7, { i, j, c }, ask ? { type: 'number', prompt: `Quanto vale L[${i}, ${j}]?`, answer: val, hint: `min(${L[i - 1][j]} + 1, ${L[i][j - 1]} + 1, ${L[i - 1][j - 1]} + ${c})` } : undefined)
+        R.push(view({ [`${i},${j}`]: 'active', [`${i - 1},${j}`]: 'compare', [`${i},${j - 1}`]: 'compare', [`${i - 1},${j - 1}`]: 'compare' }), `Per L[${i},${j}] ${c ? `${a[i - 1]} e ${b[j - 1]} sono diverse` : `le lettere sono tutte e due ${a[i - 1]}`}, quindi c = ${c}.`, 7, { i, j, c }, ask ? { type: 'number', prompt: `Quanto vale L[${i}, ${j}]?`, answer: val, hint: `min(${L[i - 1][j]} + 1, ${L[i][j - 1]} + 1, ${L[i - 1][j - 1]} + ${c})` } : undefined)
         L[i][j] = val
       }
     // cammino

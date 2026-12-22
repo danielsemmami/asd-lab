@@ -63,7 +63,7 @@ function Today() {
         {date}
       </h2>
       <div className="mt-5 grid grid-cols-1 gap-x-10 gap-y-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <div className="paper p-5 sm:p-7">
+        <div className="paper self-start p-5 sm:p-7">
           <h3 className="font-display text-2xl font-semibold leading-tight">Sei esercizi per oggi</h3>
           <p className="mt-1 text-[16.5px] text-ink-soft">
             {done ? `Li hai finiti tutti, e ${res.filter(Boolean).length} su ${DAILY_COUNT} erano giusti.` : res.length ? `Ne hai fatti ${res.length}, te ne restano ${DAILY_COUNT - res.length}.` : 'Ognuno viene da un argomento diverso. Domani ne trovi altri sei.'}

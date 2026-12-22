@@ -608,7 +608,7 @@ export const bellmanFord: Algorithm = {
           predE[e.v] = k
           mod = true
           R.push(view(k, i), `Con l’arco (${e.u},${e.v}) si ha ${fmt(D[e.u])} + ${e.w} = ${D[e.v]} < ${fmt(old)}, quindi aggiorno.`, 8, { i })
-        } else if (D[e.u] !== INF) R.push(view(k, i), `(${e.u},${e.v}): ${fmt(D[e.u])} + ${e.w} ≥ ${fmt(D[e.v])}.`, 7, { i })
+        } else if (D[e.u] !== INF) R.push(view(k, i), `Con l’arco (${e.u},${e.v}) si ha ${fmt(D[e.u])} + ${e.w} ≥ ${fmt(D[e.v])}, quindi non cambia niente.`, 7, { i })
       })
       if (!mod) {
         R.push(view(-1, i), `Nell’iterazione ${i} non è cambiato niente, quindi mi fermo prima.`, 11, { i })
@@ -693,7 +693,7 @@ export const floydWarshall: Algorithm = {
             D[x][y] = D[x][k] + D[k][y]
             changed[`${x},${y}`] = 'done'
           }
-      R.push(mv({ ...tn, ...changed }, k + 1), Object.keys(changed).length ? `Migliorate ${Object.keys(changed).length} celle (in verde).` : 'Nessun miglioramento con questo k.', 10, { k: k + 1 })
+      R.push(mv({ ...tn, ...changed }, k + 1), Object.keys(changed).length ? `${Object.keys(changed).length === 1 ? 'È migliorata una cella' : `Sono migliorate ${Object.keys(changed).length} celle`}, in verde.` : 'Nessun miglioramento con questo k.', 10, { k: k + 1 })
     }
     const neg = D.some((r, i) => r[i] < 0)
     R.push(mv(), neg ? 'Un elemento della diagonale è negativo, quindi c’è un ciclo negativo.' : 'Matrice finale delle distanze tra tutte le coppie.', 12)

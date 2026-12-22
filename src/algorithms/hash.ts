@@ -47,7 +47,7 @@ export const hashTable: Algorithm = {
   name: 'Tabelle hash',
   chapter: 7,
   important: true,
-  blurb: 'Concatenamento o indirizzamento aperto (lineare, quadratico, doppio hashing).',
+  blurb: 'Ogni chiave dice da sola in quale casella andare. Guarda cosa succede quando due chiavi scelgono la stessa, con le liste o cercando un’altra casella libera.',
   pseudo: (inp) =>
     inp.method === 'chain'
       ? ['function insert(HashTab T, Key k, Data d)', '  tmp = llsearch(T[h(k)], k)', '  if tmp ≠ NIL then', '    tmp.data = d', '  else', '    llinsert(T[h(k)], k, d)   ▷ in testa, O(1)', '  end if']
@@ -107,12 +107,12 @@ export const hashTable: Algorithm = {
         const j = probeSeq(k, i, M, meth)
         if (T[j] === null) {
           T[j] = k
-          R.push(view({ ...tried, [j]: 'done' }), `h(${k}, ${i}) = ${j}: libero → inserito.${i > 0 ? ` (${i + 1} ispezioni)` : ''}`, 6, { k, i, j })
+          R.push(view({ ...tried, [j]: 'done' }), `h(${k}, ${i}) = ${j}, lo slot è libero e ci metto ${k}.${i > 0 ? ` Sono servite ${i + 1} ispezioni.` : ''}`, 6, { k, i, j })
           break
         }
         tried[j] = 'bad'
-        R.push(view({ ...tried }), `h(${k}, ${i}) = ${j}: occupato da ${T[j]} → collisione.`, 9, { k, i, j })
-        if (i === M - 1) R.push(view(tried), 'Tabella piena: overflow.', 11)
+        R.push(view({ ...tried }), `h(${k}, ${i}) = ${j}, ma lì c’è già ${T[j]}. È una collisione.`, 9, { k, i, j })
+        if (i === M - 1) R.push(view(tried), 'La tabella è piena, è un overflow.', 11)
       }
     }
     const n = ks.length
@@ -120,27 +120,27 @@ export const hashTable: Algorithm = {
     return R.frames
   },
   costs: [
-    { op: 'Concatenamento: search', avg: 'Θ(1 + α)', worst: 'Θ(n)', note: 'α = n/m' },
-    { op: 'Concatenamento: insert', worst: 'O(1)', note: 'in testa (se non serve controllare i duplicati)' },
-    { op: 'Ind. aperto: ricerca senza successo', avg: '≤ 1/(1 − α)', worst: 'Θ(m)', note: 'hashing uniforme, α < 1' },
-    { op: 'Ind. aperto: ricerca con successo', avg: '≤ (1/α) ln(1/(1 − α))', worst: 'Θ(m)' },
+    { op: 'Concatenamento, search', avg: 'Θ(1 + α)', worst: 'Θ(n)', note: 'α = n/m' },
+    { op: 'Concatenamento, insert', worst: 'O(1)', note: 'in testa (se non serve controllare i duplicati)' },
+    { op: 'Ind. aperto, ricerca senza successo', avg: '≤ 1/(1 − α)', worst: 'Θ(m)', note: 'hashing uniforme, α < 1' },
+    { op: 'Ind. aperto, ricerca con successo', avg: '≤ (1/α) ln(1/(1 − α))', worst: 'Θ(m)' },
   ],
   explain: `## Perché
-Le tabelle ad accesso diretto (\`T[k]\`) richiedono spazio \`|U|\`. Se le chiavi effettive \`|K| ≪ |U|\` usiamo una **funzione hash** \`h: U → {0, …, m−1}\`. Due chiavi con lo stesso hash **collidono**.
+Le tabelle ad accesso diretto, in cui si va subito a \`T[k]\`, richiedono spazio \`|U|\`. Se le chiavi effettive \`|K| ≪ |U|\` usiamo una **funzione hash** \`h: U → {0, …, m−1}\`. Due chiavi con lo stesso hash **collidono**.
 
 ## Funzioni hash
-- **Divisione**: \`h(k) = k mod m\` (m primo, lontano da potenze di 2).
-- **Moltiplicazione**: \`h(k) = ⌊m · (kA mod 1)⌋\`, con \`0 < A < 1\`.
-- **Codifica algebrica** per stringhe, calcolata con la **regola di Horner**.
+- Con la **divisione** \`h(k) = k mod m\`, scegliendo m primo e lontano da potenze di 2.
+- Con la **moltiplicazione** \`h(k) = ⌊m · (kA mod 1)⌋\`, con \`0 < A < 1\`.
+- Per le stringhe si usa la **codifica algebrica**, calcolata con la **regola di Horner**.
 
 ## Concatenamento
-Ogni slot è una lista. Costo medio \`Θ(1 + α)\` con \`α = n/m\` (fattore di carico), sotto l'ipotesi di hashing uniforme semplice.
+Ogni slot è una lista. Il costo medio è \`Θ(1 + α)\`, dove \`α = n/m\` è il fattore di carico, sotto l'ipotesi di hashing uniforme semplice.
 
 ## Indirizzamento aperto
-Tutto nell'array; \`h(k, i)\` dà la sequenza di ispezione:
-- **Lineare** \`(h'(k) + i) mod m\` → **clustering primario**.
-- **Quadratica** \`(h'(k) + c₁i + c₂i²) mod m\` → **clustering secondario** (stessa partenza = stessa sequenza).
-- **Doppio hashing** \`(h₁(k) + i·h₂(k)) mod m\` → evita entrambi; \`h₂(k)\` non deve mai essere 0.
+Le chiavi stanno tutte nell'array, e \`h(k, i)\` dice quale slot provare al tentativo \`i\`.
+- L'ispezione **lineare** \`(h'(k) + i) mod m\` crea **clustering primario**.
+- Quella **quadratica** \`(h'(k) + c₁i + c₂i²) mod m\` crea **clustering secondario**, perché chi parte dallo stesso slot segue la stessa sequenza.
+- Il **doppio hashing** \`(h₁(k) + i·h₂(k)) mod m\` evita entrambi, purché \`h₂(k)\` non valga mai 0.
 
 La cancellazione mette un marcatore **Deleted**, non Nil, altrimenti si interromperebbero le ricerche.`,
 }

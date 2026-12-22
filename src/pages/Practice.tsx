@@ -98,7 +98,7 @@ export default function Practice() {
             Tutti i capitoli
           </button>
           {chapters.map((c) => (
-            <button key={c.n} onClick={() => toggleCh(c.n)} aria-pressed={selCh.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(selCh.includes(c.n) ? { color: chOnInk(c.n) } : {}) }} title={c.title}>
+            <button key={c.n} onClick={() => toggleCh(c.n)} aria-pressed={selCh.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(selCh.includes(c.n) ? { background: chInk(c.n), color: chOnInk(c.n) } : {}) }} title={c.title}>
               <span className="font-mono text-xs opacity-70">{c.n}</span> {c.short}
             </button>
           ))}

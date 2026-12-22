@@ -36,7 +36,7 @@ const heapifyEx: Generator = {
   gen(r) {
     const a = ints(r, r.int(7, 10), 1, 50)
     const h = heapifyArr(a)
-    return { prompt: `Applica **Heapify** (max-heap) all'array e scrivi l'array risultante.`, view: arrView(a, 'S'), kind: 'sequence', answer: h, explain: `FixHeap sui nodi interni dal basso: posizioni ${Math.floor(a.length / 2)}, …, 1 (è l'ordine in cui la versione ricorsiva chiama FixHeap). Risultato: ${seq(h)}.` }
+    return { prompt: `Applica **Heapify** (max-heap) all'array e scrivi l'array risultante.`, view: arrView(a, 'S'), kind: 'sequence', answer: h, explain: `Si chiama FixHeap sui nodi interni dal basso, nelle posizioni ${Math.floor(a.length / 2)}, …, 1. La versione ricorsiva arriva allo stesso heap. Il risultato è ${seq(h)}.` }
   },
 }
 
@@ -52,7 +52,7 @@ const deleteMaxEx: Generator = {
     a[0] = a[a.length - 1]
     a.pop()
     fixHeap(a, a.length, 0)
-    return { prompt: `Esegui **DeleteMax** sul max-heap (l'ultimo elemento va in radice, poi FixHeap) e scrivi l'array risultante.`, view: { kind: 'stack', views: [heapTree(h.map((v, i) => ({ id: `h${i}`, v })), h.length), arrView(h, 'S')] }, kind: 'sequence', answer: a, explain: `S[1] = ${h[h.length - 1]}, poi scende scambiandosi con il figlio maggiore. Risultato: ${seq(a)}.` }
+    return { prompt: `Esegui **DeleteMax** sul max-heap (l'ultimo elemento va in radice, poi FixHeap) e scrivi l'array risultante.`, view: { kind: 'stack', views: [heapTree(h.map((v, i) => ({ id: `h${i}`, v })), h.length), arrView(h, 'S')] }, kind: 'sequence', answer: a, explain: `S[1] = ${h[h.length - 1]}, poi scende scambiandosi con il figlio maggiore. Il risultato è ${seq(a)}.` }
   },
 }
 
@@ -70,7 +70,7 @@ const heapsortSteps: Generator = {
       ;[b[0], b[c - 1]] = [b[c - 1], b[0]]
       fixHeap(b, c - 1, 0)
     }
-    return { prompt: `L'array è già un max-heap. Esegui **${k}** iterazioni del ciclo di HeapSort (sposta S[1] in fondo, riduci l'heap, FixHeap) e scrivi l'array.`, view: arrView(a, 'S'), kind: 'sequence', answer: b, explain: `Le ultime ${k} posizioni contengono i ${k} massimi, in ordine. Risultato: ${seq(b)}.` }
+    return { prompt: `L'array è già un max-heap. Esegui **${k}** iterazioni del ciclo di HeapSort (sposta S[1] in fondo, riduci l'heap, FixHeap) e scrivi l'array.`, view: arrView(a, 'S'), kind: 'sequence', answer: b, explain: `Le ultime ${k} posizioni contengono i ${k} massimi, in ordine. Il risultato è ${seq(b)}.` }
   },
 }
 
@@ -88,7 +88,7 @@ const heapIndex: Generator = {
       return { prompt: `In un ${d}-heap memorizzato su array (indici da 1, radice in 1), qual è l'indice del **padre** del nodo in posizione ${i}?`, kind: 'number', answer: p, explain: `padre(i) = ⌈(i − 1)/d⌉ = ⌊(i − 2)/d⌋ + 1 = ${p}.` }
     }
     const first = d * (i - 1) + 2
-    return { prompt: `In un ${d}-heap su array (indici da 1), qual è l'indice del **primo figlio** del nodo in posizione ${i}?`, kind: 'number', answer: first, explain: `I figli di i occupano le posizioni da d(i − 1) + 2 a di + 1: ${first}..${d * i + 1}.${d === 2 ? ' Per d = 2 è il classico 2i.' : ''}` }
+    return { prompt: `In un ${d}-heap su array (indici da 1), qual è l'indice del **primo figlio** del nodo in posizione ${i}?`, kind: 'number', answer: first, explain: `I figli di i occupano le posizioni da d(i − 1) + 2 a di + 1, cioè da ${first} a ${d * i + 1}.${d === 2 ? ' Per d = 2 è il classico 2i.' : ''}` }
   },
 }
 
@@ -117,7 +117,7 @@ const KN: Record<UFKind, string> = { qf: 'QuickFind', qfw: 'QuickFind con eurist
 const ufFind: Generator = {
   id: 'uf-find',
   chapter: 9,
-  name: 'Union-Find: chi è il rappresentante',
+  name: 'Union-Find, chi è il rappresentante',
   level: 2,
   algo: 'union-find',
   gen(r) {
@@ -128,7 +128,7 @@ const ufFind: Generator = {
     for (const o of ops) if (o.t === 'u') u.union(u.find(o.a).root, u.find(o.b).root)
     const x = r.int(1, n)
     const ans = u.find(x).root
-    return { prompt: `Struttura **${KN[kind]}** con makeSet(1..${n}). Si eseguono (ogni union(x, y) unisce gli insiemi di x e y, cioè union(find(x), find(y))):\n\n\`${opsToString(ops)}\`\n\nQuanto vale **find(${x})**?`, kind: 'number', answer: ans, explain: kind === 'qfw' ? 'Le foglie dell’insieme più piccolo passano al più grande (a parità vince il primo).' : kind === 'qur' ? 'La radice di rango minore va sotto l’altra; a parità vince la prima e il suo rango cresce.' : 'Per convenzione il rappresentante dell’unione è quello del primo insieme.' }
+    return { prompt: `Con la struttura **${KN[kind]}** parti da makeSet(1..${n}) ed esegui queste operazioni. Ogni union(x, y) unisce gli insiemi di x e y, cioè fa union(find(x), find(y)).\n\n\`${opsToString(ops)}\`\n\nQuanto vale **find(${x})**?`, kind: 'number', answer: ans, explain: kind === 'qfw' ? 'Le foglie dell’insieme più piccolo passano al più grande (a parità vince il primo).' : kind === 'qur' ? 'La radice di rango minore va sotto l’altra. A parità resta la prima e il suo rango cresce.' : 'Per convenzione il rappresentante dell’unione è quello del primo insieme.' }
   },
 }
 
@@ -146,7 +146,7 @@ const ufHeight: Generator = {
     for (const o of ops) if (o.t === 'u') u.union(u.find(o.a).root, u.find(o.b).root)
     let h = 0
     for (let x = 1; x <= n; x++) h = Math.max(h, u.find(x).path.length - 1)
-    return { prompt: `**${KN[kind]}**, makeSet(1..${n}), poi \`${opsToString(ops)}\` (union sugli insiemi di x e y). Qual è l'altezza massima tra gli alberi ottenuti?`, kind: 'number', answer: h, explain: kind === 'qur' ? `Con l'euristica sul rango l'altezza resta ≤ log₂ n. Altezza: ${h}.` : `Senza euristiche gli alberi possono allungarsi. Altezza: ${h}.` }
+    return { prompt: `**${KN[kind]}**, makeSet(1..${n}), poi \`${opsToString(ops)}\` (union sugli insiemi di x e y). Qual è l'altezza massima tra gli alberi ottenuti?`, kind: 'number', answer: h, explain: kind === 'qur' ? `Con l'euristica sul rango l'altezza resta ≤ log₂ n. Qui è ${h}.` : `Senza euristiche gli alberi possono allungarsi. Qui l'altezza è ${h}.` }
   },
 }
 
@@ -164,7 +164,7 @@ const ufCosts: Generator = {
       { q: 'find in QuickUnion con euristica sul rango', a: 'O(log n)' },
       { q: 'union in QuickFind con euristica sul peso (ammortizzato)', a: 'O(log n)' },
     ])
-    return choice(r, t.a, ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], `Costo nel caso pessimo di **${t.q}**?`, 'QuickFind: find O(1), union O(n) (peso: O(log n) ammortizzato). QuickUnion: union O(1), find O(n) (rango: O(log n)).')
+    return choice(r, t.a, ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], `Costo nel caso pessimo di **${t.q}**?`, 'Con QuickFind find costa O(1) e union O(n), che con l’euristica sul peso diventa O(log n) ammortizzato. Con QuickUnion union costa O(1) e find O(n), che con l’euristica sul rango diventa O(log n).')
   },
 }
 
@@ -199,7 +199,7 @@ function greedyCoins(R: number, v: number[]) {
 const restoEx: Generator = {
   id: 'resto',
   chapter: 10,
-  name: 'Resto: greedy vs programmazione dinamica',
+  name: 'Resto, greedy o programmazione dinamica',
   level: 2,
   algo: 'imbianchino',
   gen(r) {
@@ -207,9 +207,9 @@ const restoEx: Generator = {
     const L = r.int(9, 30)
     const dp = minCoinsDP(L, v)
     const gr = greedyCoins(L, v)
-    if (r.next() < 0.5) return { prompt: `Tagli disponibili: {${v.join(', ')}} (quantità illimitata). Qual è il **minimo** numero di pezzi per ottenere esattamente **${L}**? (scrivi -1 se impossibile)`, kind: 'number', answer: dp === INF ? -1 : dp, explain: `DP: m[0] = 0, m[l] = min(1 + m[l − v]) su v ≤ l. m[${L}] = ${dp === INF ? '∞' : dp}. Il greedy darebbe ${gr < 0 ? 'nessuna soluzione' : gr}.` }
+    if (r.next() < 0.5) return { prompt: `Hai i tagli {${v.join(', ')}}, quanti ne vuoi per tipo. Qual è il **minimo** numero di pezzi per arrivare esattamente a **${L}**? Scrivi -1 se non si può.`, kind: 'number', answer: dp === INF ? -1 : dp, explain: `Con la programmazione dinamica m[0] = 0 e m[l] = min(1 + m[l − v]) su v ≤ l. Qui m[${L}] = ${dp === INF ? '∞' : dp}. Il greedy darebbe ${gr < 0 ? 'nessuna soluzione' : gr}.` }
     const optimal = gr >= 0 && gr === dp
-    return choice(r, optimal ? 'Sì, è ottimo' : 'No', ['Sì, è ottimo', 'No'], `Con tagli {${v.join(', ')}} e resto **${L}**, l'algoritmo greedy (prendi sempre il taglio più grande) trova la soluzione ottima?`, `Greedy: ${gr < 0 ? 'si blocca senza soluzione' : `${gr} pezzi`}. Ottimo (DP): ${dp === INF ? 'impossibile' : `${dp} pezzi`}.`)
+    return choice(r, optimal ? 'Sì, è ottimo' : 'No', ['Sì, è ottimo', 'No'], `Con tagli {${v.join(', ')}} e resto **${L}**, l'algoritmo greedy (prendi sempre il taglio più grande) trova la soluzione ottima?`, `Il greedy ${gr < 0 ? 'si blocca senza soluzione' : `usa ${gr} pezzi`}. ${dp === INF ? 'Con la programmazione dinamica si vede che è impossibile' : `L’ottimo, trovato con la programmazione dinamica, è ${dp} pezzi`}.`)
   },
 }
 
@@ -228,9 +228,9 @@ const knapsackEx: Generator = {
     if (r.next() < 0.35) {
       const i = r.int(1, n)
       const j = r.int(1, P)
-      return { prompt: `Oggetti (peso, valore): ${p.map((x, k) => `${k + 1}=(${x}, ${v[k]})`).join(', ')}, capacità P = ${P}. Nella tabella della DP, quanto vale **V[${i}, ${j}]**?`, kind: 'number', answer: V[i][j], explain: `V[i, j] = max(V[i−1, j], V[i−1, j − p[i]] + v[i]) se p[i] ≤ j. V[${i}, ${j}] = ${V[i][j]}.` }
+      return { prompt: `Gli oggetti, scritti come (peso, valore), sono ${p.map((x, k) => `${k + 1}=(${x}, ${v[k]})`).join(', ')} e lo zaino ha capacità P = ${P}. Nella tabella della DP, quanto vale **V[${i}, ${j}]**?`, kind: 'number', answer: V[i][j], explain: `V[i, j] = max(V[i−1, j], V[i−1, j − p[i]] + v[i]) se p[i] ≤ j. V[${i}, ${j}] = ${V[i][j]}.` }
     }
-    return { prompt: `Oggetti (peso, valore): ${p.map((x, k) => `${k + 1}=(${x}, ${v[k]})`).join(', ')}. Capacità **P = ${P}**, ogni oggetto al massimo una volta. Qual è il valore massimo trasportabile?`, kind: 'number', answer: V[n][P], explain: `Riempi V[i, j] riga per riga. V[${n}, ${P}] = ${V[n][P]}.` }
+    return { prompt: `Gli oggetti, scritti come (peso, valore), sono ${p.map((x, k) => `${k + 1}=(${x}, ${v[k]})`).join(', ')}. Lo zaino ha capacità **P = ${P}** e ogni oggetto si prende al massimo una volta. Qual è il valore massimo che puoi portare?`, kind: 'number', answer: V[n][P], explain: `Riempi V[i, j] riga per riga. V[${n}, ${P}] = ${V[n][P]}.` }
   },
 }
 
@@ -251,7 +251,7 @@ const maxSubEx: Generator = {
       best = Math.max(best, cur)
     }
     if (r.next() < 0.4) return { prompt: `Scrivi l'array \`S\` della programmazione dinamica (S[i] = max somma di un sottovettore che termina in i).`, view: arrView(V, 'V'), kind: 'sequence', answer: S, explain: `S[1] = V[1], S[i] = max(S[i−1] + V[i], V[i]). S = ${seq(S)}.` }
-    return { prompt: `Qual è la somma massima di un sottovettore non vuoto di elementi contigui?`, view: arrView(V, 'V'), kind: 'number', answer: best, explain: `Con S[i] = max(S[i−1] + V[i], V[i]): S = ${seq(S)}, massimo ${best}.` }
+    return { prompt: `Qual è la somma massima di un sottovettore non vuoto di elementi contigui?`, view: arrView(V, 'V'), kind: 'number', answer: best, explain: `Con S[i] = max(S[i−1] + V[i], V[i]) si ottiene S = ${seq(S)}, e il massimo è ${best}.` }
   },
 }
 
@@ -265,14 +265,14 @@ const levEx: Generator = {
   gen(r) {
     const [a, b] = r.sample(WORDS, 2)
     const L = levTable(a, b)
-    return { prompt: `Calcola la distanza di edit (Levenshtein) tra **${a}** e **${b}**.`, kind: 'number', answer: L[a.length][b.length], explain: `L[i, j] = min(L[i−1, j] + 1, L[i, j−1] + 1, L[i−1, j−1] + [S[i] ≠ T[j]]). Risultato: ${L[a.length][b.length]}.` }
+    return { prompt: `Calcola la distanza di edit (Levenshtein) tra **${a}** e **${b}**.`, kind: 'number', answer: L[a.length][b.length], explain: `L[i, j] = min(L[i−1, j] + 1, L[i, j−1] + 1, L[i−1, j−1] + [S[i] ≠ T[j]]). Il risultato è ${L[a.length][b.length]}.` }
   },
 }
 
 const seamEx: Generator = {
   id: 'seam',
   chapter: 10,
-  name: 'Seam carving: peso minimo',
+  name: 'Seam carving, peso minimo',
   level: 2,
   algo: 'seam-carving',
   gen(r) {
@@ -282,7 +282,7 @@ const seamEx: Generator = {
     const W = E.map((row) => [...row])
     for (let i = 1; i < M; i++) for (let j = 0; j < N; j++) W[i][j] = E[i][j] + Math.min(...[j - 1, j, j + 1].filter((c) => c >= 0 && c < N).map((c) => W[i - 1][c]))
     const ans = Math.min(...W[M - 1])
-    return { prompt: `Qual è il peso della cucitura verticale di peso minimo? (un pixel per riga, colonne adiacenti tra righe consecutive)`, view: { kind: 'matrix', cells: E, rowHeads: E.map((_, i) => i + 1), colHeads: E[0].map((_, j) => j + 1) }, kind: 'number', answer: ans, explain: `W[i, j] = E[i, j] + min dei tre vicini nella riga sopra; ultima riga di W: ${W[M - 1].join(', ')} → ${ans}.` }
+    return { prompt: `Qual è il peso della cucitura verticale di peso minimo? (un pixel per riga, colonne adiacenti tra righe consecutive)`, view: { kind: 'matrix', cells: E, rowHeads: E.map((_, i) => i + 1), colHeads: E[0].map((_, j) => j + 1) }, kind: 'number', answer: ans, explain: `W[i, j] = E[i, j] + min dei tre vicini nella riga sopra. L'ultima riga di W è ${W[M - 1].join(', ')}, e il minimo è ${ans}.` }
   },
 }
 
@@ -300,9 +300,9 @@ const huffEx: Generator = {
     const total = chars.reduce((s, c, i) => s + f[i] * codes[c].length, 0)
     if (r.next() < 0.5) {
       const c = r.pick(chars)
-      return { prompt: `Frequenze: ${chars.map((c, i) => `${c}=${f[i]}`).join(', ')}. Con la codifica di Huffman, quanti bit ha il codice di **${c}**?`, kind: 'number', answer: codes[c].length, explain: `Fondi sempre i due alberi di frequenza minima. Codici: ${chars.map((c) => `${c}=${codes[c]}`).join(', ')}.` }
+      return { prompt: `Le frequenze sono ${chars.map((c, i) => `${c}=${f[i]}`).join(', ')}. Con la codifica di Huffman, quanti bit ha il codice di **${c}**?`, kind: 'number', answer: codes[c].length, explain: `Fondi sempre i due alberi di frequenza minima. I codici sono ${chars.map((c) => `${c}=${codes[c]}`).join(', ')}.` }
     }
-    return { prompt: `Frequenze: ${chars.map((c, i) => `${c}=${f[i]}`).join(', ')}. Quanti bit in totale servono con la codifica di Huffman (Σ f · lunghezza codice)?`, kind: 'number', answer: total, explain: `Codici: ${chars.map((c) => `${c}=${codes[c]}`).join(', ')}. Totale ${total} bit.` }
+    return { prompt: `Le frequenze sono ${chars.map((c, i) => `${c}=${f[i]}`).join(', ')}. Quanti bit in totale servono con la codifica di Huffman (Σ f · lunghezza codice)?`, kind: 'number', answer: total, explain: `I codici sono ${chars.map((c) => `${c}=${codes[c]}`).join(', ')}, in tutto ${total} bit.` }
   },
 }
 
@@ -321,7 +321,7 @@ const sjfEx: Generator = {
       tot += att
       att += x
     }
-    return { prompt: `Lavori con durate ${t.join(', ')}. Con SJF, qual è la **somma dei tempi di attesa** (ognuno attende la fine dei precedenti)?`, kind: 'number', answer: tot, explain: `Ordine ${s.join(', ')}; attese ${s.map((_, i) => s.slice(0, i).reduce((a, b) => a + b, 0)).join(' + ')} = ${tot}.` }
+    return { prompt: `Lavori con durate ${t.join(', ')}. Con SJF, qual è la **somma dei tempi di attesa** (ognuno attende la fine dei precedenti)?`, kind: 'number', answer: tot, explain: `L'ordine è ${s.join(', ')} e le attese sono ${s.map((_, i) => s.slice(0, i).reduce((a, b) => a + b, 0)).join(' + ')} = ${tot}.` }
   },
 }
 
@@ -359,7 +359,7 @@ const technique: Generator = {
       { q: 'Torre di Hanoi', a: 'Divide-et-impera' },
       { q: 'Imbianchino preciso (min barattoli)', a: 'Programmazione dinamica' },
     ])
-    return choice(r, t.a, ['Greedy', 'Programmazione dinamica', 'Divide-et-impera'], `Quale tecnica usa **${t.q}**?`, 'Greedy: scelte localmente ottime mai riviste. DP: sottoproblemi sovrapposti risolti una volta in tabella. Divide-et-impera: sottoproblemi indipendenti, poi combinazione.')
+    return choice(r, t.a, ['Greedy', 'Programmazione dinamica', 'Divide-et-impera'], `Quale tecnica usa **${t.q}**?`, 'Un greedy fa la scelta migliore del momento e non ci torna più sopra. La programmazione dinamica risolve una volta sola i sottoproblemi che si ripetono e li tiene in tabella. Il divide-et-impera risolve sottoproblemi indipendenti e poi li combina.')
   },
 }
 
@@ -367,7 +367,7 @@ const technique: Generator = {
 const graphBasics: Generator = {
   id: 'graph-basics',
   chapter: 11,
-  name: 'Grafi: definizioni e rappresentazioni',
+  name: 'Grafi, definizioni e rappresentazioni',
   level: 1,
   gen(r) {
     const n = r.int(5, 30)
@@ -376,7 +376,7 @@ const graphBasics: Generator = {
     if (q === 1) return { prompt: `Numero massimo di archi di un grafo **orientato** senza cappi con ${n} vertici?`, kind: 'number', answer: n * (n - 1), explain: `n(n−1) = ${n * (n - 1)}.` }
     if (q === 2) {
       const m = r.int(n, 3 * n)
-      return { prompt: `Un grafo non orientato ha ${m} archi. Quanto vale la somma dei gradi di tutti i vertici?`, kind: 'number', answer: 2 * m, explain: 'Ogni arco contribuisce 2 alla somma dei gradi: Σ deg = 2m.' }
+      return { prompt: `Un grafo non orientato ha ${m} archi. Quanto vale la somma dei gradi di tutti i vertici?`, kind: 'number', answer: 2 * m, explain: 'Ogni arco conta 2 nella somma dei gradi, quindi Σ deg = 2m.' }
     }
     const s = r.pick([
       { q: 'spazio della matrice di adiacenza', a: 'Θ(n²)' },
@@ -385,7 +385,7 @@ const graphBasics: Generator = {
       { q: 'elencare i vicini di u con le liste', a: 'O(deg(u))' },
       { q: 'elencare i vicini di u con la matrice', a: 'Θ(n)' },
     ])
-    return choice(r, s.a, ['Θ(n²)', 'Θ(n + m)', 'O(1)', 'O(deg(u))', 'Θ(n)'], `Qual è il costo per **${s.q}**?`, 'Matrice: spazio Θ(n²), test arco O(1), vicini Θ(n). Liste: spazio Θ(n + m), vicini O(deg(u)).')
+    return choice(r, s.a, ['Θ(n²)', 'Θ(n + m)', 'O(1)', 'O(deg(u))', 'Θ(n)'], `Qual è il costo per **${s.q}**?`, 'La matrice occupa Θ(n²), controlla un arco in O(1) e scorre i vicini in Θ(n). Le liste occupano Θ(n + m) e scorrono i vicini in O(deg(u)).')
   },
 }
 
@@ -399,7 +399,7 @@ const degreeEx: Generator = {
     const g = toGraph(inp)
     const v = r.int(1, g.n)
     const deg = adj(g)[v].length
-    return { prompt: `Qual è il grado del vertice **${v}**?`, view: graphView(g, { weighted: false }), kind: 'number', answer: deg, explain: `Vicini di ${v}: ${adj(g)[v].map((x) => x.v).join(', ')}.` }
+    return { prompt: `Qual è il grado del vertice **${v}**?`, view: graphView(g, { weighted: false }), kind: 'number', answer: deg, explain: `I vicini di ${v} sono ${adj(g)[v].map((x) => x.v).join(', ')}.` }
   },
 }
 
@@ -449,16 +449,16 @@ const bfsEx: Generator = {
     const { order, dist } = res
     if (r.next() < 0.3 && order.length > 1) {
       const v = r.pick(order.slice(1))
-      return { prompt: `Con una BFS da **${s}**, quanto vale \`dist\` del vertice **${v}**?`, view: graphView(g, { weighted: false }), kind: 'number', answer: dist[v], explain: `È il numero minimo di archi da ${s} a ${v}: ${dist[v]}.` }
+      return { prompt: `Con una BFS da **${s}**, quanto vale \`dist\` del vertice **${v}**?`, view: graphView(g, { weighted: false }), kind: 'number', answer: dist[v], explain: `È il numero minimo di archi da ${s} a ${v}, cioè ${dist[v]}.` }
     }
-    return { prompt: `Scrivi l'ordine di visita della **BFS** dal vertice **${s}** (vicini in ordine crescente).`, view: graphView(g, { weighted: false }), kind: 'sequence', answer: order, explain: `Coda FIFO, vertici marcati alla scoperta. Ordine: ${seq(order)}.` }
+    return { prompt: `Scrivi l'ordine di visita della **BFS** dal vertice **${s}** (vicini in ordine crescente).`, view: graphView(g, { weighted: false }), kind: 'sequence', answer: order, explain: `I vertici si marcano quando si scoprono ed escono dalla coda nell'ordine di arrivo. Viene ${seq(order)}.` }
   },
 }
 
 const dfsEx: Generator = {
   id: 'dfs',
   chapter: 12,
-  name: 'DFS: ordine e tempi',
+  name: 'DFS, ordine e tempi',
   level: 2,
   algo: 'dfs',
   gen(r) {
@@ -466,9 +466,9 @@ const dfsEx: Generator = {
     const { dt, ft, order } = dfsTimes(g)
     if (r.next() < 0.5) {
       const v = r.int(1, g.n)
-      return { prompt: `DFS completa (vertici e vicini in ordine crescente, time parte da 0). Scrivi **dt/ft** del vertice **${v}** (es. 3/10).`, view: graphView(g, { weighted: false }), kind: 'text', answer: `${dt[v]}/${ft[v]}`, explain: `Tempi: ${Array.from({ length: g.n }, (_, i) => `${i + 1}:${dt[i + 1]}/${ft[i + 1]}`).join('  ')}.` }
+      return { prompt: `DFS completa (vertici e vicini in ordine crescente, time parte da 0). Scrivi **dt/ft** del vertice **${v}** (es. 3/10).`, view: graphView(g, { weighted: false }), kind: 'text', answer: `${dt[v]}/${ft[v]}`, explain: `I tempi dei vertici da 1 a ${g.n}, scritti dt/ft, sono ${Array.from({ length: g.n }, (_, i) => `${dt[i + 1]}/${ft[i + 1]}`).join(', ')}.` }
     }
-    return { prompt: `Scrivi l'ordine di **scoperta** della DFS completa (si parte da 1, vertici e vicini in ordine crescente).`, view: graphView(g, { weighted: false }), kind: 'sequence', answer: order, explain: `Ordine di scoperta: ${seq(order)}.` }
+    return { prompt: `Scrivi l'ordine di **scoperta** della DFS completa (si parte da 1, vertici e vicini in ordine crescente).`, view: graphView(g, { weighted: false }), kind: 'sequence', answer: order, explain: `I vertici si scoprono nell'ordine ${seq(order)}.` }
   },
 }
 
@@ -489,7 +489,7 @@ const ccEx: Generator = {
       seen[u] = true
       while (st.length) for (const { v } of A[st.pop()!]) if (!seen[v]) { seen[v] = true; st.push(v) }
     }
-    return { prompt: 'Quante componenti connesse ha il grafo?', view: graphView(g, { weighted: false }), kind: 'number', answer: k, explain: `Una visita per ogni vertice non ancora raggiunto: ${k}.` }
+    return { prompt: 'Quante componenti connesse ha il grafo?', view: graphView(g, { weighted: false }), kind: 'number', answer: k, explain: `Serve una visita per ogni vertice non ancora raggiunto, in tutto ${k}.` }
   },
 }
 
@@ -525,7 +525,7 @@ const mstWeight: Generator = {
   gen(r) {
     const g = toGraph(randomGraph(r, { n: r.int(5, 7), extra: r.int(3, 5) }))
     const w = kruskalEdges(g).reduce((s, i) => s + g.edges[i].w, 0)
-    return { prompt: 'Qual è il peso di un albero di copertura minimo?', view: graphView(g), kind: 'number', answer: w, explain: `Kruskal: archi in ordine di peso, scarta quelli che chiudono cicli. Peso ${w}.` }
+    return { prompt: 'Qual è il peso di un albero di copertura minimo?', view: graphView(g), kind: 'number', answer: w, explain: `Kruskal guarda gli archi in ordine di peso e scarta quelli che chiudono un ciclo. Il peso totale è ${w}.` }
   },
 }
 
@@ -538,7 +538,7 @@ const kruskalOrder: Generator = {
   gen(r) {
     const g = distinctWeights(r, r.int(5, 7))
     const es = kruskalEdges(g).map((i) => `${Math.min(g.edges[i].u, g.edges[i].v)}-${Math.max(g.edges[i].u, g.edges[i].v)}`)
-    return { prompt: "Scrivi gli archi nell'ordine in cui **Kruskal** li aggiunge al MST (formato u-v, es. 1-3, 2-5).", view: graphView(g), kind: 'sequence', answer: es, edges: true, placeholder: 'es. 1-3, 2-5, …', explain: `Archi aggiunti: ${seq(es)}.` }
+    return { prompt: "Scrivi gli archi nell'ordine in cui **Kruskal** li aggiunge al MST (formato u-v, es. 1-3, 2-5).", view: graphView(g), kind: 'sequence', answer: es, edges: true, placeholder: 'es. 1-3, 2-5, …', explain: `Gli archi si aggiungono nell'ordine ${seq(es)}.` }
   },
 }
 
@@ -564,7 +564,7 @@ const primOrder: Generator = {
       order.push(u)
       for (const { v, w } of A[u]) if (!inM[v] && w < dist[v]) dist[v] = w
     }
-    return { prompt: `Scrivi l'ordine in cui i vertici entrano nell'albero con **Prim** partendo da **${s}**.`, view: graphView(g), kind: 'sequence', answer: order, explain: `A ogni passo entra il vertice collegato all'albero dall'arco più leggero. Ordine: ${seq(order)}.` }
+    return { prompt: `Scrivi l'ordine in cui i vertici entrano nell'albero con **Prim** partendo da **${s}**.`, view: graphView(g), kind: 'sequence', answer: order, explain: `A ogni passo entra il vertice collegato all'albero dall'arco più leggero. Viene ${seq(order)}.` }
   },
 }
 
@@ -589,7 +589,7 @@ function dijkstraRun(g: G, s: number) {
 const dijkstraEx: Generator = {
   id: 'dijkstra',
   chapter: 14,
-  name: 'Dijkstra: distanze e ordine',
+  name: 'Dijkstra, distanze e ordine',
   level: 2,
   algo: 'dijkstra',
   gen(r) {
@@ -605,14 +605,14 @@ const dijkstraEx: Generator = {
       if (new Set(ds).size === ds.length) break
     }
     if (r.next() < 0.5) return { prompt: `Esegui **Dijkstra** da **${s}** e scrivi le distanze finali D[1], …, D[${g.n}] (usa ∞ se irraggiungibile).`, view: graphView(g), kind: 'sequence', answer: res.D.slice(1).map(fmt), explain: `D = ${seq(res.D.slice(1).map(fmt))}.` }
-    return { prompt: `Esegui **Dijkstra** da **${s}**: in che ordine vengono estratti i vertici dalla coda di priorità?`, view: graphView(g), kind: 'sequence', answer: res.order, explain: `Ordine di estrazione (D crescente): ${seq(res.order)} con distanze ${res.order.map((v) => res.D[v]).join(', ')}.` }
+    return { prompt: `Esegui **Dijkstra** da **${s}**. In che ordine vengono estratti i vertici dalla coda di priorità?`, view: graphView(g), kind: 'sequence', answer: res.order, explain: `I vertici si estraggono con D crescente, nell'ordine ${seq(res.order)}, con distanze ${res.order.map((v) => res.D[v]).join(', ')}.` }
   },
 }
 
 const bfIter: Generator = {
   id: 'bellman-ford',
   chapter: 14,
-  name: 'Bellman-Ford: una iterazione',
+  name: 'Bellman-Ford, una iterazione',
   level: 3,
   algo: 'bellman-ford',
   gen(r) {
@@ -628,8 +628,8 @@ const bfIter: Generator = {
       const one = [...D]
       for (const e of g.edges) if (one[e.u] + e.w < one[e.v]) one[e.v] = one[e.u] + e.w
       const list = g.edges.map((e) => `(${e.u},${e.v})`).join(', ')
-      if (r.next() < 0.5) return { prompt: `Bellman-Ford da **1**. Gli archi vengono rilassati nell'ordine: ${list}. Scrivi D[1..${g.n}] **dopo la prima iterazione** (∞ se ancora infinito).`, view: graphView(g), kind: 'sequence', answer: one.slice(1).map(fmt), explain: `Un rilassamento può usare valori aggiornati poco prima nella stessa iterazione. D = ${seq(one.slice(1).map(fmt))}.` }
-      return { prompt: `Bellman-Ford da **1** (pesi anche negativi). Scrivi le distanze finali D[1..${g.n}].`, view: graphView(g), kind: 'sequence', answer: full.slice(1).map(fmt), explain: `Dopo n − 1 = ${g.n - 1} iterazioni: ${seq(full.slice(1).map(fmt))}.` }
+      if (r.next() < 0.5) return { prompt: `Esegui Bellman-Ford da **1** rilassando gli archi nell'ordine ${list}. Scrivi D[1..${g.n}] **dopo la prima iterazione** (∞ se è ancora infinito).`, view: graphView(g), kind: 'sequence', answer: one.slice(1).map(fmt), explain: `Un rilassamento può usare valori aggiornati poco prima nella stessa iterazione. D = ${seq(one.slice(1).map(fmt))}.` }
+      return { prompt: `Bellman-Ford da **1** (pesi anche negativi). Scrivi le distanze finali D[1..${g.n}].`, view: graphView(g), kind: 'sequence', answer: full.slice(1).map(fmt), explain: `Dopo n − 1 = ${g.n - 1} iterazioni si ha ${seq(full.slice(1).map(fmt))}.` }
     }
   },
 }
@@ -637,7 +637,7 @@ const bfIter: Generator = {
 const fwEx: Generator = {
   id: 'floyd',
   chapter: 14,
-  name: 'Floyd-Warshall: una cella',
+  name: 'Floyd-Warshall, una cella',
   level: 2,
   algo: 'floyd-warshall',
   gen(r) {
@@ -661,13 +661,13 @@ const whichSP: Generator = {
   level: 1,
   gen(r) {
     const t = r.pick([
-      { q: 'cammini minimi da una sorgente, tutti i pesi ≥ 0', a: 'Dijkstra', w: 'Pesi non negativi e singola sorgente: Dijkstra, O(m log n).' },
-      { q: 'cammini minimi da una sorgente, alcuni pesi negativi', a: 'Bellman-Ford', w: 'Dijkstra non è corretto con pesi negativi; Bellman-Ford O(nm) sì e rileva i cicli negativi.' },
+      { q: 'cammini minimi da una sorgente, tutti i pesi ≥ 0', a: 'Dijkstra', w: 'Con pesi non negativi e una sola sorgente basta Dijkstra, in O(m log n).' },
+      { q: 'cammini minimi da una sorgente, alcuni pesi negativi', a: 'Bellman-Ford', w: 'Con pesi negativi Dijkstra può sbagliare. Bellman-Ford funziona in O(nm) e si accorge anche dei cicli negativi.' },
       { q: 'cammini minimi tra tutte le coppie in un grafo denso', a: 'Floyd-Warshall', w: 'Θ(n³) con una sola matrice.' },
       { q: 'cammini con il minimo numero di archi (grafo non pesato)', a: 'BFS', w: 'La BFS calcola le distanze in numero di archi in O(n + m).' },
       { q: 'verificare la presenza di un ciclo negativo raggiungibile da s', a: 'Bellman-Ford', w: 'Se dopo n − 1 iterazioni un arco si rilassa ancora, c’è un ciclo negativo.' },
     ])
-    return choice(r, t.a, ['Dijkstra', 'Bellman-Ford', 'Floyd-Warshall', 'BFS'], `Quale algoritmo è il più adatto per: **${t.q}**?`, t.w)
+    return choice(r, t.a, ['Dijkstra', 'Bellman-Ford', 'Floyd-Warshall', 'BFS'], `Quale algoritmo è il più adatto in questo caso?\n\n**${t.q}**`, t.w)
   },
 }
 
@@ -686,7 +686,7 @@ const spCosts: Generator = {
       { q: 'Kruskal', a: 'O(m log n)' },
       { q: 'Prim con heap binario', a: 'O(m log n)' },
     ])
-    return choice(r, t.a, ['O(m log n)', 'O(n²)', 'O(nm)', 'Θ(n³)', 'O(n + m)'], `Costo di **${t.q}** (n vertici, m archi)?`, `${t.q}: ${t.a}.`)
+    return choice(r, t.a, ['O(m log n)', 'O(n²)', 'O(nm)', 'Θ(n³)', 'O(n + m)'], `Costo di **${t.q}** (n vertici, m archi)?`, `${t.q} costa ${t.a}.`)
   },
 }
 

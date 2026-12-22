@@ -145,7 +145,7 @@ export const insertionSort: Algorithm = {
         R.push(av(a, sortedPart(i, { [j - 1]: 'swap', [j]: 'swap' }), [{ i: j - 1, label: 'j' }]), `Scambiato. Ora j = ${j}.`, 5, { i: i + 1, j })
         j--
       }
-      R.push(av(a, sortedPart(i)), `A[1..${i + 1}] è ordinato (ma non definitivo!).`, 8)
+      R.push(av(a, sortedPart(i)), `A[1..${i + 1}] è ordinato, ma non ancora definitivo.`, 8)
     }
     R.push(av(a, sortedPart(n - 1)), 'Array ordinato.', 8)
     return R.frames
@@ -452,7 +452,7 @@ export const countingSort: Algorithm = {
         const ta: Record<number, Tone> = {}
         for (let x = 0; x <= j; x++) ta[x] = 'done'
         ta[j] = 'active'
-        R.push(view(ta, { [i]: 'active' }, [{ i: j, label: 'j' }]), `A[${j + 1}] = ${i + lo}; B[${i + 1}] = ${B[i]}.`, 11, { i: i + 1, j: j + 1 })
+        R.push(view(ta, { [i]: 'active' }, [{ i: j, label: 'j' }]), `Scrivo A[${j + 1}] = ${i + lo} e B[${i + 1}] scende a ${B[i]}.`, 11, { i: i + 1, j: j + 1 })
         j++
       }
     }

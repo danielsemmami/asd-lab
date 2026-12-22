@@ -211,7 +211,7 @@ Usa una **coda** e visita per livelli, da sinistra a destra.
 /* ------------------------------ BST insert ------------------------------- */
 export const bstInsert: Algorithm = {
   id: 'bst-insert',
-  name: 'BST: inserimento',
+  name: 'Inserire in un BST',
   chapter: 5,
   important: true,
   blurb: 'La nuova chiave scende dalla radice, a sinistra se è più piccola e a destra se è più grande, finché trova un posto vuoto. Costa O(h).',
@@ -326,7 +326,7 @@ export const bstSearch: Algorithm = {
       }
       steps++
       if (key === t.key) {
-        R.push(snapshot(T, { ...tm, [t.id]: 'done' }), `Trovato ${key}!`, 4, { k: key, tmp: t.key })
+        R.push(snapshot(T, { ...tm, [t.id]: 'done' }), `Trovato ${key}.`, 4, { k: key, tmp: t.key })
         break
       }
       tm[t.id] = 'compare'
@@ -351,7 +351,7 @@ export const bstSearch: Algorithm = {
       const pm: Record<string, Tone> = { [found.id]: 'active' }
       while (m) {
         pm[m.id] = 'compare'
-        R.push(snapshot(T, pm), `Con Max(T.left) scendo sempre a destra e arrivo a ${m.key}`, 11)
+        R.push(snapshot(T, pm), `Con Max(T.left) scendo sempre a destra. Ora sono a ${m.key}.`, 11)
         if (!m.right) break
         m = m.right
       }
@@ -379,7 +379,7 @@ Il successore è speculare. È il minimo del sottoalbero destro, oppure risali f
 /* ------------------------------ BST delete ------------------------------- */
 export const bstDelete: Algorithm = {
   id: 'bst-delete',
-  name: 'BST: cancellazione',
+  name: 'Cancellare da un BST',
   chapter: 5,
   important: true,
   blurb: 'Togliere un nodo è facile se è una foglia o ha un solo figlio. Se ne ha due, prima si scambia con il predecessore.',

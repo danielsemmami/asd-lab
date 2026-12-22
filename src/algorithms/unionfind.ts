@@ -108,11 +108,11 @@ export const unionFind: Algorithm = {
   name: 'Union-Find',
   chapter: 9,
   important: true,
-  blurb: 'Insiemi disgiunti: QuickFind, QuickUnion e le euristiche su peso e rango.',
+  blurb: 'Tanti gruppi che pian piano si uniscono. A ogni domanda risponde in fretta se due elementi stanno nello stesso gruppo.',
   pseudo: (inp) =>
     inp.kind === 'qf' || inp.kind === 'qfw'
-      ? ['makeSet(x): albero di altezza 1 con radice x e foglia x', 'find(x): risali al padre della foglia → O(1)', 'union(A, B):', inp.kind === 'qfw' ? '  appendi le foglie dell’insieme PIÙ PICCOLO alla radice dell’altro' : '  sposta tutte le foglie di B sotto la radice di A', '  la vecchia radice viene eliminata']
-      : ['makeSet(x): albero con il solo nodo x', 'find(x): risali i puntatori .parent fino alla radice', 'union(A, B):', inp.kind === 'qur' ? '  la radice di rango MINORE diventa figlia dell’altra' : '  B (radice) diventa figlia di A (radice) → O(1)', inp.kind === 'qur' ? '  a parità di rango: B sotto A e rank(A) = rank(A) + 1' : ''],
+      ? ['makeSet(x) crea un albero di altezza 1 con radice x e foglia x', 'find(x) risale al padre della foglia, O(1)', 'union(A, B):', inp.kind === 'qfw' ? '  appendi le foglie dell’insieme PIÙ PICCOLO alla radice dell’altro' : '  sposta tutte le foglie di B sotto la radice di A', '  la vecchia radice viene eliminata']
+      : ['makeSet(x) crea un albero con il solo nodo x', 'find(x) risale i puntatori .parent fino alla radice', 'union(A, B):', inp.kind === 'qur' ? '  la radice di rango MINORE diventa figlia dell’altra' : '  B (radice) diventa figlia di A (radice) → O(1)', inp.kind === 'qur' ? '  a parità di rango B va sotto A e rank(A) = rank(A) + 1' : ''],
   fields: [
     { key: 'kind', label: 'Implementazione', type: 'select', options: (Object.keys(names) as UFKind[]).map((k) => ({ value: k, label: names[k] })) },
     { key: 'n', label: 'Numero di elementi n', type: 'number', min: 2, max: 12 },
@@ -128,7 +128,7 @@ export const unionFind: Algorithm = {
     const u = new UF(N, kind as UFKind)
     const R = new Rec()
     const list = parseOps(ops).filter((o) => o.a <= N && (o.t === 'f' || o.b <= N))
-    R.push(ufView(u), `${names[kind as UFKind]}: makeSet(1..${N}). Le radici sono i rappresentanti.`, 1)
+    R.push(ufView(u), `${names[kind as UFKind]}, con makeSet(1..${N}). Le radici sono i rappresentanti.`, 1)
     let asks = 0
     for (const o of list) {
       if (o.t === 'f') {
@@ -142,7 +142,7 @@ export const unionFind: Algorithm = {
       const A = u.find(o.a).root
       const B = u.find(o.b).root
       if (A === B) {
-        R.push(ufView(u, { [o.a]: 'compare', [o.b]: 'compare' }), `union(${o.a},${o.b}): stesso insieme (rappresentante ${A}), nessuna unione.`, 3)
+        R.push(ufView(u, { [o.a]: 'compare', [o.b]: 'compare' }), `Per union(${o.a},${o.b}) non c’è niente da fare, sono già nello stesso insieme, quello di ${A}.`, 3)
         continue
       }
       // previsione nuova radice
@@ -151,9 +151,9 @@ export const unionFind: Algorithm = {
       sim.rank = [...u.rank]
       sim.size = [...u.size]
       const res = sim.union(A, B)
-      R.push(ufView(u, { [A]: 'active', [B]: 'active', [-A]: 'active', [-B]: 'active' }), `union(${o.a},${o.b}) = union(find(${o.a}), find(${o.b})) = union(${A}, ${B}).`, 3, { A, B }, asks++ < 6 ? { type: 'pick', target: 'node', prompt: `Quale sarà il rappresentante dopo union(${A}, ${B})?`, answer: kind === 'qf' || kind === 'qfw' ? [`s${res.root}`] : [`e${res.root}`], hint: kind === 'qfw' ? 'Vince l’insieme con più elementi; a parità il primo.' : kind === 'qur' ? 'Vince la radice con rango maggiore; a parità la prima.' : 'Per convenzione resta il rappresentante del primo insieme.' } : undefined)
+      R.push(ufView(u, { [A]: 'active', [B]: 'active', [-A]: 'active', [-B]: 'active' }), `union(${o.a},${o.b}) = union(find(${o.a}), find(${o.b})) = union(${A}, ${B}).`, 3, { A, B }, asks++ < 6 ? { type: 'pick', target: 'node', prompt: `Quale sarà il rappresentante dopo union(${A}, ${B})?`, answer: kind === 'qf' || kind === 'qfw' ? [`s${res.root}`] : [`e${res.root}`], hint: kind === 'qfw' ? 'Resta la radice dell’insieme con più elementi. A parità resta la prima.' : kind === 'qur' ? 'Resta la radice con rango maggiore. A parità resta la prima.' : 'Per convenzione resta il rappresentante del primo insieme.' } : undefined)
       const r = u.union(A, B)
-      R.push(ufView(u, { [r.root]: 'done', [-r.root]: 'done' }), `Nuovo rappresentante: ${r.root}. Puntatori modificati: ${r.changed}.`, 4)
+      R.push(ufView(u, { [r.root]: 'done', [-r.root]: 'done' }), `Il nuovo rappresentante è ${r.root}. ${r.changed === 1 ? 'È cambiato un puntatore' : `Sono cambiati ${r.changed} puntatori`}.`, 4)
     }
     R.push(ufView(u), 'Fine delle operazioni.', 5)
     return R.frames
@@ -165,17 +165,17 @@ export const unionFind: Algorithm = {
     { op: 'QuickUnion + rango', worst: 'find O(log n), union O(1)' },
   ],
   explain: `## Operazioni
-- \`makeSet(x)\`: crea \`{x}\`.
-- \`find(x)\`: restituisce il **rappresentante** dell'insieme di \`x\`.
-- \`union(A, B)\`: unisce gli insiemi di due **rappresentanti**.
+- \`makeSet(x)\` crea \`{x}\`.
+- \`find(x)\` restituisce il **rappresentante** dell'insieme di \`x\`.
+- \`union(A, B)\` unisce gli insiemi di due **rappresentanti**.
 
-## QuickFind: alberi di altezza 1
-\`find\` in \`O(1)\` (un salto), ma \`union\` deve spostare tutte le foglie del secondo insieme: \`O(n)\`.
-**Euristica sul peso**: sposta le foglie dell'insieme **più piccolo**. Ogni elemento cambia padre al più \`log₂n\` volte (l'insieme almeno raddoppia), quindi \`n−1\` union costano \`O(n log n)\`: **\`O(log n)\` ammortizzato**.
+## QuickFind, con alberi di altezza 1
+\`find\` in \`O(1)\` (un salto), ma \`union\` deve spostare tutte le foglie del secondo insieme, in \`O(n)\`.
+Con l'**euristica sul peso** si spostano le foglie dell'insieme **più piccolo**. Ogni elemento cambia padre al più \`log₂n\` volte (l'insieme almeno raddoppia), quindi \`n−1\` union costano \`O(n log n)\`, cioè **\`O(log n)\` ammortizzato** l'una.
 
-## QuickUnion: alberi generici
-\`union\` attacca una radice sotto l'altra in \`O(1)\`, ma gli alberi possono degenerare in liste: \`find\` \`O(n)\`.
-**Euristica sul rango**: la radice di rango minore va sotto l'altra; a parità il rango cresce di 1. Si dimostra \`n ≥ 2^rank\`, quindi altezza \`≤ log₂n\` e **find \`O(log n)\`**.
+## QuickUnion, con alberi qualsiasi
+\`union\` attacca una radice sotto l'altra in \`O(1)\`, ma gli alberi possono degenerare in liste, e allora \`find\` costa \`O(n)\`.
+Con l'**euristica sul rango** la radice di rango minore va sotto l'altra, e a parità il rango cresce di 1. Si dimostra \`n ≥ 2^rank\`, quindi l'altezza è \`≤ log₂n\` e **find costa \`O(log n)\`**.
 
 ## Dove si usa
 Nell'algoritmo di **Kruskal** per capire se un arco chiude un ciclo.`,

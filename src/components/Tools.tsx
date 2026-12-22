@@ -60,7 +60,7 @@ export function GrowthChart() {
     <ToolCard title="Crescita delle funzioni" sub="Scegli qualche funzione, sposta il cursore e guarda chi scappa via. In scala logaritmica le polinomiali si appiattiscono, 2ⁿ diventa una retta e n! continua a salire sempre più in fretta.">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Funzioni da mostrare">
         {FUNCS.map((f) => (
-          <button key={f.id} onClick={() => setOn((o) => ({ ...o, [f.id]: !o[f.id] }))} aria-pressed={!!on[f.id]} className="chip font-mono" style={{ ['--chip' as string]: f.color, borderColor: f.color, ...(on[f.id] ? { color: onHex(f.color) } : {}) }}>
+          <button key={f.id} onClick={() => setOn((o) => ({ ...o, [f.id]: !o[f.id] }))} aria-pressed={!!on[f.id]} className="chip font-mono" style={{ ['--chip' as string]: f.color, borderColor: f.color, ...(on[f.id] ? { background: f.color, color: onHex(f.color) } : {}) }}>
             {f.label}
           </button>
         ))}

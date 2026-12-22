@@ -104,7 +104,7 @@ export function SortRace() {
         </label>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Algoritmi in gara">
           {SORTS.map((s) => (
-            <button key={s.id} aria-pressed={chosen.includes(s.id)} onClick={() => setChosen((c) => (c.includes(s.id) ? (c.length > 1 ? c.filter((x) => x !== s.id) : c) : [...c, s.id]))} className="chip" style={{ ['--chip' as string]: s.color, ...(chosen.includes(s.id) ? { color: onHex(s.color) } : {}) }}>
+            <button key={s.id} aria-pressed={chosen.includes(s.id)} onClick={() => setChosen((c) => (c.includes(s.id) ? (c.length > 1 ? c.filter((x) => x !== s.id) : c) : [...c, s.id]))} className="chip" style={{ ['--chip' as string]: s.color, ...(chosen.includes(s.id) ? { background: s.color, color: onHex(s.color) } : {}) }}>
               {s.name}
             </button>
           ))}
@@ -257,7 +257,7 @@ export function PivotLab() {
         <Segmented value={shape} options={SHAPES} onChange={setShape} label="Forma dell'input" />
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Regole per il pivot">
           {RULES.map((r) => (
-            <button key={r.id} aria-pressed={rules.includes(r.id)} onClick={() => setRules((c) => (c.includes(r.id) ? (c.length > 1 ? c.filter((x) => x !== r.id) : c) : [...c, r.id]))} className="chip" style={{ ['--chip' as string]: r.color, ...(rules.includes(r.id) ? { color: onHex(r.color) } : {}) }}>
+            <button key={r.id} aria-pressed={rules.includes(r.id)} onClick={() => setRules((c) => (c.includes(r.id) ? (c.length > 1 ? c.filter((x) => x !== r.id) : c) : [...c, r.id]))} className="chip" style={{ ['--chip' as string]: r.color, ...(rules.includes(r.id) ? { background: r.color, color: onHex(r.color) } : {}) }}>
               {r.label}
             </button>
           ))}

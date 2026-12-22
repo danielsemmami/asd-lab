@@ -538,6 +538,9 @@ input[type='checkbox'] {
 @media (min-width: 640px) {
   .formula-key[data-cols='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .formula-key[data-cols='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* tre colonne strette: simbolo sopra e spiegazione sotto, uguale per tutte */
+  .formula-key[data-cols='3'] .ink-row.ink-row { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+  .formula-key[data-cols='3'] .ink-row > span:last-child { flex: none; }
 }
 .ink-row {
   display: flex;
