@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, Clock, Gavel, PenLine, Play, RotateCcw, ThumbsDown, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ChapterCover } from '../components/ChapterCover'
+import { ChapterCover } from '../components/DalCorso'
 import { ExerciseCard } from '../components/ExerciseCard'
 import { BackLink, CountUp, TimeBar, mmss } from '../components/GameKit'
 import { Signature } from '../components/Signature'
-import { chapters } from '../content/chapters'
+import { corso } from '../corsi/attivo'
+import type { Chapter } from '../corsi/tipi'
 import { checkExercise } from '../exercises/types'
 import { PROVA_COUNT, PROVA_MINUTES, librettoStats, provaSet, provaVoto, type Q } from '../lib/arena'
 import { bus, celebrate } from '../lib/bus'
@@ -18,14 +19,14 @@ export default function Libretto() {
   const { n } = useParams()
   if (!n) return <Booklet />
   const ch = Number(n)
-  if (!chapters.some((c) => c.n === ch)) return <Navigate to="/libretto" replace />
+  if (!corso.chapters.some((c) => c.n === ch)) return <Navigate to="/libretto" replace />
   return <Prova key={ch} n={ch} />
 }
 
 const voteText = (v: number, lode: boolean) => (lode ? '30 e lode' : String(v))
 
 /* ------------------------------------------------------------- libretto */
-function Page({ list, just }: { list: typeof chapters; just?: number }) {
+function Page({ list, just }: { list: Chapter[]; just?: number }) {
   const { p } = useProgress()
   return (
     <ol className="flex flex-1 flex-col">
@@ -67,6 +68,7 @@ function Booklet() {
   const loc = useLocation()
   const just = (loc.state as { just?: number } | null)?.just
   const s = librettoStats(p)
+  const meta = Math.ceil(corso.chapters.length / 2) // due pagine
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
@@ -78,7 +80,7 @@ function Booklet() {
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
           <div>
             <dt className="text-sm font-semibold text-ink-soft">Prove registrate</dt>
-            <dd className="font-display text-4xl font-semibold">{s.n} su 14</dd>
+            <dd className="font-display text-4xl font-semibold">{s.n} su {corso.chapters.length}</dd>
           </div>
           <div>
             <dt className="text-sm font-semibold text-ink-soft">Media</dt>
@@ -94,13 +96,13 @@ function Booklet() {
       </div>
 
       {/* due facciate con la piega in mezzo */}
-      <div className="mt-8 rounded-[16px] border-[1.5px] border-line bg-blue p-2.5 sm:p-3.5">
+      <div className="mt-8 rounded-(--radius-scheda) border-[1.5px] border-line bg-blue p-2.5 sm:p-3.5">
         <div className="relative grid grid-cols-1 overflow-hidden rounded-xl border-[1.5px] border-line bg-white lg:grid-cols-2">
           <div className="flex p-3 sm:p-5 lg:border-r lg:border-line">
-            <Page list={chapters.slice(0, 7)} just={just} />
+            <Page list={corso.chapters.slice(0, meta)} just={just} />
           </div>
           <div className="flex border-t border-blue/35 p-3 sm:p-5 lg:border-l lg:border-t-0 lg:border-line">
-            <Page list={chapters.slice(7)} just={just} />
+            <Page list={corso.chapters.slice(meta)} just={just} />
           </div>
           <span className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-14 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgb(33_55_47/0.07)_49%,rgb(33_55_47/0.12)_50%,rgb(33_55_47/0.07)_51%,transparent)] lg:block" aria-hidden />
         </div>
@@ -118,7 +120,7 @@ function Booklet() {
 
 /* ---------------------------------------------------------------- prova */
 function Prova({ n }: { n: number }) {
-  const ch = chapters.find((c) => c.n === n)!
+  const ch = corso.chapters.find((c) => c.n === n)!
   const { p, record, patch, played, addXp } = useProgress()
   const nav = useNavigate()
   const [phase, setPhase] = useState<'intro' | 'run' | 'verdict'>('intro')

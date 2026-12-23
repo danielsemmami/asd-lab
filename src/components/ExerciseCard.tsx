@@ -9,7 +9,7 @@ import { chInk, chOnInk, chVars, medio } from '../lib/palette'
 import type { View } from '../lib/types'
 import { PickCtx, type PickState } from '../viz/PickContext'
 import { ViewRender } from '../viz/Views'
-import { Md } from './Md'
+import { Md, inline } from './Md'
 import { Guida } from './Guida'
 
 const CONSIGLI = [
@@ -354,7 +354,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                 ) : (
                   <>
                     <Lightbulb size={20} /> Soluzione
-                    <span className="rounded-lg border-[1.5px] border-line bg-white px-2 py-0.5 font-mono text-base">{answerDisplay(ex)}</span>
+                    <span className="rounded-lg border-[1.5px] border-line bg-white px-2 py-0.5 text-[17px] font-medium" style={{ fontFamily: 'var(--font-sans)' }}>{inline(answerDisplay(ex))}</span>
                   </>
                 )}
               </div>

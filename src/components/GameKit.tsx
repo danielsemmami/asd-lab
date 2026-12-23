@@ -48,7 +48,7 @@ export function TimeBar({ left, total, ink }: { left: number; total: number; ink
     <div className="flex min-w-40 flex-1 items-center gap-2" role="timer" aria-label={`Tempo rimasto ${mmss(left)}`}>
       <Timer size={18} className={low ? 'text-red' : ''} aria-hidden />
       <div className="h-4 flex-1 overflow-hidden rounded-full border-[1.5px] border-line bg-white">
-        <div className="h-full transition-[width] duration-100" style={{ width: `${(left / total) * 100}%`, background: low ? '#d03a28' : ink }} />
+        <div className="h-full transition-[width] duration-100" style={{ width: `${(left / total) * 100}%`, background: low ? 'var(--color-red)' : ink }} />
       </div>
       <span className="min-w-8 text-right font-display text-lg font-semibold tabular-nums">{total > 90 ? mmss(left) : Math.ceil(left)}</span>
     </div>

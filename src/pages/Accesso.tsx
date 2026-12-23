@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { Campo, CodiceRecupero, Errore, FRASI } from '../components/Campi'
-import { Logo } from '../components/Layout'
-import { Guida } from '../components/Guida'
-import { NomeBst, alberoDi } from '../components/NomeBst'
+import { curvaDi } from '../components/Avatar'
+import { CurvaNome } from '../components/CurvaNome'
+import { Logo } from '../components/Marchio'
 import { useAccount } from '../lib/account'
-import { NOME, Problema, configurato } from '../lib/cloud'
+import { Problema, configurato } from '../lib/cloud'
 import { problemaNome, problemaPassword } from '../lib/password'
 import { caricaProgressi } from '../lib/progress'
 
@@ -62,23 +62,19 @@ export default function Accesso() {
     }
   }
 
-  const { ordine, altezza } = useMemo(() => alberoDi(nome), [nome])
-  const didascalia = !nome ? 'Scrivi un nome e guarda crescere il suo albero. Ogni lettera scende a sinistra o a destra finché trova un ramo libero.' : altezza === ordine.length - 1 && ordine.length > 3 ? `Le lettere si sono messe tutte in fila, un nodo sotto l’altro. Capita anche agli alberi veri.` : `Il tuo albero ha ${ordine.length} ${ordine.length === 1 ? 'nodo' : 'nodi'} ed è alto ${altezza}. Letto da sinistra a destra dà ${ordine.join('\u00a0')}, in ordine alfabetico.`
+  const { a, b } = useMemo(() => curvaDi(nome || 'mathsterclass'), [nome])
 
   return (
     <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <aside className="relative flex flex-col overflow-hidden border-line bg-sky px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] max-lg:border-b lg:border-r lg:px-12 lg:py-9">
+      <aside className="relative flex flex-col overflow-hidden bg-[#10243f] px-5 pb-5 pt-[max(1rem,env(safe-area-inset-top))] text-white lg:px-12 lg:py-9">
         <div className="relative flex items-center gap-3">
-          <Logo size={44} />
-          <span className="font-display text-[26px] font-semibold leading-none">
-            ASD Lab
-          </span>
+          <Logo size={44} fondo="#0a1930" />
+          <span className="marca text-[27px] leading-none">Mathsterclass</span>
         </div>
-        <NomeBst nome={NOME.test(nome) || !/[^a-z0-9_]/.test(nome) ? nome.slice(0, 20) : ''} className="relative mx-auto mt-2 h-[clamp(120px,21dvh,190px)] w-full max-w-[620px] lg:my-auto lg:h-[min(56dvh,520px)]" />
-        <div className="relative mt-2 flex items-end gap-3">
-          <p className="min-w-0 flex-1 text-[16px] leading-snug lg:text-[17px]">{didascalia}</p>
-          <Guida umore={errore ? 'triste' : !eNome && password && !ePassword ? 'felice' : 'calma'} frasi={['Va benissimo un soprannome, purché tu te lo ricordi.', 'Per la password prendi tre parole che non c’entrano niente tra loro.', 'Prova a scrivere abcdef come nome e guarda che albero storto viene.']} className="w-12 lg:w-14" />
-        </div>
+        <CurvaNome nome={nome} className="mx-auto mt-2 h-[clamp(170px,27dvh,250px)] w-full max-w-[640px] lg:my-auto lg:h-[min(62dvh,600px)]" />
+        <p className="relative mx-auto mt-2 max-w-[52ch] text-center text-[15.5px] leading-snug text-[#d3dded] lg:text-[17px]" aria-live="polite">
+          {nome ? `Il tuo nome oscilla ${a} ${a === 1 ? 'volta' : 'volte'} in orizzontale e ${b} in verticale. Insieme disegnano questa curva, che diventa il tuo ritratto.` : 'Scrivi un nome. Due onde lo trasformano in una curva, e quella curva diventa il tuo ritratto.'}
+        </p>
       </aside>
 
       <main className="flex flex-col justify-center px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-7 sm:px-10 lg:px-16">
@@ -87,7 +83,7 @@ export default function Accesso() {
             {fatto ? (
               <motion.section key="codice" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}>
                 <h1 className="font-display text-[clamp(30px,5vw,44px)] font-semibold">Salva questo codice</h1>
-                <p className="mb-5 mt-3 text-[17px] leading-relaxed text-ink-soft">Se un giorno dimentichi la password, con questo codice puoi rientrare. Noi non abbiamo la tua email, quindi non c’è un altro modo. Mettilo dove tieni le password, perché qui non lo rivedrai.</p>
+                <p className="mb-5 mt-3 text-[17px] leading-relaxed text-ink-soft">Se un giorno dimentichi la password, con questo codice puoi rientrare. L’app non conosce la tua email, quindi non c’è un altro modo. Mettilo dove tieni le password, perché qui non lo rivedrai.</p>
                 <CodiceRecupero codice={fatto.codice} nome={nome} />
                 <button disabled={occupato} onClick={() => (setOccupato(true), void fatto.continua())} className="btn btn-pink mt-7 w-full !py-3.5 text-[19px]">
                   L’ho salvato, entro
@@ -97,7 +93,7 @@ export default function Accesso() {
               <motion.form key="modulo" noValidate onSubmit={invia} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.16 }}>
                 <h1 className="font-display text-[clamp(32px,5.4vw,50px)] font-semibold leading-[1.12]">{TITOLO[modo]}</h1>
                 <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
-                  {modo === 'crea' && 'Qui impari come ragionano gli algoritmi, un passo alla volta e senza fretta. L’account serve a ritrovare tutto dove l’avevi lasciato, sia sul computer sia sul telefono.'}
+                  {modo === 'crea' && 'Algoritmi, calcolo numerico e i corsi che verranno, tutti in un’app sola. L’account serve a ritrovare lezioni, punti e piano di studio sul computer e sul telefono.'}
                   {modo === 'entra' && 'Che bello rivederti. Riprendi da dove avevi lasciato.'}
                   {modo === 'recupera' && 'Capita. Scrivi il codice di recupero che avevi salvato e scegli una password nuova.'}
                 </p>

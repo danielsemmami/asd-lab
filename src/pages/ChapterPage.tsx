@@ -1,34 +1,13 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, BookOpen, Check, Dumbbell, Eye, FlaskConical, GraduationCap, Hand, Layers, Puzzle, Star } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
-import { ChapterCover } from '../components/ChapterCover'
+import { Anteprima, ChapterCover } from '../components/DalCorso'
 import { inline } from '../components/Md'
 import { T } from '../components/Tex'
-import { chapterAlgos, chapters } from '../content/chapters'
-import { LESSONS } from '../content/lessons'
-import { directPrereqs, unlocks } from '../content/map'
-import { PUZZLES } from '../content/puzzles'
-import { gensForChapter } from '../exercises'
+import { algosDi, corso, dopoDi, gensDi, primaDi } from '../corsi/attivo'
 import { chInk, chInk2, chOnInk, chVars, medio } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { mastery, readKey, useProgress } from '../lib/progress'
-import { Anteprima } from '../viz/Mini'
-
-export const LABS_FOR: Record<number, { id: string; label: string }[]> = {
-  3: [
-    { id: 'gara', label: 'Gara degli ordinamenti' },
-    { id: 'pivot', label: 'Cambia il pivot di QuickSort' },
-  ],
-  5: [{ id: 'strutture', label: 'Costruisci un albero di ricerca' }],
-  6: [{ id: 'strutture', label: 'Costruisci un albero AVL' }],
-  7: [{ id: 'hash', label: 'Riempi una tabella hash' }],
-  8: [{ id: 'strutture', label: 'Costruisci uno heap' }],
-  9: [{ id: 'strutture', label: 'Unisci gli insiemi' }],
-  11: [{ id: 'grafi', label: 'Disegna un grafo' }],
-  12: [{ id: 'grafi', label: 'Disegna un grafo ed esploralo con BFS e DFS' }],
-  13: [{ id: 'grafi', label: 'Disegna un grafo e prova Kruskal e Prim' }],
-  14: [{ id: 'grafi', label: 'Disegna un grafo e cerca la strada più corta' }],
-}
 
 function Near({ title, ns }: { title: string; ns: number[] }) {
   return (
@@ -36,7 +15,7 @@ function Near({ title, ns }: { title: string; ns: number[] }) {
       {title}
       {ns.map((n) => (
         <Link key={n} to={`/capitolo/${n}`} className="rounded-md border-[1.5px] border-line px-1.5 text-[14px] font-semibold transition" style={{ background: chInk(n), color: chOnInk(n) }}>
-          {chapters[n - 1].short}
+          {corso.chapters[n - 1].short}
         </Link>
       ))}
     </p>
@@ -46,27 +25,27 @@ function Near({ title, ns }: { title: string; ns: number[] }) {
 export default function ChapterPage() {
   const { n } = useParams()
   const num = Number(n)
-  const ch = chapters.find((c) => c.n === num)
+  const ch = corso.chapters.find((c) => c.n === num)
   const { p } = useProgress()
   if (!ch) return <div className="paper p-6">Capitolo non trovato.</div>
-  const algos = chapterAlgos(num)
-  const gens = gensForChapter(num)
-  const prev = chapters.find((c) => c.n === num - 1)
-  const next = chapters.find((c) => c.n === num + 1)
+  const algos = algosDi(num)
+  const gens = gensDi(num)
+  const prev = corso.chapters.find((c) => c.n === num - 1)
+  const next = corso.chapters.find((c) => c.n === num + 1)
   const avg = chapterMastery(p, num).m
-  const lesson = LESSONS[num]
+  const lesson = corso.lessons[num]
   const read = lesson.sections.map((_, i) => !!p.lette[readKey(num, i)])
   const firstNew = read.indexOf(false)
   const started = read.some(Boolean)
-  const labs = LABS_FOR[num] ?? []
+  const labs = corso.laboratori.filter((l) => l.ch.includes(num)).map((l) => ({ id: l.id, label: l.label?.[num] ?? l.nome }))
   const voto = p.libretto[num]
-  const before = directPrereqs(num)
-  const after = unlocks(num)
+  const before = primaDi(num)
+  const after = dopoDi(num)
 
   return (
     <div style={chVars(num)}>
       {/* testata */}
-      <header className="overflow-hidden rounded-[18px]" style={{ background: medio(chInk(num)) }}>
+      <header className="overflow-hidden rounded-(--radius-scheda)" style={{ background: medio(chInk(num)) }}>
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(300px,42%)]">
           <div className="relative z-10 p-6 sm:p-8 md:pb-24">
             <h1 className="font-display text-[clamp(34px,5.4vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">
@@ -138,11 +117,11 @@ export default function ChapterPage() {
           <div className={'mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 ' + (algos.length === 2 ? '' : 'xl:grid-cols-3')}>
             {algos.map((a) => {
               const st = p.topics[`algo:${a.id}`]
-              const pz = PUZZLES.find((x) => x.algo === a.id)
+              const pz = corso.puzzles.find((x) => x.algo === a.id)
               return (
                 <article key={a.id} className={`paper salta flex flex-col p-5 ${algos.length === 1 ? 'md:flex-row md:items-center md:gap-7' : ''} ${algos.length === 1 ? 'sm:col-span-2 xl:col-span-3' : ''}`}>
                   <Link to={`/algoritmo/${a.id}`} tabIndex={-1} aria-hidden className={`mb-4 block overflow-hidden rounded-2xl px-2 py-2 ${algos.length === 1 ? 'md:mb-0 md:w-[380px] md:shrink-0' : ''}`} style={{ background: `color-mix(in srgb, ${medio(chInk(num))} 34%, #fff)` }}>
-                    <Anteprima algo={a} />
+                    <Anteprima id={a.id} />
                   </Link>
                   <div className="flex flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">

@@ -4,11 +4,10 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Md } from '../components/Md'
 import { M } from '../components/Tex'
-import { algoById } from '../content/chapters'
-import type { Block, InkKey } from '../content/lessons/types'
+import { algoDi, corso } from '../corsi/attivo'
+import type { Block, InkKey } from './tipi'
 import { celebrate } from '../lib/bus'
 import { useProgress } from '../lib/progress'
-import { WIDGETS } from './widgets'
 
 const Txt = ({ t, className = '' }: { t: string; className?: string }) => <Md text={t} auto={false} className={`lettura ${className}`} />
 
@@ -212,7 +211,7 @@ export function BlockView({ b, chapter }: { b: Block; chapter: number }) {
     case 'q':
       return <Check1 b={b} chapter={chapter} />
     case 'w': {
-      const W = WIDGETS[b.id]
+      const W = corso.figure[b.id]
       return (
         <div className="my-8">
           <W />
@@ -224,7 +223,7 @@ export function BlockView({ b, chapter }: { b: Block; chapter: number }) {
         <p className="my-6 flex flex-wrap items-center gap-2.5">
           {b.ids.map((id) => (
             <Link key={id} to={`/algoritmo/${id}?vista=prova`} className="btn btn-sm" style={{ ['--btn-bg' as string]: 'var(--accent)', ['--btn-fg' as string]: 'var(--on-accent)' }}>
-              <Hand size={15} /> Prova {algoById[id].name}
+              <Hand size={15} /> Prova {algoDi(id)!.name}
             </Link>
           ))}
         </p>

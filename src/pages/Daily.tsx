@@ -6,7 +6,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ExerciseCard } from '../components/ExerciseCard'
 import { Missions } from '../components/Missions'
 import { ShareButton } from '../components/ShareButton'
-import { chapters } from '../content/chapters'
+import { corso } from '../corsi/attivo'
 import { mysteryKey } from '../lib/arena'
 import { bus, celebrate } from '../lib/bus'
 import { ARCHIVE_DAYS, DAILY_COUNT, dailyKey, dailyResults, dailySet, dailyStreak, dayDate } from '../lib/daily'
@@ -113,7 +113,7 @@ function Challenge({ day, isToday }: { day: string; isToday: boolean }) {
       }, 250)
   }
   const streak = dailyStreak(p)
-  const share = `ASD Lab, esercizi del ${fmtDay(dayDate(day), { day: 'numeric', month: 'long' })}\n${results.map((x) => (x ? '■' : '□')).join('')}  ${ok}/${DAILY_COUNT}${isToday && streak > 1 ? `, ${streak} giorni di fila` : ''}`
+  const share = `Mathsterclass, ${corso.scheda.breve}, domande del ${fmtDay(dayDate(day), { day: 'numeric', month: 'long' })}\n${results.map((x) => (x ? '■' : '□')).join('')}  ${ok}/${DAILY_COUNT}${isToday && streak > 1 ? `, ${streak} giorni di fila` : ''}`
 
   return (
     <div>
@@ -123,7 +123,7 @@ function Challenge({ day, isToday }: { day: string; isToday: boolean }) {
           const cur = i === idx
           return (
             <li key={i} className={`relative flex h-14 flex-col items-center justify-center overflow-hidden rounded-xl text-center transition-transform ${cur ? '-translate-y-1.5' : ''}`} style={r !== undefined || cur ? { background: r === 0 ? '#fff' : chInk(q.gen.chapter), color: r === 0 ? undefined : chOnInk(q.gen.chapter) } : { background: medio(chInk(q.gen.chapter)) }}>
-              <span className="text-[12.5px] font-semibold leading-tight max-sm:hidden">{chapters[q.gen.chapter - 1].short}</span>
+              <span className="text-[12.5px] font-semibold leading-tight max-sm:hidden">{corso.chapters[q.gen.chapter - 1].short}</span>
               <span className="font-display text-lg font-semibold leading-[1.12] sm:hidden">{i + 1}</span>
               {r !== undefined && (
                 <motion.span initial={{ scale: 2 }} animate={{ scale: 1 }}>

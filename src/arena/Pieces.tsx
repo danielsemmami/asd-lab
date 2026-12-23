@@ -2,10 +2,11 @@ import { AnimatePresence, Reorder, motion, useDragControls } from 'framer-motion
 import { ArrowRight, Check, GripVertical, Lightbulb, Shuffle, Undo2, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { FormatArt } from '../components/FormatArt'
+import { FormatArt } from '../components/DalCorso'
 import { Md } from '../components/Md'
-import { algoById } from '../content/chapters'
-import { PUZZLES, bodyOf, codeOf, firstError, makePieces, puzzleById, type Piece, type Puzzle } from '../content/puzzles'
+import { algoDi, corso } from '../corsi/attivo'
+import type { Puzzle } from '../corsi/tipi'
+import { bodyOf, codeOf, firstError, makePieces, type Piece } from './pezzi'
 import { celebrate } from '../lib/bus'
 import { chInk, chOnInk, chVars } from '../lib/palette'
 import { useProgress } from '../lib/progress'
@@ -22,24 +23,24 @@ const LEVELS = [
 export function Pieces() {
   const [sp, setSp] = useSearchParams()
   const { p } = useProgress()
-  const cur = puzzleById[sp.get('algo') ?? '']
+  const cur = corso.puzzles.find((x) => x.id === sp.get('algo'))
   const done = (id: string) => (p.flags[`pezzi:${id}`] ?? 0) > 0
   const open = (id: string) => setSp({ algo: id })
-  const solved = PUZZLES.filter((x) => done(x.id)).length
+  const solved = corso.puzzles.filter((x) => done(x.id)).length
 
   if (cur) {
-    const rest = PUZZLES.filter((x) => !done(x.id) && x.id !== cur.id)
-    const next = rest.find((x) => x.level >= cur.level) ?? rest[0] ?? PUZZLES[(PUZZLES.indexOf(cur) + 1) % PUZZLES.length]
+    const rest = corso.puzzles.filter((x) => !done(x.id) && x.id !== cur.id)
+    const next = rest.find((x) => x.level >= cur.level) ?? rest[0] ?? corso.puzzles[(corso.puzzles.indexOf(cur) + 1) % corso.puzzles.length]
     return <Board key={cur.id} puzzle={cur} next={next} onOpen={open} onList={() => setSp({})} />
   }
   const surprise = () => {
-    const todo = PUZZLES.filter((x) => !done(x.id))
-    open(makeRng().pick(todo.length ? todo : PUZZLES).id)
+    const todo = corso.puzzles.filter((x) => !done(x.id))
+    open(makeRng().pick(todo.length ? todo : corso.puzzles).id)
   }
   return (
     <div>
       <header className="paper grid grid-cols-1 overflow-hidden lg:grid-cols-2">
-        <div className="relative aspect-[9/5] overflow-hidden border-line bg-[#a9d2ec] max-lg:border-b lg:order-last lg:aspect-auto lg:min-h-72 lg:border-l" aria-hidden>
+        <div className="relative aspect-[9/5] overflow-hidden border-line bg-(--t-blu) max-lg:border-b lg:order-last lg:aspect-auto lg:min-h-72 lg:border-l" aria-hidden>
           <FormatArt id="pezzi" play />
         </div>
         <div className="flex flex-col items-start justify-center gap-6 p-6 sm:p-8">
@@ -48,7 +49,7 @@ export function Pieces() {
               Codice a pezzi
             </h1>
             <p className="mt-3 max-w-[56ch] text-[16.5px] text-ink-soft">
-              Le righe di un algoritmo si sono mescolate. Rimettile in ordine, un pezzo alla volta. Per ora ne hai ricomposti {solved} su {PUZZLES.length}.
+              Le righe di un algoritmo si sono mescolate. Rimettile in ordine, un pezzo alla volta. Per ora ne hai ricomposti {solved} su {corso.puzzles.length}.
             </p>
           </div>
           <button onClick={surprise} className="btn btn-ink">
@@ -65,8 +66,8 @@ export function Pieces() {
             <span className="text-ink-soft">{l.note}</span>
           </div>
           <ul className="mt-3 flex flex-wrap gap-2.5">
-            {PUZZLES.filter((x) => x.level === l.n).map((x) => {
-              const ch = algoById[x.algo].chapter
+            {corso.puzzles.filter((x) => x.level === l.n).map((x) => {
+              const ch = algoDi(x.algo)!.chapter
               return (
                 <li key={x.id} className="max-w-full">
                   <button onClick={() => open(x.id)} className="btn max-w-full !whitespace-normal !gap-2.5 !px-3 text-left" style={{ borderColor: chInk(ch) }}>
@@ -124,7 +125,7 @@ function Row({ piece, idx, indent, state, locked, onRemove, onMove }: { piece: P
 function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle; onOpen: (id: string) => void; onList: () => void }) {
   const { record, flag, setBest, played, p } = useProgress()
   const { head, body } = useMemo(() => bodyOf(puzzle.algo, puzzle.fn), [puzzle])
-  const algo = algoById[puzzle.algo]
+  const algo = algoDi(puzzle.algo)!
   const pieces = useMemo(() => makePieces(puzzle, makeRng(), puzzle.level - 1), [puzzle])
   const byId = useMemo(() => Object.fromEntries(pieces.map((x) => [x.id, x])), [pieces])
   const [placed, setPlaced] = useState<string[]>([])
@@ -156,7 +157,7 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
     if (e === -1) {
       const clean = tries === 0 && hints === 0
       const fresh = !p.flags[`pezzi:${puzzle.id}`]
-      const total = PUZZLES.filter((x) => (p.flags[`pezzi:${x.id}`] ?? 0) > 0).length + (fresh ? 1 : 0)
+      const total = corso.puzzles.filter((x) => (p.flags[`pezzi:${x.id}`] ?? 0) > 0).length + (fresh ? 1 : 0)
       record(`pezzi:${puzzle.id}`, true, puzzle.level * 10 + (clean ? 10 : 0), algo.chapter)
       flag(`pezzi:${puzzle.id}`)
       setBest('pezzi', total)

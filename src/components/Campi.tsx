@@ -48,11 +48,11 @@ export const Errore = ({ children }: { children: React.ReactNode }) => (
 /** Il codice che permette di cambiare password se la si dimentica: si vede una volta sola. */
 export function CodiceRecupero({ codice, nome }: { codice: string; nome: string }) {
   const [detto, setDetto] = useState('')
-  const testo = `ASD Lab\nNome utente  ${nome}\nCodice di recupero  ${codice}\n\nCon questo codice puoi scegliere una password nuova se dimentichi la tua. Vale una volta sola.\n`
+  const testo = `Mathsterclass\nNome utente  ${nome}\nCodice di recupero  ${codice}\n\nCon questo codice puoi scegliere una password nuova se dimentichi la tua. Vale una volta sola.\n`
   const salva = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([testo], { type: 'text/plain' }))
-    a.download = 'asd-lab-codice-di-recupero.txt'
+    a.download = 'mathsterclass-codice-di-recupero.txt'
     a.click()
     window.setTimeout(() => URL.revokeObjectURL(a.href), 4000)
     setDetto('File salvato')

@@ -1,4 +1,4 @@
-import { LESSONS } from '../content/lessons'
+import { perCorso } from '../corsi/attivo'
 import type { Carta, Progress } from './progress'
 
 /*
@@ -11,7 +11,7 @@ export interface Card {
   front: string
   back: string
 }
-export const CARDS: Card[] = Object.values(LESSONS).flatMap((l) => l.cards.map(([front, back], i) => ({ id: `${l.n}:${i}`, ch: l.n, front, back })))
+export const carteDelCorso = perCorso<Card[]>((c) => Object.values(c.lessons).flatMap((l) => l.cards.map(([front, back], i) => ({ id: `${l.n}:${i}`, ch: l.n, front, back }))))
 
 export const WAIT = [0, 1, 3, 7, 16, 35] // giorni di attesa per scatola
 export const KNOWN = 3 // da questa scatola in poi la carta è imparata
@@ -32,7 +32,7 @@ export function grade(prev: Carta | undefined, g: Grade, day: string, exam = '')
   return { b, due, t: day }
 }
 
-const deck = (ch?: number) => (ch ? CARDS.filter((c) => c.ch === ch) : CARDS)
+const deck = (ch?: number) => (ch ? carteDelCorso().filter((c) => c.ch === ch) : carteDelCorso())
 export const dueCards = (p: Progress, day: string, ch?: number) => deck(ch).filter((c) => p.carte[c.id] && p.carte[c.id].due <= day)
 export const newCards = (p: Progress, ch?: number) => deck(ch).filter((c) => !p.carte[c.id])
 

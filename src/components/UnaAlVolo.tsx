@@ -1,8 +1,7 @@
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { FACTS } from '../content/facts'
-import { chapters } from '../content/chapters'
+import { capitolo, corso } from '../corsi/attivo'
 import { bus, celebrate } from '../lib/bus'
 import { medio, chInk } from '../lib/palette'
 import { useProgress } from '../lib/progress'
@@ -14,7 +13,7 @@ import { T as Testo } from './Tex'
 export function UnaAlVolo() {
   const { addXp } = useProgress()
   const fermo = useReducedMotion()
-  const [mazzo] = useState(() => makeRng().shuffle([...FACTS]))
+  const [mazzo] = useState(() => makeRng().shuffle([...corso.facts]))
   const [i, setI] = useState(0)
   const [detto, setDetto] = useState<boolean | null>(null)
   const [fila, setFila] = useState(0)
@@ -43,7 +42,7 @@ export function UnaAlVolo() {
   }
 
   return (
-    <section className="rounded-[16px] p-5 transition-colors duration-500 sm:p-8" style={{ background: medio(chInk(cap)) }} aria-labelledby="al-volo">
+    <section className="rounded-(--radius-scheda) p-5 transition-colors duration-500 sm:p-8" style={{ background: medio(chInk(cap)) }} aria-labelledby="al-volo">
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 id="al-volo" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
@@ -72,7 +71,7 @@ export function UnaAlVolo() {
           >
             <motion.span style={{ opacity: siVero }} className="absolute right-5 top-5 rotate-6 rounded-lg bg-green px-3 py-1 font-semibold" aria-hidden>vero</motion.span>
             <motion.span style={{ opacity: siFalso }} className="absolute left-5 top-5 -rotate-6 rounded-lg bg-pink px-3 py-1 font-semibold" aria-hidden>falso</motion.span>
-            <p className="text-[14.5px] font-semibold text-ink-soft">{chapters[cap - 1].short}</p>
+            <p className="text-[14.5px] font-semibold text-ink-soft">{capitolo(cap).short}</p>
             <p className="mx-auto mt-2 max-w-[34ch] select-none font-display text-[clamp(22px,3.4vw,32px)] font-semibold leading-snug">
               <Testo s={frase} />
             </p>
@@ -89,10 +88,10 @@ export function UnaAlVolo() {
       <div className="mt-6 flex justify-center gap-3">
         {detto === null ? (
           <>
-            <button onClick={(e) => rispondi(false, e.currentTarget)} className="btn min-w-32 !py-3 text-lg" style={{ ['--btn-bg' as string]: '#ee829c', ['--btn-line' as string]: '#f27595' }}>
+            <button onClick={(e) => rispondi(false, e.currentTarget)} className="btn min-w-32 !py-3 text-lg" style={{ ['--btn-bg' as string]: 'var(--color-pink)', ['--btn-line' as string]: 'color-mix(in srgb, var(--color-pink) 84%, var(--color-ink))' }}>
               <X size={20} strokeWidth={3} /> Falso
             </button>
-            <button onClick={(e) => rispondi(true, e.currentTarget)} className="btn min-w-32 !py-3 text-lg" style={{ ['--btn-bg' as string]: '#6fc27a', ['--btn-line' as string]: '#5fb84d' }}>
+            <button onClick={(e) => rispondi(true, e.currentTarget)} className="btn min-w-32 !py-3 text-lg" style={{ ['--btn-bg' as string]: 'var(--color-green)', ['--btn-line' as string]: 'color-mix(in srgb, var(--color-green) 84%, var(--color-ink))' }}>
               <Check size={20} strokeWidth={3} /> Vero
             </button>
           </>

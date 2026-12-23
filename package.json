@@ -1,5 +1,5 @@
 {
-  "name": "asd-lab",
+  "name": "mathsterclass",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -13,10 +13,12 @@
     "art": "node scripts/build-art.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/anybody": "^5.3.1",
     "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource-variable/literata": "^5.3.1",
     "@supabase/auth-js": "^2.121.0",
+    "d3-contour": "^4.0.3",
     "d3-force": "^3.0.1",
     "d3-scale": "^4.0.3",
     "d3-shape": "^3.2.1",
@@ -27,11 +29,12 @@
     "qrcode-generator": "^2.0.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.6"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/d3-contour": "^3.0.6",
     "@types/d3-force": "^3.0.10",
     "@types/d3-scale": "^4.0.9",
     "@types/d3-shape": "^3.2.0",

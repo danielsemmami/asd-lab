@@ -2,10 +2,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, BookOpen, Check, RotateCcw, Shuffle, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { FormatArt } from '../components/FormatArt'
+import { FormatArt } from '../components/DalCorso'
 import { Md, inline } from '../components/Md'
-import { chapters } from '../content/chapters'
-import { PROOFS, nextSteps, proofById, type Proof } from '../content/proofs'
+import { corso } from '../corsi/attivo'
+import type { Proof } from '../corsi/tipi'
+import { nextSteps } from './prove'
 import { bus, celebrate } from '../lib/bus'
 import { chVars } from '../lib/palette'
 import { useProgress } from '../lib/progress'
@@ -16,20 +17,20 @@ export const proofKey = (id: string) => `dimostra:${id}`
 export function Proofs() {
   const [sp, setSp] = useSearchParams()
   const { p } = useProgress()
-  const cur = proofById[sp.get('teorema') ?? '']
+  const cur = corso.proofs.find((x) => x.id === sp.get('teorema'))
   const done = (id: string) => (p.flags[proofKey(id)] ?? 0) > 0
   const open = (id: string) => setSp({ teorema: id })
-  const solved = PROOFS.filter((x) => done(x.id)).length
+  const solved = corso.proofs.filter((x) => done(x.id)).length
   if (cur) {
-    const rest = PROOFS.filter((x) => x.id !== cur.id && !done(x.id))
-    const next = rest.find((x) => x.ch >= cur.ch) ?? rest[0] ?? PROOFS[(PROOFS.indexOf(cur) + 1) % PROOFS.length]
+    const rest = corso.proofs.filter((x) => x.id !== cur.id && !done(x.id))
+    const next = rest.find((x) => x.ch >= cur.ch) ?? rest[0] ?? corso.proofs[(corso.proofs.indexOf(cur) + 1) % corso.proofs.length]
     return <Board key={cur.id} proof={cur} next={next} onOpen={open} />
   }
-  const byCh = chapters.map((c) => ({ c, list: PROOFS.filter((x) => x.ch === c.n) })).filter((x) => x.list.length)
+  const byCh = corso.chapters.map((c) => ({ c, list: corso.proofs.filter((x) => x.ch === c.n) })).filter((x) => x.list.length)
   return (
     <div>
       <header className="paper grid grid-cols-1 overflow-hidden lg:grid-cols-2">
-        <div className="relative aspect-[9/5] overflow-hidden border-line bg-[#f6d1ae] max-lg:border-b lg:order-last lg:aspect-auto lg:min-h-72 lg:border-l" aria-hidden>
+        <div className="relative aspect-[9/5] overflow-hidden border-line bg-(--t-arancio) max-lg:border-b lg:order-last lg:aspect-auto lg:min-h-72 lg:border-l" aria-hidden>
           <FormatArt id="dimostra" play />
         </div>
         <div className="flex flex-col items-start justify-center gap-6 p-6 sm:p-8">
@@ -38,10 +39,10 @@ export function Proofs() {
               Dimostrazioni a pezzi
             </h1>
             <p className="mt-3 max-w-[56ch] text-[16.5px] text-ink-soft">
-              Una dimostrazione è un ragionamento che va avanti un passo alla volta. Qui i passi sono mescolati, e qualcuno sembra vero ma nasconde un errore che si fa spesso. Ne hai ricostruite {solved} su {PROOFS.length}.
+              Una dimostrazione è un ragionamento che va avanti un passo alla volta. Qui i passi sono mescolati, e qualcuno sembra vero ma nasconde un errore che si fa spesso. Ne hai ricostruite {solved} su {corso.proofs.length}.
             </p>
           </div>
-          <button onClick={() => open(makeRng().pick(solved < PROOFS.length ? PROOFS.filter((x) => !done(x.id)) : PROOFS).id)} className="btn btn-ink">
+          <button onClick={() => open(makeRng().pick(solved < corso.proofs.length ? corso.proofs.filter((x) => !done(x.id)) : corso.proofs).id)} className="btn btn-ink">
             <Shuffle size={17} /> Scegli per me
           </button>
         </div>
@@ -104,7 +105,7 @@ function Board({ proof, next, onOpen }: { proof: Proof; next: Proof; onOpen: (id
       record(proofKey(proof.id), slips === 0, Math.max(10, 12 * proof.steps.length - 6 * slips), proof.ch)
       flag(proofKey(proof.id))
       played('dimostra')
-      setBest('dimostra', PROOFS.filter((x) => (p.flags[proofKey(x.id)] ?? 0) > 0).length + (first ? 1 : 0))
+      setBest('dimostra', corso.proofs.filter((x) => (p.flags[proofKey(x.id)] ?? 0) > 0).length + (first ? 1 : 0))
       celebrate(top.current, slips ? 0.8 : 1.5)
       bus.emit({ type: 'sound', kind: 'win' })
       return

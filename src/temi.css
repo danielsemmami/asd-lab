@@ -1,0 +1,176 @@
+/*
+  L'aspetto di ogni corso. I componenti usano solo queste variabili (e quelle di
+  index.css), quindi un corso nuovo si veste aggiungendo un blocco come quello di
+  Calcolo numerico. L'attributo data-corso sta sulla radice della pagina.
+*/
+/* il carattere del marchio e dei titoli di Calcolo */
+
+@theme {
+  --radius-scheda: 18px;
+  --radius-tasto: 14px;
+}
+
+:root {
+  /* fondi pieni ma chiari, il testo sopra è sempre scuro */
+  --t-viola: #d6cff2;
+  --t-blu: #a9d2ec;
+  --t-teal: #b1e0da;
+  --t-rosa: #f5c9d3;
+  --t-giallo: #f7dd95;
+  --t-arancio: #f6d1ae;
+  --t-verde: #c2e3bd;
+  --t-notte: #d1e5f4;
+
+  /* celle e nodi delle animazioni, quando sono a riposo */
+  --cella: #c9eafb;
+  --cella-bordo: #5a93b5;
+  --cella-barra: #a6dbf6;
+
+  /* barra laterale */
+  --nav-fondo: transparent;
+  --nav-text: var(--color-ink-soft);
+  --nav-soft: var(--color-lead);
+  --nav-line: rgb(21 33 58 / 0.13);
+  --nav-card: #fff;
+  --nav-on: #fff;
+  --nav-on-ink: var(--color-ink);
+  --nav-hover: rgb(255 255 255 / 0.75);
+  --nav-logo: var(--color-ink);
+
+  /* colore di chi è in movimento: l'iterata, il punto dove sei */
+  --color-segno: #cf2a63;
+
+  /* linee dei grafici, sempre in quest'ordine */
+  --serie-1: #1c73b3;
+  --serie-2: #cf2a63;
+  --serie-3: #b57a08;
+  --serie-4: #7550cf;
+  --serie-5: #2f8f63;
+
+  --peso-titoli: 600;
+  --largo-titoli: 100%;
+}
+
+.marca {
+  font-family: 'Anybody Variable', sans-serif;
+  font-weight: 720;
+  font-stretch: 104%;
+  letter-spacing: -0.02em;
+}
+.barra {
+  background: var(--nav-fondo);
+  color: var(--nav-on-ink);
+  border-right: 1px solid var(--nav-line);
+  scrollbar-color: var(--nav-line) transparent;
+}
+.barra[role='dialog'] {
+  background: var(--nav-fondo-pieno, var(--color-paper));
+}
+.testa {
+  background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  border-bottom: 1px solid var(--color-line);
+  --nav-soft: var(--color-lead);
+  --nav-text: var(--color-ink-soft);
+  --nav-on-ink: var(--color-ink);
+}
+
+/* ------------------------------------------------------ Calcolo numerico
+   Una carta batimetrica: petrolio per il profondo, salvia per le secche,
+   lampone per la rotta di chi scende e giallo per il punto più basso.      */
+html[data-corso='calcolo'] {
+  --color-paper: #f3f8f6;
+  --color-paper-deep: #dfebe7;
+  --color-ink: #0d3b45;
+  --color-ink-soft: #2d5560;
+  --color-lead: #47666d;
+  --color-rule: #d8e5e0;
+  --color-line: #c2d5d0;
+  --color-edge: #64858a;
+  --color-pine: #0b6970;
+  --color-sky: #dcece9;
+  --color-pink: #f08cab;
+  --color-pink-soft: #fbe3ea;
+  --color-pink-deep: #ad1f52;
+  --color-green-deep: #1a6a49;
+  --color-orange-deep: #944609;
+  --color-teal-deep: #0b6b64;
+  --color-blue: #14758c;
+  --color-blue-soft: #cfe9ee;
+  --color-yellow: #f4c54a;
+  --color-yellow-soft: #fbefc8;
+  --color-green: #5fc096;
+  --color-green-soft: #d2efe1;
+  --color-orange: #ec9b56;
+  --color-orange-soft: #fce4cd;
+  --color-violet: #5a5cab;
+  --color-violet-soft: #e1e2f4;
+  --color-teal: #46b6ad;
+  --color-teal-soft: #cdedea;
+  --color-red: #c5332b;
+  --color-red-soft: #fbdad5;
+
+  --font-display: 'Anybody Variable', 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --font-read: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --peso-titoli: 660;
+  --largo-titoli: 106%;
+
+  --radius-scheda: 8px;
+  --radius-tasto: 9px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+
+  --t-viola: #ccd9e6;
+  --t-blu: #b9e0e2;
+  --t-teal: #cfe5dc;
+  --t-rosa: #f7cfdb;
+  --t-giallo: #f8e3a6;
+  --t-arancio: #f8dcc0;
+  --t-verde: #cbe8d8;
+  --t-notte: #d5e4e8;
+
+  --cella: #d7eceb;
+  --cella-bordo: #5b8f94;
+  --cella-barra: #a9d3d3;
+
+  --nav-fondo: #0d3b45;
+  --nav-fondo-pieno: #0d3b45;
+  --nav-text: #dbe9e8;
+  --nav-soft: #a9c7ca;
+  --nav-line: #29545e;
+  --nav-card: #134853;
+  --nav-on: #1b5461;
+  --nav-on-ink: #fff;
+  --nav-hover: #164b57;
+  --nav-logo: #0a2e36;
+
+  --serie-1: #0a7ea4;
+  --serie-4: #5a5cab;
+}
+html[data-corso='calcolo'] body {
+  background: var(--color-paper);
+}
+
+/* -------------------------------------------------- ingresso e scelta */
+html:not([data-corso]) {
+  --font-display: 'Anybody Variable', 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --peso-titoli: 680;
+  --largo-titoli: 104%;
+  --color-ink: #10243f;
+  --color-pine: #14655a;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-stretch: var(--largo-titoli);
+  }
+}
+/* i titoli usano font-semibold ovunque: il peso giusto dipende dal carattere del corso */
+:is(h1, h2, h3, h4, .font-display).font-semibold {
+  font-weight: var(--peso-titoli);
+}

@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 import { inline } from '../components/Md'
 
-export const INKS = { a: '#1c73b3', b: '#b0244f', c: '#20702c', d: '#a34708', e: '#7550cf', ink: '#15213a', rule: '#dfe5ee', lead: '#546079' }
-export const serif = { fontFamily: "'Literata Variable', serif" }
-export const serifI = { fontFamily: "'Literata Variable', serif", fontStyle: 'italic' as const }
+export const INKS = { a: 'var(--color-blue)', b: 'var(--color-pink-deep)', c: '#20702c', d: 'var(--color-orange-deep)', e: 'var(--color-violet)', ink: 'var(--color-ink)', rule: 'var(--color-rule)', lead: 'var(--color-lead)' }
+export const serif = { fontFamily: "var(--font-read)" }
+export const serifI = { fontFamily: "var(--font-read)", fontStyle: 'italic' as const }
 
 /** Figura da muovere: titolo, disegno, comandi, e una riga che dice cosa si vede. */
 export function Fig({ title, hint, children, say }: { title: string; hint?: string; children: ReactNode; say?: string }) {
   return (
-    <figure className="overflow-hidden rounded-[18px] border-[1.5px] border-line bg-white">
+    <figure className="overflow-hidden rounded-(--radius-scheda) border-[1.5px] border-line bg-white">
       <div className="px-4 pt-4 sm:px-6">
         <h3 className="font-display text-[1.3rem] font-semibold">{title}</h3>
         {hint && <p className="mt-1 max-w-[62ch] text-[15.5px] text-ink-soft">{inline(hint, '', false)}</p>}

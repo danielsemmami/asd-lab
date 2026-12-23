@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Format } from '../lib/arena'
 import { medio } from '../lib/palette'
-import { FormatArt } from './FormatArt'
+import { FormatArt } from './DalCorso'
 
 // formati in cui si contano le cose fatte, non i punti
 const COUNTS = ['duello', 'dimostra', 'pezzi', 'fantasma']

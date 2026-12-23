@@ -1,5 +1,4 @@
 import type { Tone } from '../lib/types'
-import { INK, SOFT } from '../lib/palette'
 
 // Classi per celle HTML (colore + forma del bordo: mai solo il colore)
 export const toneCls: Record<Tone, string> = {
@@ -28,34 +27,34 @@ export const toneGlyph: Partial<Record<Tone, string>> = {
 
 // Colori per SVG: [riempimento, bordo, testo]
 export const toneSvg: Record<Tone, [string, string, string]> = {
-  idle: ['#c9eafb', '#5aa3cc', INK.ink],
-  active: [INK.yellow, '#c98a00', INK.ink],
-  compare: [SOFT.blue, INK.blue, INK.ink],
-  swap: [SOFT.pink, INK.pink, INK.ink],
-  pivot: [INK.violet, INK.violet, '#ffffff'],
-  done: [SOFT.green, INK.green, INK.ink],
-  muted: ['#f5f7fa', '#dfe5ee', '#7a978a'],
-  bad: [INK.red, INK.red, '#ffffff'],
-  path: [INK.blue, INK.blue, '#ffffff'],
-  frontier: [SOFT.orange, INK.orange, INK.ink],
+  idle: ['var(--cella)', 'var(--cella-bordo)', 'var(--color-ink)'],
+  active: ['var(--color-yellow)', '#c98a00', 'var(--color-ink)'],
+  compare: ['var(--color-blue-soft)', 'var(--color-blue)', 'var(--color-ink)'],
+  swap: ['var(--color-pink-soft)', 'var(--color-pink)', 'var(--color-ink)'],
+  pivot: ['var(--color-violet)', 'var(--color-violet)', '#ffffff'],
+  done: ['var(--color-green-soft)', 'var(--color-green)', 'var(--color-ink)'],
+  muted: ['var(--color-paper)', 'var(--color-rule)', 'var(--color-lead)'],
+  bad: ['var(--color-red)', 'var(--color-red)', '#ffffff'],
+  path: ['var(--color-blue)', 'var(--color-blue)', '#ffffff'],
+  frontier: ['var(--color-orange-soft)', 'var(--color-orange)', 'var(--color-ink)'],
 }
 
 export const edgeColor: Record<Tone, string> = {
-  idle: '#93a3bd',
+  idle: 'var(--cella-bordo)',
   active: '#c98a00',
-  compare: INK.blue,
-  swap: INK.pink,
-  pivot: INK.violet,
-  done: INK.green,
-  muted: '#dfe5ee',
-  bad: INK.red,
-  path: INK.blue,
-  frontier: INK.orange,
+  compare: 'var(--color-blue)',
+  swap: 'var(--color-pink)',
+  pivot: 'var(--color-violet)',
+  done: 'var(--color-green)',
+  muted: 'var(--color-rule)',
+  bad: 'var(--color-red)',
+  path: 'var(--color-blue)',
+  frontier: 'var(--color-orange)',
 }
 
 // Barre degli ordinamenti
 export const barCls: Record<Tone, string> = {
-  idle: 'bg-[#a6dbf6]',
+  idle: 'bg-(--cella-barra)',
   active: 'bg-yellow',
   compare: 'bg-blue',
   swap: 'bg-pink',

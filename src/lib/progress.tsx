@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { bus } from './bus'
+import { levelFor, traguardi } from './traguardi'
 import { ripulisci } from './unione'
 
 export interface TopicStat {
@@ -65,15 +66,15 @@ export interface Carta {
 }
 export const readKey = (chapter: number, section: number) => `${chapter}:${section}`
 
-/** Copia sul dispositivo. Senza account: i progressi raccolti prima che gli account esistessero. */
-export const chiaveProgressi = (conto = '') => `asd-lab-progress-v1${conto && `:${conto}`}`
+/** Copia sul dispositivo. Algoritmi tiene la chiave che aveva quando era l'unico corso; senza account, i progressi raccolti prima che gli account esistessero. */
+export const chiaveProgressi = (conto = '', corso = 'asd') => (corso === 'asd' ? `asd-lab-progress-v1${conto && `:${conto}`}` : `mathsterclass:${corso}:${conto}`)
 const noToday = (day = ''): Today => ({ day, ok: 0, combo: 0, moves: 0, ch: {}, games: {} })
 export const emptyProgress: Progress = { xp: 0, days: [], topics: {}, seen: {}, exams: [], log: {}, ach: {}, flags: {}, best: {}, sound: false, vibra: true, bestCombo: 0, today: noToday(), daily: {}, libretto: {}, tentativi: {}, ghost: [], lette: {}, carte: {}, esame: '', esameT: 0, piano: { day: '', esame: '', ids: [] }, azzerato: 0 }
 const empty = emptyProgress
 
-export function caricaProgressi(conto = ''): Progress {
+export function caricaProgressi(conto = '', corso = 'asd'): Progress {
   try {
-    return ripulisci(JSON.parse(localStorage.getItem(chiaveProgressi(conto)) ?? 'null'), empty)
+    return ripulisci(JSON.parse(localStorage.getItem(chiaveProgressi(conto, corso)) ?? 'null'), empty)
   } catch {
     return empty
   }
@@ -83,81 +84,6 @@ export const dayKey = (d = new Date()) => {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
   return z.toISOString().slice(0, 10)
 }
-
-/* -------------------------------------------------------------- livelli */
-const LEVELS = ['Matricola', 'Apprendista', 'Smanettone', 'Ricorsivo', 'Divide-et-impera', 'Dinamico', 'Greedy consapevole', 'Maestro dei grafi', 'Pronto per l’esame', 'Leggenda di ASD']
-
-export function levelFor(xp: number) {
-  let n = 0
-  let from = 0
-  let step = 100
-  while (xp >= from + step && n < LEVELS.length - 1) {
-    from += step
-    step = Math.round(step * 1.45)
-    n++
-  }
-  return { n: n + 1, name: LEVELS[n], from, to: from + step }
-}
-
-/* ------------------------------------------------------------- traguardi */
-export interface Achievement {
-  id: string
-  title: string
-  desc: string
-  icon: string // nome icona lucide
-  goal: number
-  got: (p: Progress, streak: number) => number // si sblocca quando arriva a goal
-}
-
-export const totalOk = (p: Progress) => Object.values(p.topics).reduce((s, t) => s + t.correct, 0)
-export const totalTries = (p: Progress) => Object.values(p.topics).reduce((s, t) => s + t.tries, 0)
-
-/** Sezioni di ogni lezione: servono a sapere quando è letta tutta (un test controlla che restino allineate). */
-export const LESSON_SECTIONS = [6, 6, 7, 4, 5, 4, 5, 4, 5, 6, 3, 5, 5, 6]
-const lessonsRead = (p: Progress) => LESSON_SECTIONS.filter((k, i) => Array.from({ length: k }, (_, j) => p.lette[readKey(i + 1, j)]).every(Boolean)).length
-
-export const ACHIEVEMENTS: Achievement[] = [
-  { id: 'first', title: 'Si parte', desc: 'La tua prima risposta giusta.', icon: 'Sparkles', goal: 1, got: (p) => totalOk(p) },
-  { id: 'ten', title: 'Prime dieci', desc: '10 risposte giuste in totale.', icon: 'Target', goal: 10, got: (p) => totalOk(p) },
-  { id: 'hundred', title: 'Cento', desc: '100 risposte giuste in totale.', icon: 'Medal', goal: 100, got: (p) => totalOk(p) },
-  { id: 'fivehundred', title: 'Cinquecento', desc: '500 risposte giuste.', icon: 'Trophy', goal: 500, got: (p) => totalOk(p) },
-  { id: 'combo5', title: 'In serie', desc: '5 risposte giuste di fila.', icon: 'Flame', goal: 5, got: (p) => p.bestCombo },
-  { id: 'combo15', title: 'Tutto liscio', desc: '15 risposte giuste di fila.', icon: 'Zap', goal: 15, got: (p) => p.bestCombo },
-  { id: 'days3', title: 'Abitudine', desc: '3 giorni di studio consecutivi.', icon: 'CalendarCheck', goal: 3, got: (_, s) => s },
-  { id: 'days7', title: 'Settimana piena', desc: '7 giorni consecutivi.', icon: 'CalendarHeart', goal: 7, got: (_, s) => s },
-  { id: 'explorer', title: 'Esploratore', desc: 'Hai aperto 10 algoritmi diversi.', icon: 'Compass', goal: 10, got: (p) => Object.keys(p.seen).length },
-  { id: 'collector', title: 'Collezionista', desc: 'Hai aperto 30 algoritmi diversi.', icon: 'Library', goal: 30, got: (p) => Object.keys(p.seen).length },
-  { id: 'allch', title: 'Giro completo', desc: 'Almeno un esercizio giusto in ognuno dei 14 capitoli.', icon: 'Map', goal: 14, got: (p) => (p.flags.chaptersDone ?? 0) },
-  { id: 'exam1', title: 'Prova generale', desc: 'Hai consegnato la tua prima prova d’esame.', icon: 'GraduationCap', goal: 1, got: (p) => p.exams.length },
-  { id: 'exam18', title: 'Passato', desc: 'Una prova d’esame con almeno 18.', icon: 'BadgeCheck', goal: 18, got: (p) => Math.max(0, ...p.exams.map((e) => Math.round((e.score / e.total) * 30))) },
-  { id: 'exam27', title: 'Da 27 in su', desc: 'Una prova d’esame con almeno 27.', icon: 'Crown', goal: 27, got: (p) => Math.max(0, ...p.exams.map((e) => Math.round((e.score / e.total) * 30))) },
-  { id: 'lab', title: 'Curiosità', desc: 'Hai provato 3 laboratori diversi.', icon: 'FlaskConical', goal: 3, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('lab:')).length },
-  { id: 'mani', title: 'Mani in pasta', desc: 'Una partita perfetta in ognuno dei dieci giochini.', icon: 'Bean', goal: 10, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('gioco:')).length },
-  { id: 'gamer', title: 'Sala giochi', desc: 'Una partita a ciascuno dei tre minigiochi a tempo.', icon: 'Gamepad2', goal: 3, got: (p) => ['lampo', 'indovina', 'verofalso'].filter((g) => p.best[g] !== undefined).length },
-  { id: 'daily', title: 'Un po’ ogni giorno', desc: 'Hai finito gli esercizi di un giorno.', icon: 'Sun', goal: 1, got: (p) => (p.flags.dailyDone ?? 0) },
-  { id: 'daily7', title: 'Abbonato', desc: 'Hai finito gli esercizi di 7 giorni.', icon: 'CalendarCheck', goal: 7, got: (p) => (p.flags.dailyDone ?? 0) },
-  { id: 'missions', title: 'Dieci obiettivi', desc: 'Hai raggiunto 10 piccoli obiettivi.', icon: 'BadgeCheck', goal: 10, got: (p) => (p.flags.missioni ?? 0) },
-  { id: 'week', title: 'Settimana corta', desc: 'Hai superato la prova di una settimana.', icon: 'Medal', goal: 1, got: (p) => (p.flags.settimane ?? 0) },
-  { id: 'voto1', title: 'Primo voto', desc: 'Il primo voto sul tuo libretto.', icon: 'GraduationCap', goal: 1, got: (p) => Object.keys(p.libretto).length },
-  { id: 'lode', title: 'Trenta e lode', desc: 'Una lode sul libretto.', icon: 'Crown', goal: 1, got: (p) => Object.values(p.libretto).filter((x) => x.lode).length },
-  { id: 'libretto', title: 'Libretto pieno', desc: 'Hai un voto per tutti e 14 i capitoli.', icon: 'Library', goal: 14, got: (p) => Object.keys(p.libretto).length },
-  { id: 'bug', title: 'Occhio di falco', desc: 'Una caccia al bug finita senza errori.', icon: 'Target', goal: 1, got: (p) => (p.flags.bugPerfect ?? 0) },
-  { id: 'pezzi', title: 'Rimontaggio', desc: 'Hai ricomposto 10 algoritmi diversi.', icon: 'Compass', goal: 10, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('pezzi:')).length },
-  { id: 'pila20', title: 'Stack overflow', desc: 'Una pila alta 20 fogli.', icon: 'Mountain', goal: 20, got: (p) => (p.best.pila ?? 0) },
-  { id: 'ghost', title: 'Più veloce di te', desc: 'Hai battuto il tuo fantasma.', icon: 'Zap', goal: 1, got: (p) => (p.flags.fantasma ?? 0) },
-  { id: 'mystery', title: 'Al primo indizio', desc: 'Un algoritmo misterioso indovinato con un solo indizio.', icon: 'Sparkles', goal: 5, got: (p) => (p.best.mistero ?? 0) },
-  { id: 'studio', title: 'Lettore', desc: 'Una lezione letta fino in fondo.', icon: 'BookOpen', goal: 1, got: (p) => lessonsRead(p) },
-  { id: 'studio14', title: 'Tutta la teoria', desc: 'Hai letto tutte e 14 le lezioni.', icon: 'Library', goal: 14, got: (p) => lessonsRead(p) },
-  { id: 'carte50', title: 'Memoria lunga', desc: '50 carte imparate.', icon: 'Layers', goal: 50, got: (p) => Object.values(p.carte).filter((c) => c.b >= 3).length },
-  { id: 'dimostra10', title: 'Come volevasi dimostrare', desc: 'Hai ricostruito 10 dimostrazioni.', icon: 'Square', goal: 10, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('dimostra:')).length },
-  { id: 'tombola', title: 'Tombola!', desc: '700 punti alla tombola dei costi.', icon: 'Bean', goal: 700, got: (p) => (p.best.tombola ?? 0) },
-  { id: 'scala15', title: 'In cima', desc: '15 funzioni a posto sulla scala di crescita.', icon: 'Mountain', goal: 15, got: (p) => (p.best.scala ?? 0) },
-  { id: 'duello', title: 'Rivali', desc: 'Una partita a Testa a testa.', icon: 'Swords', goal: 1, got: (p) => (p.best.duello ?? 0) },
-  { id: 'artist', title: 'Occhio da artista', desc: 'Hai fatto partire un’onda nel disegno che cresce.', icon: 'Palette', goal: 1, got: (p) => (p.flags.art ?? 0) },
-  { id: 'paesaggio', title: 'Quattro strade', desc: 'Hai provato i quattro algoritmi sul grafo della pagina iniziale.', icon: 'Compass', goal: 4, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('segreto:grafo-')).length },
-  { id: 'level5', title: 'A metà strada', desc: 'Sei al livello 5.', icon: 'Mountain', goal: 5, got: (p) => (p.xp > 0 ? levelFor(p.xp).n : 0) },
-  { id: 'level10', title: 'Leggenda', desc: 'Sei al livello 10.', icon: 'Gem', goal: 10, got: (p) => (p.xp > 0 ? levelFor(p.xp).n : 0) },
-]
 
 /* --------------------------------------------------------------- contesto */
 interface Ctx {
@@ -178,7 +104,9 @@ interface Ctx {
   reset: () => void
   combo: number
   streakDays: number
+  /** Il livello conta gli XP di tutti i corsi. */
   level: { n: number; name: string; from: number; to: number }
+  xpTotali: number
 }
 
 const ProgressCtx = createContext<Ctx | null>(null)
@@ -195,9 +123,12 @@ function streakOf(days: string[]) {
   return n
 }
 
-export function ProgressProvider({ conto, children }: { conto: string; children: React.ReactNode }) {
-  const KEY = chiaveProgressi(conto)
-  const [p, setP] = useState<Progress>(() => caricaProgressi(conto))
+/** `altri` sono gli XP raccolti negli altri corsi. */
+export function ProgressProvider({ conto, corso = 'asd', altri = 0, children }: { conto: string; corso?: string; altri?: number; children: React.ReactNode }) {
+  const KEY = chiaveProgressi(conto, corso)
+  const [p, setP] = useState<Progress>(() => caricaProgressi(conto, corso))
+  const altriRef = useRef(altri)
+  altriRef.current = altri
   const [combo, setCombo] = useState(0)
   const comboRef = useRef(0)
   const prevRef = useRef<Progress>(p)
@@ -216,10 +147,10 @@ export function ProgressProvider({ conto, children }: { conto: string; children:
     const prev = prevRef.current
     prevRef.current = p
     if (prev === p) return
-    const lv = levelFor(p.xp)
-    if (lv.n > levelFor(prev.xp).n) bus.emit({ type: 'level', n: lv.n, name: lv.name })
+    const lv = levelFor(p.xp + altriRef.current)
+    if (lv.n > levelFor(prev.xp + altriRef.current).n) bus.emit({ type: 'level', n: lv.n, name: lv.name })
     const s = streakOf(p.days)
-    const fresh = ACHIEVEMENTS.filter((a) => !p.ach[a.id] && a.got(p, s) >= a.goal)
+    const fresh = traguardi().filter((a) => !p.ach[a.id] && a.got(p, s) >= a.goal)
     if (fresh.length) {
       const now = Date.now()
       setP((q) => ({ ...q, ach: { ...q.ach, ...Object.fromEntries(fresh.map((a) => [a.id, now])) } }))
@@ -233,13 +164,13 @@ export function ProgressProvider({ conto, children }: { conto: string; children:
   useEffect(() => {
     const on = (e: StorageEvent) => {
       if (e.key !== KEY || !e.newValue) return
-      const q = caricaProgressi(conto)
+      const q = caricaProgressi(conto, corso)
       prevRef.current = q
       setP(q)
     }
     window.addEventListener('storage', on)
     return () => window.removeEventListener('storage', on)
-  }, [KEY, conto])
+  }, [KEY, conto, corso])
 
   const todayOf = (q: Progress): Today => (q.today.day === dayKey() ? q.today : noToday(dayKey()))
 
@@ -317,9 +248,10 @@ export function ProgressProvider({ conto, children }: { conto: string; children:
   }, [])
 
   const streakDays = useMemo(() => streakOf(p.days), [p.days])
-  const level = useMemo(() => levelFor(p.xp), [p.xp])
+  const xpTotali = p.xp + altri
+  const level = useMemo(() => levelFor(xpTotali), [xpTotali])
 
-  return <ProgressCtx.Provider value={{ p, record, addXp, markSeen, saveExam, flag, setBest, setSound, played, patch, accogli, reset, combo, streakDays, level }}>{children}</ProgressCtx.Provider>
+  return <ProgressCtx.Provider value={{ p, record, addXp, markSeen, saveExam, flag, setBest, setSound, played, patch, accogli, reset, combo, streakDays, level, xpTotali }}>{children}</ProgressCtx.Provider>
 }
 
 export function useProgress() {

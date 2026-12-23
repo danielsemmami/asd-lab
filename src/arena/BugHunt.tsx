@@ -2,12 +2,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Bug as BugIcon, Check, Search, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FormatArt } from '../components/FormatArt'
+import { FormatArt } from '../components/DalCorso'
 import { GameOver, Intro, Lives } from '../components/GameKit'
 import { Md } from '../components/Md'
-import { BUGS, type Bug } from '../content/bugs'
-import { algoById } from '../content/chapters'
-import { codeOf } from '../content/puzzles'
+import { algoDi, corso } from '../corsi/attivo'
+import type { Bug } from '../corsi/tipi'
+import { codeOf } from './pezzi'
 import { bus, celebrate } from '../lib/bus'
 import { chInk, chVars } from '../lib/palette'
 import { useProgress } from '../lib/progress'
@@ -15,14 +15,8 @@ import { makeRng } from '../lib/rng'
 
 const ROUNDS = 8
 const LIVES = 3
-const RED = '#d03a28'
-const AREAS: { id: string; name: string; ch: number[] }[] = [
-  { id: 'tutto', name: 'Tutti i capitoli', ch: [] },
-  { id: 'ordine', name: 'Ricerca e ordinamento', ch: [2, 3] },
-  { id: 'strutture', name: 'Alberi, hash, heap', ch: [5, 6, 7, 8, 9] },
-  { id: 'tecniche', name: 'Tecniche', ch: [10] },
-  { id: 'grafi', name: 'Grafi', ch: [12, 13, 14] },
-]
+const RED = 'var(--color-red)'
+const aree = () => [{ id: 'tutto', nome: 'Tutti i capitoli', ch: [] as number[] }, ...corso.aree.filter((a) => corso.bugs.some((b) => a.ch.includes(algoDi(b.algo)!.chapter)))]
 interface Round {
   bug: Bug
   lines: string[]
@@ -32,8 +26,8 @@ interface Round {
 
 function buildRounds(area: string): Round[] {
   const r = makeRng()
-  const chs = AREAS.find((a) => a.id === area)!.ch
-  const pool = BUGS.filter((b) => !chs.length || chs.includes(algoById[b.algo].chapter))
+  const chs = aree().find((a) => a.id === area)!.ch
+  const pool = corso.bugs.filter((b) => !chs.length || chs.includes(algoDi(b.algo)!.chapter))
   // prima algoritmi tutti diversi, poi si ripete
   const seen = new Set<string>()
   const first: Bug[] = []
@@ -73,7 +67,7 @@ export function BugHunt() {
   }, [area])
 
   const round = rounds[i]
-  const algo = round ? algoById[round.bug.algo] : null
+  const algo = round ? algoDi(round.bug.algo)! : null
   const clean = wrongLines.length === 0 && wrongFix.length === 0
 
   const miss = () => {
@@ -126,9 +120,9 @@ export function BugHunt() {
       <Intro title="Caccia al bug" ink={RED} art={<FormatArt id="bug" play />} onStart={start} cta="Comincia">
         <p>Ti aspettano otto algoritmi, e in ognuno si è nascosta una riga sbagliata. Tocca la riga che non ti convince e scegli come sistemarla. Hai tre tentativi da sprecare.</p>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Argomento">
-          {AREAS.map((a) => (
+          {aree().map((a) => (
             <button key={a.id} className="chip" aria-pressed={area === a.id} onClick={() => setArea(a.id)}>
-              {a.name}
+              {a.nome}
             </button>
           ))}
         </div>
@@ -143,7 +137,7 @@ export function BugHunt() {
       <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <ol className="flex flex-1 gap-1.5" aria-label={`Bug ${i + 1} di ${rounds.length}`}>
           {rounds.map((r, k) => (
-            <li key={k} className="h-4 min-w-4 flex-1 rounded-full border-[1.5px] border-line transition-colors" style={{ background: k < i || (k === i && step === 'done') ? chInk(algoById[r.bug.algo].chapter) : k === i ? '#f7bf3c' : '#fff' }} />
+            <li key={k} className="h-4 min-w-4 flex-1 rounded-full border-[1.5px] border-line transition-colors" style={{ background: k < i || (k === i && step === 'done') ? chInk(algoDi(r.bug.algo)!.chapter) : k === i ? 'var(--color-yellow)' : '#fff' }} />
           ))}
         </ol>
         <Lives left={Math.max(0, lives)} total={LIVES} />
@@ -193,7 +187,7 @@ export function BugHunt() {
                   <span>
                     {' '.repeat(ind)}
                     {isBug ? (
-                      <motion.span initial={{ backgroundColor: '#f7bf3c' }} animate={{ backgroundColor: fixed ? '#d9f5cd' : '#ffddd6' }} className="rounded-md px-1.5 py-0.5 font-semibold text-ink">
+                      <motion.span initial={{ backgroundColor: 'var(--color-yellow)' }} animate={{ backgroundColor: fixed ? 'var(--color-green-soft)' : 'var(--color-red-soft)' }} className="rounded-md px-1.5 py-0.5 font-semibold text-ink">
                         {(fixed || dead ? l.replace(round.bug.ko, round.bug.ok) : l).trimStart()}
                       </motion.span>
                     ) : (

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ASD Lab",
-  "short_name": "ASD Lab",
-  "description": "Un posto tranquillo per imparare come funzionano gli algoritmi, guardandoli lavorare e provando a rifarli.",
+  "name": "Mathsterclass",
+  "short_name": "Mathsterclass",
+  "description": "I corsi di matematica e informatica da studiare toccandoli, con grafici da muovere, giochi, domande e un piano fino al giorno dell’esame.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "./",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "Esercizi di oggi",
+      "name": "Domande di oggi",
       "short_name": "Oggi",
       "url": "./#/sfida",
       "icons": [

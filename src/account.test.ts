@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 // @ts-expect-error modulo di servizio senza tipi
 import { come as comeJs, creaDb } from '../scripts/supabase-locale.mjs'
-import { alberoDi } from './components/NomeBst'
+import { curvaDi } from './components/Avatar'
 import { problemaNome, problemaPassword } from './lib/password'
 
 /* Lo schema vero su un Postgres vero: qui si prova a fare quello che non si deve. */
@@ -165,15 +165,9 @@ describe('schermata d’accesso', () => {
     for (const p of ['corta', 'password123', '1234567890', 'qwertyuiop', 'aaaaaaaaaaaa', 'Password1234', 'juventus1897', 'ciaociaociao', 'marta_2004!x', 'é'.repeat(40)]) expect(problemaPassword(p, 'marta'), p).not.toBe('')
     for (const p of ['cavallo lampada treno', 'gR7!kq2Zw_p', 'pioggia-su-viola-9']) expect(problemaPassword(p, 'marta'), p).toBe('')
   })
-  it('l’albero del nome è un BST', () => {
-    const { nodi, ordine, altezza } = alberoDi('algoritmi')
-    expect(ordine.join('')).toBe('agilmort')
-    expect(nodi.i.n).toBe(2)
-    for (const x of Object.values(nodi)) {
-      if (x.sx) expect(x.sx < x.c).toBe(true)
-      if (x.dx) expect(x.dx > x.c).toBe(true)
-    }
-    expect(altezza).toBe(4)
-    expect(alberoDi('abcdef').altezza).toBe(5)
+  it('lo stesso nome disegna sempre la stessa curva', () => {
+    expect(curvaDi('marta')).toEqual(curvaDi('MARTA'))
+    const diverse = new Set(['marta', 'luca', 'sole_7', 'numero_e', 'gauss', 'eulero', 'hilbert', 'noether'].map((n) => curvaDi(n).d + curvaDi(n).fondo))
+    expect(diverse.size).toBeGreaterThan(6)
   })
 })

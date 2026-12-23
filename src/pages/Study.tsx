@@ -2,10 +2,10 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Dumbbell, GraduationCap, Layers } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ChapterCover } from '../components/ChapterCover'
+import { ChapterCover } from '../components/DalCorso'
 import { inline } from '../components/Md'
-import { chapters } from '../content/chapters'
-import { LESSONS, readingMinutes } from '../content/lessons'
+import { corso } from '../corsi/attivo'
+import { readingMinutes } from '../lesson/tipi'
 import { BlockView } from '../lesson/Blocks'
 import { chInk, chVars, medio } from '../lib/palette'
 import { readKey, useProgress } from '../lib/progress'
@@ -13,14 +13,14 @@ import { readKey, useProgress } from '../lib/progress'
 export default function Study() {
   const { n } = useParams()
   const num = Number(n)
-  const lesson = LESSONS[num]
+  const lesson = corso.lessons[num]
   if (!lesson) return <div className="paper p-6">Lezione non trovata.</div>
   return <LessonView key={num} num={num} />
 }
 
 function LessonView({ num }: { num: number }) {
-  const lesson = LESSONS[num]
-  const ch = chapters[num - 1]
+  const lesson = corso.lessons[num]
+  const ch = corso.chapters[num - 1]
   const { p, patch, addXp, played } = useProgress()
   const [cur, setCur] = useState(0)
   const [open, setOpen] = useState(false)
@@ -83,7 +83,7 @@ function LessonView({ num }: { num: number }) {
   }
   const { scrollYProgress } = useScroll()
   const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 40 })
-  const next = chapters[num]
+  const next = corso.chapters[num]
   const doneCount = read.filter(Boolean).length
 
   const Index = (
@@ -91,7 +91,7 @@ function LessonView({ num }: { num: number }) {
       {lesson.sections.map((s, i) => (
         <li key={i}>
           <button onClick={() => go(i)} aria-current={cur === i ? 'true' : undefined} className={`flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-[15px] leading-snug transition hover:bg-white ${cur === i ? 'font-semibold' : 'text-ink-soft'}`}>
-            <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-[1.5px] ${cur === i ? 'border-ink' : 'border-lead'}`} style={{ background: read[i] ? 'var(--accent)' : cur === i ? '#f7bf3c' : '#fff', color: 'var(--on-accent)' }}>
+            <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-[1.5px] ${cur === i ? 'border-ink' : 'border-lead'}`} style={{ background: read[i] ? 'var(--accent)' : cur === i ? 'var(--color-yellow)' : '#fff', color: 'var(--on-accent)' }}>
               {read[i] && <Check size={11} strokeWidth={4} aria-label="letta" />}
             </span>
             <span className="min-w-0">{inline(s.title, '', false)}</span>
@@ -126,7 +126,7 @@ function LessonView({ num }: { num: number }) {
         <ArrowLeft size={17} /> {ch.short}, pagina del capitolo
       </Link>
 
-      <header className="mt-4 grid grid-cols-1 overflow-hidden rounded-[18px] md:grid-cols-[minmax(0,1fr)_minmax(260px,36%)]" style={{ background: medio(chInk(num)) }}>
+      <header className="mt-4 grid grid-cols-1 overflow-hidden rounded-(--radius-scheda) md:grid-cols-[minmax(0,1fr)_minmax(260px,36%)]" style={{ background: medio(chInk(num)) }}>
         <div className="relative z-10 p-6 sm:p-9 md:pb-24">
           <h1 className="font-display text-[clamp(36px,6vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">
             {ch.title}

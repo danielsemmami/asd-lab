@@ -2,9 +2,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Flag, Layers } from 'lucide-react'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { ExerciseCard } from '../components/ExerciseCard'
-import { FormatArt } from '../components/FormatArt'
+import { FormatArt } from '../components/DalCorso'
 import { GameOver, Intro } from '../components/GameKit'
-import { generators } from '../exercises'
+import { corso } from '../corsi/attivo'
 import { bus } from '../lib/bus'
 import { chInk } from '../lib/palette'
 import { useProgress } from '../lib/progress'
@@ -14,7 +14,7 @@ import type { Q } from '../lib/arena'
 const START = 3
 const POP = 3
 const SHOWN = 12
-const VIOLET = '#7550cf'
+const VIOLET = 'var(--color-violet)'
 
 interface Sheet {
   id: number
@@ -26,7 +26,7 @@ interface Sheet {
 function drawFor(height: number, last: string[]): Q {
   const r = makeRng()
   const ok = (lv: number) => (height < 7 ? lv === 1 : height < 14 ? lv <= 2 : lv >= 2)
-  const pool = generators.filter((g) => ok(g.level) && !last.includes(g.id))
+  const pool = corso.generators.filter((g) => ok(g.level) && !last.includes(g.id))
   const gen = r.pick(pool)
   return { gen, ex: gen.gen(r) }
 }
@@ -40,9 +40,9 @@ export function StackView({ sheets }: { sheets: Sheet[] }) {
       <AnimatePresence>
         {top.map((s, i) => (
           <motion.svg key={s.id} viewBox="0 0 200 72" className="absolute bottom-3 left-1/2 w-[200px]" style={{ zIndex: i }} initial={{ y: -300, x: '-50%', rotate: -10, opacity: 0 }} animate={{ y: -i * gap, x: '-50%', rotate: (s.id % 5) - 2, opacity: 1 }} exit={{ x: '60%', y: -i * gap - 40, rotate: 35, opacity: 0, transition: { duration: 0.45 } }} transition={{ type: 'spring', stiffness: 240, damping: 20 }}>
-            <path d="M8 36 L100 8 L192 36 L100 64 Z" fill={s.color} stroke="#15213a" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M8 36 L100 8 L192 36 L100 64 Z" fill={s.color} stroke="var(--color-ink)" strokeWidth="2.5" strokeLinejoin="round" />
             {i === top.length - 1 && (
-              <text x="100" y="41" textAnchor="middle" fontSize="15" fontWeight="600" fill="#15213a" stroke="#fff" strokeWidth="4" paintOrder="stroke" style={{ fontFamily: "'Literata Variable'" }}>
+              <text x="100" y="41" textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--color-ink)" stroke="#fff" strokeWidth="4" paintOrder="stroke" style={{ fontFamily: 'var(--font-display)' }}>
                 {s.label}
               </text>
             )}

@@ -3,55 +3,34 @@ import { Check, RotateCcw, Trophy, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
-import { FormatArt } from '../components/FormatArt'
+import { FormatArt } from '../components/DalCorso'
 import { Intro } from '../components/GameKit'
 import { inline } from '../components/Md'
 import { M, T } from '../components/Tex'
-import { COST_IDS, COST_OPS, COST_TEX } from '../content/costi'
-import { FACTS } from '../content/facts'
+import { corso } from '../corsi/attivo'
+import type { DomandaLampo } from '../corsi/tipi'
 import { bus, celebrate } from '../lib/bus'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 import type { Rng } from '../lib/types'
 
-const PINK = '#ee829c'
-const BLUE = '#1c73b3'
-const TOPICS = [
-  { name: 'Tutti i capitoli', ch: [1, 14] },
-  { name: 'Costi e ordinamenti', ch: [1, 3] },
-  { name: 'Strutture dati', ch: [4, 9] },
-  { name: 'Tecniche e grafi', ch: [10, 14] },
-] as const
+const PINK = 'var(--color-pink)'
+const BLUE = 'var(--color-blue)'
+const argomenti = () => [{ id: 'tutto', nome: 'Tutti i capitoli', ch: [] as number[] }, ...corso.aree.filter((a) => a.ch.length > 1)]
 const GOALS = [5, 7, 10]
 const KEYS = [
   ['a', 's', 'd'],
   ['j', 'k', 'l'],
 ]
 
-export interface DuelQ {
-  id: string
-  q: string
-  math: boolean // il testo usa $…$
-  opts: string[] // TeX se math, altrimenti testo
-  ok: number
-  why: string
-}
-
-export function duelQuestion(r: Rng, ch: readonly [number, number], used: Set<string>): DuelQ {
-  const facts = FACTS.filter((f) => f[0] >= ch[0] && f[0] <= ch[1])
-  const ops = COST_OPS.filter((o) => o.ch >= ch[0] && o.ch <= ch[1])
-  const free = <X,>(l: X[], id: (x: X) => string) => {
-    const f = l.filter((x) => !used.has(id(x)))
-    return f.length ? f : l
-  }
-  if (r.next() < 0.5) {
-    const [, t, v, why] = r.pick(free(facts, (f) => f[1]))
-    return { id: t, q: t, math: false, opts: ['Vero', 'Falso'], ok: v ? 0 : 1, why }
-  }
-  const o = r.pick(free(ops, (x) => x.t))
-  const others = r.sample(COST_IDS.filter((c) => c !== o.c && c !== 'nP' && c !== 'kar'), 2)
-  const opts = r.shuffle([o.c, ...others])
-  return { id: o.t, q: o.t, math: true, opts: opts.map((c) => COST_TEX[c]), ok: opts.indexOf(o.c), why: '' }
+/** Una domanda veloce: metà delle volte un vero o falso, l'altra metà una domanda propria del corso. */
+export function duelQuestion(r: Rng, ch: number[], used: Set<string>): DomandaLampo {
+  const facts = corso.facts.filter((f) => !ch.length || ch.includes(f[0]))
+  const nuovi = facts.filter((f) => !used.has(f[1]))
+  const altra = r.next() < 0.5 || !nuovi.length ? corso.lampo(r, ch, used) : null
+  if (altra) return altra
+  const [, t, v, why] = r.pick(nuovi.length ? nuovi : facts)
+  return { id: t, q: t, math: false, opts: ['Vero', 'Falso'], ok: v ? 0 : 1, why }
 }
 
 export function Duel() {
@@ -64,9 +43,9 @@ export function Duel() {
         <p className="lg:hidden">Mettete il telefono sul tavolo e sedetevi uno di fronte all’altro. La domanda è la stessa per tutti e due, e il punto va a chi tocca per primo la risposta giusta. Chi sbaglia resta fermo un turno.</p>
         <p className="max-lg:hidden">Si gioca in due sulla stessa tastiera. Il rosa usa i tasti A, S, D e il blu J, K, L. Prende il punto chi risponde giusto per primo, e chi sbaglia resta fermo un turno. Sul telefono lo schermo si divide a metà.</p>
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Argomenti">
-          {TOPICS.map((t, i) => (
-            <button key={t.name} aria-pressed={topic === i} onClick={() => setTopic(i)} className="chip !px-3.5 !py-1.5 text-[15px]">
-              {t.name}
+          {argomenti().map((t, i) => (
+            <button key={t.id} aria-pressed={topic === i} onClick={() => setTopic(i)} className="chip !px-3.5 !py-1.5 text-[15px]">
+              {t.nome}
             </button>
           ))}
         </div>
@@ -79,21 +58,21 @@ export function Duel() {
           ))}
         </div>
       </Intro>
-      {on && <Match ch={TOPICS[topic].ch} goal={goal} onClose={() => setOn(false)} />}
+      {on && <Match ch={argomenti()[topic].ch} goal={goal} onClose={() => setOn(false)} />}
     </>
   )
 }
 
 interface St {
   n: number
-  q: DuelQ
+  q: DomandaLampo
   score: [number, number]
   locked: [number | null, number | null] // risposta sbagliata di ciascuno
   won: 0 | 1 | null // chi ha preso il punto
   done: boolean // domanda chiusa
 }
 
-function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: number; onClose: () => void }) {
+function Match({ ch, goal, onClose }: { ch: number[]; goal: number; onClose: () => void }) {
   const { played, setBest, p, addXp } = useProgress()
   const nav = useNavigate()
   const rng = useRef(makeRng())
@@ -183,7 +162,7 @@ function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: num
   const half = (who: 0 | 1) => {
     const mine = s.locked[who]
     return (
-      <section className={`relative flex min-h-0 flex-1 flex-col justify-between gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 ${!desk && who === 0 ? 'rotate-180' : ''}`} style={{ background: who === 0 ? PINK : BLUE, color: who === 0 ? '#15213a' : '#fff' }} aria-label={who === 0 ? 'Giocatore rosa' : 'Giocatore blu'}>
+      <section className={`relative flex min-h-0 flex-1 flex-col justify-between gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 ${!desk && who === 0 ? 'rotate-180' : ''}`} style={{ background: who === 0 ? PINK : BLUE, color: who === 0 ? 'var(--color-ink)' : '#fff' }} aria-label={who === 0 ? 'Giocatore rosa' : 'Giocatore blu'}>
         {winner !== null ? (
           <div className="m-auto text-center">
             {winner === who ? (
@@ -229,7 +208,7 @@ function Match({ ch, goal, onClose }: { ch: readonly [number, number]; goal: num
                     disabled={s.done || mine !== null}
                     className={`relative grid min-h-[clamp(64px,11dvh,110px)] touch-none select-none place-items-center rounded-2xl border-[1.5px] border-line text-ink transition-transform active:scale-95 ${right ? 'bg-yellow' : bad ? 'shake bg-red-soft' : 'bg-white'} ${(mine !== null || s.done) && !right && !bad ? 'opacity-55' : ''}`}
                   >
-                    {s.q.math ? <M className="text-[clamp(19px,2.6vw,27px)]">{o}</M> : <span className="font-display text-[clamp(20px,2.8vw,30px)] font-semibold">{o}</span>}
+                    {s.q.math ? <M className="text-[clamp(19px,2.6vw,27px)]">{o}</M> : <span className="font-display text-[clamp(20px,2.8vw,30px)] font-semibold"><T s={o} /></span>}
                     {right && <Check size={18} strokeWidth={4} className="absolute right-2 top-2" />}
                     {bad && <X size={18} strokeWidth={4} className="absolute right-2 top-2" />}
                     {desk && <span className="kbd absolute bottom-2 left-2 uppercase">{KEYS[who][i]}</span>}

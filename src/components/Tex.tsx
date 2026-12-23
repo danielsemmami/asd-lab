@@ -1,6 +1,7 @@
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import { Fragment, memo, useLayoutEffect, useRef, useState } from 'react'
+import { corso } from '../corsi/attivo'
 import { splitMath, uniToTex } from '../lib/tex'
 
 /*
@@ -93,6 +94,12 @@ export const M = memo(function M({ children, block, className = '' }: { children
 
 /** Testo semplice con le formule riconosciute e composte. */
 export const T = memo(function T({ s }: { s: string }) {
+  if (corso?.testi === 'dollari')
+    return (
+      <>
+        {s.split(/(\$[^$]+\$|`[^`]+`)/).map((x, i) => (x[0] === '$' ? <M key={i}>{x.slice(1, -1)}</M> : x[0] === '`' ? <code key={i}>{x.slice(1, -1)}</code> : <Fragment key={i}>{x}</Fragment>))}
+      </>
+    )
   return (
     <>
       {splitMath(s).map((x, i) => (typeof x === 'string' ? <Fragment key={i}>{x}</Fragment> : <M key={i}>{uniToTex(x.m)}</M>))}

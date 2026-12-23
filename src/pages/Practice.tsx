@@ -3,22 +3,21 @@ import { Flame, Shuffle, Target, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ExerciseCard } from '../components/ExerciseCard'
-import { chapters } from '../content/chapters'
-import { generators } from '../exercises'
+import { corso } from '../corsi/attivo'
 import type { Exercise, Generator } from '../exercises/types'
 import { INK, chInk, chOnInk } from '../lib/palette'
 import { Testata } from '../components/Testata'
 import { mastery, useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 
-function Ring({ pct, size = 86, color = '#6fc27a', label }: { pct: number; size?: number; color?: string; label: string }) {
+function Ring({ pct, size = 86, color = 'var(--color-green)', label }: { pct: number; size?: number; color?: string; label: string }) {
   const R = size / 2 - 7
   const C = 2 * Math.PI * R
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label}>
-      <circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke="#e4eaf2" strokeWidth={9} />
+      <circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke="var(--color-paper-deep)" strokeWidth={9} />
       <motion.circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke={color} strokeWidth={9} strokeLinecap="round" transform={`rotate(-90 ${size / 2} ${size / 2})`} strokeDasharray={C} initial={false} animate={{ strokeDashoffset: C * (1 - pct) }} transition={{ type: 'spring', stiffness: 90, damping: 18 }} />
-      <text x="50%" y="50%" dy="0.35em" textAnchor="middle" fontSize={size / 4.2} fontWeight={600} fill="#15213a" style={{ fontFamily: "'Literata Variable'" }}>
+      <text x="50%" y="50%" dy="0.35em" textAnchor="middle" fontSize={size / 4.2} fontWeight={600} fill="var(--color-ink)" style={{ fontFamily: 'var(--font-display)' }}>
         {Math.round(pct * 100)}%
       </text>
     </svg>
@@ -47,8 +46,8 @@ export default function Practice() {
   const [session, setSession] = useState({ ok: 0, total: 0, xp: 0 })
 
   const pool = useMemo(() => {
-    if (genId) return generators.filter((g) => g.id === genId)
-    return selCh.length ? generators.filter((g) => selCh.includes(g.chapter)) : generators
+    if (genId) return corso.generators.filter((g) => g.id === genId)
+    return selCh.length ? corso.generators.filter((g) => selCh.includes(g.chapter)) : corso.generators
   }, [selCh, genId])
 
   const nextEx = useCallback(() => {
@@ -83,7 +82,7 @@ export default function Practice() {
     setSession((s) => ({ ok: s.ok + (ok ? 1 : 0), total: s.total + 1, xp: s.xp + (ok ? gained : 0) }))
   }
 
-  const visibleGens = selCh.length ? generators.filter((g) => selCh.includes(g.chapter)) : generators
+  const visibleGens = selCh.length ? corso.generators.filter((g) => selCh.includes(g.chapter)) : corso.generators
   const acc = session.total ? session.ok / session.total : 0
 
   return (
@@ -97,7 +96,7 @@ export default function Practice() {
           <button onClick={() => setFilters([], null)} aria-pressed={!selCh.length && !genId} className="chip">
             Tutti i capitoli
           </button>
-          {chapters.map((c) => (
+          {corso.chapters.map((c) => (
             <button key={c.n} onClick={() => toggleCh(c.n)} aria-pressed={selCh.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(selCh.includes(c.n) ? { background: chInk(c.n), color: chOnInk(c.n) } : {}) }} title={c.title}>
               <span className="-ml-1.5 grid h-6 w-6 place-items-center rounded-full text-[12.5px] font-bold" style={selCh.includes(c.n) ? { background: 'rgb(255 255 255 / 0.9)', color: INK.ink } : { background: chInk(c.n), color: chOnInk(c.n) }}>{c.n}</span> {c.short}
             </button>
@@ -110,7 +109,7 @@ export default function Practice() {
           </label>
           {genId && (
             <button onClick={() => setGenId(null)} className="chip" aria-pressed>
-              Solo {generators.find((g) => g.id === genId)?.name} <X size={14} />
+              Solo {corso.generators.find((g) => g.id === genId)?.name} <X size={14} />
             </button>
           )}
           <button onClick={nextEx} className="btn btn-sm ml-auto">

@@ -3,6 +3,8 @@
 @import '@fontsource-variable/atkinson-hyperlegible-mono/wght.css';
 @import '@fontsource-variable/literata/opsz.css';
 @import '@fontsource-variable/literata/wght-italic.css';
+@import '@fontsource-variable/anybody/standard.css';
+@import './temi.css';
 
 /*
   Carta chiara, inchiostro blu notte e pochi colori accesi. Chi ha uno spessore sotto si può premere, chi non ce
@@ -121,12 +123,12 @@
   .paper {
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius-scheda);
   }
   .paper-flat {
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius-scheda);
   }
   .paper-soft {
     background: rgb(255 255 255 / 0.7);
@@ -147,7 +149,7 @@
     justify-content: center;
     gap: 0.5rem;
     border: 1.5px solid var(--btn-line, var(--color-line));
-    border-radius: 14px;
+    border-radius: var(--radius-tasto);
     padding: 0.6rem 1.15rem;
     margin-bottom: var(--alto);
     font-weight: 650;
@@ -182,7 +184,7 @@
   .btn-sm {
     --alto: 3px;
     padding: 0.3rem 0.75rem;
-    border-radius: 11px;
+    border-radius: calc(var(--radius-tasto) * 0.8);
     font-size: 0.9rem;
   }
   /* verde per andare avanti, blu per controllare, giallo per i premi */
@@ -206,11 +208,11 @@
   }
   .btn-yellow {
     --btn-bg: var(--color-yellow);
-    --btn-line: #eab01c;
+    --btn-line: color-mix(in srgb, var(--color-yellow) 84%, var(--color-ink));
   }
   .btn-green {
     --btn-bg: var(--color-green-soft);
-    --btn-line: #a5dc93;
+    --btn-line: color-mix(in srgb, var(--color-green) 60%, #fff);
   }
 
   /* chip/filtro */
@@ -244,7 +246,7 @@
   /* campi */
   .field {
     border: 1.5px solid var(--color-edge);
-    border-radius: 12px;
+    border-radius: calc(var(--radius-tasto) * 0.86);
     background: #fff;
     padding: 0.5rem 0.75rem;
     font-size: 16px;
@@ -649,7 +651,7 @@ input[type='checkbox'] {
 }
 .formula[data-hot] .katex,
 .formula[data-hot] .math-block .ink {
-  color: #a9c4b8;
+  color: color-mix(in srgb, var(--color-lead) 45%, #fff);
 }
 .formula[data-hot='a'] .math-block .ink-a, .formula[data-hot='a'] .math-block .ink-a .katex { color: var(--ink-a); }
 .formula[data-hot='b'] .math-block .ink-b { color: var(--ink-b); }
@@ -784,12 +786,12 @@ input[type='checkbox'] {
   margin: 2.6rem 0 2rem;
   background: #fff;
   border: 1px solid var(--color-line);
-  border-radius: 18px;
+  border-radius: var(--radius-scheda);
 }
 .theorem-name {
   padding: 0.7rem 1.25rem 0.75rem;
   background: var(--accent-soft);
-  border-radius: 17px 17px 0 0;
+  border-radius: calc(var(--radius-scheda) - 1px) calc(var(--radius-scheda) - 1px) 0 0;
   font-size: 1.15rem;
   line-height: 1.25;
   font-weight: 600;
@@ -806,7 +808,7 @@ input[type='checkbox'] {
   margin: 2rem 0;
   padding: 1.2rem 1.3rem 1.35rem;
   background: var(--accent-soft);
-  border-radius: 18px;
+  border-radius: var(--radius-scheda);
 }
 .worked-step {
   display: flex;
@@ -838,7 +840,7 @@ input[type='checkbox'] {
   margin: 1.8rem 0;
   padding: 0.95rem 1.2rem 1.05rem;
   background: var(--color-yellow-soft);
-  border-radius: 14px;
+  border-radius: var(--radius-tasto);
 }
 
 /* ---------------------------------------------------------------- cursori */

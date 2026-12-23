@@ -3,7 +3,7 @@ import { Clock, Heart, ListChecks, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ExerciseCard } from '../components/ExerciseCard'
-import { FormatArt } from '../components/FormatArt'
+import { FormatArt } from '../components/DalCorso'
 import { Lives, TimeBar, mmss } from '../components/GameKit'
 import { ShareButton } from '../components/ShareButton'
 import { WEEK_COUNT, daysLeftInWeek, weekKey, weekSet, weekTheme } from '../lib/arena'
@@ -115,7 +115,7 @@ export function Weekly() {
   const cells = (
     <ol className="flex gap-1.5" aria-label={`${ok} giuste su ${WEEK_COUNT}`}>
       {set.map((q, k) => (
-        <li key={k} className={`h-6 flex-1 rounded-md border-[1.5px] border-line ${res[k] === false ? 'hatch text-red' : ''}`} style={{ backgroundColor: res[k] ? chInk(q.gen.chapter) : phase === 'play' && k === i ? '#f7bf3c' : '#fff' }}>
+        <li key={k} className={`h-6 flex-1 rounded-md border-[1.5px] border-line ${res[k] === false ? 'hatch text-red' : ''}`} style={{ backgroundColor: res[k] ? chInk(q.gen.chapter) : phase === 'play' && k === i ? 'var(--color-yellow)' : '#fff' }}>
           <span className="sr-only">{res[k] === undefined ? 'da fare' : res[k] ? 'giusto' : 'sbagliato'}</span>
         </li>
       ))}
@@ -124,7 +124,7 @@ export function Weekly() {
 
   if (phase === 'over') {
     const win = lives > 0 && res.length === WEEK_COUNT
-    const share = `ASD Lab, ${theme.name}\n${res.map((x) => (x ? '■' : '□')).join('').padEnd(WEEK_COUNT, '□')}  ${ok}/${WEEK_COUNT} in ${mmss(clock.t)}`
+    const share = `Mathsterclass, ${theme.name}\n${res.map((x) => (x ? '■' : '□')).join('').padEnd(WEEK_COUNT, '□')}  ${ok}/${WEEK_COUNT} in ${mmss(clock.t)}`
     return (
       <div ref={end} className="paper p-6 sm:p-8">
         <h1 className="font-display text-[clamp(32px,7vw,54px)] font-semibold leading-[1.12]">

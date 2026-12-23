@@ -3,44 +3,18 @@ import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Clock, Flag, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { ExerciseCard } from '../components/ExerciseCard'
-import { chapters } from '../content/chapters'
-import { generators } from '../exercises'
-import type { Exercise, Generator } from '../exercises/types'
+import { corso } from '../corsi/attivo'
+import type { Q } from '../corsi/tipi'
 import { checkExercise } from '../exercises/types'
 import { useProgress } from '../lib/progress'
 import { chInk, chOnInk } from '../lib/palette'
 import { makeRng } from '../lib/rng'
 
-type Q = { ex: Exercise; gen: Generator }
-
-function buildExam(count: number, chs: number[]): Q[] {
-  const r = makeRng()
-  const pool = generators.filter((g) => !chs.length || chs.includes(g.chapter))
-  // copertura: un esercizio per capitolo a rotazione, privilegiando i livelli 2–3
-  const byCh = new Map<number, Generator[]>()
-  pool.forEach((g) => byCh.set(g.chapter, [...(byCh.get(g.chapter) ?? []), g]))
-  const order = r.shuffle([...byCh.keys()])
-  const out: Q[] = []
-  const used = new Set<string>()
-  let k = 0
-  while (out.length < count && k < count * 10) {
-    const ch = order[k % order.length]
-    const opts = byCh.get(ch)!.filter((g) => !used.has(g.id))
-    k++
-    if (!opts.length) continue
-    const weighted = opts.flatMap((g) => Array(g.level).fill(g))
-    const gen = r.pick(weighted)
-    used.add(gen.id)
-    out.push({ gen, ex: gen.gen(r) })
-  }
-  return r.shuffle(out).sort((a, b) => a.gen.chapter - b.gen.chapter)
-}
-
 export default function Exam() {
   const { saveExam, p } = useProgress()
   const [phase, setPhase] = useState<'setup' | 'run' | 'done'>('setup')
-  const [count, setCount] = useState(12)
-  const [minutes, setMinutes] = useState(45)
+  const [count, setCount] = useState(corso.esame.quante)
+  const [minutes, setMinutes] = useState(corso.esame.minuti)
   const [chs, setChs] = useState<number[]>([])
   const [qs, setQs] = useState<Q[]>([])
   const [ans, setAns] = useState<string[]>([])
@@ -57,12 +31,11 @@ export default function Exam() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [left, phase])
 
-  const start = () => {
-    const q = buildExam(count, chs)
+  const start = (q: Q[], minuti = minutes) => {
     setQs(q)
     setAns(q.map(() => ''))
     setI(0)
-    setLeft(minutes * 60)
+    setLeft(minuti * 60)
     setPhase('run')
   }
   const score = useMemo(() => qs.reduce((s, q, k) => s + (ans[k] && checkExercise(q.ex, ans[k]) ? 1 : 0), 0), [qs, ans])
@@ -81,16 +54,16 @@ export default function Exam() {
     const last = p.exams.slice(-6).reverse()
     return (
       <div className="mx-auto max-w-4xl">
-        <header className="rounded-[18px] bg-[#c2e3bd] p-6 sm:p-8">
+        <header className="rounded-(--radius-scheda) bg-(--t-verde) p-6 sm:p-8">
           <Testata titolo="Prova d’esame" oggetto="tocco" frasi={['Leggi tutte le domande prima di cominciare. Parti da quella più facile.', 'Se ti blocchi per cinque minuti, passa oltre e torna dopo.', 'Tieni gli ultimi minuti per ricontrollare i conti.']}>
-        Un po’ di esercizi da tutti i capitoli, con un orologio che scorre come in un esame vero. Alla fine trovi le soluzioni, un voto e gli argomenti da rivedere. Conviene arrivarci dopo aver studiato con calma.
+        {corso.esame.intro}
       </Testata>
         </header>
         <div className="paper-flat mt-6 flex flex-col gap-6 p-6">
           <fieldset>
             <legend className="mb-2 font-display text-lg font-semibold">Quanti esercizi</legend>
             <div className="flex flex-wrap gap-2">
-              {[8, 12, 16, 20].map((n) => (
+              {corso.esame.scelteQuante.map((n) => (
                 <button key={n} onClick={() => setCount(n)} aria-pressed={count === n} className="chip !px-4 !py-1.5 font-mono text-base">{n}</button>
               ))}
             </div>
@@ -98,7 +71,7 @@ export default function Exam() {
           <fieldset>
             <legend className="mb-2 font-display text-lg font-semibold">Tempo a disposizione</legend>
             <div className="flex flex-wrap gap-2">
-              {[20, 45, 60, 90].map((n) => (
+              {corso.esame.scelteMinuti.map((n) => (
                 <button key={n} onClick={() => setMinutes(n)} aria-pressed={minutes === n} className="chip !px-4 !py-1.5 font-mono text-base">{n} min</button>
               ))}
             </div>
@@ -106,17 +79,36 @@ export default function Exam() {
           <fieldset>
             <legend className="mb-2 font-display text-lg font-semibold">Capitoli <span className="text-sm font-semibold text-lead">(se non ne scegli nessuno li usiamo tutti)</span></legend>
             <div className="flex flex-wrap gap-1.5">
-              {chapters.map((c) => (
+              {corso.chapters.map((c) => (
                 <button key={c.n} onClick={() => setChs((s) => (s.includes(c.n) ? s.filter((x) => x !== c.n) : [...s, c.n]))} aria-pressed={chs.includes(c.n)} className="chip" style={{ ['--chip' as string]: chInk(c.n), ...(chs.includes(c.n) ? { background: chInk(c.n), color: chOnInk(c.n) } : {}) }}>
                   <span className="font-mono text-xs opacity-70">{c.n}</span> {c.short}
                 </button>
               ))}
             </div>
           </fieldset>
-          <button onClick={start} className="btn btn-orange self-start !px-6 !py-3 text-lg">
+          <button onClick={() => start(corso.esame.componi(makeRng(), count, chs))} className="btn btn-orange self-start !px-6 !py-3 text-lg">
             <Clock size={20} /> Comincia la prova
           </button>
         </div>
+        {corso.esame.compiti && (
+          <section className="mt-10" aria-labelledby="compiti">
+            <h2 id="compiti" className="font-display text-2xl font-semibold">Prove già pronte</h2>
+            <p className="mt-1 max-w-[62ch] text-[16.5px] text-ink-soft">Sono sempre le stesse, così puoi rifarne una dopo qualche giorno e vedere quanto sei migliorato.</p>
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {corso.esame.compiti.map((c) => (
+                <li key={c.id}>
+                  <button onClick={() => start(c.domande(), corso.esame.minuti)} className="paper salta flex w-full items-center gap-4 p-4 text-left">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-xl font-semibold">{c.nome}</span>
+                      <span className="mt-0.5 block text-[15px] text-ink-soft">{c.nota}</span>
+                    </span>
+                    <ChevronRight size={22} className="shrink-0" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {last.length > 0 && (
           <section className="mt-8">
             <h2 className="font-display text-2xl font-semibold">Le ultime che hai fatto</h2>
@@ -162,12 +154,12 @@ export default function Exam() {
             <div className="mt-1 text-sm font-semibold text-ink-soft">{score} giuste su {qs.length}</div>
           </div>
           <div>
-            <p className="text-[17px] font-medium">{vote >= 27 ? 'Molto bene. Dai un’occhiata agli errori qui sotto e sei a posto.' : vote >= 18 ? 'Ci sei. Guarda dove hai perso qualche punto e torna su quei capitoli.' : 'Ci vuole ancora un po’. Riparti dai capitoli con più errori e rifai i loro algoritmi un passo alla volta.'}</p>
+            <p className="text-[17px] font-medium">{vote >= 27 ? 'Molto bene. Dai un’occhiata agli errori qui sotto e sei a posto.' : vote >= 18 ? 'Ci sei. Guarda dove hai perso qualche punto e torna su quei capitoli.' : `Ci vuole ancora un po’. Riparti dai capitoli con più errori e rifai i loro ${corso.parole.algoritmi} un passo alla volta.`}</p>
             <h2 className="mt-4 text-sm font-semibold text-lead">Giuste per capitolo</h2>
             <div className="mt-2 flex flex-col gap-1.5" role="table" aria-label="Risultati per capitolo">
               {rows.map(([c, r]) => (
                 <div key={c} role="row" className="grid grid-cols-[110px_1fr_44px] items-center gap-2 text-sm">
-                  <span role="cell" className="truncate font-semibold">{c}. {chapters.find((x) => x.n === c)?.short}</span>
+                  <span role="cell" className="truncate font-semibold">{c}. {corso.chapters.find((x) => x.n === c)?.short}</span>
                   <span role="cell" className="flex h-5 overflow-hidden rounded-md border-[1.5px] border-line bg-white">
                     {Array.from({ length: r.tot }, (_, i) => (
                       <span key={i} className={`flex-1 border-r border-line last:border-r-0 ${i < r.ok ? '' : 'hatch text-red/40'}`} style={i < r.ok ? { background: chInk(c) } : undefined} />

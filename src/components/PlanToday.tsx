@@ -53,7 +53,7 @@ export function TaskList({ tasks }: { tasks: ReturnType<typeof useTodayPlan>['ta
       {tasks.map((t) => (
         <li key={t.id} className="border-b border-rule">
           <Link to={t.to} className="group flex items-center gap-3.5 py-3 transition hover:bg-white">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-[1.5px] border-edge" style={{ background: t.done ? '#0f7a55' : '#fff', color: '#fff' }}>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-[1.5px] border-edge" style={{ background: t.done ? 'var(--color-pine)' : '#fff', color: '#fff' }}>
               {t.done && (
                 <motion.span initial={{ scale: 2 }} animate={{ scale: 1 }}>
                   <Check size={17} strokeWidth={3.5} aria-label="fatto" />
@@ -82,7 +82,7 @@ export function PlanBand() {
   const { left, tasks } = useTodayPlan()
   if (!p.esame || left === null || left < 0)
     return (
-      <section className="mt-12 grid grid-cols-1 items-center gap-6 rounded-[16px] bg-[#d1e5f4] px-5 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <section className="mt-12 grid grid-cols-1 items-center gap-6 rounded-(--radius-scheda) bg-(--t-notte) px-5 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <h2 className="flex items-center gap-3 font-display text-2xl font-semibold sm:text-3xl">
             <CalendarDays size={28} className="shrink-0" /> Hai un esame in arrivo?

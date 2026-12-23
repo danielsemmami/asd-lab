@@ -4,11 +4,11 @@ import { ArrowLeft, BookOpen, Layers, RotateCcw } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Md } from '../components/Md'
-import { chapters } from '../content/chapters'
+import { corso } from '../corsi/attivo'
 import { bus, celebrate } from '../lib/bus'
 import { chInk, chOnInk, chSoft, chVars } from '../lib/palette'
 import { dayKey, useProgress } from '../lib/progress'
-import { CARDS, KNOWN, addDays, dueCards, grade, known, newCards, session, type Card, type Grade } from '../lib/ripasso'
+import { carteDelCorso, KNOWN, addDays, dueCards, grade, known, newCards, session, type Card, type Grade } from '../lib/ripasso'
 
 export default function Cards() {
   const [sp, setSp] = useSearchParams()
@@ -30,7 +30,7 @@ function Decks() {
       <header className="grid grid-cols-1 items-end gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <Testata titolo="Carte" oggetto="carte" frasi={['Rispondi ad alta voce prima di girare la carta. Vale il doppio.', 'Cinque carte al giorno battono cinquanta la sera prima.', 'Se una carta torna spesso, riscrivila con parole tue.']}>
-        Ci sono {CARDS.length} domande brevi da ripassare quando hai cinque minuti. Quelle che sai tornano dopo qualche giorno e poi dopo qualche settimana, mentre quelle che non ricordi tornano subito.{k > 0 && ` Ne sai già ${k}.`}
+        Ci sono {carteDelCorso().length} domande brevi da ripassare quando hai cinque minuti. Quelle che sai tornano dopo qualche giorno e poi dopo qualche settimana, mentre quelle che non ricordi tornano subito.{k > 0 && ` Ne sai già ${k}.`}
       </Testata>
         </div>
         <Link to="/carte?oggi=1" className="btn btn-ink !px-6 !py-3 text-[17px]">
@@ -38,8 +38,8 @@ function Decks() {
         </Link>
       </header>
       <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {chapters.map((c) => {
-          const all = CARDS.filter((x) => x.ch === c.n)
+        {corso.chapters.map((c) => {
+          const all = carteDelCorso().filter((x) => x.ch === c.n)
           const ok = known(p, c.n)
           const d = dueCards(p, day, c.n).length
           const fresh = newCards(p, c.n).length
@@ -55,7 +55,7 @@ function Decks() {
                     <span>
                       <span className="flex gap-[3px]" aria-hidden>
                         {all.map((x) => (
-                          <span key={x.id} className="h-3.5 flex-1 rounded-[3px] border-[1.5px] border-line" style={{ background: (p.carte[x.id]?.b ?? 0) >= KNOWN ? '#15213a' : p.carte[x.id] ? '#f7bf3c' : '#fff' }} />
+                          <span key={x.id} className="h-3.5 flex-1 rounded-[3px] border-[1.5px] border-line" style={{ background: (p.carte[x.id]?.b ?? 0) >= KNOWN ? 'var(--color-ink)' : p.carte[x.id] ? 'var(--color-yellow)' : '#fff' }} />
                         ))}
                       </span>
                       <span className="mt-1.5 block text-[14px] font-semibold leading-snug">{d ? `${d} da ripassare` : fresh === all.length ? `${all.length} carte nuove` : ok === all.length ? 'Tutte imparate' : `${ok} su ${all.length} imparate`}</span>
@@ -69,8 +69,8 @@ function Decks() {
       </ul>
       <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-soft">
         {[
-          ['#15213a', 'imparata'],
-          ['#f7bf3c', 'in ripasso'],
+          ['var(--color-ink)', 'imparata'],
+          ['var(--color-yellow)', 'in ripasso'],
           ['#fff', 'mai vista'],
         ].map(([c, t]) => (
           <span key={t} className="inline-flex items-center gap-2">
@@ -84,9 +84,9 @@ function Decks() {
 
 /* -------------------------------------------------------------- la seduta */
 const GRADES: { g: Grade; label: string; key: string; bg: string; fg: string }[] = [
-  { g: 0, label: 'Non la sapevo', key: '1', bg: '#d03a28', fg: '#fff' },
-  { g: 1, label: 'Così così', key: '2', bg: '#f7bf3c', fg: '#15213a' },
-  { g: 2, label: 'La sapevo', key: '3', bg: '#6fc27a', fg: '#15213a' },
+  { g: 0, label: 'Non la sapevo', key: '1', bg: 'var(--color-red)', fg: '#fff' },
+  { g: 1, label: 'Così così', key: '2', bg: 'var(--color-yellow)', fg: 'var(--color-ink)' },
+  { g: 2, label: 'La sapevo', key: '3', bg: 'var(--color-green)', fg: 'var(--color-ink)' },
 ]
 
 function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; onClose: () => void }) {
@@ -141,7 +141,7 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
   }, [vote])
 
   const seen = Object.keys(done).length
-  const title = ch ? chapters[ch - 1].short : 'Ripasso di oggi'
+  const title = ch ? corso.chapters[ch - 1].short : 'Ripasso di oggi'
 
   if (!cur) {
     const good = Object.values(done).filter((g) => g === 2).length
@@ -239,7 +239,7 @@ function FlipCard({ c, flip, onFlip, onSwipe }: { c: Card; flip: boolean; onFlip
           <span className="my-auto block">
             <Md text={c.front} auto={false} className="lettura !text-[clamp(21px,3.4vw,29px)] !leading-[1.4] !font-medium" />
           </span>
-          <span className="block text-[15px] font-medium text-ink-soft">{chapters[c.ch - 1].short}</span>
+          <span className="block text-[15px] font-medium text-ink-soft">{corso.chapters[c.ch - 1].short}</span>
         </span>
         <span className="absolute inset-0 flex flex-col justify-center overflow-y-auto rounded-3xl border-[1.5px] border-line p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-9" style={{ background: 'var(--accent-soft)' }} aria-hidden={!flip}>
           <Md text={c.back} auto={false} className="lettura !text-[clamp(19px,2.8vw,25px)] !leading-[1.5]" />

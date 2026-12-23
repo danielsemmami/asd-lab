@@ -4,14 +4,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Md } from '../components/Md'
 import { T } from '../components/Tex'
-import { algoById, chapters } from '../content/chapters'
-import { generators } from '../exercises'
+import { algoDi, capitolo, corso } from '../corsi/attivo'
 import type { Algorithm, Field, Input } from '../lib/types'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
-import { Tavolo } from '../giocattoli/Banco'
-import { giocoDi } from '../giocattoli/tipi'
-import { Dati } from '../viz/Dati'
 import { Player, type Mode } from '../viz/Player'
 import { Pseudocode } from '../viz/Pseudocode'
 import { chInk, chOnInk, chSoft, chVars, medio } from '../lib/palette'
@@ -83,7 +79,7 @@ function InputEditor({ algo, input, onApply }: { algo: Algorithm; input: Input; 
 
 export default function AlgorithmPage() {
   const { id } = useParams()
-  const algo = algoById[id ?? '']
+  const algo = algoDi(id ?? '')
   const [params, setParams] = useSearchParams()
   const tab = (params.get('vista') as 'teoria' | 'guarda' | 'prova' | 'gioca') || 'guarda'
   const setTab = (t: string) => setParams({ vista: t }, { replace: true })
@@ -109,14 +105,14 @@ export default function AlgorithmPage() {
   }, [algo, input])
   const pseudo = algo ? (typeof algo.pseudo === 'function' ? algo.pseudo(input) : algo.pseudo) : []
 
-  if (!algo) return <div className="paper p-6">Algoritmo non trovato. <Link className="font-semibold text-pink-deep underline" to="/">Torna alla home</Link></div>
-  const ch = chapters.find((c) => c.n === algo.chapter)!
-  const related = generators.filter((g) => g.algo === algo.id)
+  if (!algo) return <div className="paper p-6">Questa pagina non c’è. <Link className="font-semibold text-pink-deep underline" to="/">Torna alla home</Link></div>
+  const ch = capitolo(algo.chapter)
+  const related = corso.generators.filter((g) => g.algo === algo.id)
   const asks = frames.filter((f) => f.ask).length
   const tried = Object.keys(p.topics).some((k) => k.startsWith('algo:'))
   const mode: Mode = tab === 'prova' ? 'try' : 'watch'
 
-  const gioco = giocoDi(algo.id)
+  const gioco = corso.Gioco?.di(algo.id)
   const tabs = [
     { id: 'guarda', label: 'Guarda', icon: Eye },
     { id: 'prova', label: 'Prova tu', icon: Hand, badge: asks },
@@ -136,19 +132,25 @@ export default function AlgorithmPage() {
           Com’era prima
         </button>
       </div>
-      <Dati algo={algo} input={input} cambia={setInput} />
-      <details className="mt-4">
-        <summary className="w-fit cursor-pointer py-1 text-[15px] font-semibold text-pine">Preferisco scriverli</summary>
-        <div className="mt-2">
-          <InputEditor algo={algo} input={input} onApply={setInput} />
-        </div>
-      </details>
+      {corso.Dati ? (
+        <>
+          <corso.Dati algo={algo} input={input} cambia={setInput} />
+          <details className="mt-4">
+            <summary className="w-fit cursor-pointer py-1 text-[15px] font-semibold text-pine">Preferisco scriverli</summary>
+            <div className="mt-2">
+              <InputEditor algo={algo} input={input} onApply={setInput} />
+            </div>
+          </details>
+        </>
+      ) : (
+        <InputEditor algo={algo} input={input} onApply={setInput} />
+      )}
     </section>
   )
 
   return (
     <div style={chVars(ch.n)}>
-      <header className="rounded-[16px] px-5 py-5 sm:px-7 sm:py-6" style={{ background: medio(chInk(ch.n)) }}>
+      <header className="rounded-(--radius-scheda) px-5 py-5 sm:px-7 sm:py-6" style={{ background: medio(chInk(ch.n)) }}>
       <Link to={`/capitolo/${ch.n}`} className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">
         <span className="grid h-5 w-5 place-items-center rounded-md text-[12.5px] font-semibold" style={{ background: chInk(ch.n), color: chOnInk(ch.n) }}>{ch.n}</span>
         {ch.title}
@@ -182,8 +184,8 @@ export default function AlgorithmPage() {
       </div>
 
       {tab === 'gioca' && gioco ? (
-        <div className="mt-5 overflow-hidden rounded-[18px]" style={{ background: gioco.c }}>
-          <Tavolo id={gioco.id} titolo="h2" />
+        <div className="mt-5 overflow-hidden rounded-(--radius-scheda)" style={{ background: gioco.c }}>
+          {corso.Gioco && <corso.Gioco.El id={gioco.id} />}
         </div>
       ) : tab === 'teoria' ? (
         <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">

@@ -49,7 +49,7 @@ function SuQuestoPc() {
       </h2>
       {isApp() || installed ? (
         <p className="mt-3 flex items-center gap-2.5 text-[17px] font-medium">
-          <Check size={22} strokeWidth={3} className="shrink-0 text-pine" /> {isApp() ? 'La stai già usando come app.' : 'Installata. Cerca ASD Lab tra le applicazioni del computer.'}
+          <Check size={22} strokeWidth={3} className="shrink-0 text-pine" /> {isApp() ? 'La stai già usando come app.' : 'Installata. Cerca Mathsterclass tra le applicazioni del computer.'}
         </p>
       ) : can ? (
         <>
@@ -60,7 +60,7 @@ function SuQuestoPc() {
         </>
       ) : (
         <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-ink-soft">
-          Apri questa pagina con Chrome, Chromium o Edge e qui compare il bottone per installarla. Se lo stai già facendo, apri il menu del browser e cerca <strong className="text-ink">Installa ASD Lab</strong>, che in inglese è <strong className="text-ink">Install ASD Lab</strong>.
+          Apri questa pagina con Chrome, Chromium o Edge e qui compare il bottone per installarla. Se lo stai già facendo, apri il menu del browser e cerca <strong className="text-ink">Installa Mathsterclass</strong>, che in inglese è <strong className="text-ink">Install Mathsterclass</strong>.
         </p>
       )}
     </section>
@@ -80,7 +80,7 @@ function FromDesktop() {
     <section className="paper mt-6 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <div className="grid content-center justify-items-center border-line bg-sky px-6 py-8 max-md:border-b md:border-r">
         <div className="w-full max-w-[330px] rounded-[34px] border-[1.5px] border-line bg-ink p-3 pt-7">
-          <button onClick={() => setBig(true)} aria-label="Ingrandisci il codice" className="block w-full cursor-zoom-in overflow-hidden rounded-[18px] bg-white p-1.5">
+          <button onClick={() => setBig(true)} aria-label="Ingrandisci il codice" className="block w-full cursor-zoom-in overflow-hidden rounded-(--radius-scheda) bg-white p-1.5">
             <Qr url={appUrl()} label={label} />
           </button>
           <div className="mx-auto mt-3 h-1.5 w-24 rounded-full bg-white/40" />
@@ -105,7 +105,7 @@ function FromDesktop() {
           <p className="rounded-xl border-[1.5px] border-line bg-red-soft px-4 py-3 text-[15.5px] font-medium leading-snug">Stai usando la copia che gira sul tuo computer, e il telefono non la vede. Il codice funziona quando apri questa pagina dal sito pubblicato.</p>
         )}
         <ol className="flex flex-col gap-4 text-[18px] leading-snug">
-          {['Inquadra il codice con la fotocamera del telefono.', 'Entra con il tuo account e tocca Installa.', 'ASD Lab compare tra le tue app, a schermo intero e anche senza connessione.'].map((t, i) => (
+          {['Inquadra il codice con la fotocamera del telefono.', 'Entra con il tuo account e tocca Installa.', 'Mathsterclass compare tra le tue app, a schermo intero e anche senza connessione.'].map((t, i) => (
             <li key={t} className="grid grid-cols-[38px_minmax(0,1fr)] items-start gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-full border-[1.5px] border-line bg-white font-display text-lg font-semibold">{i + 1}</span>
               <span className="pt-1.5">{t}</span>
@@ -124,7 +124,7 @@ function InstallHere({ kind }: { kind: 'android' | 'ios' }) {
   if (installed || isApp())
     return (
       <p className="mt-6 flex items-center gap-3 rounded-2xl border-[1.5px] border-line bg-green-soft px-5 py-4 text-[17px] font-medium">
-        <Check size={24} strokeWidth={3} className="shrink-0" /> {isApp() ? 'La stai già usando come app. Funziona anche senza connessione.' : 'Installata. Cerca ASD Lab tra le tue app.'}
+        <Check size={24} strokeWidth={3} className="shrink-0" /> {isApp() ? 'La stai già usando come app. Funziona anche senza connessione.' : 'Installata. Cerca Mathsterclass tra le tue app.'}
       </p>
     )
   const steps =
@@ -132,12 +132,12 @@ function InstallHere({ kind }: { kind: 'android' | 'ios' }) {
       ? [
           { icon: MoreVertical, t: 'In Chrome apri il menu con i tre puntini, in alto a destra.' },
           { icon: Download, t: 'Tocca Aggiungi a schermata Home, poi Installa.' },
-          { icon: Smartphone, t: 'Apri ASD Lab dalla nuova icona.' },
+          { icon: Smartphone, t: 'Apri Mathsterclass dalla nuova icona.' },
         ]
       : [
           { icon: Share, t: 'In Safari tocca Condividi.' },
           { icon: PlusSquare, t: 'Scegli Aggiungi alla schermata Home.' },
-          { icon: Smartphone, t: 'Apri ASD Lab dalla nuova icona.' },
+          { icon: Smartphone, t: 'Apri Mathsterclass dalla nuova icona.' },
         ]
   return (
     <section ref={box} className="paper mt-6 overflow-hidden">
@@ -145,7 +145,7 @@ function InstallHere({ kind }: { kind: 'android' | 'ios' }) {
         <p className="text-[17.5px] leading-snug">Avrà la sua icona tra le altre app e potrai aprirla anche in treno, quando non c’è rete.</p>
         {can ? (
           <button onClick={async () => (await install()) && celebrate(box.current)} className="btn btn-pink mt-5 w-full !py-3.5 text-[19px]">
-            <Download size={21} /> Installa ASD Lab
+            <Download size={21} /> Installa Mathsterclass
           </button>
         ) : (
           <ol className="mt-5 flex flex-col gap-3.5">

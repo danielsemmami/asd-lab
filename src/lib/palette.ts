@@ -1,4 +1,6 @@
 import type { CSSProperties } from 'react'
+import { corso } from '../corsi/attivo'
+import type { Tinta } from '../corsi/tipi'
 
 // Colori condivisi da interfaccia, visualizzazioni e disegni.
 export const INK = {
@@ -14,20 +16,6 @@ export const INK = {
   red: '#d03a28',
 } as const
 
-/** Versione chiara e piena dei colori, per i fondi delle illustrazioni. Il testo sopra è sempre scuro. */
-const MEDIO: Record<string, string> = {
-  [INK.pink]: '#f5c9d3',
-  [INK.blue]: '#a9d2ec',
-  [INK.yellow]: '#f7dd95',
-  [INK.green]: '#c2e3bd',
-  [INK.orange]: '#f6d1ae',
-  [INK.violet]: '#d6cff2',
-  [INK.teal]: '#b1e0da',
-  [INK.red]: '#f4bfb3',
-  [INK.ink]: '#d1e5f4',
-}
-export const medio = (hex: string) => MEDIO[hex] ?? hex
-
 export type InkName = Exclude<keyof typeof INK, 'ink' | 'paper'>
 
 export const SOFT: Record<InkName, string> = {
@@ -41,33 +29,46 @@ export const SOFT: Record<InkName, string> = {
   red: '#ffddd6',
 }
 
-// Ogni capitolo ha un colore principale e uno d'accompagnamento.
-export const CHAPTER_INKS: Record<number, [InkName, InkName]> = {
-  1: ['pink', 'yellow'],
-  2: ['blue', 'pink'],
-  3: ['orange', 'blue'],
-  4: ['green', 'violet'],
-  5: ['violet', 'yellow'],
-  6: ['teal', 'pink'],
-  7: ['yellow', 'blue'],
-  8: ['red', 'teal'],
-  9: ['blue', 'yellow'],
-  10: ['pink', 'green'],
-  11: ['green', 'orange'],
-  12: ['orange', 'violet'],
-  13: ['violet', 'green'],
-  14: ['teal', 'orange'],
+/** Versione chiara e piena dei colori, per i fondi delle illustrazioni. Il testo sopra è sempre scuro. */
+const MEDIO: Record<string, string> = {
+  [INK.pink]: '#f5c9d3',
+  [INK.blue]: '#a9d2ec',
+  [INK.yellow]: '#f7dd95',
+  [INK.green]: '#c2e3bd',
+  [INK.orange]: '#f6d1ae',
+  [INK.violet]: '#d6cff2',
+  [INK.teal]: '#b1e0da',
+  [INK.red]: '#f4bfb3',
+  [INK.ink]: '#d1e5f4',
 }
 
-export const chInk = (n: number) => INK[CHAPTER_INKS[n]?.[0] ?? 'pink']
-export const chInk2 = (n: number) => INK[CHAPTER_INKS[n]?.[1] ?? 'blue']
-export const chSoft = (n: number) => SOFT[CHAPTER_INKS[n]?.[0] ?? 'pink']
-// testo leggibile sopra l'inchiostro pieno del capitolo
-// (contrasto misurato: bianco solo su blu, viola e rosso)
-export const onInk = (name: InkName) => (name === 'blue' || name === 'violet' || name === 'red' ? '#ffffff' : INK.ink)
-/** Testo leggibile sopra un inchiostro dato come esadecimale. */
-export const onHex = (hex: string) => ([INK.blue, INK.violet, INK.red, INK.ink] as string[]).includes(hex) ? '#ffffff' : INK.ink
-export const chOnInk = (n: number) => onInk(CHAPTER_INKS[n]?.[0] ?? 'pink')
+const canali = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+/** `hex` mescolato col bianco: k = 0 resta com'è, k = 1 è bianco. */
+export const chiaro = (hex: string, k: number) => `#${canali(hex).map((c) => Math.round(c + (255 - c) * k).toString(16).padStart(2, '0')).join('')}`
+const luce = (hex: string) => {
+  const [r, g, b] = canali(hex).map((c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+export const contrasto = (a: string, b: string) => {
+  const [x, y] = [luce(a), luce(b)]
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
+}
+
+const TINTA: Record<string, string> = { pink: 'rosa', blue: 'blu', yellow: 'giallo', green: 'verde', orange: 'arancio', violet: 'viola', teal: 'teal', ink: 'notte' }
+const variabile = (v: string) => {
+  const nome = v.match(/^var\(--color-(\w+)\)$/)?.[1]
+  return nome && TINTA[nome] ? `var(--t-${TINTA[nome]})` : `color-mix(in srgb, ${v} 38%, #fff)`
+}
+export const medio = (hex: string) => hex.startsWith('var(') ? variabile(hex) : MEDIO[hex] ?? (/^#[0-9a-f]{6}$/i.test(hex) ? chiaro(hex, 0.62) : hex)
+/** Testo leggibile sopra un inchiostro pieno. */
+export const onHex = (hex: string) => (contrasto('#ffffff', hex) >= 4.5 ? '#ffffff' : 'var(--color-ink)')
+
+const NIENTE: Tinta = { ink: INK.blue, ink2: INK.yellow, soft: SOFT.blue }
+const tinta = (n: number) => corso.tinte[n] ?? NIENTE
+export const chInk = (n: number) => tinta(n).ink
+export const chInk2 = (n: number) => tinta(n).ink2
+export const chSoft = (n: number) => tinta(n).soft
+export const chOnInk = (n: number) => onHex(tinta(n).ink)
 
 /** Variabili CSS per colorare una pagina o una scheda con l'inchiostro del capitolo. */
 export function chVars(n: number): CSSProperties {

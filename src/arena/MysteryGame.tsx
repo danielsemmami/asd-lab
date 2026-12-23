@@ -4,8 +4,8 @@ import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Md } from '../components/Md'
 import { ShareButton } from '../components/ShareButton'
-import { algoById } from '../content/chapters'
-import { MYSTERIES, type Mystery } from '../content/mystery'
+import { algoDi, corso } from '../corsi/attivo'
+import type { Mystery } from '../corsi/tipi'
 import { dailyMystery, mysteryKey } from '../lib/arena'
 import { bus, celebrate } from '../lib/bus'
 import { chInk, chOnInk } from '../lib/palette'
@@ -33,11 +33,11 @@ export function MysteryGame() {
   const res = result ?? (isDaily && stored > 0 ? stored - 1 : null)
   const over = res !== null
   const clues = over ? N : shown
-  const algo = algoById[m.algo]
+  const algo = algoDi(m.algo)!
 
   const candidates = useMemo(
     () =>
-      MYSTERIES.map((x) => algoById[x.algo])
+      corso.mysteries.map((x) => algoDi(x.algo)!)
         .sort((a, b) => a.chapter - b.chapter)
         .filter((a) => a.name.toLowerCase().includes(find.trim().toLowerCase())),
     [find],
@@ -68,16 +68,16 @@ export function MysteryGame() {
   }
   const another = () => {
     seen.current = [...seen.current, m.algo]
-    const pool = MYSTERIES.filter((x) => !seen.current.includes(x.algo) && x.algo !== daily.algo)
+    const pool = corso.mysteries.filter((x) => !seen.current.includes(x.algo) && x.algo !== daily.algo)
     if (!pool.length) seen.current = []
-    setPractice(makeRng().pick(pool.length ? pool : MYSTERIES))
+    setPractice(makeRng().pick(pool.length ? pool : corso.mysteries))
     setShown(1)
     setWrong([])
     setResult(null)
     setFind('')
   }
   const used = over && res! > 0 ? N + 1 - res! : N
-  const share = `ASD Lab, algoritmo misterioso del ${new Date().toLocaleDateString('it-IT')}\n${res ? `Indovinato con ${used} ${used === 1 ? 'indizio' : 'indizi'}` : 'Non indovinato'}  ${Array.from({ length: N }, (_, i) => (res && i === used - 1 ? '★' : i < used ? '■' : '□')).join('')}`
+  const share = `Mathsterclass, algoritmo misterioso del ${new Date().toLocaleDateString('it-IT')}\n${res ? `Indovinato con ${used} ${used === 1 ? 'indizio' : 'indizi'}` : 'Non indovinato'}  ${Array.from({ length: N }, (_, i) => (res && i === used - 1 ? '★' : i < used ? '■' : '□')).join('')}`
 
   return (
     <div>
@@ -137,7 +137,7 @@ export function MysteryGame() {
             ) : (
               <motion.div key="pick" exit={{ opacity: 0 }}>
                 <p className="flex items-center gap-1.5 font-semibold" aria-live="polite">
-                  <HelpCircle size={18} /> {wrong.length ? `Non è ${algoById[wrong[wrong.length - 1]].name}. Nuovo indizio.` : 'Chi parla?'} Ora vale {N + 1 - shown} punti.
+                  <HelpCircle size={18} /> {wrong.length ? `Non è ${algoDi(wrong[wrong.length - 1])!.name}. Nuovo indizio.` : 'Chi parla?'} Ora vale {N + 1 - shown} punti.
                 </p>
                 <div className="relative mt-3">
                   <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-lead" aria-hidden />

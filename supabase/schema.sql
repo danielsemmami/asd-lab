@@ -1,4 +1,4 @@
--- ASD Lab: account e progressi. Da eseguire una volta nell'SQL Editor di Supabase;
+-- Mathsterclass: account e progressi. Da eseguire una volta nell'SQL Editor di Supabase;
 -- rieseguirlo non cancella niente.
 --
 -- Nome e password li gestisce Supabase Auth (bcrypt, limite di tentativi per IP).

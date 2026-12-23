@@ -13,7 +13,7 @@ const hours = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h$
 function Tag({ t }: { t: Task }) {
   const verb = { lezione: 'Lezione', esercizi: 'Esercizi', prova: 'Prova', carte: 'Carte', simulazione: 'Simulazione' }[t.kind]
   return (
-    <span className="inline-flex items-center overflow-hidden rounded-lg text-[14px] font-semibold" style={{ background: t.kind === 'simulazione' ? '#f7bf3c' : t.ch ? medio(chInk(t.ch)) : '#e8dffd' }}>
+    <span className="inline-flex items-center overflow-hidden rounded-lg text-[14px] font-semibold" style={{ background: t.kind === 'simulazione' ? 'var(--color-yellow)' : t.ch ? medio(chInk(t.ch)) : 'var(--color-violet-soft)' }}>
       {t.ch && (
         <span className="px-1.5 py-0.5" style={{ background: chInk(t.ch), color: chOnInk(t.ch) }}>
           {t.ch}

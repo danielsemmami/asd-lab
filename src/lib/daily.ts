@@ -1,4 +1,4 @@
-import { generators } from '../exercises'
+import { corso } from '../corsi/attivo'
 import type { Exercise, Generator } from '../exercises/types'
 import type { Progress } from './progress'
 import { dayKey } from './progress'
@@ -15,11 +15,14 @@ export function hashStr(s: string) {
   return h >>> 0
 }
 
+/** Il seme di Algoritmi è rimasto quello di prima che i corsi fossero più di uno, così i giorni passati non cambiano. */
+export const seme = (cosa: string) => (corso.scheda.id === 'asd' ? cosa : `${corso.scheda.id}-${cosa}`)
+
 /** Sei esercizi uguali per tutti nello stesso giorno, da capitoli diversi. */
 export function dailySet(day = dayKey()): { gen: Generator; ex: Exercise }[] {
-  const r = makeRng(hashStr(`asd-${day}`))
+  const r = makeRng(hashStr(`${corso.scheda.id}-${day}`))
   const byCh = new Map<number, Generator[]>()
-  generators.forEach((g) => byCh.set(g.chapter, [...(byCh.get(g.chapter) ?? []), g]))
+  corso.generators.forEach((g) => byCh.set(g.chapter, [...(byCh.get(g.chapter) ?? []), g]))
   const chs = r.shuffle([...byCh.keys()]).slice(0, DAILY_COUNT)
   return chs.map((c) => {
     const gen = r.pick(byCh.get(c)!)

@@ -1,12 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, CornerDownLeft, Dumbbell, FlaskConical, Hand, LayoutGrid, Search, Swords, type LucideIcon } from 'lucide-react'
+import { BookOpen, CornerDownLeft, Dumbbell, FlaskConical, Hand, LayoutGrid, Puzzle, Search, type LucideIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { algorithms, chapters } from '../content/chapters'
-import { LESSONS } from '../content/lessons'
-import { generators } from '../exercises'
-import { GIOCHI } from '../giocattoli/tipi'
-import { FORMATS } from '../lib/arena'
+import { perCorso } from '../corsi/attivo'
 
 interface Item {
   label: string
@@ -16,37 +12,31 @@ interface Item {
   extra?: string
 }
 
-const ITEMS: Item[] = [
-  ...chapters.map((c) => ({ label: `${c.n}. ${c.title}`, kind: 'Capitolo', to: `/capitolo/${c.n}`, icon: BookOpen, extra: c.short })),
-  ...chapters.map((c) => ({ label: `Lezione, ${c.title}`, kind: 'Teoria', to: `/studia/${c.n}`, icon: BookOpen, extra: LESSONS[c.n].sections.map((s) => s.title.replace(/\$/g, '')).join(' ') })),
-  ...algorithms.map((a) => ({ label: a.name, kind: 'Algoritmo', to: `/algoritmo/${a.id}?vista=prova`, icon: Hand, extra: a.blurb })),
-  ...FORMATS.map((f) => ({ label: f.name, kind: 'Gioco', to: f.to, icon: Swords, extra: f.desc })),
-  { label: 'Prova della settimana', kind: 'Gioco', to: '/arena/settimana', icon: Swords },
-  ...GIOCHI.map((g) => ({ label: g.nome, kind: 'Giochino', to: `/algoritmi?gioco=${g.id}`, icon: Hand, extra: `${g.invito} ${g.algo}` })),
+const voci = perCorso<Item[]>((c) => [
+  ...c.chapters.map((x) => ({ label: `${x.n}. ${x.title}`, kind: 'Capitolo', to: `/capitolo/${x.n}`, icon: BookOpen, extra: x.short })),
+  ...c.chapters.map((x) => ({ label: `Lezione, ${x.title}`, kind: 'Teoria', to: `/studia/${x.n}`, icon: BookOpen, extra: c.lessons[x.n].sections.map((s) => s.title.replace(/\$/g, '')).join(' ') })),
+  ...c.algorithms.map((a) => ({ label: a.name, kind: c.parole.algoritmo[0].toUpperCase() + c.parole.algoritmo.slice(1), to: `/algoritmo/${a.id}?vista=prova`, icon: Hand, extra: a.blurb })),
+  ...c.formati.map((f) => ({ label: f.name, kind: 'Gioco', to: f.to, icon: Puzzle, extra: f.desc })),
+  { label: 'Prova della settimana', kind: 'Gioco', to: '/arena/settimana', icon: Puzzle },
+  ...c.altreVoci.map((v) => ({ label: v.nome, kind: v.tipo, to: v.to, icon: Hand, extra: v.extra })),
+  ...[c.principale, ...c.menu].map((v) => ({ label: v.nome, kind: 'Pagina', to: v.to, icon: v.icona, extra: v.extra })),
   ...[
-    ['Tutti gli algoritmi', '/algoritmi', 'animazioni giochini guarda interattivo'],
-    ['Esercizi di oggi', '/sfida', 'missioni calendario'],
+    ['Domande di oggi', '/sfida', 'domanda del giorno missioni calendario esercizi'],
+    ['Sfide online', '/sfide', 'duello avversario amico classifica'],
     ['Libretto', '/libretto', 'prove voto media trentesimi'],
-    ['Prova d’esame', '/esame', 'voto'],
-    ['Tutti gli esercizi', '/esercizi', ''],
-    ['Giochi', '/arena', 'arena sfide'],
+    ['Prova d’esame', '/esame', 'voto simulazione'],
+    ['Tutti gli esercizi', '/esercizi', 'domande'],
+    ['Giochi', '/arena', 'arena'],
     ['Carte da ripassare', '/carte', 'flashcard memoria teoria'],
-    ['Piano di studio', '/piano', 'data calendario giorni'],
+    ['Piano di studio', '/piano', 'data esame calendario giorni'],
+    ['Cambia corso', '/profilo?vista=corsi', 'materia'],
+    ['Il tuo profilo', '/profilo', 'livello xp progressi traguardi'],
+    ['Account', '/profilo?vista=account', 'password esci logout codice recupero elimina sincronizza salva'],
     ['Installa l’app', '/telefono', 'telefono computer pc android iphone qr'],
-    ['Account', '/account', 'password esci logout codice recupero elimina sincronizza salva'],
-    ['Tabella dei costi', '/costi', 'complessità'],
-    ['I tuoi progressi', '/progressi', 'livello xp'],
-    ['Disegno che cresce', '/arte', 'arte'],
   ].map(([label, to, extra]) => ({ label, kind: 'Pagina', to, icon: LayoutGrid, extra })),
-  ...[
-    ['Disegna un grafo', 'grafi'],
-    ['Costruisci un albero', 'strutture'],
-    ['Gara degli ordinamenti', 'gara'],
-    ['Il pivot di QuickSort', 'pivot'],
-    ['Riempi una tabella hash', 'hash'],
-  ].map(([label, id]) => ({ label, kind: 'Laboratorio', to: `/laboratorio/${id}`, icon: FlaskConical })),
-  ...generators.map((g) => ({ label: g.name, kind: `Esercizio, cap. ${g.chapter}`, to: `/esercizi?tipo=${g.id}`, icon: Dumbbell })),
-]
+  ...c.laboratori.map((l) => ({ label: l.nome, kind: 'Laboratorio', to: `/laboratorio/${l.id}`, icon: FlaskConical })),
+  ...c.generators.map((g) => ({ label: g.name, kind: `Esercizio, cap. ${g.chapter}`, to: `/esercizi?tipo=${g.id}`, icon: Dumbbell })),
+])
 
 const norm = (s: string) =>
   s
@@ -59,7 +49,7 @@ const norm = (s: string) =>
 export function search(q: string): Item[] {
   const words = norm(q).split(/\s+/).filter(Boolean)
   if (!words.length) return []
-  return ITEMS.map((it, i) => {
+  return voci().map((it, i) => {
     const name = norm(it.label)
     const all = `${name} ${norm(it.extra ?? '')} ${norm(it.kind)}`
     if (!words.every((w) => all.includes(w))) return null
@@ -72,13 +62,13 @@ export function search(q: string): Item[] {
     .map((x) => x.it)
 }
 
-const START = ['/sfida', '/arena', '/libretto', '/esercizi', '/laboratorio/grafi', '/costi'].map((to) => ITEMS.find((i) => i.to === to)!)
+const inizio = () => ['/sfida', '/arena', '/sfide', '/esercizi', '/esame', '/profilo?vista=corsi'].map((to) => voci().find((i) => i.to === to)!)
 
 export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: boolean) => void }) {
   const nav = useNavigate()
   const [q, setQ] = useState('')
   const [sel, setSel] = useState(0)
-  const list = useMemo(() => (q.trim() ? search(q) : START), [q])
+  const list = useMemo(() => (q.trim() ? search(q) : inizio()), [q])
   const last = useRef<Element | null>(null)
 
   useEffect(() => {
@@ -153,7 +143,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: 
                   {i === sel && <CornerDownLeft size={15} className="shrink-0" />}
                 </li>
               ))}
-              {!list.length && <li className="px-3 py-6 text-ink-soft">Non ho trovato niente per “{q}”. Prova con il nome di un algoritmo, per esempio Dijkstra.</li>}
+              {!list.length && <li className="px-3 py-6 text-ink-soft">Non ho trovato niente per “{q}”. Prova con una parola sola, per esempio il nome di un capitolo.</li>}
             </ul>
           </motion.div>
         </motion.div>

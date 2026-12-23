@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { EMAIL, Problema, SESSIONE, auth, chiama, configurato, tipoErrore } from './cloud'
-import { caricaProgressi, chiaveProgressi, emptyProgress } from './progress'
-import { merge, ripulisci } from './unione'
+import { cancellaLocali, copieLocali, dalDocumento, scriviLocale, unisciTutti } from './documento'
+import { caricaProgressi, chiaveProgressi } from './progress'
+import { merge } from './unione'
 
 /*
   Per entrare la prima volta serve la rete; poi il dispositivo ricorda chi sei e
@@ -38,13 +39,12 @@ export interface Riga {
 /** Unisce ciò che c'è nell'account, sul dispositivo e i progressi raccolti prima degli account. */
 async function prepara(id: string) {
   const riga = await chiama<Riga | null>('leggi_progressi').catch(() => null)
-  let p = caricaProgressi(id)
-  if (riga) p = merge(p, ripulisci(riga.dati, emptyProgress))
+  const tutti = riga ? unisciTutti(copieLocali(id), dalDocumento(riga.dati)) : copieLocali(id)
   if (localStorage.getItem(chiaveProgressi())) {
-    p = merge(p, { ...caricaProgressi(), azzerato: p.azzerato })
+    tutti.asd = merge(tutti.asd, { ...caricaProgressi(), azzerato: tutti.asd.azzerato })
     localStorage.removeItem(chiaveProgressi())
   }
-  scrivi(chiaveProgressi(id), p)
+  for (const [corso, p] of Object.entries(tutti)) scriviLocale(id, corso, p)
 }
 
 /** Salvataggio in corso nella pagina: Sync lo registra qui, così "Esci" può aspettarlo. */
@@ -145,7 +145,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         await auth.signOut({ scope: 'local' }).catch(() => {})
         localStorage.removeItem(SESSIONE)
         // se non è arrivato tutto nell'account, la copia resta qui per il prossimo accesso
-        if (c && salvato) localStorage.removeItem(chiaveProgressi(c.id))
+        if (c && salvato) cancellaLocali(c.id)
         fuori(salvato ? '' : 'L’account è chiuso, ma mancava la connessione. Gli ultimi progressi sono su questo dispositivo e li salviamo appena rientri.')
       },
       async elimina(password: string) {
@@ -154,7 +154,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         ref.current = null
         await auth.signOut({ scope: 'local' }).catch(() => {})
         localStorage.removeItem(SESSIONE)
-        localStorage.removeItem(chiaveProgressi(c.id))
+        cancellaLocali(c.id)
         fuori('Account eliminato, insieme ai progressi.')
       },
     }

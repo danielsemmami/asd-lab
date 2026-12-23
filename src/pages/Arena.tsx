@@ -1,27 +1,28 @@
 import { Testata } from '../components/Testata'
 import { motion } from 'framer-motion'
 import { Dices, GraduationCap } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ComponentType } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { BugHunt } from '../arena/BugHunt'
 import { Duel } from '../arena/Duel'
 import { GhostRace } from '../arena/Ghost'
-import { Ladder } from '../arena/Ladder'
 import { MysteryGame } from '../arena/MysteryGame'
 import { Pieces } from '../arena/Pieces'
 import { Proofs } from '../arena/Proofs'
 import { StackGame } from '../arena/Stack'
-import { Tombola } from '../arena/Tombola'
+import { VeroFalso } from '../arena/VeroFalso'
 import { Weekly } from '../arena/Weekly'
-import { FormatArt } from '../components/FormatArt'
+import { FormatArt } from '../components/DalCorso'
 import { BackLink } from '../components/GameKit'
 import { Poster } from '../components/Poster'
-import { FORMATS, WEEK_COUNT, daysLeftInWeek, librettoStats, weekKey, weekTheme } from '../lib/arena'
+import { WEEK_COUNT, daysLeftInWeek, librettoStats, weekKey, weekTheme } from '../lib/arena'
+import { corso } from '../corsi/attivo'
 import { medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 
-const PAGES: Record<string, { el: () => JSX.Element; wide?: boolean }> = {
+/** Giochi che funzionano con i contenuti di qualunque corso. */
+const PAGES: Record<string, { el: ComponentType; wide?: boolean }> = {
   bug: { el: BugHunt },
   pezzi: { el: Pieces, wide: true },
   pila: { el: StackGame, wide: true },
@@ -29,15 +30,14 @@ const PAGES: Record<string, { el: () => JSX.Element; wide?: boolean }> = {
   mistero: { el: MysteryGame, wide: true },
   settimana: { el: Weekly },
   duello: { el: Duel, wide: true },
-  tombola: { el: Tombola, wide: true },
-  scala: { el: Ladder, wide: true },
+  verofalso: { el: VeroFalso },
   dimostra: { el: Proofs, wide: true },
 }
 
 export default function Arena() {
   const { id } = useParams()
   if (!id) return <ArenaIndex />
-  const page = PAGES[id]
+  const page = corso.giochi[id] ?? (id === 'settimana' || corso.formati.some((f) => f.id === id) ? PAGES[id] : undefined)
   if (!page) return <Navigate to="/arena" replace />
   return (
     <div className={`mx-auto ${page.wide ? 'max-w-6xl' : 'max-w-4xl'}`}>
@@ -62,14 +62,14 @@ function ArenaIndex() {
   const w = weekTheme(key)
   const wBest = p.best[`settimana:${key}`]
   const lib = librettoStats(p)
-  const list = FORMATS.filter((f) => !time || f.minutes === time)
+  const list = corso.formati.filter((f) => !time || f.minutes === time)
   const days = daysLeftInWeek()
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div className="min-w-0 flex-1 basis-full lg:basis-[480px]">
           <Testata titolo="Giochi" oggetto="dadi" frasi={['Se non sai scegliere, premi Scegli per me.', 'Testa a testa si gioca in due sullo stesso telefono. Trova qualcuno da sfidare.', 'Perdere qui non toglie niente, quindi prova quello che non conosci.']}>
-        Un modo leggero per ripassare. Ogni gioco prende una cosa che hai studiato e te la fa ritrovare con carte, tombole e indovinelli.
+        Un modo leggero per ripassare. Ogni gioco prende una cosa che hai studiato e te la fa ritrovare in un altro modo.
       </Testata>
         </div>
       </div>
@@ -105,8 +105,8 @@ function ArenaIndex() {
             <span className="mt-3 block text-[16px] text-ink-soft">Quando ti va di capire a che punto sei, scegli un capitolo e fai una piccola prova. Se il voto non ti convince puoi rifiutarlo e riprovare.</span>
           </span>
           <span className="flex items-end justify-between gap-4">
-            <span className="grid grid-cols-7 gap-1.5" role="img" aria-label={`${lib.n} prove registrate su 14`}>
-              {Array.from({ length: 14 }, (_, i) => {
+            <span className="grid grid-cols-7 gap-1.5" role="img" aria-label={`${lib.n} prove registrate su ${corso.chapters.length}`}>
+              {Array.from({ length: corso.chapters.length }, (_, i) => {
                 const v = p.libretto[i + 1]
                 return (
                   <span key={i} className={`grid h-7 w-7 place-items-center rounded-md border-[1.5px] border-line text-[12px] font-bold ${v ? 'bg-yellow' : 'text-lead'}`}>
@@ -116,7 +116,7 @@ function ArenaIndex() {
               })}
             </span>
             <span className="text-right">
-              <span className="block font-display text-4xl font-semibold leading-none">{lib.n ? lib.avg.toFixed(1).replace('.', ',') : `0/14`}</span>
+              <span className="block font-display text-4xl font-semibold leading-none">{lib.n ? lib.avg.toFixed(1).replace('.', ',') : `0/${corso.chapters.length}`}</span>
               <span className="text-sm font-semibold text-ink-soft">{lib.n ? 'media' : 'prove'}</span>
             </span>
           </span>

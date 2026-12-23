@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
+import { corso } from '../corsi/attivo'
 import { looksMath, splitMath, uniToTex } from '../lib/tex'
 import { M } from './Tex'
 
@@ -7,7 +8,9 @@ import { M } from './Tex'
   **grassetto**, `codice o formula`, ~codice~, $TeX$ e $$TeX$$ su riga propria.
   Le formule scritte in chiaro, come Θ(n log n), vengono riconosciute da sole.
 */
-export function inline(s: string, keyBase = '', auto = true): ReactNode[] {
+const inChiaro = () => corso?.testi !== 'dollari'
+
+export function inline(s: string, keyBase = '', auto = inChiaro()): ReactNode[] {
   const out: ReactNode[] = []
   // il corsivo *così* vale solo nei testi scritti con $…$: altrove l'asterisco è una nota
   const re = auto ? /(\*\*[^*]+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~)/g : /(\*\*(?:[^*$]|\$[^$]+\$)+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~|\*[^*\s][^*]*\*)/g
@@ -33,7 +36,7 @@ export function inline(s: string, keyBase = '', auto = true): ReactNode[] {
   return out
 }
 
-export function Md({ text, className = '', auto = true }: { text: string; className?: string; auto?: boolean }) {
+export function Md({ text, className = '', auto = inChiaro() }: { text: string; className?: string; auto?: boolean }) {
   const inl = (t: string, k = '') => inline(t, k, auto)
   const lines = text.split('\n')
   const blocks: ReactNode[] = []

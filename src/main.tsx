@@ -1,58 +1,86 @@
-import { StrictMode, Suspense, lazy } from 'react'
+import { StrictMode, useCallback, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import './index.css'
-import { Layout } from './components/Layout'
-import { Sync } from './components/Sync'
+import { App } from './App'
 import { AccountProvider, useAccount } from './lib/account'
+import { copieLocali } from './lib/documento'
 import { ProgressProvider } from './lib/progress'
 import { startPwa } from './lib/pwa'
+import { Sync } from './components/Sync'
+import { Attesa } from './components/Attesa'
+import { attiva } from './corsi/attivo'
+import { schedaDi } from './corsi/indice'
+import { corsoDaIndirizzo, ricordaCorso, vesti } from './corsi/scelta'
+import type { Corso } from './corsi/tipi'
 import Accesso from './pages/Accesso'
-import Home from './pages/Home'
+import Scelta from './pages/Scelta'
 
-const ChapterPage = lazy(() => import('./pages/ChapterPage'))
-const Study = lazy(() => import('./pages/Study'))
-const Cards = lazy(() => import('./pages/Cards'))
-const Plan = lazy(() => import('./pages/Plan'))
-const Phone = lazy(() => import('./pages/Phone'))
-const Algorithms = lazy(() => import('./pages/Algorithms'))
-const AlgorithmPage = lazy(() => import('./pages/AlgorithmPage'))
-const Practice = lazy(() => import('./pages/Practice'))
-const Daily = lazy(() => import('./pages/Daily'))
-const Exam = lazy(() => import('./pages/Exam'))
-const Costs = lazy(() => import('./pages/Costs'))
-const Games = lazy(() => import('./pages/Games'))
-const Arena = lazy(() => import('./pages/Arena'))
-const Libretto = lazy(() => import('./pages/Libretto'))
-const Labs = lazy(() => import('./pages/Labs'))
-const Art = lazy(() => import('./pages/Art'))
-const Dashboard = lazy(() => import('./pages/Dashboard'))
-const Account = lazy(() => import('./pages/Account'))
+/** Il corso si legge dall'indirizzo, così il tasto indietro e i collegamenti funzionano anche tra corsi. */
+function useCorso() {
+  const [id, setId] = useState(corsoDaIndirizzo)
+  useEffect(() => {
+    const on = () => setId(corsoDaIndirizzo())
+    window.addEventListener('hashchange', on)
+    window.addEventListener('popstate', on)
+    return () => {
+      window.removeEventListener('hashchange', on)
+      window.removeEventListener('popstate', on)
+    }
+  }, [])
+  return id
+}
 
-function Loading() {
+function NelCorso({ id, conto }: { id: string; conto: string }) {
+  const [corso, setCorso] = useState<Corso | null>(null)
+  const [guasto, setGuasto] = useState(false)
+  const [prova, setProva] = useState(0)
+  useEffect(() => {
+    let vivo = true
+    schedaDi(id)!
+      .carica()
+      .then((c) => {
+        if (!vivo) return
+        attiva(c)
+        ricordaCorso(id)
+        vesti(id)
+        setGuasto(false)
+        setCorso(c)
+      })
+      .catch(() => vivo && setGuasto(true))
+    return () => {
+      vivo = false
+    }
+  }, [id, prova])
+
+  // XP degli altri corsi: cambiano solo quando la sincronizzazione porta novità
+  const [giro, setGiro] = useState(0)
+  const onAltri = useCallback(() => setGiro((g) => g + 1), [])
+  const altri = useMemo(() => {
+    void giro
+    return Object.entries(copieLocali(conto)).reduce((s, [c, p]) => (c === id ? s : s + p.xp), 0)
+  }, [conto, id, giro])
+
+  if (!corso) return <Attesa guasto={guasto} riprova={() => setProva((n) => n + 1)} />
   return (
-    <div className="grid min-h-[50vh] place-items-center" role="status">
-      <div className="flex items-center gap-2 font-display text-lg font-semibold">
-        <span className="h-4 w-4 animate-bounce rounded-full bg-pink [animation-delay:-0.2s]" />
-        <span className="h-4 w-4 animate-bounce rounded-full bg-blue [animation-delay:-0.1s]" />
-        <span className="h-4 w-4 animate-bounce rounded-full bg-yellow" />
-        <span className="sr-only">Caricamento</span>
-      </div>
-    </div>
+    <ProgressProvider conto={conto} corso={id} altri={altri}>
+      <Sync conto={conto} corso={id} onAltri={onAltri} />
+      <App corso={corso} />
+    </ProgressProvider>
   )
 }
 
-/** Senza account non si passa; cambiando account si riparte da capo con i suoi dati. */
-function Cancello({ children }: { children: React.ReactNode }) {
+/** Senza account non si passa; cambiando account o corso si riparte da capo con i suoi dati. */
+function Cancello() {
   const { conto } = useAccount()
+  const id = useCorso()
+  const fuori = !conto || !id
+  useEffect(() => {
+    if (fuori) vesti(null)
+  }, [fuori])
   if (!conto) return <Accesso />
-  return (
-    <ProgressProvider key={conto.id} conto={conto.id}>
-      <Sync />
-      {children}
-    </ProgressProvider>
-  )
+  if (!id) return <Scelta />
+  return <NelCorso key={`${conto.id}:${id}`} id={id} conto={conto.id} />
 }
 
 startPwa()
@@ -61,40 +89,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <AccountProvider>
-        <Cancello>
-        <HashRouter>
-          <Suspense fallback={<Loading />}>
-            <Routes>
-              <Route element={<Layout />}>
-                <Route index element={<Home />} />
-                <Route path="capitolo/:n" element={<ChapterPage />} />
-                <Route path="studia/:n" element={<Study />} />
-                <Route path="carte" element={<Cards />} />
-                <Route path="piano" element={<Plan />} />
-                <Route path="telefono" element={<Phone />} />
-                <Route path="algoritmi" element={<Algorithms />} />
-                <Route path="algoritmo/:id" element={<AlgorithmPage />} />
-                <Route path="esercizi" element={<Practice />} />
-                <Route path="sfida" element={<Daily />} />
-                <Route path="esame" element={<Exam />} />
-                <Route path="costi" element={<Costs />} />
-                <Route path="arena" element={<Arena />} />
-                <Route path="arena/:id" element={<Arena />} />
-                <Route path="libretto" element={<Libretto />} />
-                <Route path="libretto/:n" element={<Libretto />} />
-                <Route path="giochi" element={<Games />} />
-                <Route path="giochi/:id" element={<Games />} />
-                <Route path="laboratorio" element={<Labs />} />
-                <Route path="laboratorio/:id" element={<Labs />} />
-                <Route path="arte" element={<Art />} />
-                <Route path="account" element={<Account />} />
-                <Route path="progressi" element={<Dashboard />} />
-                <Route path="*" element={<Home />} />
-              </Route>
-            </Routes>
-          </Suspense>
-        </HashRouter>
-        </Cancello>
+        <Cancello />
       </AccountProvider>
     </MotionConfig>
   </StrictMode>,
