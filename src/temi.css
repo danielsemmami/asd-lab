@@ -174,3 +174,97 @@ html:not([data-corso]) {
 :is(h1, h2, h3, h4, .font-display).font-semibold {
   font-weight: var(--peso-titoli);
 }
+
+/* punto da trascinare: il fuoco da tastiera deve vedersi anche sul disegno */
+.maniglia:focus-visible .alone {
+  opacity: 0.55;
+  stroke: var(--color-ink);
+  stroke-width: 2.5px;
+}
+
+/* codice Python nelle lezioni e nelle domande */
+.codice {
+  margin: 1.1rem 0;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-scheda);
+  background: #fff;
+}
+.codice pre {
+  overflow-x: auto;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+/* parentesi tonde attorno a una griglia di numeri */
+.parentesi {
+  position: relative;
+  padding-inline: 0.8rem;
+}
+.parentesi::before,
+.parentesi::after {
+  content: '';
+  position: absolute;
+  inset-block: -1px;
+  width: 0.65rem;
+  pointer-events: none;
+}
+.parentesi::before {
+  left: 0;
+  border-left: 2.5px solid var(--color-ink);
+  border-radius: 0.95rem 0 0 0.95rem / 50% 0 0 50%;
+}
+.parentesi::after {
+  right: 0;
+  border-right: 2.5px solid var(--color-ink);
+  border-radius: 0 0.95rem 0.95rem 0 / 0 50% 50% 0;
+}
+@media (max-width: 640px) {
+  .codice pre {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.83rem;
+  }
+}
+.codice pre code {
+  all: unset;
+  font-family: inherit;
+}
+.py-chiave {
+  color: var(--color-violet);
+  font-weight: 650;
+}
+.py-testo {
+  color: var(--color-green-deep);
+}
+.py-num {
+  color: var(--color-orange-deep);
+}
+.py-op {
+  color: var(--color-pink-deep);
+}
+.py-nota {
+  color: var(--color-lead);
+  font-style: italic;
+}
+.codice figcaption {
+  border-top: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+.codice-scopri {
+  display: flex;
+  min-height: 44px;
+  width: 100%;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.97rem;
+  font-weight: 650;
+  text-align: left;
+  color: var(--color-pine);
+}
+.codice .codice-uscita {
+  border-top: 1px dashed var(--color-line);
+  background: #fff;
+}

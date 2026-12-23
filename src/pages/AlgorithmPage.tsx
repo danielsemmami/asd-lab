@@ -4,7 +4,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Md } from '../components/Md'
 import { T } from '../components/Tex'
+import { Pick, Slide } from '../lesson/kit'
 import { algoDi, capitolo, corso } from '../corsi/attivo'
+import { leggiNumero } from '../lib/numero'
 import type { Algorithm, Field, Input } from '../lib/types'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
@@ -15,6 +17,82 @@ import { chInk, chOnInk, chSoft, chVars, medio } from '../lib/palette'
 function fieldToString(f: Field, v: any): string {
   if (f.type === 'numbers') return Array.isArray(v) ? v.join(', ') : String(v ?? '')
   return v === undefined || v === null ? '' : String(v)
+}
+
+/** Una griglia di numeri da riscrivere, casella per casella. */
+function Griglia({ f, v, cambia }: { f: Extract<Field, { type: 'matrice' }>; v: number[] | number[][]; cambia: (v: number[] | number[][]) => void }) {
+  const righe = (Array.isArray(v[0]) ? v : (v as number[]).map((x) => [x])) as number[][]
+  const [testo, setTesto] = useState<Record<string, string>>({})
+  useEffect(() => setTesto({}), [v])
+  const top = f.max ?? 99
+  const metti = (i: number, j: number, s: string) => {
+    const x = Number(leggiNumero(s).toPrecision(12))
+    if (!s.trim() || !Number.isFinite(x)) return setTesto({})
+    const n = righe.map((r, a) => r.map((y, b) => (a === i && b === j ? Math.max(-top, Math.min(top, x)) : y)))
+    cambia(f.colonne === 1 ? n.map((r) => r[0]) : n)
+  }
+  return (
+    <fieldset className="flex flex-col gap-1">
+      <legend className="mb-1.5 text-[15px] font-semibold"><T s={f.label} /></legend>
+      <div className="parentesi inline-grid w-fit gap-1.5" style={{ gridTemplateColumns: `repeat(${f.colonne}, 3.4rem)` }}>
+        {righe.map((r, i) =>
+          r.map((x, j) => (
+            <input
+              key={`${i}${j}`}
+              inputMode="text"
+              aria-label={`${f.label.replace(/\$/g, '')}, riga ${i + 1}, colonna ${j + 1}`}
+              value={testo[`${i},${j}`] ?? String(x)}
+              onFocus={(e) => e.target.select()}
+              onChange={(e) => setTesto({ ...testo, [`${i},${j}`]: e.target.value })}
+              onBlur={(e) => testo[`${i},${j}`] !== undefined && metti(i, j, e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+              className="field h-11 !px-1 text-center text-[16px] font-semibold tabular-nums"
+            />
+          )),
+        )}
+      </div>
+    </fieldset>
+  )
+}
+
+/** Matrici, cursori e scelte. Ogni modifica fa ripartire l'animazione. */
+function Comandi({ algo, input, onApply }: { algo: Algorithm; input: Input; onApply: (i: Input) => void }) {
+  const metti = (k: string, v: unknown) => onApply({ ...input, [k]: v })
+  return (
+    <div className="flex flex-wrap items-start gap-x-8 gap-y-5">
+      {algo.fields.map((f) =>
+        f.type === 'matrice' ? (
+          <Griglia key={f.key} f={f} v={input[f.key]} cambia={(v) => metti(f.key, v)} />
+        ) : f.type === 'select' ? (
+          <div key={f.key} className="flex flex-col gap-2">
+            <span className="text-[15px] font-semibold"><T s={f.label} /></span>
+            <Pick label={f.label.replace(/\$/g, '')} value={String(input[f.key])} onChange={(v) => metti(f.key, v)} options={f.options.map((o) => ({ id: o.value, label: o.label }))} />
+          </div>
+        ) : f.type === 'number' ? (
+          <div key={f.key} className="w-full max-w-sm"><Slide label={f.label} value={Number(input[f.key])} min={f.min ?? 0} max={f.max ?? 10} step={f.passo ?? 1} onChange={(v) => metti(f.key, v)} /></div>
+        ) : (
+          <Scritto key={f.key} f={f} v={fieldToString(f, input[f.key])} cambia={(v) => metti(f.key, v)} />
+        ),
+      )}
+    </div>
+  )
+}
+function Scritto({ f, v, cambia }: { f: Field; v: string; cambia: (v: unknown) => void }) {
+  const [s, setS] = useState(v)
+  useEffect(() => setS(v), [v])
+  const fine = () => {
+    if (s === v) return
+    if (f.type !== 'numbers') return cambia(s.trim().slice(0, 16))
+    const a = s.split(/[,\s;]+/).filter(Boolean).map(Number).filter(Number.isFinite).slice(0, f.maxLen ?? 8)
+    if (a.length) cambia(a)
+    else setS(v)
+  }
+  return (
+    <label className="flex min-w-[180px] flex-col gap-1.5 text-[15px] font-semibold">
+      <span><T s={f.label} /></span>
+      <input value={s} onChange={(e) => setS(e.target.value)} onBlur={fine} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} className="field h-11 text-[16px] font-semibold tabular-nums" />
+    </label>
+  )
 }
 
 function InputEditor({ algo, input, onApply }: { algo: Algorithm; input: Input; onApply: (i: Input) => void }) {
@@ -143,7 +221,7 @@ export default function AlgorithmPage() {
           </details>
         </>
       ) : (
-        <InputEditor algo={algo} input={input} onApply={setInput} />
+        <Comandi algo={algo} input={input} onApply={setInput} />
       )}
     </section>
   )

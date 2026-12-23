@@ -1,3 +1,4 @@
+import { leggiNumero } from '../lib/numero'
 import type { Rng, View } from '../lib/types'
 
 export interface Exercise {
@@ -51,7 +52,7 @@ export function checkExercise(ex: Exercise, value: string | number): boolean {
   if (ex.kind === 'number') {
     const v = String(value).trim().toLowerCase()
     if (['∞', 'inf', 'infinito'].includes(v)) return ex.answer === Number.POSITIVE_INFINITY || ex.answer === '∞'
-    const x = Number(v.replace(',', '.').replace('−', '-'))
+    const x = leggiNumero(v)
     return Number.isFinite(x) && Math.abs(x - Number(ex.answer)) <= (ex.tolerance ?? 1e-6)
   }
   if (ex.kind === 'text') return normTok(String(value)) === normTok(String(ex.answer))

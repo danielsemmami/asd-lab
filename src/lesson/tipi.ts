@@ -15,6 +15,7 @@ export type Block =
   | { k: 'q'; q: string; opts: string[]; ok: number; why: string }
   | { k: 'w'; id: string }
   | { k: 'algo'; ids: string[] }
+  | { k: 'code'; t: string; out?: string }
 
 export interface Section {
   title: string
@@ -38,6 +39,8 @@ export const ex = (title: string, ask: string, steps: [string, string?][], end?:
 export const trap = (t: string): Block => ({ k: 'trap', t })
 export const q = (text: string, opts: string[], ok: number, why: string): Block => ({ k: 'q', q: text, opts, ok, why })
 export const w = (id: string): Block => ({ k: 'w', id })
+/** Codice da leggere, con quello che stampa. */
+export const py = (t: string, out?: string): Block => ({ k: 'code', t: t.replace(/^\n|\n$/g, ''), out: out?.replace(/^\n|\n$/g, '') })
 export const algo = (...ids: string[]): Block => ({ k: 'algo', ids })
 
 /** Minuti di lettura stimati: parole a 190 al minuto, più mezzo minuto per ogni cosa da fare. */

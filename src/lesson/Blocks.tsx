@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ChevronDown, Eye, Hand, RotateCcw, TriangleAlert, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Codice } from '../components/Codice'
 import { Md } from '../components/Md'
 import { M } from '../components/Tex'
 import { algoDi, corso } from '../corsi/attivo'
@@ -195,6 +196,8 @@ export function BlockView({ b, chapter }: { b: Block; chapter: number }) {
       )
     case 'thm':
       return <Theorem b={b} />
+    case 'code':
+      return <Codice testo={b.t} uscita={b.out} />
     case 'f':
       return <Formula tex={b.tex} ink={b.ink} />
     case 'ex':

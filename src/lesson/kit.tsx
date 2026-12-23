@@ -10,7 +10,7 @@ export function Fig({ title, hint, children, say }: { title: string; hint?: stri
   return (
     <figure className="overflow-hidden rounded-(--radius-scheda) border-[1.5px] border-line bg-white">
       <div className="px-4 pt-4 sm:px-6">
-        <h3 className="font-display text-[1.3rem] font-semibold">{title}</h3>
+        <h3 className="font-display text-[1.3rem] font-semibold">{inline(title, '', false)}</h3>
         {hint && <p className="mt-1 max-w-[62ch] text-[15.5px] text-ink-soft">{inline(hint, '', false)}</p>}
       </div>
       <div className="px-3 py-4 sm:px-6">{children}</div>
@@ -25,7 +25,7 @@ export function Fig({ title, hint, children, say }: { title: string; hint?: stri
 
 export function Slide({ label, value, min, max, step = 1, onChange, show }: { label: string; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; show?: string }) {
   return (
-    <div className="flex min-w-[180px] flex-1 flex-col gap-1">
+    <div className="flex min-w-[min(100%,140px)] flex-1 flex-col gap-1">
       <span className="flex items-baseline justify-between text-[15px] font-medium">
         <span>{inline(label, '', false)}</span>
         <output className="text-[17px] font-bold">{show ?? value}</output>

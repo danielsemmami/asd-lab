@@ -86,6 +86,34 @@ export interface MatrixView {
   tones?: Record<string, Tone> // chiave `${r},${c}`
   corner?: string
   pickable?: boolean
+  tex?: boolean // celle composte come formule, con le parentesi di una matrice
+  key?: string // prefisso per distinguere due matrici nella stessa scena
+  sep?: number // linea verticale prima di questa colonna, per il termine noto
+}
+
+/** Un grafico cartesiano. I colori sono nomi, li sceglie il tema del corso. */
+export type Tinta1 = 'a' | 'b' | 'c' | 'ok' | 'ink' | 'grigio' | 'segno'
+export interface PlotView {
+  kind: 'plot'
+  title?: string
+  x: [number, number]
+  y: [number, number]
+  curve?: { f?: (x: number) => number; pts?: [number, number][]; tinta?: Tinta1; tratti?: boolean; da?: number; a?: number }[]
+  seg?: { da: [number, number]; a: [number, number]; tinta?: Tinta1; tratti?: boolean; freccia?: boolean; spesso?: number }[]
+  punti?: { x: number; y: number; tinta?: Tinta1; tex?: string; lato?: 'su' | 'giu' | 'destra' | 'sinistra'; vuoto?: boolean; r?: number }[]
+  fasce?: { da: number; a: number; tinta?: Tinta1; livello?: number }[] // intervalli disegnati in basso
+  livelli?: (x: number, y: number) => number // mappa a curve di livello sullo sfondo
+  uguali?: boolean
+  logY?: boolean
+  etX?: string
+  etY?: string
+  forma?: number
+  descr: string // per chi non vede il grafico
+}
+export interface FormulaView {
+  kind: 'formula'
+  title?: string
+  righe: string[] // TeX
 }
 
 export interface HashView {
@@ -123,7 +151,7 @@ export interface StackView {
   row?: boolean
 }
 
-export type View = ArrayView | TreeView | GraphView | MatrixView | HashView | TextView | StackView | PegsView | BarsView
+export type View = ArrayView | TreeView | GraphView | MatrixView | HashView | TextView | StackView | PegsView | BarsView | PlotView | FormulaView
 
 export type Ask =
   | { type: 'pick'; target: 'cell' | 'node' | 'slot' | 'matrix'; prompt: string; answer: (string | number)[]; hint?: string }
@@ -142,7 +170,8 @@ export interface Frame {
 export type Field =
   | { key: string; label: string; type: 'numbers'; min?: number; max?: number; maxLen?: number }
   | { key: string; label: string; type: 'text'; maxLen?: number }
-  | { key: string; label: string; type: 'number'; min?: number; max?: number }
+  | { key: string; label: string; type: 'number'; min?: number; max?: number; passo?: number } // con un passo diventa un cursore
+  | { key: string; label: string; type: 'matrice'; righe: number; colonne: number; max?: number } // una colonna sola: vettore
   | { key: string; label: string; type: 'select'; options: { value: string; label: string }[] }
 
 export type Input = Record<string, any>

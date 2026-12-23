@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
 import { useMemo } from 'react'
 import type { ArrayView, BarsView, GraphView, HashView, MatrixView, PegsView, TextView, Tone, TreeView, View } from '../lib/types'
+import { M } from '../components/Tex'
 import { usePick } from './PickContext'
+import { PlotRender } from './Plot'
 import { barCls, edgeColor, toneCls, toneGlyph, toneSvg } from './tones'
 
 const MONO = "'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace"
@@ -280,6 +282,7 @@ export function GraphRender({ v }: { v: GraphView }) {
 export function MatrixRender({ v }: { v: MatrixView }) {
   const pick = usePick()
   const canPick = pick.enabled && pick.target === 'matrix'
+  if (v.tex) return <MatriceTex v={v} />
   return (
     <div className="min-w-0">
       <Title>{v.title}</Title>
@@ -316,6 +319,53 @@ export function MatrixRender({ v }: { v: MatrixView }) {
             ))}
           </tbody>
         </table>
+      </div>
+    </div>
+  )
+}
+
+/** La stessa matrice con i numeri composti e le parentesi tonde. */
+function MatriceTex({ v }: { v: MatrixView }) {
+  const pick = usePick()
+  const canPick = pick.enabled && pick.target === 'matrix'
+  const n = v.cells[0]?.length ?? 0
+  const largo = n > 6 ? 'min-w-9 h-9 text-[15px]' : n > 2 ? 'min-w-10 h-10 text-[16px] sm:min-w-12 sm:h-12 sm:text-[17px]' : 'min-w-11 h-11 text-[17px] sm:min-w-12 sm:h-12'
+  return (
+    <div className="min-w-0">
+      <Title>{v.title}</Title>
+      <div className="overflow-x-auto pb-1">
+        <div className={`${v.rowHeads || v.colHeads ? '' : 'parentesi'} inline-grid gap-1`} style={{ gridTemplateColumns: `${v.rowHeads ? 'auto ' : ''}repeat(${n}, auto)` }}>
+          {v.colHeads && (
+            <>
+              {v.rowHeads && <span />}
+              {v.colHeads.map((h, j) => <span key={`h${j}`} className="self-end pb-0.5 text-center text-[14px] text-lead"><M>{String(h)}</M></span>)}
+            </>
+          )}
+          {v.cells.map((riga, r) => (
+            <div key={r} className="contents">
+              {v.rowHeads && <span className="self-center pr-1.5 text-right text-[15px] text-lead"><M>{String(v.rowHeads[r])}</M></span>}
+              {riga.map((c, j) => {
+                const tone: Tone = v.tones?.[`${r},${j}`] ?? 'idle'
+                const id = `${v.key ? `${v.key}:` : ''}${r},${j}`
+                return (
+                  <motion.button
+                    key={j}
+                    type="button"
+                    disabled={!canPick}
+                    onClick={() => pick.onPick(id)}
+                    aria-label={`riga ${r + 1}, colonna ${j + 1}: ${c ?? 'vuota'}`}
+                    initial={false}
+                    animate={{ scale: tone === 'swap' || tone === 'active' ? [1, 1.07, 1] : 1 }}
+                    transition={{ duration: 0.3 }}
+                    className={`${largo} ${v.sep === j ? 'ml-2.5' : ''} grid place-items-center rounded-lg border-[1.5px] px-1.5 tabular-nums transition-colors ${toneCls[tone]} ${c === null ? 'border-dashed !bg-transparent' : ''} ${canPick ? 'cursor-pointer' : 'cursor-default'} ${pickRing(id, pick)}`}
+                  >
+                    {c === null ? '' : <M>{String(c)}</M>}
+                  </motion.button>
+                )
+              })}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )
@@ -440,9 +490,25 @@ export function ViewRender({ v }: { v: View }) {
       return <TimelineRender v={v} />
     case 'text':
       return <TextRender v={v} />
+    case 'plot':
+      return (
+        <div className="w-full min-w-0">
+          <Title>{v.title}</Title>
+          <PlotRender v={v} />
+        </div>
+      )
+    case 'formula':
+      return (
+        <div className="w-full min-w-0">
+          <Title>{v.title}</Title>
+          <div className="flex flex-col gap-3 text-[18px]">
+            {v.righe.map((t, i) => <M key={i + t} block className="!my-0">{t}</M>)}
+          </div>
+        </div>
+      )
     case 'stack':
       return (
-        <div className={v.row ? 'flex flex-wrap items-start gap-6' : 'flex flex-col gap-4'}>
+        <div className={v.row ? 'flex flex-wrap items-start gap-x-3 gap-y-5 sm:gap-6' : 'flex min-w-0 flex-col gap-4'}>
           {v.views.map((x, i) => (
             <ViewRender key={i} v={x} />
           ))}

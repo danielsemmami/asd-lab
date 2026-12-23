@@ -1,6 +1,7 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, isValidElement, type ReactNode } from 'react'
 import { corso } from '../corsi/attivo'
 import { looksMath, splitMath, uniToTex } from '../lib/tex'
+import { Codice } from './Codice'
 import { M } from './Tex'
 
 /*
@@ -33,6 +34,26 @@ export function inline(s: string, keyBase = '', auto = inChiaro()): ReactNode[] 
     last = m.index + t.length
   }
   if (last < s.length) plain(s.slice(last))
+  return unisci(out, keyBase)
+}
+
+/** Il punto che segue una formula corta non va mai a capo da solo. */
+function unisci(pezzi: ReactNode[], keyBase: string): ReactNode[] {
+  const out: ReactNode[] = []
+  for (const x of pezzi) {
+    const prima = out[out.length - 1]
+    const segno = typeof x === 'string' ? /^[.,;:!?)’%»”]+/.exec(x)?.[0] : undefined
+    if (segno && isValidElement<{ children?: unknown }>(prima) && prima.type === M && String(prima.props.children).length < 34) {
+      out[out.length - 1] = (
+        <span key={`${keyBase}n${out.length}`} className="whitespace-nowrap">
+          {prima}
+          {segno}
+        </span>
+      )
+      const resto = (x as string).slice(segno.length)
+      if (resto) out.push(resto)
+    } else out.push(x)
+  }
   return out
 }
 
@@ -53,6 +74,10 @@ export function Md({ text, className = '', auto = inChiaro() }: { text: string; 
       i++
       while (i < lines.length && !lines[i].startsWith('```')) body.push(lines[i++])
       i++
+      if (corso?.codice.python) {
+        blocks.push(<Codice key={key++} testo={body.join('\n')} />)
+        continue
+      }
       blocks.push(
         <pre key={key++} className="my-3 overflow-x-auto rounded-xl border-[1.5px] border-line bg-paper px-4 py-3 font-mono text-[14px] leading-6">
           {body.join('\n')}

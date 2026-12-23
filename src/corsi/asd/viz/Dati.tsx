@@ -396,7 +396,7 @@ export function Dati({ algo, input, cambia }: { algo: Algorithm; input: Input; c
       )
     return (
       <Voce key={f.key} nome={f.label} largo>
-        <input value={String(v ?? '')} maxLength={f.maxLen} onChange={(e) => metti(e.target.value)} className="field w-full font-mono text-[16px]" aria-label={f.label} />
+        <input value={String(v ?? '')} maxLength={'maxLen' in f ? f.maxLen : undefined} onChange={(e) => metti(e.target.value)} className="field w-full font-mono text-[16px]" aria-label={f.label} />
       </Voce>
     )
   }

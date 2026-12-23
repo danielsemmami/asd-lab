@@ -2,6 +2,7 @@ import { AnimatePresence, Reorder, motion, useDragControls } from 'framer-motion
 import { ArrowDown, ArrowRight, ArrowUp, Check, Delete, Eye, GripVertical, Lightbulb, MousePointerClick, RotateCcw, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { corso } from '../corsi/attivo'
 import type { Exercise, Generator } from '../exercises/types'
 import { ORDER_SEP, checkExercise, splitSeq } from '../exercises/types'
 import { celebrate } from '../lib/bus'
@@ -294,7 +295,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                   value={val}
                   onChange={(e) => set(e.target.value)}
                   disabled={locked}
-                  inputMode={ex.kind === 'number' ? 'decimal' : 'text'}
+                  inputMode={ex.kind === 'number' && corso.testi === 'chiaro' ? 'decimal' : 'text'}
                   placeholder={ex.placeholder ?? (ex.kind === 'sequence' ? 'valori separati da virgola' : ex.kind === 'number' ? 'numero' : 'risposta')}
                   aria-label="Risposta"
                   aria-invalid={state === 'ko'}

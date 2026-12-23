@@ -3,6 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, ChevronFirst, ChevronLast, Eye, Lightbulb, Pause, Play, RotateCcw, StepBack, StepForward, Volume2, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { SegnoGuida } from '../components/Guida'
+import { corso } from '../corsi/attivo'
+import { leggiNumero } from '../lib/numero'
 import { useProgress } from '../lib/progress'
 import type { Ask, Frame, View } from '../lib/types'
 import { PickCtx } from './PickContext'
@@ -45,7 +47,7 @@ function checkAnswer(ask: Ask, value: string | number): boolean {
     case 'choice':
       return Number(value) === ask.answer
     case 'number': {
-      const x = Number(String(value).replace(',', '.'))
+      const x = leggiNumero(value)
       return Number.isFinite(x) && Math.abs(x - ask.answer) <= (ask.tolerance ?? 1e-9)
     }
     case 'text':
@@ -78,6 +80,11 @@ function answerText(ask: Ask, frame: Frame): string {
       if ((v.key ?? 'A') === k && v.cells[Number(i)]) return `${v.cells[Number(i)].v} (posizione ${Number(i) + (v.indexBase ?? 1)})`
     }
     if (v.kind === 'hash' && id.startsWith('slot:')) return `slot ${id.slice(5)}`
+    if (v.kind === 'matrix') {
+      const [k, rc] = id.includes(':') ? id.split(':') : ['', id]
+      const [r, c] = rc.split(',').map(Number)
+      if ((v.key ?? '') === k && v.cells[r]?.[c] !== undefined) return v.tex ? `$${v.cells[r][c]}$, riga ${r + 1} e colonna ${c + 1}` : `${v.cells[r][c] ?? 'la casella vuota'}, riga ${v.rowHeads?.[r] ?? r + 1}`
+    }
     return null
   }
   return find(frame.view) ?? id
@@ -222,6 +229,15 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
     setIdx(0)
     setPlaying(true)
   }
+  const usati = new Set<string>()
+  const vedi = (v: View) => {
+    if (v.kind === 'stack') v.views.forEach(vedi)
+    else if (v.kind === 'tree') Object.values(v.nodes).forEach((n) => n.tone && usati.add(n.tone))
+    else if (v.kind === 'graph') [...v.nodes, ...v.edges].forEach((n) => n.tone && usati.add(n.tone))
+    else if (v.kind === 'timeline') v.items.forEach((n) => n.tone && usati.add(n.tone))
+    else if ('tones' in v && v.tones) Object.values(v.tones).forEach((t) => usati.add(t))
+  }
+  frames.forEach((f) => vedi(f.view))
   const askIdx = frames.map((f, k) => (f.ask ? k : -1)).filter((k) => k >= 0)
 
   return (
@@ -240,7 +256,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
             </div>
           </div>
           <PickCtx.Provider value={{ enabled: !!pendingAsk && pendingAsk.type === 'pick', target: pendingAsk?.type === 'pick' ? pendingAsk.target : undefined, onPick: (id) => submit(id), wrong: wrongPick, right: rightPick }}>
-            <div ref={stageRef} onClick={(e) => mode === 'watch' && !(e.target as Element).closest('a,input') && (atEnd ? ricomincia() : setPlaying((p) => !p))} className={`relative grid min-h-[270px] items-center overflow-x-auto px-4 py-6 sm:min-h-[320px] sm:px-6 ${mode === 'watch' ? 'cursor-pointer' : ''}`}>
+            <div ref={stageRef} onClick={(e) => mode === 'watch' && !(e.target as Element).closest('a,input') && (atEnd ? ricomincia() : setPlaying((p) => !p))} className={`relative grid min-h-[270px] grid-cols-[minmax(0,1fr)] items-center overflow-x-auto px-4 py-6 sm:min-h-[320px] sm:px-6 ${mode === 'watch' ? 'cursor-pointer' : ''}`}>
               <ViewRender v={frame.view} />
             </div>
           </PickCtx.Provider>
@@ -268,7 +284,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
                         if (numVal.trim()) submit(numVal)
                       }}
                     >
-                      <input autoFocus={window.matchMedia('(hover: hover)').matches} value={numVal} onChange={(e) => setNumVal(e.target.value)} inputMode={pendingAsk.type === 'number' ? 'decimal' : 'text'} className="field w-36 font-mono" aria-label="Risposta" />
+                      <input autoFocus={window.matchMedia('(hover: hover)').matches} value={numVal} onChange={(e) => setNumVal(e.target.value)} inputMode={pendingAsk.type === 'number' && corso.testi === 'chiaro' ? 'decimal' : 'text'} className="field w-36 font-mono" aria-label="Risposta" />
                       <button className="btn btn-blue">Verifica</button>
                     </form>
                   )}
@@ -276,7 +292,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
                   <div className="mt-3 flex flex-wrap items-center gap-3 text-sm" aria-live="assertive">
                     {feedback && (
                       <motion.span initial={{ scale: 0.7 }} animate={{ scale: 1 }} className={`inline-flex items-center gap-1 rounded-full border-[1.5px] border-line px-2.5 py-0.5 font-bold ${feedback.ok ? 'bg-green text-ink' : 'bg-white text-red'}`}>
-                        {feedback.ok ? <Check size={16} /> : <X size={16} />} {feedback.text}
+                        {feedback.ok ? <Check size={16} /> : <X size={16} />} <span><T s={feedback.text} /></span>
                       </motion.span>
                     )}
                     {pendingAsk?.hint && !showHint && (
@@ -290,7 +306,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
                       </button>
                     )}
                   </div>
-                  {showHint && pendingAsk?.hint && <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 rounded-xl border-[1.5px] border-ink/20 bg-white px-3 py-2 text-sm">{pendingAsk.hint}</motion.p>}
+                  {showHint && pendingAsk?.hint && <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 rounded-xl border-[1.5px] border-ink/20 bg-white px-3 py-2 text-sm"><T s={pendingAsk.hint} /></motion.p>}
                 </div>
               </motion.div>
             )}
@@ -329,7 +345,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 px-1 text-xs font-medium text-ink-soft">
-          {legend.map((l) => (
+          {legend.filter((l) => usati.has(l.tone)).map((l) => (
             <span key={l.tone} className="inline-flex items-center gap-1.5">
               <span className={`relative inline-grid h-5 w-5 place-items-center rounded-md border-[1.5px] text-[12px] ${toneCls[l.tone]}`}>{toneGlyph[l.tone]}</span> {l.label}
             </span>

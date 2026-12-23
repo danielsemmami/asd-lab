@@ -97,7 +97,7 @@ export const T = memo(function T({ s }: { s: string }) {
   if (corso?.testi === 'dollari')
     return (
       <>
-        {s.split(/(\$[^$]+\$|`[^`]+`)/).map((x, i) => (x[0] === '$' ? <M key={i}>{x.slice(1, -1)}</M> : x[0] === '`' ? <code key={i}>{x.slice(1, -1)}</code> : <Fragment key={i}>{x}</Fragment>))}
+        {s.split(/(\$[^$]+\$|`[^`]+`|~[^~]+~|\*\*[^*]+\*\*)/).map((x, i) => (x[0] === '$' ? <M key={i}>{x.slice(1, -1)}</M> : x[0] === '`' || x[0] === '~' ? <code key={i}>{x.slice(1, -1)}</code> : x.startsWith('**') ? <strong key={i}>{x.slice(2, -2)}</strong> : <Fragment key={i}>{x}</Fragment>))}
       </>
     )
   return (
