@@ -35,9 +35,15 @@ self.addEventListener('fetch', (e) => {
   const path = request.url.slice(ROOT.length).split(/[?#]/)[0]
   if (path.endsWith('.apk')) return
   const key = ROOT + (path || 'index.html')
+  // nome e icona li chiede il telefono per aggiornare l'app installata: valgono quelli del sito, la copia serve senza rete
+  const dalSito = path === 'manifest.webmanifest' || path.startsWith('icone/')
   e.respondWith(
     (async () => {
       const cache = await caches.open(CACHE)
+      if (dalSito) {
+        const res = await fetch(key, { cache: 'no-cache' }).catch(() => null)
+        if (res && res.ok) return res
+      }
       const hit = await cache.match(key)
       if (hit) return hit
       const res = await fetch(request)

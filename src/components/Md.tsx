@@ -74,15 +74,7 @@ export function Md({ text, className = '', auto = inChiaro() }: { text: string; 
       i++
       while (i < lines.length && !lines[i].startsWith('```')) body.push(lines[i++])
       i++
-      if (corso?.codice.python) {
-        blocks.push(<Codice key={key++} testo={body.join('\n')} />)
-        continue
-      }
-      blocks.push(
-        <pre key={key++} className="my-3 overflow-x-auto rounded-xl border-[1.5px] border-line bg-paper px-4 py-3 font-mono text-[14px] leading-6">
-          {body.join('\n')}
-        </pre>,
-      )
+      blocks.push(<Codice key={key++} testo={body.join('\n')} pseudo={!corso?.codice.python} />)
       continue
     }
     if (l.startsWith('$$')) {

@@ -1,3 +1,4 @@
+import { Colorato, Foglio, Riga, passoDi, rientro } from '../components/Codice'
 import { ConNome } from '../components/Tex'
 import { Check, X } from 'lucide-react'
 import { Fragment, useRef } from 'react'
@@ -172,17 +173,19 @@ function Liste({ p, r, cambia, fermo, esito, mostra }: Props<'liste'>) {
 
 /** Pseudocodice con dei buchi. Le alternative sono quelle in cui si sbaglia davvero. */
 function Buchi({ p, r, cambia, fermo, esito, mostra }: Props<'codice'>) {
+  const passo = passoDi(p.righe)
   const a = (Array.isArray(r) ? r : []) as string[]
   const segni = esito?.segni as boolean[] | undefined
   return (
-    <ol className="rounded-(--radius-scheda) border-[1.5px] border-line bg-white @container py-3 pr-2 font-mono text-[14.5px] leading-7" aria-label="Pseudocodice da completare">
+    <ol className="foglio righe @container !leading-7" aria-label="Pseudocodice da completare">
       {p.righe.map((riga, i) => {
-        const [testo, rientro] = rientri(riga)
+        const [testo, stile] = rientro(riga, passo)
         return (
-          <li key={i} style={rientro} className="ml-3 py-[3px]">
+          <li key={i} className="riga py-[3px] pl-3.5">
+            <span className="cod" style={stile}>
             {testo.split(/(\[\[\d+\]\])/).map((x, j) => {
               const b = /^\[\[(\d+)\]\]$/.exec(x)
-              if (!b) return <Riga key={j} t={x} />
+              if (!b) return <Colorato key={j} testo={x} pseudo />
               const n = Number(b[1])
               const s = segni?.[n]
               const { opz, ok } = p.buchi[n]
@@ -198,44 +201,27 @@ function Buchi({ p, r, cambia, fermo, esito, mostra }: Props<'codice'>) {
                 </Fragment>
               )
             })}
+            </span>
           </li>
         )
       })}
     </ol>
   )
 }
-/** Il rientro di una riga. Se è troppo lunga va a capo restando allineata a sé stessa. */
-const rientri = (riga: string): [string, React.CSSProperties] => {
-  const n = /^ */.exec(riga)![0].length
-  return [riga.slice(n), { paddingLeft: `${n + 2}ch`, textIndent: '-2ch' }]
-}
-const CHIAVI = /\b(function|if|then|else|for each|for|while|do|return|repeat|until|and|or|not|in|to)\b/g
-/** Una riga di pseudocodice, con le parole chiave più marcate e i commenti più chiari. */
-export function Riga({ t }: { t: string }) {
-  const [codice, nota] = t.split('▷')
-  const out: React.ReactNode[] = []
-  let da = 0
-  for (const m of codice.matchAll(CHIAVI)) {
-    out.push(codice.slice(da, m.index), <b key={m.index}>{m[0]}</b>)
-    da = m.index + m[0].length
-  }
-  out.push(codice.slice(da))
-  return <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{out}{nota !== undefined && <span className="text-ink-soft">▷{nota}</span>}</span>
-}
 export function Listato({ righe }: { righe: string[] }) {
+  const passo = passoDi(righe)
   let n = 0
   return (
-    <ol className="rounded-(--radius-scheda) border-[1.5px] border-line bg-white py-3 pr-3 font-mono text-[14.5px] leading-7" aria-label="Pseudocodice">
-      {righe.map((r, i) => {
-        const [testo, rientro] = rientri(r)
-        return (
-          <li key={i} className="flex">
-            <span className="w-9 shrink-0 select-none pr-2 text-right text-lead" aria-hidden>{testo ? ++n : ''}</span>
-            <span className="min-w-0 flex-1" style={rientro}><Riga t={testo || ' '} /></span>
+    <Foglio lingua="Pseudocodice" testo={righe.join('\n')}>
+      <ol className="righe" aria-label="Pseudocodice">
+        {righe.map((r, i) => (
+          <li key={i} className="riga">
+            <span className="num" aria-hidden>{r.trim() ? ++n : ''}</span>
+            <Riga testo={r} passo={passo} pseudo />
           </li>
-        )
-      })}
-    </ol>
+        ))}
+      </ol>
+    </Foglio>
   )
 }
 

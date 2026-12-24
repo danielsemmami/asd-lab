@@ -20,25 +20,25 @@
   },
   "icons": [
     {
-      "src": "icone/sigma-192.png",
+      "src": "icone/marchio-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icone/sigma-512.png",
+      "src": "icone/marchio-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icone/sigma-maskable-192.png",
+      "src": "icone/marchio-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icone/sigma-maskable-512.png",
+      "src": "icone/marchio-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -51,7 +51,7 @@
       "url": "./#/carte?oggi=1",
       "icons": [
         {
-          "src": "icone/sigma-192.png",
+          "src": "icone/marchio-192.png",
           "sizes": "192x192"
         }
       ]
@@ -62,7 +62,7 @@
       "url": "./#/sfida",
       "icons": [
         {
-          "src": "icone/sigma-192.png",
+          "src": "icone/marchio-192.png",
           "sizes": "192x192"
         }
       ]
@@ -73,7 +73,7 @@
       "url": "./#/arena",
       "icons": [
         {
-          "src": "icone/sigma-192.png",
+          "src": "icone/marchio-192.png",
           "sizes": "192x192"
         }
       ]

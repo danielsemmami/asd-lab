@@ -103,7 +103,7 @@ export default function Immagini() {
             const no = scelta === o.id && o !== d.giusta
             return (
               <button key={o.id} type="button" onClick={() => rispondi(o)} aria-disabled={scelta !== null} aria-label={d.tipo === 'nucleo' ? `${o.nome}, nucleo ${o.K!.map((r) => r.join(' ')).join(', ')}` : undefined} className={`btn !px-2 !py-3 ${giusta ? '!bg-green-soft' : no ? '!bg-red-soft' : ''}`}>
-                {d.tipo === 'codice' ? <span className="whitespace-pre font-mono text-[clamp(15px,4.2vw,17px)]"><Colorato testo={o.codice!} /></span> : <span className="text-[16.5px]"><M>{d.tipo === 'nucleo' ? nucleoTex(o) : `k = ${o.k}`}</M></span>}
+                {d.tipo === 'codice' ? <span className="whitespace-pre font-code text-[clamp(15px,4.2vw,17px)]"><Colorato testo={o.codice!} /></span> : <span className="text-[16.5px]"><M>{d.tipo === 'nucleo' ? nucleoTex(o) : `k = ${o.k}`}</M></span>}
               </button>
             )
           })}

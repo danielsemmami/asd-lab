@@ -111,7 +111,7 @@ function Row({ piece, idx, indent, state, locked, onRemove, onMove }: { piece: P
             onMove(e.key === 'ArrowUp' ? -1 : 1)
           }
         }}
-        className="min-w-0 flex-1 py-1.5 pr-2 text-left font-mono text-[13.5px] font-medium leading-snug sm:text-[14.5px]"
+        className="min-w-0 flex-1 py-1.5 pr-2 text-left font-code text-[13.5px] font-medium leading-snug sm:text-[14.5px]"
         aria-label={`Riga ${idx + 1}, ${piece.text}. Invio la toglie, le frecce su e giù la spostano`}
       >
         {piece.text}
@@ -206,7 +206,7 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
 
       <div className="mt-5 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div ref={sheet} className="paper p-4">
-          <p className="overflow-x-auto whitespace-pre border-b border-line pb-2.5 font-mono text-[13px] font-bold sm:text-[14.5px]">{head}</p>
+          <p className="overflow-x-auto whitespace-pre border-b border-line pb-2.5 font-code text-[13px] font-bold sm:text-[14.5px]">{head}</p>
           <Reorder.Group axis="y" values={placed} onReorder={(v: string[]) => edit(v)} className="mt-3 flex flex-col gap-1.5" as="ol">
             {placed.map((id, i) => (
               <Row key={id} piece={byId[id]} idx={i} indent={body[i]?.indent ?? 0} locked={won} state={checked === null ? undefined : checked === -1 || i < checked ? 'ok' : i === checked ? 'ko' : undefined} onRemove={() => edit(placed.filter((x) => x !== id))} onMove={(d) => move(i, d)} />
@@ -225,7 +225,7 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
               <Pseudocode lines={codeOf(puzzle.algo)} />
               {fakes.map((f) => (
                 <div key={f.id} className="rounded-xl border-[1.5px] border-line bg-yellow-soft p-4">
-                  <p className="font-mono text-sm font-semibold line-through decoration-red decoration-2">{f.text}</p>
+                  <p className="font-code text-sm font-semibold line-through decoration-red decoration-2">{f.text}</p>
                   <Md text={f.fake!} className="mt-1 text-[15px]" />
                 </div>
               ))}
@@ -247,7 +247,7 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
                       <button
                         disabled={full}
                         onClick={() => edit([...placed, x.id])}
-                        className="btn !justify-start !whitespace-normal !px-3 !py-2 text-left font-mono text-[13.5px] !font-medium sm:text-[14.5px]"
+                        className="btn !justify-start !whitespace-normal !px-3 !py-2 text-left font-code text-[13.5px] !font-medium sm:text-[14.5px]"
                         style={{ borderColor: chInk(algo.chapter) }}
                       >
                         {x.text}

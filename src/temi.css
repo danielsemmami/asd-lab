@@ -52,9 +52,9 @@
 
 .marca {
   font-family: 'Anybody Variable', sans-serif;
-  font-weight: 720;
-  font-stretch: 104%;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: -0.015em;
 }
 .barra {
   background: var(--nav-fondo);
@@ -207,21 +207,153 @@ html:not([data-corso]) body {
   stroke-width: 2.5px;
 }
 
-/* codice Python nelle lezioni e nelle domande */
-.codice {
-  margin: 1.1rem 0;
+/* ------------------------------------------------------------------ codice
+   Un foglio solo per tutta l'app. Bianco, un carattere da programmatori, quattro colori e le guide dei rientri. */
+.foglio {
   overflow: hidden;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-scheda);
   background: #fff;
-}
-.codice pre {
-  overflow-x: auto;
-  padding: 0.85rem 1.1rem;
-  font-family: var(--font-mono);
-  font-size: 0.94rem;
-  line-height: 1.65;
   color: var(--color-ink);
+  font-family: var(--font-code);
+  font-size: 14px;
+  font-variant-ligatures: none;
+  line-height: 1.72;
+}
+.foglio-fitto {
+  font-size: 13px;
+}
+.foglio-testa {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-rule);
+  padding: 0 0.3rem 0 1rem;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+.copia {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9px;
+  padding-inline: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  transition: background-color 0.15s;
+}
+.copia:active {
+  background: var(--color-paper-deep);
+}
+@media (hover: hover) {
+  .copia:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
+.righe {
+  isolation: isolate;
+  padding-block: 0.7rem;
+}
+.riga {
+  position: relative;
+  display: flex;
+  padding-right: 0.9rem;
+}
+.riga .num {
+  width: 2.9rem;
+  flex-shrink: 0;
+  padding-right: 1rem;
+  text-align: right;
+  font-size: 0.88em;
+  line-height: calc(1.72em / 0.88);
+  color: var(--color-lead);
+  user-select: none;
+}
+.riga[aria-current] .num {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+/* --n sono gli spazi del rientro, --passo quelli di un livello */
+.cod {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  padding-left: calc(var(--n, 0) * 1ch + 2ch);
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: repeating-linear-gradient(90deg, var(--color-rule) 0 1px, transparent 1px calc(var(--passo, 2) * 1ch)) 0.2ch 0 / calc(var(--n, 0) * 1ch) 100% no-repeat;
+}
+/* la riga che si sta eseguendo */
+.riga-viva {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--accent, var(--color-blue)) 12%, #fff);
+  box-shadow: inset 3px 0 0 var(--accent, var(--color-blue));
+}
+.cod-chiave {
+  color: #1a5fa6;
+  font-weight: 600;
+}
+.cod-nome {
+  color: #6b3fc4;
+  font-weight: 600;
+}
+.cod-num {
+  color: var(--color-orange-deep);
+}
+.cod-testo {
+  color: var(--color-green-deep);
+}
+.cod-nota {
+  color: var(--color-lead);
+}
+/* un pezzo di codice in mezzo a un testo */
+.foglio-breve {
+  position: relative;
+  margin: 1.1rem 0;
+}
+.foglio-breve pre {
+  padding: 0.85rem 3rem 0.85rem 1.1rem;
+  font: inherit;
+}
+.foglio-breve pre code {
+  all: unset;
+  font: inherit;
+}
+.copia-sola {
+  position: absolute;
+  right: 0.3rem;
+  top: 0.3rem;
+  z-index: 1;
+  width: 36px;
+  justify-content: center;
+  padding: 0;
+}
+@media (max-width: 640px) {
+  .foglio {
+    font-size: 13px;
+  }
+  .foglio-breve pre {
+    padding-left: 0.9rem;
+  }
+  .riga .num {
+    width: 2.4rem;
+    padding-right: 0.8rem;
+  }
+}
+.foglio figcaption {
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-paper);
+  font-family: var(--font-sans);
 }
 /* parentesi tonde attorno a una griglia di numeri */
 .parentesi {
@@ -246,37 +378,6 @@ html:not([data-corso]) body {
   border-right: 2.5px solid var(--color-ink);
   border-radius: 0 0.95rem 0.95rem 0 / 0 50% 50% 0;
 }
-@media (max-width: 640px) {
-  .codice pre {
-    padding: 0.75rem 0.85rem;
-    font-size: 0.83rem;
-  }
-}
-.codice pre code {
-  all: unset;
-  font-family: inherit;
-}
-.py-chiave {
-  color: var(--color-violet);
-  font-weight: 650;
-}
-.py-testo {
-  color: var(--color-green-deep);
-}
-.py-num {
-  color: var(--color-orange-deep);
-}
-.py-op {
-  color: var(--color-pink-deep);
-}
-.py-nota {
-  color: var(--color-lead);
-  font-style: italic;
-}
-.codice figcaption {
-  border-top: 1px solid var(--color-line);
-  background: var(--color-paper);
-}
 .codice-scopri {
   display: flex;
   min-height: 44px;
@@ -289,9 +390,12 @@ html:not([data-corso]) body {
   text-align: left;
   color: var(--color-pine);
 }
-.codice .codice-uscita {
+.foglio .codice-uscita {
+  overflow-x: auto;
   border-top: 1px dashed var(--color-line);
   background: #fff;
+  font-family: var(--font-code);
+  white-space: pre;
 }
 
 /* Il formulario su carta: due colonne, solo formule. */

@@ -44,7 +44,7 @@ Sul computer `Ctrl K` o `/` apre la ricerca.
 - **iPhone.** Con Safari tocca *Condividi* e poi *Aggiungi alla schermata Home*.
 - **Computer.** Con Chrome, Chromium o Edge apri *Installa l'app* e tocca *Installa qui*.
 
-Dopo la prima apertura si studia anche senza rete. I progressi si salvano sul dispositivo e si uniscono a quelli dell'account appena torna la connessione. Quando esce una versione nuova l'app propone di aggiornarsi.
+Dopo la prima apertura si studia anche senza rete. I progressi si salvano sul dispositivo e si uniscono a quelli dell'account appena torna la connessione. Quando esce una versione nuova l'app propone di aggiornarsi. Se cambiano il nome o l'icona, i file delle icone prendono un nome nuovo, perché è da quello che il telefono se ne accorge.
 
 ## Account e sicurezza
 

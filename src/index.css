@@ -4,6 +4,7 @@
 @import '@fontsource-variable/literata/opsz.css';
 @import '@fontsource-variable/literata/wght-italic.css';
 @import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 @import './temi.css';
 
 /*
@@ -48,6 +49,7 @@
   --font-display: 'Literata Variable', Georgia, serif;
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+  --font-code: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --font-read: 'Literata Variable', Georgia, serif;
 
@@ -296,6 +298,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
+  }
+  .tasti > .btn {
+    text-align: center;
   }
   @media (max-width: 639px) {
     .tasti {
@@ -904,7 +909,8 @@ input[type='checkbox'] {
   font-weight: 650;
 }
 .lettura code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
 }
 .lettura > :first-child {
   margin-top: 0;

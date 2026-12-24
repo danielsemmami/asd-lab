@@ -7,14 +7,14 @@ import { num, useLargo } from '../../../viz/Piano'
 import { arange, linspace, ritaglia, stampa } from '../num/fette'
 
 const Riga = ({ children }: { children: string }) => (
-  <code className="block overflow-x-auto whitespace-pre rounded-md border border-line bg-paper px-3 py-2 font-mono text-[15.5px]">
+  <code className="block overflow-x-auto whitespace-pre rounded-md border border-line bg-paper px-3 py-2 font-code text-[15.5px]">
     <Colorato testo={children} />
   </code>
 )
 const Uscita = ({ children, shape }: { children: string; shape?: string }) => (
   <div className="flex flex-wrap items-start gap-x-6 gap-y-2">
-    <pre className="overflow-x-auto font-mono text-[16px] font-medium leading-relaxed">{children}</pre>
-    {shape && <span className="rounded-md bg-yellow-soft px-2.5 py-1 text-[15px]">shape <code className="font-mono font-semibold">{shape}</code></span>}
+    <pre className="overflow-x-auto font-code text-[16px] font-medium leading-relaxed">{children}</pre>
+    {shape && <span className="rounded-md bg-yellow-soft px-2.5 py-1 text-[15px]">shape <code className="font-code font-semibold">{shape}</code></span>}
   </div>
 )
 
@@ -65,7 +65,7 @@ export function Fette() {
       : `Righe ${x.righe.length ? x.righe.join(', ') : 'nessuna'}. Colonne ${x.colonne.length ? x.colonne.join(', ') : 'nessuna'}. ${x.shape.endsWith(',)') ? 'Un indice singolo toglie il suo asse, quindi resta un vettore.' : 'Due fette conservano i due assi, quindi resta una matrice.'}`
   return (
     <Fig title="Che pezzo prendi?" hint="Scrivi quello che vuoi fra le parentesi quadre, prima le righe e poi le colonne. Si conta da zero." say={parla}>
-      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[22px] font-semibold">
+      <div className="flex flex-wrap items-center gap-1.5 font-code text-[22px] font-semibold">
         A[{campo(r, setR, 'Righe')},{campo(c, setC, 'Colonne')}]
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -111,7 +111,7 @@ export function Punti() {
         </svg>
       </div>
       <Riga>{q === 'lin' ? `np.linspace(${a}, ${b}, ${n})` : `np.arange(${a}, ${b}, ${h})`}</Riga>
-      <pre className="mt-2 overflow-x-auto font-mono text-[16px] font-medium">[{v.map((t) => (q === 'lin' || h % 1 ? `${num(t, 2)}${Number.isInteger(+t.toFixed(2)) ? '.' : ''}` : String(t))).join('  ')}]</pre>
+      <pre className="mt-2 overflow-x-auto font-code text-[16px] font-medium">[{v.map((t) => (q === 'lin' || h % 1 ? `${num(t, 2)}${Number.isInteger(+t.toFixed(2)) ? '.' : ''}` : String(t))).join('  ')}]</pre>
     </Fig>
   )
 }
@@ -230,7 +230,7 @@ export function InUnaRiga() {
   const parti = ['1 if x > 0', 'else -1 if x < 0', 'else 0']
   return (
     <Fig title="Una funzione in una riga" hint="Si legge da sinistra. La prima condizione vera decide il risultato." say={`Con $x = ${x}$ esce $${[1, -1, 0][caso]}$. ${['La prima condizione è vera e il resto non viene nemmeno guardato.', 'La prima condizione è falsa, la seconda è vera.', 'Le due condizioni sono false, quindi resta l’ultimo caso.'][caso]}`}>
-      <code className="flex flex-wrap items-center gap-1.5 font-mono text-[16px] sm:text-[18px]">
+      <code className="flex flex-wrap items-center gap-1.5 font-code text-[16px] sm:text-[18px]">
         <span><Colorato testo="segno = lambda x:" /></span>
         {parti.map((p, i) => (
           <motion.span key={p} animate={{ backgroundColor: i === caso ? '#f4c54a' : '#ffffff' }} className={`rounded-md border-[1.5px] px-2 py-1 ${i === caso ? 'border-ink [&_*]:!text-ink' : i > caso ? 'border-dashed border-lead' : 'border-line'}`}>

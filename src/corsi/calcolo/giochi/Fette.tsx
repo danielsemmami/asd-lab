@@ -117,7 +117,7 @@ export default function Fette() {
             const giusta = scelta !== null && o === d.giusta
             const no = scelta === o && o !== d.giusta
             return (
-              <button key={o} type="button" onClick={() => rispondi(o)} aria-disabled={scelta !== null} className={`btn min-h-12 !px-1.5 !py-2.5 font-mono text-[clamp(14px,4vw,17px)] sm:!justify-start sm:!px-4 ${giusta ? '!bg-green-soft' : no ? '!bg-red-soft' : ''}`}>
+              <button key={o} type="button" onClick={() => rispondi(o)} aria-disabled={scelta !== null} className={`btn min-h-12 !px-1.5 !py-2.5 font-code text-[clamp(14px,4vw,17px)] sm:!justify-start sm:!px-4 ${giusta ? '!bg-green-soft' : no ? '!bg-red-soft' : ''}`}>
                 <span className="kbd max-sm:hidden" aria-hidden>{i + 1}</span>
                 <span className="whitespace-pre"><Colorato testo={o} /></span>
               </button>
@@ -126,7 +126,7 @@ export default function Fette() {
         </div>
         {sbagliata && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-(--radius-scheda) bg-orange-soft p-4" role="status">
-            <p className="min-w-0 flex-1 basis-64 text-[16px] leading-relaxed">Con <code className="font-mono font-semibold">{scelta}</code> avresti preso le caselle con il bordo rosa. Quella giusta è <code className="font-mono font-semibold">{d.giusta}</code>.</p>
+            <p className="min-w-0 flex-1 basis-64 text-[16px] leading-relaxed">Con <code className="font-code font-semibold">{scelta}</code> avresti preso le caselle con il bordo rosa. Quella giusta è <code className="font-code font-semibold">{d.giusta}</code>.</p>
             <button type="button" autoFocus onClick={nuova} className="btn btn-ink">Avanti <ArrowRight size={17} aria-hidden /></button>
           </div>
         )}
