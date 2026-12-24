@@ -1,6 +1,6 @@
 # Rilassamento
 
-*Filosofia algoritmica della tavola generativa di ASD Lab.*
+*La tavola generativa di Algoritmi in Mathsterclass.*
 
 Ogni distanza nasce infinita. Non esiste un disegno da raggiungere: esiste un solo gesto, ripetuto migliaia di volte, `D[v] = min(D[v], D[u] + w(u, v))`, e una regola sull'ordine in cui ripeterlo. Rilassamento è un movimento che tratta questo gesto come fosse un pennello. La forma non viene composta, viene **lasciata accadere** dall'ordine con cui le distanze si assestano, dalla più piccola alla più grande, come fa una coda di priorità. Il risultato deve sembrare l'esito di innumerevoli iterazioni di taratura: un algoritmo curato con pazienza, il prodotto di una competenza computazionale profonda, non un effetto.
 

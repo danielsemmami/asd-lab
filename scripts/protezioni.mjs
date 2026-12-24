@@ -13,7 +13,7 @@ export function protezioni() {
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
     `connect-src 'self'${db ? ` ${new URL(db).origin}` : ''}`,
-    "frame-src 'self'",
+    "frame-src 'none'",
     "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",

@@ -40,7 +40,7 @@ export const numTex = (v: number, c = 3): string => {
   const a = Math.abs(v)
   if (a !== 0 && (a >= 1e5 || a < 10 ** -c)) {
     const [m, e] = v.toExponential(1).split('e')
-    return `${m.replace(/\.0$/, '')} \\cdot 10^{${Number(e)}}`
+    return `{${m.replace(/\.0$/, '')} \\cdot 10^{${Number(e)}}}` // fra graffe non va a capo a metà
   }
   return String(Number(v.toFixed(c)))
 }

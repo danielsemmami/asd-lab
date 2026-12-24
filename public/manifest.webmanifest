@@ -85,49 +85,70 @@
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "La pagina iniziale, con il grafo da toccare"
+      "label": "La pagina iniziale di Algoritmi, con il grafo da toccare"
     },
     {
-      "src": "schermate/studio.webp",
+      "src": "schermate/calcolo.webp",
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Una lezione da leggere con calma"
+      "label": "La pagina iniziale di Calcolo numerico"
     },
     {
-      "src": "schermate/arena.webp",
+      "src": "schermate/esame.webp",
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "I giochi per ripassare"
-    },
-    {
-      "src": "schermate/carte.webp",
-      "sizes": "800x1600",
-      "type": "image/webp",
-      "form_factor": "narrow",
-      "label": "Le carte da ripassare"
+      "label": "Un esercizio d’esame svolto un passo alla volta"
     },
     {
       "src": "schermate/algoritmo.webp",
       "sizes": "800x1600",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Un algoritmo che lavora un passo alla volta"
+      "label": "Un algoritmo che lavora, con la sua coda in vista"
+    },
+    {
+      "src": "schermate/studio.webp",
+      "sizes": "800x1600",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Una lezione con i grafici da muovere"
+    },
+    {
+      "src": "schermate/giochi.webp",
+      "sizes": "800x1600",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "I giochi per ripassare e le sfide online"
+    },
+    {
+      "src": "schermate/pc-calcolo.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Calcolo numerico sul computer"
     },
     {
       "src": "schermate/pc.webp",
       "sizes": "1280x800",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "La pagina iniziale sul computer"
+      "label": "Algoritmi sul computer"
     },
     {
-      "src": "schermate/algoritmi.webp",
+      "src": "schermate/pc-esercizi.webp",
       "sizes": "1280x800",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "Dieci giochini, e dietro ognuno un algoritmo famoso"
+      "label": "Gli esercizi d’esame, con le prove in cui sono usciti"
+    },
+    {
+      "src": "schermate/pc-metodo.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Il metodo di Newton un passo alla volta"
     }
   ]
 }

@@ -1,90 +1,76 @@
-# ASD Lab
+# Mathsterclass
 
 **Apri l'app:** https://danielsemmami.github.io/asd-lab/
 
-![La pagina iniziale di ASD Lab, con un grafo da toccare e il cammino minimo acceso](public/schermate/pc.webp)
+![La pagina iniziale di Calcolo numerico, con una mappa a curve di livello e una discesa del gradiente che cerca il fondo](public/schermate/pc-calcolo.webp)
 
-Un posto dove imparare **algoritmi e strutture dati**. Si comincia da capo, si guarda un algoritmo mentre lavora e poi si prova a farlo da soli. Ci sono 14 capitoli, 38 algoritmi animati ed esercizi con numeri sempre diversi, ognuno con la sua spiegazione.
+Un'app sola per studiare più materie. Per ora ci sono **Algoritmi e strutture dati** e **Calcolo numerico**. Si legge una lezione, si guarda un metodo mentre lavora, si prova a farlo da soli e poi ci si allena su esercizi come quelli dell'esame. Dal profilo si passa da un corso all'altro, e ognuno ha il suo aspetto e i suoi progressi.
 
-## Cosa ci trovi
+Funziona sul computer, su Android e su iPhone, anche senza connessione.
 
-**Gli algoritmi, da giocare e da guardare**
+## Algoritmi
 
-![La pagina Algoritmi con dieci giochini, qui le colonne da mettere in ordine](public/schermate/algoritmi.webp)
+![Gli esercizi d'esame di Algoritmi, con le prove in cui è uscito ogni argomento](public/schermate/pc-esercizi.webp)
 
-- Nella pagina *Algoritmi* ci sono dieci giochini e dietro ognuno c'è un algoritmo famoso. Si mettono in ordine le colonne, si apre la porta giusta, si manda un pacchetto per la strada più corta, si sposta una torre, si riempie uno zaino, si inseriscono nodi in un albero, si cablano le città, si uniscono gocce di colore, si dà il resto e si cerca il tratto che vale di più. Funzionano col mouse, col dito e con la tastiera.
-- Sotto ci sono tutti i 38 algoritmi, ognuno con una piccola anteprima che si muove. Aprendone uno parte da solo e racconta ogni passo a parole.
-- I dati si cambiano con le mani. Le barre si trascinano, i nodi di un grafo si spostano e si collegano toccandoli, e la scena riparte subito con i numeri nuovi. Con i suoni accesi ogni numero ha la sua nota.
+- **14 lezioni** con figure da toccare e dimostrazioni che si aprono un passo alla volta.
+- **38 algoritmi animati**. Ognuno mostra lo pseudocodice e le strutture che usa, per esempio che cosa c'è adesso nella coda. Con *Prova tu* l'animazione si ferma e chiede la mossa successiva.
+- **97 esercizi d'esame** in 23 argomenti, con dati sempre nuovi. Si svolgono un passo alla volta oppure su un foglio, e accanto a ogni argomento si vede in quali prove passate è uscito.
+- **La prova d'esame** ha quattro esercizi in due ore. Si può comporre a caso oppure sul modello di 22 prove passate, si può stampare e si riprende se la pagina si chiude.
+- 92 tipi di esercizio breve, 107 carte da ripassare, 12 giochi, dieci giochini sugli algoritmi e cinque laboratori.
 
-**Per cominciare**
+## Calcolo numerico
 
-- La pagina iniziale si apre con un grafo vivo. Si trascinano i nodi, si sceglie l'arrivo e si passa da Dijkstra alle visite e a Kruskal, e il cammino si ricalcola mentre lo sposti.
-- *Una al volo* è una frase da giudicare vera o falsa trascinando una carta. La spiegazione arriva subito.
-- Accanto agli esercizi e ai titoli c'è un piccolo segno da toccare quando serve un consiglio.
+![Il metodo di Newton che segue la tangente, con il codice Python accanto](public/schermate/pc-metodo.webp)
 
-**Per imparare**
+- **13 lezioni** che seguono il programma dagli errori di arrotondamento alle immagini, con grafici da muovere.
+- **21 metodi animati** con il codice Python accanto. Matrici, funzioni e punti di partenza si cambiano a mano.
+- **384 domande d'esame** con la spiegazione di ogni risposta, e una domanda del giorno.
+- **14 prove già pronte** più quelle composte al momento, con correzione e voto.
+- Un formulario di 82 formule, 144 carte, 15 giochi e otto laboratori. In uno si carica una foto e la si comprime con la SVD. La foto resta sul dispositivo.
 
-- Ogni capitolo ha una lezione con esempi presi dalla vita di tutti i giorni, figure da toccare e dimostrazioni che si aprono un passo alla volta. Le formule si possono far leggere simbolo per simbolo.
-- Accanto a ogni animazione c'è lo pseudocodice, con la riga in corso evidenziata. Con *Prova tu* l'animazione si ferma e chiede a te la mossa successiva. Dentro trovi gli ordinamenti e la ricerca binaria, pile, code e array dinamici, alberi di ricerca e AVL, tabelle hash, heap e Union-Find, Hanoi, algoritmi greedy e programmazione dinamica, Huffman, Karatsuba, le visite dei grafi, gli alberi di copertura e i cammini minimi.
-- Le carte sono 107 domande di teoria. Quelle che sai tornano dopo 1, 3, 7, 16 e 35 giorni, quelle che sbagli il giorno dopo.
-- Nei laboratori disegni un grafo e ci fai girare sopra un algoritmo, costruisci alberi e heap, fai correre gli ordinamenti uno contro l'altro e riempi una tabella hash.
-- La tabella dei costi si può anche coprire, per vedere se te li ricordi.
+## In tutti i corsi
 
-**Per esercitarti**
+- Il **piano di studio** parte dalla data dell'esame e divide lezioni, esercizi e prove nei giorni che restano. Si aggiorna ogni mattina e tiene conto dei giorni liberi.
+- Le **sfide online** sono sette domande uguali per tutti e due. Si gioca contro chi capita, contro una persona scelta per nome o con un link da mandare.
+- Il **libretto** ha una prova a tempo per capitolo, con un voto che si può rifiutare.
+- Livelli, traguardi, missioni e giorni di fila. Gli XP di tutti i corsi si sommano.
 
-- I tipi di esercizio sono 92, divisi per capitolo. Molte risposte si danno toccando nodi, celle e archi, altre trascinando i pezzi nell'ordine giusto. Si può chiedere di insistere su quelli che sbagli.
-- Ogni giorno ci sono sei esercizi uguali per tutti e tre piccole missioni. Se salti un giorno puoi recuperarlo entro 60.
-- Ogni lunedì cambia il tema della sfida della settimana, che ha dieci esercizi a tempo.
-- I giochi sono dodici. In *Testa a testa* si gioca in due con un telefono solo, nella *Tombola dei costi* si segnano i costi sulla cartella, in *Caccia al bug* si cerca la riga sbagliata, in *Dimostrazioni a pezzi* si rimettono in ordine 20 dimostrazioni. Gli altri sono *La pila*, *Codice a pezzi*, *Scala di crescita*, *Contro il fantasma*, *Complessità lampo*, *Algoritmo misterioso*, *Indovina l'ordinamento* e *Vero o falso*.
-
-**Per arrivare pronti all'esame**
-
-- Il piano di studio parte dalla data dell'esame e divide lezioni, esercizi e prove nei giorni che restano. Si aggiorna ogni mattina. Se la data non c'è ancora, un cursore fa vedere come cambierebbero le giornate.
-- Nel libretto c'è una prova a tempo per ognuno dei 14 capitoli, con un voto in trentesimi che puoi accettare o rifiutare.
-- La prova d'esame ha il numero di esercizi e la durata che scegli, e alla fine mostra la correzione e i capitoli da rivedere.
-- I progressi si salvano nel tuo account e sul dispositivo.
-
-C'è anche un *Disegno che cresce*, un quadro fatto con le onde dell'algoritmo di Dijkstra. È costruito con p5.js, si può regolare e scaricare come immagine. L'idea da cui nasce è raccontata in [`arte/RILASSAMENTO.md`](arte/RILASSAMENTO.md), e `npm run art` genera la versione che funziona da sola, `public/arte/rilassamento.html`.
-
-Sul computer `Ctrl K` (o `/`) apre la ricerca.
+Sul computer `Ctrl K` o `/` apre la ricerca.
 
 ## Sul telefono
 
-L'app si installa dal browser, senza passare da uno store.
+- **Android dal browser.** Con Chrome apri l'indirizzo e tocca *Installa*, nella pagina iniziale o in *Installa l'app*.
+- **Android con un file.** Nella stessa pagina c'è [`mathsterclass.apk`](public/mathsterclass.apk), 33 KB. Il telefono chiede il permesso di installare da questo browser, perché non arriva dal Play Store.
+- **iPhone.** Con Safari tocca *Condividi* e poi *Aggiungi alla schermata Home*.
+- **Computer.** Con Chrome, Chromium o Edge apri *Installa l'app* e tocca *Installa qui*.
 
-- Su **Android** con Chrome apri l'indirizzo e tocca *Installa*, nella pagina iniziale o nella pagina *Installa l'app*. Se non lo vedi, apri il menu con i tre puntini, poi *Aggiungi a schermata Home* e *Installa*.
-- Su **iPhone** con Safari tocca *Condividi* e poi *Aggiungi alla schermata Home*.
-- Sul **PC** con Chrome, Chromium o Edge apri *Installa l'app* dal menu a sinistra e tocca *Installa qui*.
+Dopo la prima apertura si studia anche senza rete. I progressi si salvano sul dispositivo e si uniscono a quelli dell'account appena torna la connessione. Quando esce una versione nuova l'app propone di aggiornarsi.
 
-Dopo la prima apertura funziona anche senza connessione. Quando esce una versione nuova l'app se ne accorge e propone di aggiornarsi.
+## Account e sicurezza
 
-Al primo avvio si entra con il proprio account e i progressi sono già lì. Senza connessione si studia lo stesso, e quando torna la rete le due copie si uniscono.
+Per usare l'app serve un account con nome utente e password, senza email. Dietro c'è un progetto [Supabase](https://supabase.com), cioè Postgres con autenticazione.
 
-## Account
-
-Per usare l'app serve un account: nome utente e password, nessuna email. Dietro c'è un progetto [Supabase](https://supabase.com) (Postgres con autenticazione).
-
-**Come è protetto**
-
-- Le password le gestisce Supabase Auth: nel database c'è solo l'impronta bcrypt, e i tentativi sono limitati per indirizzo IP.
-- L'app non scrive SQL. Chiama cinque funzioni del database passando i valori come parametri, quindi quello che si digita resta testo (niente SQL injection).
-- Row Level Security: ogni persona legge e scrive solo la propria riga, anche interrogando il database senza passare dall'app.
+- Le password le gestisce Supabase Auth. Nel database c'è solo l'impronta bcrypt, e i tentativi sono limitati per indirizzo IP.
+- L'app non scrive SQL. Chiama funzioni del database passando i valori come parametri tipizzati, quindi quello che si digita resta testo.
+- Con la Row Level Security ogni persona legge e scrive solo la propria riga, anche interrogando il database senza passare dall'app.
 - Eliminare l'account o creare un codice di recupero richiede la password digitata negli ultimi cinque minuti.
-- Una Content Security Policy fa eseguire alla pagina solo i propri file e la fa parlare solo con il proprio database.
-- `src/account.test.ts` prova questi attacchi su un Postgres vero a ogni pubblicazione.
+- Una Content Security Policy fa eseguire alla pagina solo i propri file e la fa parlare solo con il proprio database. Dentro la pagina di un altro sito l'app non si apre.
+- Nelle sfide è il database a scegliere le domande, correggere le risposte e misurare il tempo. L'app non gli manda mai un punteggio.
+- L'app Android accetta solo gli indirizzi del sito, manda gli altri al browser e non ha nessun ponte fra la pagina e il telefono.
+- `src/account.test.ts` e `src/sfide/*.test.ts` provano questi attacchi su un Postgres vero a ogni pubblicazione.
+
+Il codice e i contenuti sono pubblici come il repository, comprese le risposte giuste delle sfide. Chi le cercasse nel codice potrebbe rispondere bene, ma non può inventarsi punti o tempi.
 
 La chiave in `supabase/config.json` è quella pubblica (*publishable*) e può stare nel repository. La chiave segreta (*secret*, *service_role*) non va mai messa qui.
 
-Il codice e i contenuti dell'app sono pubblici come il repository: l'account protegge i dati delle persone, non le lezioni.
-
-**Collegare un database**
+### Collegare un database
 
 1. Crea un progetto su Supabase, regione europea.
-2. In **SQL Editor** esegui tutto `supabase/schema.sql`.
-3. In **Authentication**, provider **Email**: togli *Confirm email*, accendi *Require current password when updating* e porta la lunghezza minima della password a 10.
+2. In **SQL Editor** esegui tutto `supabase/schema.sql`. Si può rieseguire quando si vuole e non cancella dati.
+3. In **Authentication**, provider **Email**, togli *Confirm email*, accendi *Require current password when updating* e porta la lunghezza minima della password a 10.
 4. Copia l'indirizzo del progetto e la chiave *publishable* in `supabase/config.json`.
 
-Il piano gratuito mette in pausa i progetti senza attività da una settimana: si riattivano dal pannello di Supabase. Nel frattempo chi è già entrato continua a studiare sul dispositivo.
+Il piano gratuito mette in pausa i progetti senza attività da una settimana. Si riattivano dal pannello di Supabase, e nel frattempo chi è già entrato continua a studiare sul dispositivo.
 
 ## Avvio in locale
 
@@ -92,12 +78,13 @@ Serve Node.js 20.19 o più recente.
 
 ```bash
 npm install
+```
+
+```bash
 npm run dev
 ```
 
-Altri comandi: `npm test` (test automatici su tutti gli algoritmi, i generatori di esercizi e gli ordinamenti dei laboratori), `npm run build` (rigenera la tavola autonoma e crea la versione di produzione in `dist/`), `npm run preview`.
-
-Per provare gli account senza toccare il database vero, in due terminali:
+Per provare gli account e le sfide senza toccare il database vero servono due terminali, uno con il database finto e uno con l'app.
 
 ```bash
 npm run db:locale
@@ -107,26 +94,31 @@ npm run db:locale
 npm run dev:locale
 ```
 
-## Pubblicazione su GitHub Pages
+Gli altri comandi sono `npm test` per le prove automatiche, `npm run build` per la versione da pubblicare in `dist/` e `npm run preview` per guardarla.
 
-1. Crea un repository **pubblico** su GitHub, vuoto (con un account gratuito Pages funziona solo sui repository pubblici).
-2. In **Settings → Pages**, alla voce **Source**, scegli **GitHub Actions**.
-3. Dalla cartella del progetto:
+## Aggiornare i contenuti
 
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "ASD Lab"
-   git remote add origin https://github.com/UTENTE/asd-lab.git
-   git push -u origin main
-   ```
+| Che cosa | Dove |
+|---|---|
+| Lezioni, domande, carte e giochi di un corso | `src/corsi/<corso>/content` |
+| Algoritmi e metodi animati | `src/corsi/<corso>/algorithms` |
+| Esercizi d'esame di Algoritmi e prove passate | `src/corsi/asd/scritto` |
+| Colori e caratteri di un corso | `src/temi.css` |
 
-4. La scheda **Actions** mostra test, build e pubblicazione. Alla fine il sito è su `https://UTENTE.github.io/asd-lab/`.
+Dopo aver cambiato domande o esercizi usati nelle sfide, `npm run banca` riscrive le risposte giuste in fondo a `supabase/schema.sql`. Poi lo script va rieseguito nell'SQL Editor. Se qualcuno se ne dimentica, una prova automatica ferma la pubblicazione.
 
-Ogni push successivo su `main` ripubblica il sito (workflow in `.github/workflows/deploy.yml`). I percorsi sono relativi e il routing usa `#`, quindi va bene qualunque nome di repository.
+Per **aggiungere un corso** si crea una cartella in `src/corsi` che esporta un oggetto di tipo `Corso`, descritto in `src/corsi/tipi.ts`, e si aggiunge una riga in `src/corsi/indice.ts`. Menu, ricerca, piano, libretto, sfide e profilo lo leggono da lì. Gli account già esistenti non vanno toccati.
 
-Non aprire `dist/index.html` con un doppio clic: serve un server, per esempio `npm run preview`.
+L'app Android si ricostruisce solo se cambia il suo guscio, con `android/costruisci.sh`. Servono Java 17 e una connessione. La chiave della firma sta in `~/.mathsterclass-firma`, fuori dal repository. Va conservata, perché senza non si può aggiornare l'app già installata.
+
+## Pubblicazione
+
+Ogni push su `main` esegue le prove, compila e pubblica il sito con GitHub Pages (`.github/workflows/deploy.yml`). In **Settings → Pages** la sorgente deve essere **GitHub Actions**. I percorsi sono relativi e gli indirizzi usano `#`, quindi va bene qualunque nome di repository.
+
+`dist/index.html` non si apre con un doppio clic, serve un server come `npm run preview`.
 
 ## Tecnologie
 
-React 18, TypeScript, Vite, Tailwind CSS 4, Framer Motion, Lucide React, KaTeX, d3-scale/d3-shape/d3-force, p5.js, qrcode-generator, Vitest. I caratteri sono Literata e Atkinson Hyperlegible, presi da Fontsource e inclusi nel build. Il service worker è generato da `scripts/offline.mjs`.
+React 18, TypeScript, Vite, Tailwind CSS 4, Framer Motion, Lucide, KaTeX, d3, p5.js, qrcode-generator, Supabase Auth, Vitest e PGlite. I caratteri sono Literata, Anybody e Atkinson Hyperlegible, presi da Fontsource e inclusi nel build. Il service worker è generato da `scripts/offline.mjs`.
+
+I due disegni generativi sono raccontati in [`arte/RILASSAMENTO.md`](arte/RILASSAMENTO.md) e [`arte/BACINI.md`](arte/BACINI.md).

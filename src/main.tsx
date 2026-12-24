@@ -83,14 +83,19 @@ function Cancello() {
   return <NelCorso key={`${conto.id}:${id}`} id={id} conto={conto.id} />
 }
 
-startPwa()
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <MotionConfig reducedMotion="user">
-      <AccountProvider>
-        <Cancello />
-      </AccountProvider>
-    </MotionConfig>
-  </StrictMode>,
-)
+const radice = document.getElementById('root')!
+if (window.top !== window.self) {
+  // dentro la pagina di un altro sito non si apre: qualcuno potrebbe coprire i tasti con i propri
+  radice.textContent = 'Apri Mathsterclass in una scheda tutta sua.'
+} else {
+  startPwa()
+  createRoot(radice).render(
+    <StrictMode>
+      <MotionConfig reducedMotion="user">
+        <AccountProvider>
+          <Cancello />
+        </AccountProvider>
+      </MotionConfig>
+    </StrictMode>,
+  )
+}
