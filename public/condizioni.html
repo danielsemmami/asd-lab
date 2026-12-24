@@ -5,23 +5,34 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Le regole per usare Mathsterclass, gratuita e senza acquisti." />
+    <meta name="description" content="Le regole per usare Mathsterclass, app gratuita per studiare senza acquisti e senza pubblicità." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Condizioni d’uso, Mathsterclass</title>
     <style>
+      html { scroll-padding-top: 1rem; }
       body { margin: 0; background: #fff; color: #15171c; font: 17px/1.65 system-ui, sans-serif; }
       header { background: #000; color: #fff; padding: max(1rem, env(safe-area-inset-top)) 1.25rem 1rem; }
-      header div, main { max-width: 44rem; margin: 0 auto; }
+      header div, main { max-width: 46rem; margin: 0 auto; }
       header div { display: flex; align-items: center; gap: 0.7rem; font-size: 1.15rem; font-weight: 650; }
       header a { margin-left: auto; padding: 0.6rem 0; color: #ffc933; font-size: 1rem; }
       main { padding: 1.5rem 1.25rem 4rem; }
       h1 { margin: 0.6rem 0 0; font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; }
-      h2 { margin: 2.2rem 0 0.3rem; font-size: 1.3rem; line-height: 1.3; }
-      p, ul { margin: 0.5rem 0; }
-      ul { padding-left: 1.2rem; }
+      h2 { margin: 2.4rem 0 0.3rem; font-size: 1.3rem; line-height: 1.3; }
+      p, ul, ol { margin: 0.55rem 0; }
+      ul, ol { padding-left: 1.3rem; }
       li { margin: 0.35rem 0; }
       .data { color: #565b66; }
+      .breve { margin: 1.4rem 0; border-radius: 16px; background: #f3f5f8; padding: 1rem 1.25rem; }
+      .breve strong { display: block; font-size: 1.1rem; }
+      nav { margin: 1.4rem 0; border: 1px solid #cfd8e5; border-radius: 16px; padding: 1rem 1.25rem; }
+      nav ol { columns: 2 15rem; margin: 0; }
+      nav li { margin: 0; padding: 0.22rem 0; break-inside: avoid; }
       main a { color: #0b5c40; font-weight: 600; text-underline-offset: 3px; }
+      dl { margin: 0.8rem 0; border: 1px solid #cfd8e5; border-radius: 16px; overflow: hidden; }
+      dl div { padding: 0.8rem 1.25rem; }
+      dl div + div { border-top: 1px solid #dfe5ee; }
+      dt { font-weight: 650; }
+      dd { margin: 0.15rem 0 0; }
       :focus-visible { outline: 3px solid #1c73b3; outline-offset: 3px; }
     </style>
   </head>
@@ -32,30 +43,92 @@
     <main>
       <h1>Condizioni d’uso</h1>
       <p class="data">Aggiornata il 24 dicembre 2026. Leggi anche l’<a href="./privacy.html">informativa sulla privacy</a>.</p>
+      <div class="breve">
+        <strong>In breve</strong>
+        <ul><li>Mathsterclass è gratuita, senza acquisti, abbonamenti o pubblicità.</li><li>Serve per allenarsi, può contenere errori e non garantisce il risultato di un esame.</li><li>Servono almeno 14 anni, un nome che non offenda e un comportamento corretto.</li><li>Puoi smettere e cancellare tutto quando vuoi.</li></ul>
+      </div>
+      <nav aria-label="Indice">
+        <ol>
+          <li><a href="#accettazione">Che cosa accetti</a></li>
+          <li><a href="#servizio">Che cosa offre</a></li>
+          <li><a href="#costi">Costi</a></li>
+          <li><a href="#eta">Età</a></li>
+          <li><a href="#account">Il tuo account</a></li>
+          <li><a href="#regole">Che cosa non si può fare</a></li>
+          <li><a href="#sfide">Sfide online</a></li>
+          <li><a href="#studio">Lezioni, esercizi e voti</a></li>
+          <li><a href="#diritti">Di chi sono i contenuti</a></li>
+          <li><a href="#disponibilita">Disponibilità e modifiche</a></li>
+          <li><a href="#chiusura">Chiudere l’account</a></li>
+          <li><a href="#responsabilita">Responsabilità</a></li>
+          <li><a href="#esterni">Siti e servizi di altri</a></li>
+          <li><a href="#legge">Legge e controversie</a></li>
+          <li><a href="#modifiche">Se le condizioni cambiano</a></li>
+        </ol>
+      </nav>
 
-      <h2>Che cos’è</h2>
-      <p>Mathsterclass è un’app gratuita per studiare. Non ha acquisti, abbonamenti, costi nascosti o pubblicità, quindi non c’è nulla da rimborsare. L’ha realizzata Daniel Semmami, che trovi alla <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a>.</p>
+      <h2 id="accettazione">1. Che cosa accetti</h2>
+      <p>Queste condizioni regolano l’uso di Mathsterclass, sul sito e nell’app installata. Creando un account le accetti. Se non sei d’accordo, non iscriverti.</p>
+      <p>L’app è realizzata e gestita da Daniel Semmami a titolo personale. Lo trovi alla sua <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a>.</p>
 
-      <h2>Chi può usarla</h2>
-      <p>Chi ha almeno 14 anni. Sotto quell’età l’account lo crea un genitore o chi ne ha la responsabilità.</p>
+      <h2 id="servizio">2. Che cosa offre</h2>
+      <p>Lezioni, animazioni, esercizi, prove simulate, carte, giochi, un piano di studio e sfide online. Dopo la prima apertura quasi tutto funziona anche senza rete, mentre per l’iscrizione, il salvataggio nell’account e le sfide serve la connessione.</p>
+      <p>L’app Android si scarica dal sito e non dal Play Store. Prendila solo da qui, perché copie trovate altrove potrebbero essere state modificate.</p>
 
-      <h2>Il tuo account</h2>
-      <p>Scegli un nome che non offenda nessuno e non spacciarti per altri. Tieni al sicuro password e codice di recupero. Non chiediamo un’email, quindi se li perdi tutti e due non possiamo ridarti l’accesso. Puoi eliminare l’account in ogni momento da Profilo, Account.</p>
+      <h2 id="costi">3. Costi</h2>
+      <p>Nessuno. Non ci sono acquisti, abbonamenti, prove a scadenza, costi nascosti o pubblicità, quindi non c’è nulla da rimborsare. Resta a tuo carico solo la connessione a internet.</p>
 
-      <h2>Che cosa non si può fare</h2>
-      <p>Entrare negli account degli altri, falsare le sfide, creare account in serie o sovraccaricare il servizio. Chi lo fa può perdere l’account.</p>
+      <h2 id="eta">4. Età</h2>
+      <p>Per creare un account servono almeno 14 anni. Sotto quell’età lo crea e lo segue un genitore o chi ne ha la responsabilità.</p>
 
-      <h2>Lezioni, esercizi e voti</h2>
-      <p>Servono per allenarsi. Possono contenere errori, non sostituiscono il materiale del tuo corso e non garantiscono il risultato di un esame. Il progetto è indipendente e non è collegato a scuole, università o altri enti.</p>
+      <h2 id="account">5. Il tuo account</h2>
+      <ul>
+        <li>Scegli un nome che non offenda nessuno e non spacciarti per altri.</li>
+        <li>Tieni al sicuro password e codice di recupero e non condividerli.</li>
+        <li>Non chiediamo un’email, quindi se perdi sia la password sia il codice non possiamo ridarti l’accesso.</li>
+        <li>Se pensi che qualcuno usi il tuo account, cambia la password ed esci dagli altri dispositivi da Profilo, Account.</li>
+      </ul>
 
-      <h2>Di chi sono i contenuti</h2>
-      <p>Il codice, i testi e la grafica originali sono di Daniel Semmami. Puoi usarli per studiare, per ripubblicarli o venderli serve il suo permesso. Le librerie di altri autori restano a loro, con le licenze raccolte in <a href="./licenze.txt">questo elenco</a>.</p>
+      <h2 id="regole">6. Che cosa non si può fare</h2>
+      <ul>
+        <li>Entrare o provare a entrare negli account degli altri.</li>
+        <li>Falsare sfide, punti o classifiche, anche con programmi automatici.</li>
+        <li>Creare account in serie o sovraccaricare il servizio.</li>
+        <li>Usare l’app per molestare, offendere o fare qualcosa di illegale.</li>
+        <li>Diffondere copie modificate dell’app facendole passare per l’originale.</li>
+      </ul>
+      <p>Chi trova un problema di sicurezza può segnalarlo in privato dalla pagina contatti, senza provarlo sugli account di altre persone.</p>
 
-      <h2>Garanzie e responsabilità</h2>
-      <p>L’app è offerta così com’è e può cambiare, fermarsi o chiudere. Nei limiti permessi dalla legge non rispondiamo dei danni dovuti all’uso o alle interruzioni. Restano validi tutti i diritti che la legge ti riconosce come consumatore.</p>
+      <h2 id="sfide">7. Sfide online</h2>
+      <p>Le domande sono le stesse per tutti e due i giocatori, e punti e tempi li calcola il server. Se qualcuno bara o un guasto falsa il risultato, la sfida può essere annullata e i punti corretti. Punti e classifiche non hanno valore economico e non danno premi.</p>
 
-      <h2>Legge e modifiche</h2>
-      <p>Si applica la legge italiana. Se le condizioni cambiano aggiorniamo questa pagina e la data in alto.</p>
+      <h2 id="studio">8. Lezioni, esercizi e voti</h2>
+      <p>Il materiale è curato, ma può contenere errori o non coincidere con il programma del tuo corso. Controlla sempre sui testi e sulle indicazioni ufficiali del tuo insegnamento.</p>
+      <p>I voti sono simulazioni per allenarsi, senza valore ufficiale. Non promettiamo il superamento di nessun esame. Il progetto è indipendente e non è collegato, approvato o sponsorizzato da scuole, università o altri enti.</p>
+
+      <h2 id="diritti">9. Di chi sono i contenuti</h2>
+      <p>Codice, testi, grafica e nome originali di Mathsterclass sono di Daniel Semmami. Puoi usarli gratis per studiare e condividere i link. Per copiarli, ripubblicarli o venderli serve il suo permesso scritto.</p>
+      <p>Le librerie e i caratteri di altri autori restano a loro, con le licenze raccolte in <a href="./licenze.txt">questo elenco</a>.</p>
+      <p>Se pensi che un contenuto violi un tuo diritto, scrivi dalla <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a> indicando la pagina e il motivo. Lo controlliamo e, se hai ragione, lo togliamo o lo correggiamo.</p>
+
+      <h2 id="disponibilita">10. Disponibilità e modifiche</h2>
+      <p>L’app è offerta così com’è. Facciamo il possibile perché funzioni, ma può avere errori, fermarsi per manutenzione, cambiare o chiudere. Se dovesse chiudere cercheremo di avvisare prima, con un messaggio nell’app.</p>
+
+      <h2 id="chiusura">11. Chiudere l’account</h2>
+      <p>Puoi eliminare il tuo quando vuoi da Profilo, Account. Possiamo sospendere o eliminare gli account che violano queste regole in modo serio o ripetuto.</p>
+
+      <h2 id="responsabilita">12. Responsabilità</h2>
+      <p>Nei limiti permessi dalla legge non rispondiamo dei danni dovuti all’uso dell’app, a errori nei contenuti, a interruzioni o alla perdita di dati. Questo limite non vale per dolo o colpa grave, e non toglie nessuno dei diritti che la legge ti riconosce come consumatore.</p>
+
+      <h2 id="esterni">13. Siti e servizi di altri</h2>
+      <p>L’app si appoggia a GitHub e Supabase e contiene qualche link ad altri siti. Ognuno ha le sue regole, e dei loro contenuti rispondono loro.</p>
+
+      <h2 id="legge">14. Legge e controversie</h2>
+      <p>Si applica la legge italiana. Se sei un consumatore è competente il giudice del luogo in cui vivi. Prima di tutto scrivi dalla <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a>, perché quasi sempre basta parlarne.</p>
+      <p>Se una di queste regole non fosse valida, le altre restano in vigore.</p>
+
+      <h2 id="modifiche">15. Se le condizioni cambiano</h2>
+      <p>Aggiorniamo questa pagina e la data in alto. Le novità valgono da quel momento e non per il passato. Se non ti vanno bene puoi eliminare l’account.</p>
     </main>
   </body>
 </html>

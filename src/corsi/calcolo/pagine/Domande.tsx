@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../../../lib/tastiera'
 import { ArrowLeft, ArrowRight, ChevronDown, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -202,7 +203,7 @@ function Una({ q, ultima, esito, avanti }: { q: Quesito; ultima: boolean; esito:
         {scelta !== null && (
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <Link to={`/studia/${q.ch}`} className="link text-[16px]">Rivedi la teoria</Link>
-            <button type="button" autoFocus onClick={avanti} className="btn btn-ink !px-6 text-[17px]">{ultima ? 'Vedi com’è andata' : 'Avanti'} <ArrowRight size={18} aria-hidden /></button>
+            <button type="button" autoFocus={COL_MOUSE} onClick={avanti} className="btn btn-ink !px-6 text-[17px]">{ultima ? 'Vedi com’è andata' : 'Avanti'} <ArrowRight size={18} aria-hidden /></button>
           </div>
         )}
       </div>
@@ -224,7 +225,7 @@ function Fine({ domande, esiti, chiudi, ancora }: { domande: Quesito[]; esiti: b
       <h1 className="font-display text-[clamp(32px,6vw,52px)] font-semibold leading-[1.08]">{giuste} giuste su {domande.length}</h1>
       <p className="mt-2 text-[17px]">{male.length ? `${male.length === 1 ? 'Quella sbagliata torna' : 'Quelle sbagliate tornano'} domani. ` : 'Nessun errore. Torneranno fra qualche giorno.'}</p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <button type="button" autoFocus onClick={ancora} className="btn btn-pink"><RotateCcw size={18} /> Altre {GIRO}</button>
+        <button type="button" autoFocus={COL_MOUSE} onClick={ancora} className="btn btn-pink"><RotateCcw size={18} /> Altre {GIRO}</button>
         <button type="button" onClick={chiudi} className="btn">Torna alle domande</button>
       </div>
       {male.length > 0 && (

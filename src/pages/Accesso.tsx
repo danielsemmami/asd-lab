@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
@@ -17,7 +18,6 @@ function giaEntrato() {
   return Object.keys(localStorage).some((k) => k.startsWith('asd-lab-progress-v1:')) || !!localStorage.getItem('asd-lab-nome')
 }
 // col dito la tastiera coprirebbe subito metà pagina
-const colMouse = () => window.matchMedia('(pointer: fine)').matches
 
 export default function Accesso() {
   const { registra, entra, recupera, avviso } = useAccount()
@@ -110,7 +110,7 @@ export default function Accesso() {
                     </p>
                   )}
                   {!configurato && <Errore>Questa copia non è collegata a nessun database. Vedi “Account” nel README.</Errore>}
-                  <Campo etichetta="Nome utente" name="username" autoComplete="username" maxLength={24} autoFocus={!conNome && colMouse()} value={nome} onChange={(e) => setNome(e.target.value.toLowerCase().trim())} errore={(provato || /[^a-z0-9_]/.test(nome)) && eNome ? eNome : ''} aiuto={modo === 'crea' && !nome ? 'Da 3 a 20 lettere, numeri o _' : ''} />
+                  <Campo etichetta="Nome utente" name="username" autoComplete="username" maxLength={24} autoFocus={!conNome && COL_MOUSE} value={nome} onChange={(e) => setNome(e.target.value.toLowerCase().trim())} errore={(provato || /[^a-z0-9_]/.test(nome)) && eNome ? eNome : ''} aiuto={modo === 'crea' && !nome ? 'Da 3 a 20 lettere, numeri o _' : ''} />
                   {modo === 'recupera' && <Campo etichetta="Codice di recupero" name="codice" autoComplete="off" value={codice} onChange={(e) => setCodice(e.target.value)} errore={provato ? eCodice : ''} />}
                   <div>
                     <Campo
@@ -119,7 +119,7 @@ export default function Accesso() {
                       name="password"
                       type="password"
                       autoComplete={nuova ? 'new-password' : 'current-password'}
-                      autoFocus={conNome && colMouse()}
+                      autoFocus={conNome && COL_MOUSE}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       errore={provato ? ePassword : ''}

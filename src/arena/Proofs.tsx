@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, BookOpen, Check, RotateCcw, Shuffle, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
@@ -147,7 +148,7 @@ function Board({ proof, next, onOpen }: { proof: Proof; next: Proof; onOpen: (id
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-5">
               <p className="font-display text-2xl font-semibold">{slips === 0 ? 'Dimostrato, senza un errore' : slips === 1 ? 'Dimostrato, con un errore' : `Dimostrato, con ${slips} errori`}</p>
               <div className="mt-3 flex flex-wrap gap-2.5">
-                <button autoFocus onClick={() => onOpen(next.id)} className="btn btn-ink max-w-full !whitespace-normal text-left">
+                <button autoFocus={COL_MOUSE} onClick={() => onOpen(next.id)} className="btn btn-ink max-w-full !whitespace-normal text-left">
                   {next.title} <ArrowRight size={17} className="shrink-0" />
                 </button>
                 {slips > 0 && (

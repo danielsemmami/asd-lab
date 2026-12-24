@@ -5,23 +5,34 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Quali dati usa Mathsterclass, perché, dove stanno e come cancellarli." />
+    <meta name="description" content="Quali dati usa Mathsterclass, perché, dove stanno, per quanto tempo e come cancellarli." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Privacy, Mathsterclass</title>
     <style>
+      html { scroll-padding-top: 1rem; }
       body { margin: 0; background: #fff; color: #15171c; font: 17px/1.65 system-ui, sans-serif; }
       header { background: #000; color: #fff; padding: max(1rem, env(safe-area-inset-top)) 1.25rem 1rem; }
-      header div, main { max-width: 44rem; margin: 0 auto; }
+      header div, main { max-width: 46rem; margin: 0 auto; }
       header div { display: flex; align-items: center; gap: 0.7rem; font-size: 1.15rem; font-weight: 650; }
       header a { margin-left: auto; padding: 0.6rem 0; color: #ffc933; font-size: 1rem; }
       main { padding: 1.5rem 1.25rem 4rem; }
       h1 { margin: 0.6rem 0 0; font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; }
-      h2 { margin: 2.2rem 0 0.3rem; font-size: 1.3rem; line-height: 1.3; }
-      p, ul { margin: 0.5rem 0; }
-      ul { padding-left: 1.2rem; }
+      h2 { margin: 2.4rem 0 0.3rem; font-size: 1.3rem; line-height: 1.3; }
+      p, ul, ol { margin: 0.55rem 0; }
+      ul, ol { padding-left: 1.3rem; }
       li { margin: 0.35rem 0; }
       .data { color: #565b66; }
+      .breve { margin: 1.4rem 0; border-radius: 16px; background: #f3f5f8; padding: 1rem 1.25rem; }
+      .breve strong { display: block; font-size: 1.1rem; }
+      nav { margin: 1.4rem 0; border: 1px solid #cfd8e5; border-radius: 16px; padding: 1rem 1.25rem; }
+      nav ol { columns: 2 15rem; margin: 0; }
+      nav li { margin: 0; padding: 0.22rem 0; break-inside: avoid; }
       main a { color: #0b5c40; font-weight: 600; text-underline-offset: 3px; }
+      dl { margin: 0.8rem 0; border: 1px solid #cfd8e5; border-radius: 16px; overflow: hidden; }
+      dl div { padding: 0.8rem 1.25rem; }
+      dl div + div { border-top: 1px solid #dfe5ee; }
+      dt { font-weight: 650; }
+      dd { margin: 0.15rem 0 0; }
       :focus-visible { outline: 3px solid #1c73b3; outline-offset: 3px; }
     </style>
   </head>
@@ -32,39 +43,104 @@
     <main>
       <h1>Privacy</h1>
       <p class="data">Aggiornata il 24 dicembre 2026. Leggi anche le <a href="./condizioni.html">condizioni d’uso</a>.</p>
+      <div class="breve">
+        <strong>In breve</strong>
+        <ul><li>Bastano un nome utente e una password. Non chiediamo email, nome vero, telefono o posizione.</li><li>Niente pubblicità, niente cookie, niente strumenti che ti seguono e nessuna vendita di dati.</li><li>I progressi stanno in un database a Francoforte e servono solo a farti studiare.</li><li>Puoi eliminare l’account e i suoi dati da solo, in qualsiasi momento.</li></ul>
+      </div>
+      <nav aria-label="Indice">
+        <ol>
+          <li><a href="#titolare">Chi tratta i dati</a></li>
+          <li><a href="#dati">Quali dati, perché e per quanto</a></li>
+          <li><a href="#basi">Su quali basi li usiamo</a></li>
+          <li><a href="#mai">Che cosa non raccogliamo</a></li>
+          <li><a href="#altri">Che cosa vedono gli altri</a></li>
+          <li><a href="#servizi">Chi ci aiuta e dove stanno i dati</a></li>
+          <li><a href="#sicurezza">Come li proteggiamo</a></li>
+          <li><a href="#dispositivo">Cookie e memoria del dispositivo</a></li>
+          <li><a href="#cancellare">Eliminare l’account</a></li>
+          <li><a href="#diritti">I tuoi diritti</a></li>
+          <li><a href="#eta">Minori</a></li>
+          <li><a href="#automatico">Decisioni automatiche</a></li>
+          <li><a href="#modifiche">Se qualcosa cambia</a></li>
+        </ol>
+      </nav>
 
-      <h2>Chi tratta i dati</h2>
-      <p>Il titolare è Daniel Semmami, che ha realizzato Mathsterclass a titolo personale. Per domande e richieste c’è la sua <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a>.</p>
+      <h2 id="titolare">1. Chi tratta i dati</h2>
+      <p>Il titolare del trattamento è Daniel Semmami, che ha realizzato e gestisce Mathsterclass a titolo personale. Per qualsiasi domanda o richiesta c’è la sua <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a>.</p>
+      <p>Questa pagina vale per il sito, per l’app installata dal browser e per l’app Android, che mostra lo stesso sito.</p>
 
-      <h2>Quali dati</h2>
+      <h2 id="dati">2. Quali dati, perché e per quanto</h2>
+      <dl>
+        <div><dt>Nome utente e password</dt><dd>Servono per creare l’account e farti entrare. Della password si conserva solo un’impronta, da cui non si risale all’originale. Restano finché tieni l’account.</dd></div>
+        <div><dt>Codice di recupero</dt><dd>Serve a rientrare se dimentichi la password. Anche di questo resta solo l’impronta, finché non ne crei uno nuovo o elimini l’account.</dd></div>
+        <div><dt>Progressi di studio</dt><dd>Lezioni lette, esercizi fatti, risultati, voti, punti, giorni di studio, impostazioni, piano e data dell’esame se la scrivi. Servono per ritrovarli su ogni dispositivo. Restano finché tieni l’account o li azzeri.</dd></div>
+        <div><dt>Sfide online</dt><dd>Avversario, risposte, tempi, punti e risultato, solo se decidi di giocare. Servono per far funzionare la sfida e la classifica.</dd></div>
+        <div><dt>Dati tecnici</dt><dd>Indirizzo IP, tipo di browser e ora degli accessi, registrati dai servizi che ospitano l’app. Servono per la sicurezza e per limitare i tentativi di accesso. Durano quanto stabilito da quei servizi.</dd></div>
+      </dl>
+
+      <h2 id="basi">3. Su quali basi li usiamo</h2>
       <ul>
-        <li>Nome utente, password e codice di recupero. Della password e del codice si conserva solo un’impronta, da cui non si risale all’originale.</li>
-        <li>Quello che fai nell’app, cioè progressi, risultati, piano di studio e data dell’esame se la scrivi.</li>
-        <li>Se giochi online, sfide, risposte, tempi e punti. Il nome utente e i punti li vedono anche gli altri giocatori.</li>
-        <li>Dati tecnici che i servizi usati registrano per sicurezza, come indirizzo IP, tipo di browser e ora dell’accesso.</li>
+        <li>Per account, progressi e sfide la base è il servizio che ci chiedi iscrivendoti, secondo l’articolo 6.1.b del GDPR.</li>
+        <li>Per i dati tecnici e la protezione dagli abusi è il legittimo interesse a tenere sicura l’app, secondo l’articolo 6.1.f.</li>
       </ul>
-      <p>Non chiediamo email, nome vero, telefono o posizione. Conviene scegliere un nome utente che non dica chi sei. Le foto aperte nei laboratori restano sul tuo dispositivo.</p>
+      <p>Nome utente e password sono necessari per avere un account. La data dell’esame, il piano e le sfide sono facoltativi, e l’app funziona anche senza.</p>
 
-      <h2>Perché</h2>
-      <p>Per farti usare l’app e ritrovare i progressi su ogni dispositivo, cioè per fornire il servizio che chiedi (art. 6.1.b del GDPR). E per proteggere gli account dagli abusi, che è un interesse legittimo (art. 6.1.f). Non facciamo pubblicità, profilazione o statistiche sulle persone, e non vendiamo dati.</p>
+      <h2 id="mai">4. Che cosa non raccogliamo</h2>
+      <p>Non raccogliamo email, nome e cognome, telefono, indirizzo, posizione, contatti, pagamenti o dati sulla salute. Conviene scegliere un nome utente che non dica chi sei.</p>
+      <p>Le foto che apri nei laboratori vengono elaborate sul tuo dispositivo e non partono mai. Non facciamo pubblicità, profilazione o statistiche sulle persone.</p>
 
-      <h2>Dove stanno</h2>
-      <p>Il database è di <a href="https://supabase.com/privacy">Supabase</a>, su server a Francoforte. Le pagine sono pubblicate con GitHub Pages di <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">GitHub</a>, che registra l’indirizzo IP dei visitatori per sicurezza. Sono aziende con sede fuori dall’Unione europea, e nelle loro informative spiegano come proteggono i dati che trasferiscono.</p>
+      <h2 id="altri">5. Che cosa vedono gli altri</h2>
+      <p>Gli altri giocatori possono vedere il tuo nome utente, il ritratto disegnato a partire dal nome, i risultati delle sfide giocate insieme e i punti in classifica. Non vedono lezioni, esercizi, voti, piano o data dell’esame.</p>
 
-      <h2>Per quanto tempo</h2>
-      <p>Finché tieni l’account. Da Profilo, Account puoi eliminarlo quando vuoi, e nome, password, progressi e punti vengono cancellati subito dal database. Le sfide già giocate restano all’avversario senza il tuo nome. I registri tecnici di Supabase e GitHub seguono i loro tempi.</p>
+      <h2 id="servizi">6. Chi ci aiuta e dove stanno i dati</h2>
+      <ul>
+        <li><strong>Supabase</strong> ospita il database e gestisce gli accessi. I dati sono su server a Francoforte, in Germania. Qui c’è la sua <a href="https://supabase.com/privacy">informativa</a>.</li>
+        <li><strong>GitHub</strong> pubblica le pagine del sito e registra l’indirizzo IP di chi le visita per motivi di sicurezza. Qui c’è la sua <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">informativa</a>.</li>
+      </ul>
+      <p>Sono aziende con sede fuori dall’Unione europea, quindi alcuni dati tecnici possono essere trattati anche lì. Nelle loro informative spiegano quali garanzie applicano ai trasferimenti. Non diamo dati a nessun altro, salvo quando lo impone la legge.</p>
 
-      <h2>Cookie e memoria del dispositivo</h2>
-      <p>L’app non usa cookie né strumenti che ti seguono. Nella memoria del browser tiene solo quello che le serve per funzionare, cioè accesso, progressi, impostazioni e una copia di sé per l’uso senza rete. Per questo non trovi un avviso con il consenso. Puoi cancellare tutto dalle impostazioni del browser.</p>
+      <h2 id="sicurezza">7. Come li proteggiamo</h2>
+      <ul>
+        <li>Il collegamento con il sito e con il database è cifrato.</li>
+        <li>Ogni persona può leggere e scrivere solo i propri progressi, e il controllo lo fa il database.</li>
+        <li>I tentativi di accesso sono limitati, e le operazioni delicate chiedono di nuovo la password.</li>
+        <li>Da Profilo, Account puoi uscire da tutti gli altri dispositivi.</li>
+      </ul>
+      <p>Nessun sistema è sicuro al cento per cento. Se una violazione mettesse a rischio i tuoi diritti, avviseremo il Garante e, quando la legge lo prevede, anche te con un avviso nell’app o in questa pagina.</p>
 
-      <h2>I tuoi diritti</h2>
-      <p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l’uso e di opporti. Scrivi dalla <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a>. Puoi anche rivolgerti al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+      <h2 id="dispositivo">8. Cookie e memoria del dispositivo</h2>
+      <p>Mathsterclass non usa cookie. Nella memoria del browser tiene solo quello che serve per funzionare.</p>
+      <dl>
+        <div><dt>Accesso</dt><dd>Una chiave che ti evita di scrivere la password ogni volta. Sparisce quando esci.</dd></div>
+        <div><dt>Progressi e impostazioni</dt><dd>Una copia sul dispositivo, per studiare anche senza rete.</dd></div>
+        <div><dt>Lavoro in corso</dt><dd>L’esercizio o la prova che stai facendo e il punto in cui eri, per non perderli se la pagina si ricarica.</dd></div>
+        <div><dt>File dell’app</dt><dd>Pagine, caratteri e figure, per aprirla anche senza connessione.</dd></div>
+      </dl>
+      <p>Sono strumenti tecnici, che per legge non richiedono il consenso. Per questo non trovi un avviso da accettare. Puoi cancellare tutto dalle impostazioni del browser, e i progressi salvati nell’account tornano al prossimo accesso.</p>
 
-      <h2>Età</h2>
-      <p>Per creare un account servono almeno 14 anni. Sotto quell’età può farlo un genitore o chi ne ha la responsabilità.</p>
+      <h2 id="cancellare">9. Eliminare l’account</h2>
+      <p>In Profilo, Account c’è la voce per eliminarlo. Nome, impronta della password, codice di recupero, progressi e punti vengono cancellati subito dal database. Le sfide già giocate restano all’avversario senza il tuo nome. Dopo non si può tornare indietro.</p>
+      <p>Se vuoi solo ricominciare da capo in un corso, in Profilo puoi azzerare i progressi e tenere l’account.</p>
 
-      <h2>Se qualcosa cambia</h2>
-      <p>Aggiorniamo questa pagina e la data in alto.</p>
+      <h2 id="diritti">10. I tuoi diritti</h2>
+      <p>Il GDPR ti permette di</p>
+      <ul>
+        <li>sapere quali dati ci sono su di te e averne una copia</li>
+        <li>correggerli o farli cancellare</li>
+        <li>limitarne l’uso oppure opporti</li>
+        <li>riceverli in un formato leggibile da un computer</li>
+      </ul>
+      <p>Scrivi dalla <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a> indicando il nome utente. La risposta arriva entro un mese, come prevede la legge, e non costa nulla. Potremmo chiederti di dimostrare che l’account è tuo.</p>
+      <p>Se pensi che i tuoi dati siano trattati male puoi fare reclamo al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+
+      <h2 id="eta">11. Minori</h2>
+      <p>Per creare un account servono almeno 14 anni. Sotto quell’età deve farlo un genitore o chi ne ha la responsabilità. Se scopri che un bambino si è iscritto da solo, scrivi dalla <a href="https://danielsemmami.github.io/contacts.html">pagina contatti</a> e togliamo l’account.</p>
+
+      <h2 id="automatico">12. Decisioni automatiche</h2>
+      <p>Voti, livelli, consigli su cosa ripassare e risultati delle sfide li calcola l’app. Servono solo per studiare e giocare, e non hanno effetti legali o altre conseguenze importanti su di te.</p>
+
+      <h2 id="modifiche">13. Se qualcosa cambia</h2>
+      <p>Aggiorniamo questa pagina e la data in alto. Se un cambiamento riguarda il modo in cui usiamo i tuoi dati, vale solo da quando è scritto qui.</p>
     </main>
   </body>
 </html>

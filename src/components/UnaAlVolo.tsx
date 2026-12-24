@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -92,7 +93,7 @@ export function UnaAlVolo() {
             </button>
           </>
         ) : (
-          <button autoFocus onClick={avanti} className="btn btn-ink !px-8 !py-3 text-lg">
+          <button autoFocus={COL_MOUSE} onClick={avanti} className="btn btn-ink !px-8 !py-3 text-lg">
             Un’altra
           </button>
         )}

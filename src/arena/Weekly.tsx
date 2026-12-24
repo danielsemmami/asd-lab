@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Clock, Heart, ListChecks, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -101,7 +102,7 @@ export function Weekly() {
             </li>
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <button autoFocus onClick={start} className="btn btn-ink !px-7 !py-3 text-lg">
+            <button autoFocus={COL_MOUSE} onClick={start} className="btn btn-ink !px-7 !py-3 text-lg">
               <Play size={18} /> {p.best[bestKey] !== undefined ? 'Riprova' : 'Comincia'}
             </button>
             <span className="font-medium text-ink-soft">
@@ -148,7 +149,7 @@ export function Weekly() {
           </ul>
         )}
         <div className="mt-6 flex flex-wrap gap-3">
-          <button autoFocus onClick={start} className="btn btn-ink">
+          <button autoFocus={COL_MOUSE} onClick={start} className="btn btn-ink">
             <RotateCcw size={16} /> Riprova
           </button>
           <ShareButton text={share} />

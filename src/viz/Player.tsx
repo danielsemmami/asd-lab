@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { T } from '../components/Tex'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, ChevronFirst, ChevronLast, Eye, Lightbulb, Pause, Play, RotateCcw, StepBack, StepForward, Volume2, VolumeX, X } from 'lucide-react'
@@ -300,7 +301,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
                         if (numVal.trim()) submit(numVal)
                       }}
                     >
-                      <input autoFocus={window.matchMedia('(hover: hover)').matches} value={numVal} onChange={(e) => setNumVal(e.target.value)} inputMode={pendingAsk.type === 'number' && corso.testi === 'chiaro' ? 'decimal' : 'text'} className="field w-36 font-mono" aria-label="Risposta" />
+                      <input autoFocus={COL_MOUSE} value={numVal} onChange={(e) => setNumVal(e.target.value)} inputMode={pendingAsk.type === 'number' && corso.testi === 'chiaro' ? 'decimal' : 'text'} className="field w-36 font-mono" aria-label="Risposta" />
                       <button className="btn btn-blue">Verifica</button>
                     </form>
                   )}

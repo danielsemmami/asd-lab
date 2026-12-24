@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { motion } from 'framer-motion'
 import { RotateCcw } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
@@ -174,7 +175,7 @@ export function GhostRace() {
           </tbody>
         </table>
         <div className="mt-6 flex flex-wrap gap-3">
-          <button autoFocus onClick={start} className="btn btn-ink">
+          <button autoFocus={COL_MOUSE} onClick={start} className="btn btn-ink">
             <RotateCcw size={16} /> Corri ancora
           </button>
           <Link to="/arena" className="btn">

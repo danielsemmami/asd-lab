@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../../../lib/tastiera'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -240,7 +241,7 @@ function Indovina() {
           })}
         </div>
         {answered !== null && (
-          <button autoFocus onClick={next} className="btn btn-ink mt-4 w-full">
+          <button autoFocus={COL_MOUSE} onClick={next} className="btn btn-ink mt-4 w-full">
             {round + 1 >= ROUNDS ? 'Vedi il punteggio' : 'Prossima manche'}
           </button>
         )}

@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../../../lib/tastiera'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -127,7 +128,7 @@ export default function Fette() {
         {sbagliata && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-(--radius-scheda) bg-orange-soft p-4" role="status">
             <p className="min-w-0 flex-1 basis-64 text-[16px] leading-relaxed">Con <code className="font-code font-semibold">{scelta}</code> avresti preso le caselle con il bordo rosa. Quella giusta è <code className="font-code font-semibold">{d.giusta}</code>.</p>
-            <button type="button" autoFocus onClick={nuova} className="btn btn-ink">Avanti <ArrowRight size={17} aria-hidden /></button>
+            <button type="button" autoFocus={COL_MOUSE} onClick={nuova} className="btn btn-ink">Avanti <ArrowRight size={17} aria-hidden /></button>
           </div>
         )}
       </div>

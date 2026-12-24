@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { Colorato, passoDi } from '../components/Codice'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Bug as BugIcon, Check, Search, X } from 'lucide-react'
@@ -224,7 +225,7 @@ export function BugHunt() {
             <p className="font-code text-[15px] font-bold">{round.bug.ok}</p>
             <Md text={round.bug.why} className="mt-2 text-[16px]" />
             <div className="mt-4 flex flex-wrap gap-2">
-              <button autoFocus onClick={next} className="btn btn-ink">
+              <button autoFocus={COL_MOUSE} onClick={next} className="btn btn-ink">
                 {dead ? 'Vedi il risultato' : i + 1 >= rounds.length ? 'Chiudi la caccia' : 'Prossimo bug'} <ArrowRight size={17} />
               </button>
               <Link to={`/algoritmo/${round.bug.algo}?vista=guarda`} className="btn">

@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { Testata } from '../components/Testata'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, Clock, Gavel, PenLine, Play, RotateCcw, ThumbsDown, X } from 'lucide-react'
@@ -204,7 +205,7 @@ function Prova({ n }: { n: number }) {
           </ul>
           {old && <p className="mt-4 font-semibold">Sul libretto hai già {voteText(old.v, old.lode)}. Cambia solo se accetti un voto nuovo.</p>}
           <div className="mt-7 flex flex-wrap gap-3">
-            <button autoFocus onClick={start} className="btn btn-ink !px-7 !py-3 text-lg">
+            <button autoFocus={COL_MOUSE} onClick={start} className="btn btn-ink !px-7 !py-3 text-lg">
               <Play size={18} /> Comincia la prova
             </button>
             <Link to={`/capitolo/${n}`} className="btn !py-3">
@@ -232,7 +233,7 @@ function Prova({ n }: { n: number }) {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {pass && (
-                <button autoFocus onClick={accept} className="btn btn-green">
+                <button autoFocus={COL_MOUSE} onClick={accept} className="btn btn-green">
                   <PenLine size={17} /> Accetto il voto
                 </button>
               )}

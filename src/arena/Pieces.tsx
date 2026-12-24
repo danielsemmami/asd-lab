@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, Reorder, motion, useDragControls } from 'framer-motion'
 import { ArrowRight, Check, GripVertical, Lightbulb, Shuffle, Undo2, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
@@ -230,7 +231,7 @@ function Board({ puzzle, next, onOpen, onList }: { puzzle: Puzzle; next: Puzzle;
                 </div>
               ))}
               <div className="flex flex-wrap gap-2">
-                <button autoFocus onClick={() => onOpen(next.id)} className="btn btn-ink">
+                <button autoFocus={COL_MOUSE} onClick={() => onOpen(next.id)} className="btn btn-ink">
                   Prossimo, {next.name} <ArrowRight size={16} />
                 </button>
                 <Link to={`/algoritmo/${puzzle.algo}?vista=guarda`} className="btn">

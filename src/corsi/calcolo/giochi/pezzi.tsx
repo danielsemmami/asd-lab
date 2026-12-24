@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../../../lib/tastiera'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
@@ -78,7 +79,7 @@ export function Esito({ bene, titolo, testo, avanti, ultimo, children }: { bene:
       <p className="font-display text-[20px] font-semibold leading-snug">{titolo}</p>
       {children}
       <p className="mt-1.5 max-w-[66ch] text-[16px] leading-relaxed"><T s={testo} /></p>
-      <button autoFocus type="button" onClick={avanti} className="btn btn-ink mt-3.5 !px-6">
+      <button autoFocus={COL_MOUSE} type="button" onClick={avanti} className="btn btn-ink mt-3.5 !px-6">
         {ultimo ? 'Vedi com’è andata' : 'Avanti'} <ArrowRight size={18} aria-hidden />
       </button>
     </motion.div>

@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { Testata } from '../components/Testata'
 import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion'
 import { ArrowLeft, BookOpen, Layers, RotateCcw } from 'lucide-react'
@@ -151,7 +152,7 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
           {good} {good === 1 ? 'carta saputa' : 'carte sapute'} al primo colpo su {seen}. {back === 0 ? 'Domani non ne torna nessuna.' : back === 1 ? 'Una torna domani.' : `${back} tornano domani.`}
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <button autoFocus onClick={onAgain} className="btn btn-ink">
+          <button autoFocus={COL_MOUSE} onClick={onAgain} className="btn btn-ink">
             <RotateCcw size={17} /> Un altro giro
           </button>
           <button onClick={onClose} className="btn">

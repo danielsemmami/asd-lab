@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../../../lib/tastiera'
 import { ArrowRight } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Colorato } from '../../../components/Codice'
@@ -113,7 +114,7 @@ export default function Immagini() {
             <Foto X={invece.fai(d.prima)} segno={invece.segno} nome="La tua" />
             <div>
               <p className="text-[16px] leading-relaxed"><T s={`${d.tipo === 'nucleo' ? `Era il filtro “${d.giusta.nome.toLowerCase()}”` : d.tipo === 'codice' ? `Era \`${d.giusta.codice}\`` : `Era ${d.giusta.nome}`}. ${d.giusta.dopo}`} /></p>
-              <button type="button" autoFocus onClick={nuova} className="btn btn-ink mt-3">Avanti <ArrowRight size={17} aria-hidden /></button>
+              <button type="button" autoFocus={COL_MOUSE} onClick={nuova} className="btn btn-ink mt-3">Avanti <ArrowRight size={17} aria-hidden /></button>
             </div>
           </div>
         )}

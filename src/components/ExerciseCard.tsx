@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, Reorder, motion, useDragControls } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUp, Check, Delete, Eye, GripVertical, Lightbulb, MousePointerClick, RotateCcw, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -129,7 +130,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ex])
   useEffect(() => {
-    if (!examMode && (ex.kind === 'number' || ex.kind === 'text' || ex.kind === 'sequence')) inputRef.current?.focus({ preventScroll: true })
+    if (COL_MOUSE && !examMode && (ex.kind === 'number' || ex.kind === 'text' || ex.kind === 'sequence')) inputRef.current?.focus({ preventScroll: true })
   }, [ex, examMode])
 
   useEffect(() => onStato?.({ val, stato: state }), [val, state, onStato])
@@ -293,7 +294,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                   onChange={(e) => set(e.target.value)}
                   disabled={locked}
                   inputMode={ex.kind === 'number' && corso.testi === 'chiaro' ? 'decimal' : 'text'}
-                  placeholder={ex.placeholder ?? (ex.kind === 'sequence' ? 'valori separati da virgola' : ex.kind === 'number' ? 'numero' : 'risposta')}
+                  placeholder={ex.placeholder ?? (ex.kind === 'sequence' ? 'separa con virgole' : ex.kind === 'number' ? 'numero' : 'risposta')}
                   aria-label="Risposta"
                   aria-invalid={state === 'ko'}
                   className={`field min-w-0 flex-1 font-mono ${state === 'ko' ? '!border-red' : state === 'ok' ? '!border-green' : ''}`}
@@ -360,7 +361,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
               {(onNext || gen.algo) && (
                 <div className="mt-4 flex flex-wrap gap-2">
                   {onNext && (
-                    <button autoFocus onClick={onNext} className="btn btn-ink">
+                    <button autoFocus={COL_MOUSE} onClick={onNext} className="btn btn-ink">
                       Prossimo esercizio <ArrowRight size={17} />
                     </button>
                   )}

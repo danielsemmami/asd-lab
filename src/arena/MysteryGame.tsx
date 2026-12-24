@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Eye, HelpCircle, Search } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
@@ -124,7 +125,7 @@ export function MysteryGame() {
                 <p className="mt-1 font-display text-[clamp(28px,5vw,42px)] font-semibold leading-[1.12]">{algo.name}</p>
                 <p className="mt-3 text-ink-soft">{algo.blurb}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  <button autoFocus onClick={another} className="btn btn-ink">
+                  <button autoFocus={COL_MOUSE} onClick={another} className="btn btn-ink">
                     Provane un altro <ArrowRight size={16} />
                   </button>
                   <Link to={`/algoritmo/${algo.id}?vista=guarda`} className="btn" style={{ ['--btn-bg' as string]: chInk(algo.chapter), ['--btn-fg' as string]: chOnInk(algo.chapter) }}>

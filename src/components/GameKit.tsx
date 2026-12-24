@@ -1,3 +1,4 @@
+import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, Flame, Heart, HeartCrack, Play, RotateCcw, Timer } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -94,7 +95,7 @@ export function Intro({ title, ink, art, children, onStart, cta = 'Comincia' }: 
           {title}
         </h1>
         <div className="mt-3 max-w-[58ch] text-[16.5px] leading-relaxed text-ink-soft">{children}</div>
-        <button autoFocus onClick={onStart} className="btn btn-ink mt-6 !px-7 !py-3 text-lg">
+        <button autoFocus={COL_MOUSE} onClick={onStart} className="btn btn-ink mt-6 !px-7 !py-3 text-lg">
           <Play size={18} /> {cta}
         </button>
       </div>
@@ -162,7 +163,7 @@ export function GameOver({ game, score, detail, onAgain, unit, again = 'Gioca an
       <p className="mt-3 font-medium text-ink-soft">{detail}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
         {onAgain && (
-          <button autoFocus onClick={onAgain} className="btn btn-ink">
+          <button autoFocus={COL_MOUSE} onClick={onAgain} className="btn btn-ink">
             <RotateCcw size={16} /> {again}
           </button>
         )}
