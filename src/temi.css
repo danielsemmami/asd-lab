@@ -35,7 +35,6 @@
   --nav-on: #fff;
   --nav-on-ink: var(--color-ink);
   --nav-hover: rgb(255 255 255 / 0.75);
-  --nav-logo: var(--color-ink);
 
   /* colore di chi è in movimento: l'iterata, il punto dove sei */
   --color-segno: #cf2a63;
@@ -63,8 +62,28 @@
   border-right: 1px solid var(--nav-line);
   scrollbar-color: var(--nav-line) transparent;
 }
-.barra[role='dialog'] {
-  background: var(--nav-fondo-pieno, var(--color-paper));
+/* la barra sta tutta nella finestra senza scorrere: righe e spazi si stringono insieme all'altezza.
+   --voci sono le righe del menu, --fisso è l'altezza di tutto il resto */
+.barra {
+  --fisso: 415px;
+  --nav-stacco: clamp(7px, calc(2.4vh - 9px), 16px);
+  --nav-riga: clamp(26px, calc((100vh - var(--fisso) - 8 * var(--nav-stacco)) / var(--voci, 12)), 36px);
+}
+@media (max-height: 840px) {
+  .barra {
+    --fisso: 351px;
+  }
+  .barra .titolo-gruppo {
+    display: none;
+  }
+}
+@media (max-height: 745px) {
+  .barra {
+    --fisso: 327px;
+  }
+  .barra .nome-capitolo {
+    display: none;
+  }
 }
 .testa {
   background: color-mix(in srgb, var(--color-paper) 92%, transparent);
@@ -135,7 +154,6 @@ html[data-corso='calcolo'] {
   --cella-barra: #a9d3d3;
 
   --nav-fondo: #0d3b45;
-  --nav-fondo-pieno: #0d3b45;
   --nav-text: #dbe9e8;
   --nav-soft: #a9c7ca;
   --nav-line: #29545e;
@@ -143,7 +161,6 @@ html[data-corso='calcolo'] {
   --nav-on: #1b5461;
   --nav-on-ink: #fff;
   --nav-hover: #164b57;
-  --nav-logo: #0a2e36;
 
   --serie-1: #0a7ea4;
   --serie-4: #5a5cab;
@@ -157,8 +174,16 @@ html:not([data-corso]) {
   --font-display: 'Anybody Variable', 'Atkinson Hyperlegible Next Variable', sans-serif;
   --peso-titoli: 680;
   --largo-titoli: 104%;
-  --color-ink: #10243f;
-  --color-pine: #14655a;
+  /* i colori del marchio: nero, bianco e il giallo della chiocciola */
+  --color-ink: #111;
+  --color-ink-soft: #4a4d55;
+  --color-paper: #fff;
+  --color-paper-deep: #eceef2;
+  --color-pine: #111;
+  --color-yellow: #ffc933;
+}
+html:not([data-corso]) body {
+  background: #fff;
 }
 
 @layer base {

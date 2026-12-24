@@ -36,7 +36,7 @@ fi
 # l'icona per i telefoni più vecchi è quella del sito
 cp -r res "$T/res"
 mkdir -p "$T/res/mipmap-xxxhdpi" "$T/classi" "$T/prova"
-cp ../public/icone/icona-192.png "$T/res/mipmap-xxxhdpi/ic_launcher.png"
+cp ../public/icone/sigma-192.png "$T/res/mipmap-xxxhdpi/ic_launcher.png"
 JDK=$(java -XshowSettings:properties -version 2>&1 | sed -n "s/.*java.home = //p")
 V=$(sed -n 's/.*name="versione">\([0-9]*\)<.*/\1/p' res/values/testi.xml)
 

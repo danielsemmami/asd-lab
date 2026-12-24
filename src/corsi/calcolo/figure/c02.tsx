@@ -233,7 +233,7 @@ export function InUnaRiga() {
       <code className="flex flex-wrap items-center gap-1.5 font-mono text-[16px] sm:text-[18px]">
         <span><Colorato testo="segno = lambda x:" /></span>
         {parti.map((p, i) => (
-          <motion.span key={p} animate={{ backgroundColor: i === caso ? '#f4c54a' : '#ffffff' }} className={`rounded-md border-[1.5px] px-2 py-1 ${i === caso ? 'border-ink' : 'border-line'} ${i > caso ? 'opacity-45' : ''}`}>
+          <motion.span key={p} animate={{ backgroundColor: i === caso ? '#f4c54a' : '#ffffff' }} className={`rounded-md border-[1.5px] px-2 py-1 ${i === caso ? 'border-ink [&_*]:!text-ink' : i > caso ? 'border-dashed border-lead' : 'border-line'}`}>
             <Colorato testo={p} />
           </motion.span>
         ))}

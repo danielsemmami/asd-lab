@@ -49,7 +49,7 @@ function Lancia() {
         </span>
         <div>
           <h2 className={h2}>Contro chi capita</h2>
-          <p className="mt-1 max-w-[46ch] text-[16.5px] leading-relaxed">Entri nella sfida di chi sta aspettando. Se non aspetta nessuno, giochi tu per primo.</p>
+          <p className="mt-1 max-w-[46ch] text-[16.5px] leading-relaxed">Se non aspetta nessuno, giochi tu per primo.</p>
           <button type="button" onClick={() => vai('caso')} disabled={!!occupato} className="btn btn-ink mt-4 !px-6 !py-3 text-lg">
             {occupato === 'caso' ? <Loader2 size={19} className="animate-spin" aria-hidden /> : <Swords size={19} aria-hidden />} Trova un avversario
           </button>
@@ -200,7 +200,7 @@ export function Bacheca() {
   return (
     <div>
       <h1 className="font-display text-[clamp(2rem,6.4vw,3.2rem)] font-semibold leading-[1.08]">Sfide online</h1>
-      <p className="mt-2 max-w-[60ch] text-[17.5px] leading-relaxed text-ink-soft">Sette domande, le stesse per tutti e due. Potete giocare insieme o in momenti diversi, entro 48 ore.</p>
+      <p className="mt-2 max-w-[60ch] text-[17.5px] leading-relaxed text-ink-soft">Sette domande, le stesse per tutti e due. Si gioca entro 48 ore.</p>
       {manca ? (
         <div className="paper mt-7 max-w-2xl p-6">
           <h2 className={h2}>Le sfide online non sono ancora attive</h2>
@@ -215,7 +215,7 @@ export function Bacheca() {
             <Elenco id="tocca" titolo="Tocca a te" righe={mie} />
             <Elenco id="attesa" titolo="Tocca all’altro" righe={sue} />
             <Elenco id="finite" titolo="Ultime partite" righe={fatte} />
-            {dati && !s.length && <p className="mt-7 text-[16.5px] leading-relaxed text-ink-soft">Qui compariranno le tue partite. Se siete nella stessa stanza c’è anche <Link to="/arena/duello" className="link">Testa a testa</Link>, in due sullo stesso schermo.</p>}
+            {dati && !s.length && <p className="mt-7 text-[16.5px] leading-relaxed text-ink-soft">Ancora nessuna partita. Se siete nella stessa stanza c’è <Link to="/arena/duello" className="link">Testa a testa</Link>, in due sullo stesso schermo.</p>}
           </div>
           {dati && <Punti mie={dati} />}
         </div>

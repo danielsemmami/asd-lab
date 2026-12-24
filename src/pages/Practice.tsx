@@ -129,9 +129,7 @@ function Practice() {
     <div className="grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_330px]">
       <div className="min-w-0">
         {corso.scritto && <Link to="/esercizi" className="link mb-2 inline-flex min-h-11 items-center gap-1.5 text-[16px]"><ArrowLeft size={17} aria-hidden /> Esercizi d’esame</Link>}
-        <Testata titolo={corso.scritto ? 'Esercizi brevi' : 'Esercizi'}>
-          I numeri cambiano ogni volta, così puoi rifare lo stesso esercizio finché ti viene naturale. Se ti blocchi apri la soluzione, che ti spiega come si fa, e poi riprova.
-        </Testata>
+        <Testata titolo={corso.scritto ? 'Esercizi brevi' : 'Esercizi'} />
 
         <div className="mt-5 flex flex-wrap gap-1.5" role="group" aria-label="Filtra per capitolo">
           <button onClick={() => setFilters([], null)} aria-pressed={!selCh.length && !genId} className="chip">
@@ -158,7 +156,7 @@ function Practice() {
           </button>
         </div>
 
-        <div className="mt-1">
+        <div className="mt-4">
           <AnimatePresence mode="wait">
             {current && (
               <motion.div key={current.key} initial={{ opacity: 0, x: 40, rotate: 1 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -40, rotate: -1 }} transition={{ type: 'spring', stiffness: 300, damping: 28 }}>

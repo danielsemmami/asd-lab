@@ -69,9 +69,7 @@ function ArenaIndex() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div className="min-w-0 flex-1 basis-full lg:basis-[480px]">
-          <Testata titolo="Giochi" oggetto="dadi" frasi={['Se non sai scegliere, premi Scegli per me.', 'Testa a testa si gioca in due sullo stesso telefono. Trova qualcuno da sfidare.', 'Perdere qui non toglie niente, quindi prova quello che non conosci.']}>
-        Un modo leggero per ripassare. Ogni gioco prende una cosa che hai studiato e te la fa ritrovare in un altro modo.
-      </Testata>
+          <Testata titolo="Giochi" />
         </div>
       </div>
 
@@ -105,7 +103,7 @@ function ArenaIndex() {
             <span className="flex items-center gap-2.5 font-display text-[30px] font-semibold leading-none">
               <GraduationCap size={32} /> Il libretto
             </span>
-            <span className="mt-3 block text-[16px] text-ink-soft">Quando ti va di capire a che punto sei, scegli un capitolo e fai una piccola prova. Se il voto non ti convince puoi rifiutarlo e riprovare.</span>
+            <span className="mt-3 block text-[16px] text-ink-soft">Una prova per capitolo, con il voto.</span>
           </span>
           <span className="flex items-end justify-between gap-4">
             <span className="grid grid-cols-7 gap-1.5" role="img" aria-label={`${lib.n} prove registrate su ${corso.chapters.length}`}>

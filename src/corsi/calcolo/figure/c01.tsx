@@ -31,12 +31,13 @@ export function Interruttori() {
     setMeta(r.int(9, 200) + (r.next() < 0.6 ? r.pick([0.5, 0.25, 0.75, 0.625, 0.375, 0.125]) : 0))
   }
   const cifra = (i: number) => (
-    <button key={PESI[i]} type="button" aria-pressed={on[i]} aria-label={`Cifra che vale ${PESI[i]}`} onClick={() => tocca(i)} className="group flex min-w-0 flex-1 flex-col items-stretch gap-1">
+    <button key={PESI[i]} type="button" aria-pressed={on[i]} onClick={() => tocca(i)} className="group flex min-w-0 flex-1 flex-col items-stretch gap-1">
       <span className="relative grid h-14 place-items-center overflow-hidden rounded-md border-[1.5px] border-edge bg-white font-display text-[24px] font-semibold sm:h-16 sm:text-[30px]">
         <motion.span className="absolute inset-0 bg-yellow" initial={false} animate={{ y: on[i] ? '0%' : '101%' }} transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
         <span className="relative">{on[i] ? 1 : 0}</span>
       </span>
-      <span className={`text-center text-[13px] tabular-nums sm:text-[14.5px] ${on[i] ? 'font-bold' : 'text-lead'}`}>{PESI[i]}</span>
+      <span className="sr-only"> cifra che vale </span>
+      <span className={`text-center tabular-nums ${String(PESI[i]).length > 4 ? 'text-[12px]' : 'text-[13px] sm:text-[14.5px]'} ${on[i] ? 'font-bold' : 'text-lead'}`}>{PESI[i]}</span>
     </button>
   )
   return (
@@ -200,7 +201,8 @@ export function Taglio() {
         {[...s].map((c, i) => (
           <span key={i} className="contents">
             {i === t && <motion.span layoutId="barra-taglio" className="mx-0.5 h-16 w-1.5 rounded-full bg-segno" />}
-            <button type="button" onClick={() => setT(Math.max(1, i + 1))} aria-label={`Tieni ${i + 1} cifre`} className={`grid h-14 w-10 place-items-center rounded-md font-display text-[26px] font-semibold transition sm:w-12 ${i < t ? (i === t - 1 && riporto ? 'bg-yellow' : 'bg-(--t-teal)') : i === t && modo === 'arrotonda' ? 'bg-(--t-rosa)' : 'bg-paper-deep text-lead line-through decoration-2'}`}>
+            <button type="button" onClick={() => setT(Math.max(1, i + 1))} className={`grid h-14 w-10 place-items-center rounded-md font-display text-[26px] font-semibold transition sm:w-12 ${i < t ? (i === t - 1 && riporto ? 'bg-yellow' : 'bg-(--t-teal)') : i === t && modo === 'arrotonda' ? 'bg-(--t-rosa)' : 'bg-paper-deep text-lead line-through decoration-2'}`}>
+              <span className="sr-only">Tieni {i + 1} {i ? 'cifre' : 'cifra'}, fino a </span>
               {c}
             </button>
           </span>

@@ -1,8 +1,9 @@
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
-import { Fragment, memo, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, memo, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { corso } from '../corsi/attivo'
-import { splitMath, uniToTex } from '../lib/tex'
+import { htmlDiKatex } from '../lib/fidato'
+import { nomeFormula, splitMath, uniToTex } from '../lib/tex'
 
 /*
   Matematica composta con KaTeX. \ink{a}{…} stampa un pezzo di formula con uno
@@ -23,14 +24,14 @@ export function texHtml(tex: string, display = false): string {
   const key = (display ? 'D' : 'I') + tex
   let h = cache.get(key)
   if (h === undefined) {
-    h = katex.renderToString(tex, {
+    h = htmlDiKatex(katex.renderToString(tex, {
       displayMode: display,
       throwOnError: false,
       strict: false,
       trust: (c) => c.command === '\\htmlClass',
       macros: { ...MACROS },
       output: 'htmlAndMathml',
-    })
+    }))
     cache.set(key, h)
   }
   return h
@@ -91,6 +92,20 @@ export const M = memo(function M({ children, block, className = '' }: { children
   if (block) return <Block tex={children} className={className} />
   return <span className={`math ${className}`} dangerouslySetInnerHTML={{ __html: texHtml(children) }} />
 })
+
+/** Per i pulsanti che contengono solo una formula. Chi ascolta la pagina sente le parole, chi la guarda vede la formula. */
+export function ConNome({ s, children }: { s: string; children: ReactNode }) {
+  const nome = nomeFormula(s)
+  if (!nome) return <>{children}</>
+  return (
+    <>
+      <span className="sr-only">{nome}</span>
+      <span aria-hidden className="contents">
+        {children}
+      </span>
+    </>
+  )
+}
 
 /** Testo semplice con le formule riconosciute e composte. */
 export const T = memo(function T({ s }: { s: string }) {

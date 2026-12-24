@@ -300,10 +300,12 @@ export function HeapIndex() {
       <svg viewBox={`0 0 ${W} ${alto}`} className="w-full" role="group" aria-label="Heap come albero">
         {Array.from({ length: n - 1 }, (_, j) => j + 2).map((k) => { const [a, b] = pos(par(k)); const [x, y] = pos(k); const on = par(k) === i || k === i; return <line key={k} x1={a} y1={b} x2={x} y2={y} stroke={on ? INKS.ink : INKS.rule} strokeWidth={on ? 3.5 : 2} /> })}
         {Array.from({ length: n }, (_, j) => j + 1).map((k) => { const [x, y] = pos(k); return (
-          <g key={k} role="button" tabIndex={0} aria-label={`Nodo in posizione ${k}`} onClick={() => setI(k)} onKeyDown={(e) => e.key === 'Enter' && setI(k)} className="cursor-pointer">
+          <g key={k} onClick={() => setI(k)} className="cursor-pointer">
+            <g role="button" tabIndex={0} aria-label={`Nodo ${HV[k - 1]}, posizione ${k}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setI(k) } }}>
             <circle cx={x} cy={y} r={r} fill={tone(k)} stroke={INKS.ink} strokeWidth={r < 17 ? 2 : 2.5} />
             <text x={x} y={y} dy="0.34em" textAnchor="middle" fontSize={r < 17 ? 15 : 17} fontWeight="700" fill={fg(k)} style={serif}>{HV[k - 1]}</text>
-            <text x={x} y={y + r + 13} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INKS.lead} stroke="#fff" strokeWidth="4" paintOrder="stroke">{k}</text>
+            </g>
+            <text aria-hidden x={x} y={y + r + 13} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INKS.lead} stroke="#fff" strokeWidth="4" paintOrder="stroke">{k}</text>
           </g>) })}
       </svg>
       </div>

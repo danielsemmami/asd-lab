@@ -131,7 +131,7 @@ export function Weekly() {
           {win ? 'Settimana superata' : left <= 0 ? 'Tempo scaduto' : 'Errori finiti'}
         </h1>
         <p className="mt-3 text-lg text-ink-soft">
-          {ok} giuste su {WEEK_COUNT} in {mmss(clock.t)}. {win ? (first ? 'Hai preso 120 XP in più.' : '') : 'Gli esercizi restano questi fino a domenica, quindi puoi ripassare quelli sbagliati e riprovare.'}
+          {ok} giuste su {WEEK_COUNT} in {mmss(clock.t)}. {win ? (first ? 'Hai preso 120 XP in più.' : '') : 'Restano questi fino a domenica.'}
         </p>
         <div className="mt-5">{cells}</div>
         {res.some((x) => !x) && (

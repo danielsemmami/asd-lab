@@ -83,7 +83,7 @@ export default function Immagini() {
   if (fase === 'intro')
     return (
       <Intro title="Che cosa è successo?" ink={INK} art={<FormatArt id="immagini" play />} onStart={via}>
-        Vedi la stessa immagine prima e dopo. In mezzo è passato un filtro, una riga di NumPy, oppure sono rimasti solo pochi valori singolari. Capisci quale in novanta secondi. Quando sbagli il tempo si ferma.
+        La stessa immagine prima e dopo. Capisci che cosa l’ha cambiata, in novanta secondi.
       </Intro>
     )
   if (fase === 'fine' || !d || !dopo) return <GameOver game="immagini" unit="punti" score={punti} onAgain={via} detail={`${conta.si} ${conta.si === 1 ? 'giusta' : 'giuste'}, ${conta.no} ${conta.no === 1 ? 'sbagliata' : 'sbagliate'}`} />

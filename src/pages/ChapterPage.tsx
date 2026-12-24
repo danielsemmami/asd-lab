@@ -55,15 +55,15 @@ export default function ChapterPage() {
               {num}. {ch.title}
             </h1>
             <p className="mt-3 max-w-[56ch] text-lg">{ch.hook}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="tasti mt-5">
               <Link to={`/studia/${num}${started && firstNew > 0 ? `?s=${firstNew}` : ''}`} className="btn btn-ink text-[16px]">
                 <BookOpen size={18} /> {started ? (firstNew < 0 ? 'Rileggi la lezione' : 'Continua a leggere') : 'Leggi la lezione'}
               </Link>
               <LinkDa nome="al capitolo" to={`/esercizi?cap=${num}`} className="btn text-[16px]">
-                <Dumbbell size={18} /> Prova gli esercizi
+                <Dumbbell size={18} /> Esercizi
               </LinkDa>
               <LinkDa nome="al capitolo" to={`/libretto/${num}`} className="btn text-[16px]">
-                <GraduationCap size={18} /> {voto ? `Prova superata con ${voto.lode ? '30 e lode' : voto.v}` : 'Fai la prova'}
+                <GraduationCap size={18} /> {voto ? `Prova, ${voto.lode ? '30 e lode' : voto.v}` : 'Prova'}
               </LinkDa>
             </div>
             <div className="mt-6 max-w-md">
@@ -108,7 +108,6 @@ export default function ChapterPage() {
         <LinkDa nome="al capitolo" to={`/carte?cap=${num}`} className="salta group relative self-start rounded-3xl p-6 lg:mt-[52px]" style={{ background: medio(chInk2(num)) }}>
           <Layers size={30} className="transition " />
           <span className="mt-3 block font-display text-[26px] font-semibold leading-tight">{lesson.cards.length} carte da ricordare</span>
-          <span className="mt-1 block text-[16px] leading-snug">Domande brevi su quello che hai letto. Quelle che non ricordi tornano prima delle altre.</span>
         </LinkDa>
       </section>
 
@@ -129,7 +128,7 @@ export default function ChapterPage() {
                   <div className="flex flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className={`font-display font-semibold leading-tight ${algos.length === 1 ? 'text-3xl' : 'text-xl'}`}>
-                      <LinkDa nome="al capitolo" to={`/algoritmo/${a.id}`} className="decoration-[var(--accent)] decoration-4 underline-offset-4 hover:underline">
+                      <LinkDa nome="al capitolo" to={`/algoritmo/${a.id}`} className="tocco-largo decoration-[var(--accent)] decoration-4 underline-offset-4 hover:underline">
                         {a.name}
                       </LinkDa>
                     </h3>

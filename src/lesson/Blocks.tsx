@@ -1,3 +1,4 @@
+import { ConNome } from '../components/Tex'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ChevronDown, Eye, Hand, RotateCcw, TriangleAlert, X } from 'lucide-react'
 import { useRef, useState } from 'react'
@@ -163,7 +164,9 @@ function Check1({ b, chapter }: { b: Extract<Block, { k: 'q' }>; chapter: number
             <button key={i} onClick={() => pick(i)} disabled={bad || (right && !ok)} className={`btn max-w-full !whitespace-normal text-left text-[16px] ${ok ? 'btn-green' : bad ? '!bg-red-soft' : ''}`}>
               {ok && <Check size={17} className="shrink-0" />}
               {bad && <X size={17} className="shrink-0" />}
-              <Md text={o} auto={false} className="!text-[16px] !leading-snug [&_p]:!m-0" />
+              <ConNome s={o}>
+                <Md text={o} auto={false} className="!text-[16px] !leading-snug [&_p]:!m-0" />
+              </ConNome>
             </button>
           )
         })}

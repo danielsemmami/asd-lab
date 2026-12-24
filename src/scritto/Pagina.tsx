@@ -70,12 +70,17 @@ export default function PaginaScritto() {
   const valido = !!fam && q.has('v') && Number.isInteger(v) && v >= 0 && v < fam.varianti.length && Number.isInteger(n) && n > 0 && n <= 1e9
   const vai = useCallback((x: number) => nav(`/scritto/${id}?v=${x}&n=${nuovoSeme()}`, { replace: true, state: loc.state }), [nav, id, loc.state])
   const cambia = useCallback(() => sc && fam && vai(scegliVariante(sc, p, fam, makeRng(), valido ? v : undefined)), [sc, fam, p, vai, v, valido])
-  const primo = useRef(false)
+  const ora = useRef(cambia)
+  ora.current = cambia
   useEffect(() => {
-    if (!fam || valido || primo.current) return
-    primo.current = true
-    cambia()
-  }, [fam, valido, cambia])
+    if (!fam || valido) return
+    // l'indirizzo non dice quale esercizio: se ne sceglie uno, anche quando è lo stesso riaperto dalla ricerca.
+    // Si insiste, perché un altro spostamento nello stesso istante può far perdere il primo tentativo
+    const scegli = () => window.location.hash.includes(`/scritto/${fam.id}`) && ora.current()
+    scegli()
+    const ancora = window.setInterval(scegli, 400)
+    return () => window.clearInterval(ancora)
+  }, [fam, valido])
   const onSegna = useCallback((punti: number) => void (fam && segna(fam, v, punti)), [fam, segna, v])
   if (!sc || !fam) return <Navigate to="/esercizi" replace />
   if (!valido) return null

@@ -20,6 +20,8 @@ interface Ctx {
   alto: number
   liberi: SVGGElement | null // qui si disegna senza essere tagliati dal bordo
   dentro: (px: number, py: number) => boolean
+  logX?: boolean
+  logY?: boolean
 }
 const C = createContext<Ctx>(null!)
 export const usePiano = () => useContext(C)
@@ -129,10 +131,12 @@ export function Piano({ x: x0, y: y0, forma = 0.6, max = 420, min = 220, etX, et
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [largo, alto, x[0], x[1], y[0], y[1], logX, logY],
   )
+  // un grafico con dei punti da spostare è un gruppo di comandi, gli altri sono una figura
+  useLayoutEffect(() => svg.current?.setAttribute('role', svg.current.querySelector('[tabindex]') ? 'group' : 'img'))
   const ax = assi === 'zero' && !logX && x[0] < 0 && x[1] > 0 ? X(0) : m.l
   const ay = assi === 'zero' && !logY && y[0] < 0 && y[1] > 0 ? Y(0) : m.t + h
   return (
-    <C.Provider value={{ X, Y, x, y, dati, sopra, largo, alto, liberi, dentro: (px, py) => px > m.l - 1 && px < m.l + w + 1 && py > m.t - 1 && py < m.t + h + 1 }}>
+    <C.Provider value={{ X, Y, x, y, dati, sopra, largo, alto, liberi, dentro: (px, py) => px > m.l - 1 && px < m.l + w + 1 && py > m.t - 1 && py < m.t + h + 1, logX, logY }}>
       <div ref={ref} className={`relative w-full select-none ${className}`}>
         <svg ref={svg} width={largo} height={alto} viewBox={`0 0 ${largo} ${alto}`} role="img" aria-label={nome} className={`block max-w-full overflow-visible ${tocca ? 'cursor-crosshair' : ''}`} onClick={tocca ? (e) => { const [a, b] = dati(e); if (a >= x[0] && a <= x[1] && b >= y[0] && b <= y[1]) tocca(a, b) } : undefined}>
           <clipPath id={`c${id}`}>
@@ -242,12 +246,17 @@ export function Maniglia({ x, y, su, nome, passo = 0.1, asse = 'xy', colore = 'v
     const [lx, ly] = [limiti?.x ?? c.x, limiti?.y ?? c.y]
     su(asse === 'y' ? x : Math.max(lx[0], Math.min(lx[1], a)), asse === 'x' ? y : Math.max(ly[0], Math.min(ly[1], b)))
   }
+  // quanto è avanti lungo il suo asse, da 0 a 100: vale anche sulle scale logaritmiche, dove il numero vero non direbbe nulla
+  const [da, a, qui] = asse === 'y' ? [...(limiti?.y ?? c.y).map(c.Y), c.Y(y)] : [...(limiti?.x ?? c.x).map(c.X), c.X(x)]
+  const mosso = (v: number, verso: number, s: number, log?: boolean) => (log ? v * 10 ** verso : v + verso * s)
   const presa = (
     <g
       role="slider"
       tabIndex={0}
       aria-label={nome}
-      aria-valuenow={asse === 'y' ? y : x}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round((100 * (qui - da)) / (a - da || 1))}
       aria-valuetext={asse === 'x' ? num(x) : asse === 'y' ? num(y) : `${num(x)}, ${num(y)}`}
       className="maniglia cursor-grab touch-none outline-none active:cursor-grabbing"
       onPointerDown={(e) => {
@@ -264,9 +273,9 @@ export function Maniglia({ x, y, su, nome, passo = 0.1, asse = 'xy', colore = 'v
         if (!k) return
         e.preventDefault()
         const s = e.shiftKey ? passo * 5 : passo
-        if (asse === 'x') metti(x + (k[0] || k[1]) * s, y)
-        else if (asse === 'y') metti(x, y + (k[1] || k[0]) * s)
-        else metti(x + k[0] * s, y + k[1] * s)
+        if (asse === 'x') metti(mosso(x, k[0] || k[1], s, c.logX), y)
+        else if (asse === 'y') metti(x, mosso(y, k[1] || k[0], s, c.logY))
+        else metti(mosso(x, k[0], s, c.logX), mosso(y, k[1], s, c.logY))
       }}
     >
       <circle cx={c.X(x)} cy={c.Y(y)} r={24} fill="transparent" />

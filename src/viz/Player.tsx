@@ -250,7 +250,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
           {/* il racconto di quello che succede */}
           <div className="flex items-end gap-2.5 bg-[var(--accent-soft,var(--color-yellow-soft))] px-3 pt-3 sm:gap-3.5 sm:px-5">
             <motion.span className="block mb-3.5 w-[44px] shrink-0 self-start sm:w-[54px]" animate={fermo ? undefined : { scale: feedback?.ok || atEnd ? [1, 1.12, 1] : 1 }} transition={{ duration: 0.35 }}>
-              <SegnoGuida umore={feedback ? (feedback.ok ? 'felice' : 'triste') : atEnd ? 'felice' : 'calma'} className="block w-full" />
+              <SegnoGuida umore={feedback ? (feedback.ok ? 'felice' : 'triste') : atEnd ? 'felice' : 'calma'} passo={idx} className="block w-full" />
             </motion.span>
             <div className="mb-3.5 flex min-h-[58px] min-w-0 flex-1 items-center rounded-2xl rounded-bl-sm bg-white px-4 py-2.5">
             <motion.p key={idx + (pendingAsk ? 'a' : '')} initial={{ opacity: 0.35, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.14 }} className="text-[16px] font-medium leading-snug sm:text-[17px]" aria-live="polite">
@@ -259,7 +259,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
             </div>
           </div>
           <PickCtx.Provider value={{ enabled: !!pendingAsk && pendingAsk.type === 'pick', target: pendingAsk?.type === 'pick' ? pendingAsk.target : undefined, onPick: (id) => submit(id), wrong: wrongPick, right: rightPick }}>
-            <div ref={stageRef} onClick={(e) => mode === 'watch' && !(e.target as Element).closest('a,input') && (atEnd ? ricomincia() : setPlaying((p) => !p))} className={`relative grid min-h-[270px] grid-cols-[minmax(0,1fr)] items-center overflow-x-auto px-4 py-4 sm:min-h-[320px] sm:px-6 sm:py-6 ${mode === 'watch' ? 'cursor-pointer' : ''}`}>
+            <div ref={stageRef} onClick={(e) => mode === 'watch' && !(e.target as Element).closest('a,input') && (atEnd ? ricomincia() : setPlaying((p) => !p))} className={`relative grid min-h-[270px] grid-cols-[minmax(0,1fr)] items-center overflow-x-auto overflow-y-hidden px-4 py-4 sm:min-h-[320px] sm:px-6 sm:py-6 ${mode === 'watch' ? 'cursor-pointer' : ''}`}>
               <ViewRender v={frame.view} />
             </div>
           </PickCtx.Provider>
@@ -382,7 +382,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
                 <span key={k} className={`h-2.5 flex-1 rounded-full border-[1.5px] border-line ${answered[k] === 'ok' ? (attempts[k] === 1 ? 'bg-green' : 'bg-yellow') : answered[k] ? 'bg-red' : 'bg-white'}`} />
               ))}
             </div>
-            {atEnd && <p className="mt-2 text-sm font-medium">{stats.firstTry === stats.total ? 'Tutte giuste al primo colpo. Tocca Sorprendimi qui sotto e provane un’altra.' : 'Prova a rifarlo con altri numeri, di solito la seconda volta va meglio.'}</p>}
+            {atEnd && <p className="mt-2 text-sm font-medium">{stats.firstTry === stats.total ? 'Tutte giuste al primo colpo.' : 'Riprova con altri numeri.'}</p>}
           </div>
         )}
         <Pseudocode lines={pseudo} active={frame.line} />

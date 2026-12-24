@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- lo stesso segno di public/favicon.svg, ingrandito dentro il quadrato delle icone Android -->
+<!-- lo stesso segno di public/favicon.svg, dentro il cerchio sicuro delle icone Android -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:scaleX="1.85" android:scaleY="1.85" android:translateX="17" android:translateY="15.7">
-        <path android:pathData="M7.5,31C10,20 11.2,10.4 14,10.4C16.7,10.4 17.3,22.6 20,22.6C22.7,22.6 23.3,10.4 26,10.4C28.8,10.4 30,20 32.5,31" android:strokeColor="#FFFFFF" android:strokeWidth="3.3" android:strokeLineCap="round" android:strokeLineJoin="round" />
-        <path android:pathData="M16.1,22.6a3.9,3.9 0,1 1,7.8 0a3.9,3.9 0,1 1,-7.8 0z" android:fillColor="#F4C54A" android:strokeColor="#10243F" android:strokeWidth="1.5" />
+    <group android:scaleX="1.62" android:scaleY="1.62" android:translateX="21.6" android:translateY="21.6">
+        <group android:scaleX="0.28" android:scaleY="0.28" android:translateX="4.7" android:translateY="5.9">
+            <path android:pathData="M100,0V79L69,84V75L83.5,66V34L52,61L17.5,30V66L34,77V86L0,81V0H12L49.5,34L88,0Z" android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineJoin="round" />
+        </group>
+        <path android:pathData="M20.8,28.6a8.2,8.2 0,1 1,16.4 0a8.2,8.2 0,1 1,-16.4 0z" android:fillColor="#000000" />
+        <group android:scaleX="0.575" android:scaleY="0.575" android:rotation="-8" android:translateX="29" android:translateY="28.6">
+            <path android:pathData="M-4.25,0a4.25,4.25 0,1 1,8.5 0a4.25,4.25 0,1 1,-8.5 0z" android:strokeColor="#FFC933" android:strokeWidth="3.55" />
+            <path android:pathData="M4.25,-4.15V1.35A2.87,2.87 0,0 0,10 1.35V0A10,10 0,1 0,5.4 8.4" android:strokeColor="#FFC933" android:strokeWidth="3.55" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        </group>
     </group>
 </vector>

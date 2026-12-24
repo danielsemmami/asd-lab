@@ -31,7 +31,7 @@ export function ProvaPiano() {
       <h2 id="prova-piano" className="font-display text-[clamp(26px,3.6vw,38px)] font-semibold leading-tight">
         E se l’esame fosse tra {giorni} giorni?
       </h2>
-      <p className="mt-2 max-w-[58ch] text-[17px]">Sposta il cursore e guarda come si riempiono le giornate. Verrebbero circa {durata(media)} {quando}.</p>
+      <p className="mt-2 max-w-[58ch] text-[17px]">Circa {durata(media)} {quando}.</p>
       <input type="range" min={5} max={60} value={giorni} onChange={(e) => setGiorni(Number(e.target.value))} aria-label="Giorni che mancano all’esame" aria-valuetext={`${giorni} giorni, circa ${durata(media)} ${quando}`} className="mt-5 w-full" />
       <ol className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-2">
         {piano.map((d, k) => {

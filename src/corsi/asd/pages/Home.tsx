@@ -10,6 +10,7 @@ import { PlanBand } from '../../../components/PlanToday'
 import { Poster } from '../../../components/Poster'
 import { ProgramMap } from '../components/ProgramMap'
 import { SchedaAlgo } from '../components/SchedaAlgo'
+import { TitoloSezione } from '../../../components/TitoloSezione'
 import { UnaAlVolo } from '../../../components/UnaAlVolo'
 import { algoById, algorithms, chapters } from '../content/chapters'
 import { dailyMystery, mysteryKey } from '../../../lib/arena'
@@ -30,11 +31,8 @@ function Hero() {
   const last = lastId ? algoById[lastId] : undefined
   return (
     <GrafoVivo>
-      <h1 className="max-w-[12ch] font-display text-[clamp(38px,5vw,62px)] font-semibold leading-[1.05]">Gli algoritmi si imparano toccandoli</h1>
-      <p className="mt-4 max-w-[40ch] text-[18px] leading-relaxed text-[#cdd7ec]">
-        Guardali lavorare un passo alla volta, cambia i dati e poi prova tu a fare la mossa dopo. Questo grafo è già vivo, sposta un nodo.
-      </p>
-      <div className="relative z-10 mt-6 flex w-fit flex-wrap gap-3">
+      <h1 className="max-w-[12ch] font-display text-[clamp(38px,5vw,62px)] font-semibold leading-[1.05]">Algoritmi e strutture dati</h1>
+      <div className="tasti relative z-10 mt-7">
         {last ? (
           <Link to={`/algoritmo/${last.id}?vista=prova`} className="btn btn-pink !whitespace-normal text-[17px]">
             Riprendi da {last.name}
@@ -105,7 +103,7 @@ function Today() {
         <div className="self-start rounded-[16px] bg-[#f7dd95] p-5 sm:p-7">
           <h3 className="font-display text-2xl font-semibold leading-tight">Sei esercizi per oggi</h3>
           <p className="mt-1 text-[16.5px]">
-            {done ? `Li hai finiti tutti, e ${res.filter(Boolean).length} su ${DAILY_COUNT} erano giusti.` : res.length ? `Ne hai fatti ${res.length}, te ne restano ${DAILY_COUNT - res.length}.` : 'Ognuno viene da un argomento diverso. Domani ne trovi altri sei.'}
+            {done ? `Li hai finiti tutti, e ${res.filter(Boolean).length} su ${DAILY_COUNT} erano giusti.` : res.length ? `Ne hai fatti ${res.length}, te ne restano ${DAILY_COUNT - res.length}.` : 'Uno per argomento.'}
           </p>
           <ul className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3" aria-hidden>
             {set.map((q, i) => {
@@ -146,14 +144,7 @@ function Formats() {
   const [pick] = useState(() => makeRng(hashStr(`formati-${dayKey()}`)).sample(FORMATS.filter((f) => f.id !== 'mistero'), 3))
   return (
     <section className="mt-20" aria-labelledby="formati">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="formati" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
-          Per imparare giocando
-        </h2>
-        <Link to="/arena" className="btn">
-          Vedi tutti i giochi
-        </Link>
-      </div>
+      <TitoloSezione id="formati" a="/arena">Gioca</TitoloSezione>
       <Richiamo className="mt-6" />
       <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
         {pick.map((f) => (
@@ -172,23 +163,13 @@ function Algoritmi() {
   return (
     <>
       <section className="mt-14" aria-labelledby="mani">
-        <h2 id="mani" className="scroll-mt-20 font-display text-[clamp(28px,4vw,40px)] font-semibold">
-          Prova con le tue mani
-        </h2>
-        <p className="mb-3 mt-1 max-w-[62ch] text-[17px] text-ink-soft">Dieci problemi da risolvere a mano, e dietro ognuno c’è un algoritmo famoso. Vedi se riesci a fare bene come lui.</p>
+        <TitoloSezione id="mani" className="mb-4 scroll-mt-20">Prova con le tue mani</TitoloSezione>
         <Suspense fallback={<div className="min-h-[640px]" />}>
           <Banco />
         </Suspense>
       </section>
       <section className="mt-16" aria-labelledby="lavorano">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="lavorano" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
-            Guardali lavorare
-          </h2>
-          <Link to="/algoritmi" className="btn btn-pink">
-            Aprili tutti e {algorithms.length}
-          </Link>
-        </div>
+        <TitoloSezione id="lavorano" a="/algoritmi" vedi={`Tutti e ${algorithms.length}`}>Guardali lavorare</TitoloSezione>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
           {VETRINA.map((id) => (
             <li key={id}>
@@ -215,19 +196,10 @@ export default function Home() {
       </div>
       <PlanBand />
       <section className="mt-20" aria-labelledby="mappa">
-        <h2 id="mappa" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
-          Da dove si passa
-        </h2>
-        <p className="mb-6 mt-2 max-w-[62ch] text-[17px] text-ink-soft">Ogni strada porta da un argomento a quelli che si capiscono meglio dopo. Tocca un numero per vedere di cosa parla. L’anello intorno cresce man mano che lo impari.</p>
+        <TitoloSezione id="mappa" className="mb-5">La mappa del corso</TitoloSezione>
         <ProgramMap />
       </section>
       <Formats />
-      <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 text-[15px] text-ink-soft">
-        <span>14 capitoli, {algorithms.length} algoritmi, esercizi sempre diversi.</span>
-        <Link to="/arte" className="link !text-ink">
-          Disegna con un algoritmo
-        </Link>
-      </footer>
     </div>
   )
 }

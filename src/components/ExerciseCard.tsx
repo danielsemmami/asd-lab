@@ -12,22 +12,7 @@ import type { View } from '../lib/types'
 import { PickCtx, type PickState } from '../viz/PickContext'
 import { ViewRender } from '../viz/Views'
 import { Md, inline } from './Md'
-import { Guida } from './Guida'
 import { LinkDa } from './Ritorna'
-
-const CONSIGLI = [
-  'Prova a spiegarmi il problema ad alta voce. Sembra una sciocchezza, ma funziona.',
-  'Rifallo con tre numeri soltanto e guarda cosa succede.',
-  'Cosa sai già di sicuro? Parti da lì.',
-  'Disegna la situazione su un foglio, anche storta.',
-  'Pensa al caso più piccolo possibile, poi aggiungi un elemento.',
-  'Se sei a metà strada, rileggi la domanda. A volte chiede una cosa più semplice.',
-]
-const CONSIGLI_KO = [
-  'Capita. Rifai un passo indietro e controlla solo l’ultimo conto.',
-  'Prova a dirmi perché quella risposta ti sembrava giusta.',
-  'Se ti va, guarda la soluzione. Poi rifanne uno uguale con altri numeri.',
-]
 
 export function answerString(ex: Exercise): string {
   if (ex.kind === 'choice') return ex.options![ex.answer as number]
@@ -229,13 +214,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
   const correctOrder = ex.kind === 'order' ? (ex.answer as string[]) : []
 
   return (
-    <div className={examMode ? '' : 'relative pt-[60px]'}>
-      {/* il segno sta sopra la scheda e reagisce alle risposte */}
-      {!examMode && (
-        <div className="absolute right-5 top-0 z-10 w-12">
-          <Guida frasi={state === 'ko' ? CONSIGLI_KO : CONSIGLI} umore={state === 'ok' ? 'felice' : state === 'ko' ? 'triste' : 'calma'} className="w-full" />
-        </div>
-      )}
+    <div>
     <motion.div ref={cardRef} layout className="paper overflow-hidden" style={chVars(gen.chapter)}>
       <div className="flex flex-wrap items-center gap-2 px-5 py-3" style={{ background: chInk(gen.chapter), color: chOnInk(gen.chapter) }}>
         {index !== undefined && <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-xs font-semibold text-white">{index}</span>}
@@ -243,7 +222,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
           cap. {gen.chapter}
         </span>
         <span className="text-sm font-semibold">{gen.name}</span>
-        <span aria-label={`difficoltà ${gen.level} su 3`} className="ml-auto flex gap-0.5">
+        <span role="img" aria-label={`difficoltà ${gen.level} su 3`} className="ml-auto flex gap-0.5">
           {[1, 2, 3].map((k) => (
             <span key={k} className="h-2.5 w-2.5 rounded-full border-[1.5px] border-current" style={k <= gen.level ? { background: 'currentColor' } : undefined} />
           ))}

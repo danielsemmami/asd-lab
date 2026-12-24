@@ -14,8 +14,7 @@ export function Corsi() {
   const tutti = useMemo(() => ({ ...copieLocali(conto?.id ?? ''), [corso.scheda.id]: p }), [conto, p])
   return (
     <div>
-      <p className="max-w-[60ch] text-[17px]">Passa da un corso all’altro quando ti serve. Ognuno riparte da dove l’avevi lasciato, e i punti di tutti fanno crescere lo stesso livello.</p>
-      <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {CORSI.map((c) => {
           const q = tutti[c.id]
           const qui = c.id === corso.scheda.id

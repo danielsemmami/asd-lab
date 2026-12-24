@@ -40,7 +40,7 @@ export function Ladder() {
   if (phase === 'intro')
     return (
       <Intro title="Scala di crescita" ink={INK} art={<FormatArt id="scala" play />} onStart={() => setPhase('play')} cta="Comincia">
-        <p>Le funzioni arrivano una alla volta e tu trovi il gradino giusto, tra una che cresce più piano e una che cresce più in fretta. Se due crescono allo stesso modo stanno sullo stesso gradino. Puoi sbagliare tre volte.</p>
+        <p>Metti ogni funzione sul suo gradino, dalla più lenta alla più veloce. Se crescono allo stesso modo stanno insieme. Puoi sbagliare tre volte.</p>
       </Intro>
     )
 

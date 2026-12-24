@@ -90,7 +90,6 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: 
   }, [open, setOpen])
   useEffect(() => {
     if (open) {
-      last.current = document.activeElement
       setQ('')
       setSel(0)
     } else if (last.current instanceof HTMLElement) last.current.focus({ preventScroll: true })
@@ -111,6 +110,9 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: 
               <Search size={20} aria-hidden />
               <input
                 autoFocus
+                onFocus={(e) => {
+                  if (e.relatedTarget) last.current = e.relatedTarget // dove tornare alla chiusura
+                }}
                 value={q}
                 onChange={(e) => {
                   setQ(e.target.value)
@@ -124,7 +126,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: 
                   else if (e.key === 'Escape') setOpen(false)
                   else if (e.key === 'Tab') e.preventDefault()
                 }}
-                placeholder="Cosa ti serve?"
+                placeholder="Cerca"
                 aria-label="Cerca"
                 role="combobox"
                 aria-expanded="true"
@@ -145,7 +147,7 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (o: 
                   {i === sel && <CornerDownLeft size={15} className="shrink-0" />}
                 </li>
               ))}
-              {!list.length && <li className="px-3 py-6 text-ink-soft">Non ho trovato niente per “{q}”. Prova con una parola sola, per esempio il nome di un capitolo.</li>}
+              {!list.length && <li className="px-3 py-6 text-ink-soft">Niente per “{q}”. Prova con una parola sola.</li>}
             </ul>
           </motion.div>
         </motion.div>

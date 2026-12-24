@@ -6,14 +6,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#f5f7fa" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="./icone/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="./icone/sigma-apple-180.png" />
     <meta name="apple-mobile-web-app-title" content="Mathsterclass" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="description" content="I corsi di matematica e informatica da studiare toccandoli, con grafici da muovere, giochi, domande e un piano fino al giorno dell’esame." />
     <title>Mathsterclass</title>
+    <style>
+      /* si vede subito, prima che arrivi il resto dell'app. Da installata continua la schermata nera del telefono */
+      .avvio {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #fff;
+      }
+      .avvio svg {
+        width: 92px;
+        height: 92px;
+      }
+      .avvio .giro {
+        animation: avvio 1.4s cubic-bezier(0.5, 0.05, 0.2, 1) infinite;
+      }
+      @keyframes avvio {
+        60%,
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      @media (display-mode: standalone) {
+        .avvio {
+          background: #000;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .avvio .giro {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="avvio">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" />
+          <path d="M100 0V79L69 84V75L83.5 66V34L52 61L17.5 30V66L34 77V86L0 81V0H12L49.5 34L88 0Z" transform="translate(4.7 5.9) scale(.28)" fill="#fff" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="29" cy="28.6" r="8.2" />
+          <g transform="translate(29 28.6) rotate(-8) scale(.575)" fill="none" stroke="#ffc933" stroke-width="3.55" stroke-linecap="round" stroke-linejoin="round">
+            <g class="giro">
+              <circle r="4.25" />
+              <path d="M4.25 -4.15V1.35A2.87 2.87 0 0 0 10 1.35V0A10 10 0 1 0 5.4 8.4" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

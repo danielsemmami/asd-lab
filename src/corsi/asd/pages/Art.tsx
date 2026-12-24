@@ -68,9 +68,7 @@ export default function Art() {
     <div>
       <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0 flex-1 basis-full lg:basis-[480px]">
-          <Testata titolo="Disegno che cresce" oggetto="pennello" frasi={['Prova a toccare due punti vicini e guarda dove si incontrano le onde.', 'Con la viscosità a zero le onde diventano quasi tonde.', 'Ogni seme fa un disegno diverso, e puoi ritrovarlo scrivendo lo stesso numero.']}>
-        Tocca il foglio e da quel punto partirà un’onda. A disegnarla è l’algoritmo di Dijkstra, che va a cercare la strada più corta verso tutti gli altri punti e lascia una traccia di dove è passato. Più un punto è lontano, più diventa piccolo.
-      </Testata>
+          <Testata titolo="Disegno che cresce">Tocca il foglio e da lì parte un’onda.</Testata>
         </div>
         <a href="./arte/rilassamento.html" target="_blank" rel="noopener" className="btn btn-sm">
           <ExternalLink size={14} /> Versione a schermo intero
@@ -179,18 +177,18 @@ export default function Art() {
       <section className="paper-flat mt-8 grid grid-cols-1 gap-5 p-6 md:grid-cols-3">
         <div>
           <h2 className="font-display text-lg font-semibold">Il grafo</h2>
-          <p className="mt-1 text-sm text-ink-soft">I punti sono sparsi sul foglio e ognuno è collegato ai suoi vicini. In certe zone camminare costa di più, un po’ come su un terreno in salita, e per questo le onde non sono mai cerchi perfetti.</p>
+          <p className="mt-1 text-sm text-ink-soft">Ogni punto è collegato ai vicini. In certe zone camminare costa di più, e l’onda si deforma.</p>
         </div>
         <div>
           <h2 className="font-display text-lg font-semibold">L'onda</h2>
           <p className="mt-1 text-sm text-ink-soft">
-            L’onda si allarga passando sempre al punto più vicino tra quelli che non ha ancora visitato, e uno heap binario le dice qual è. Le linee che restano formano l’albero <code>pred[]</code>. Passa sopra un punto per vedere il suo cammino minimo.
+            Dijkstra passa sempre al punto più vicino non ancora visitato. Le linee sono l’albero <code>pred[]</code>.
           </p>
         </div>
         <div>
           <h2 className="font-display text-lg font-semibold">Ripassa la teoria</h2>
           <p className="mt-1 text-sm text-ink-soft">
-            L’idea di accorciare le strade un pezzetto alla volta torna anche in Bellman-Ford e in Floyd-Warshall. La ritrovi nel <Link to="/algoritmo/dijkstra?vista=prova" className="font-semibold text-pink-deep underline">Dijkstra interattivo</Link> o nel <Link to="/capitolo/14" className="font-semibold text-pink-deep underline">capitolo 14</Link>.
+            Continua con il <Link to="/algoritmo/dijkstra?vista=prova" className="font-semibold text-pink-deep underline">Dijkstra interattivo</Link> o con il <Link to="/capitolo/14" className="font-semibold text-pink-deep underline">capitolo 14</Link>.
           </p>
         </div>
       </section>

@@ -6,7 +6,6 @@ import { bus, celebrate } from '../lib/bus'
 import { medio, chInk } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
-import { SegnoGuida } from './Guida'
 import { T as Testo } from './Tex'
 
 /** Una frase da giudicare subito, senza tempo e senza punteggio finale. */
@@ -43,14 +42,11 @@ export function UnaAlVolo() {
 
   return (
     <section className="rounded-(--radius-scheda) p-5 transition-colors duration-500 sm:p-8" style={{ background: medio(chInk(cap)) }} aria-labelledby="al-volo">
-      <div className="flex items-end justify-between gap-4">
-        <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <h2 id="al-volo" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
             Una al volo
           </h2>
-          <p className="mt-1 text-[17px]">{fila > 1 ? `${fila} giuste di fila, continua così.` : 'Vero o falso? Trascina la carta o usa i bottoni.'}</p>
-        </div>
-        <SegnoGuida umore={ok === null ? 'calma' : ok ? 'felice' : 'triste'} className="w-12 shrink-0 sm:w-16" />
+          <p className="text-[17px] font-medium">{fila > 1 ? `${fila} giuste di fila` : 'Vero o falso?'}</p>
       </div>
       <div className="relative mt-5 min-h-[250px]">
         {/* le carte sotto */}

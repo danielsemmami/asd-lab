@@ -107,9 +107,7 @@ export default function Arte() {
 
   return (
     <div>
-      <Testata titolo="Bacini" oggetto="ampolla" frasi={['Vicino ai confini basta spostarsi di un niente e Newton finisce da un’altra parte.', 'Sposta due punti finché quasi si toccano, il confine si complica subito.', 'Con la torsione i confini si avvolgono a spirale.']}>
-        Da ogni punto del foglio parte il metodo di Newton, e il colore dice a quale zero arriva. Sposta i punti bianchi e il disegno cambia sotto le dita.
-      </Testata>
+      <Testata titolo="Bacini">Sposta i punti bianchi e il disegno cambia.</Testata>
       <div className="mt-7 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="mx-auto w-full max-w-[min(100%,calc(100vh-8rem))]">
           <div
@@ -190,7 +188,7 @@ export default function Arte() {
             <button type="button" onClick={() => { setPar(INIZIO); vai(seme) }} className="btn"><RotateCcw size={18} /> Valori iniziali</button>
             <button type="button" onClick={scarica} className="btn btn-ink"><Download size={18} /> Scarica l’immagine</button>
           </div>
-          <p className="text-[16px] text-ink-soft">È il metodo che studi nel <Link to="/studia/10" className="link">capitolo sulle equazioni non lineari</Link>, applicato ai numeri complessi. Si vede bene perché conta tanto da dove si parte.</p>
+          <p className="text-[16px] text-ink-soft">Il metodo di Newton del <Link to="/studia/10" className="link">capitolo 10</Link>, sui numeri complessi.</p>
         </div>
       </div>
     </div>

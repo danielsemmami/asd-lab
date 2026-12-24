@@ -158,7 +158,7 @@ export function Progressi() {
               In {corso.scheda.nome} hai raccolto <b>{p.xp} XP</b> e dato <b>{ok} risposte giuste su {tries}</b>, cioè il {Math.round((ok / tries) * 100)}%. La serie più lunga è di {p.bestCombo}.
             </>
           ) : (
-            `Quando farai il primo esercizio di ${corso.scheda.nome} questa pagina comincerà a riempirsi.`
+            `Ancora nessun esercizio di ${corso.scheda.nome}.`
           )}
         </p>
         {weakest.length > 0 && (
@@ -190,7 +190,6 @@ export function Progressi() {
 
       <section className="paper mt-7 p-5">
         <h2 className="font-display text-2xl font-semibold">Quanto sai di ogni capitolo</h2>
-        <p className="mt-1 text-sm text-ink-soft">Tiene conto degli esercizi e delle animazioni che hai provato a fare.</p>
         <ul className="mt-4 grid grid-cols-1 gap-2.5 gap-x-8 md:grid-cols-2">
           {perChapter.map(({ c, m, tries: t }) => (
             <li key={c.n}>
@@ -222,8 +221,9 @@ export function Progressi() {
               const v = p.libretto[c.n]
               return (
                 <li key={c.n}>
-                  <Link to={`/libretto/${c.n}`} aria-label={`${c.title}, ${v ? (v.lode ? '30 e lode' : v.v) : 'ancora da fare'}`} title={c.title} className="grid h-14 place-items-center rounded-lg border-[1.5px] border-line text-center transition" style={v ? { background: chInk(c.n), color: chOnInk(c.n) } : { background: '#fff' }}>
-                    <span className={v ? 'font-display text-lg font-semibold leading-none' : 'text-[13px] font-semibold text-lead'}>{v ? (v.lode ? '30L' : v.v) : c.n}</span>
+                  <Link to={`/libretto/${c.n}`} title={c.title} className="relative grid h-14 place-items-center rounded-lg border-[1.5px] border-line text-center transition" style={v ? { background: chInk(c.n), color: chOnInk(c.n) } : { background: '#fff' }}>
+                    <span className="sr-only">{`${c.title}, ${v ? (v.lode ? '30 e lode' : v.v) : 'ancora da fare'}`}</span>
+                    <span aria-hidden className={v ? 'font-display text-lg font-semibold leading-none' : 'text-[13px] font-semibold text-lead'}>{v ? (v.lode ? '30L' : v.v) : c.n}</span>
                   </Link>
                 </li>
               )
@@ -236,7 +236,7 @@ export function Progressi() {
             </div>
           ) : (
             <p className="mt-3 text-ink-soft">
-              {exams.length === 1 ? `Ne hai consegnata una e hai preso ${exams[0][1]}. Dalla seconda in poi qui vedrai come stai andando.` : 'Non ne hai ancora fatte.'}{' '}
+              {exams.length === 1 ? `Finora una sola, con ${exams[0][1]}.` : 'Non ne hai ancora fatte.'}{' '}
               <Link to="/esame" className="font-semibold text-pink-deep underline">
                 Provane una
               </Link>

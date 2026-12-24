@@ -106,12 +106,14 @@ export function Waves() {
       <svg viewBox={`0 0 ${W} 285`} className="w-full" role="group" aria-label="Grafo con la distanza di ogni vertice dalla sorgente">
         {WE.map(([a, b]) => { const on = Math.max(dist[a], dist[b]) <= kk && dist[a] !== dist[b]; return <line key={`${a}${b}`} x1={WV[a][0] * q} y1={WV[a][1]} x2={WV[b][0] * q} y2={WV[b][1]} stroke={on ? INKS.ink : INKS.rule} strokeWidth={on ? 4 : 2.5} /> })}
         {WV.map(([x0, y], i) => { const x = x0 * q; const on = dist[i] <= kk; return (
-          <g key={i} role="button" tabIndex={0} aria-label={`Vertice ${'ABCDEFGHI'[i]}, distanza ${dist[i]}`} onClick={() => { setS(i); setK(1) }} onKeyDown={(e) => { if (e.key === 'Enter') { setS(i); setK(1) } }} className="cursor-pointer">
+          <g key={i} onClick={() => { setS(i); setK(1) }} className="cursor-pointer">
             {dist[i] === kk && <motion.circle cx={x} cy={y} initial={{ r: R, opacity: 0.8 }} animate={{ r: 40, opacity: 0 }} transition={{ duration: 0.9 }} fill="none" stroke="var(--accent)" strokeWidth="5" key={`${s}-${kk}`} />}
+            <g role="button" tabIndex={0} aria-label={`Vertice ${'ABCDEFGHI'[i]}, distanza ${dist[i]}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setS(i); setK(1) } }}>
             <motion.circle cx={x} cy={y} r={R} initial={false} animate={{ fill: i === s ? '#f7bf3c' : '#ffffff' }} stroke={INKS.ink} strokeWidth="2.5" />
             {on && i !== s && <motion.circle cx={x} cy={y} initial={{ r: 4 }} animate={{ r: R - 1 }} fill={`color-mix(in srgb, var(--accent) ${100 - (dist[i] - 1) * 24}%, white)`} />}
             <text x={x} y={y} dy="0.34em" textAnchor="middle" fontSize="18" fontWeight="700" fill={INKS.ink} style={serif}>{'ABCDEFGHI'[i]}</text>
-            {on && <text x={x + R + 1} y={y - R + 2} fontSize="18" fontWeight="600" fill={INKS.ink} stroke="#fff" strokeWidth="5" paintOrder="stroke">{dist[i]}</text>}
+            </g>
+            {on && <text aria-hidden x={x + R + 1} y={y - R + 2} fontSize="18" fontWeight="600" fill={INKS.ink} stroke="#fff" strokeWidth="5" paintOrder="stroke">{dist[i]}</text>}
           </g>) })}
       </svg>
       </div>
@@ -212,7 +214,7 @@ export function Brackets() {
           return <line key={u + v} x1={x1 + ((x2 - x1) * R) / L} y1={y1 + ((y2 - y1) * R) / L} x2={x2 - ((x2 - x1) * (R + 3)) / L} y2={y2 - ((y2 - y1) * (R + 3)) / L} stroke={hot ? INKS.b : tree ? INKS.ink : INKS.lead} strokeWidth={hot ? 5 : tree ? 4 : 2} strokeDasharray={tree ? undefined : '6 5'} markerEnd={`url(#br-${tree ? 'ink' : 'rule'})`} />
         })}
         {DN.map((k) => (
-          <g key={k} role="button" tabIndex={0} aria-pressed={sel.includes(k)} aria-label={`Vertice ${k}, scoperto a ${DT_[k].dt}, finito a ${DT_[k].ft}`} className="cursor-pointer" onClick={() => tap(k)} onKeyDown={(e) => e.key === 'Enter' && tap(k)}>
+          <g key={k} role="button" tabIndex={0} aria-pressed={sel.includes(k)} aria-label={`Vertice ${k}, scoperto a ${DT_[k].dt}, finito a ${DT_[k].ft}`} className="cursor-pointer" onClick={() => tap(k)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(k) } }}>
             <circle cx={DV[k][0] * q} cy={DV[k][1]} r={R} fill={col(k)} stroke={INKS.ink} strokeWidth="2.5" />
             <text x={DV[k][0] * q} y={DV[k][1]} dy="0.34em" textAnchor="middle" fontSize={W < 460 ? 16 : 18} fontWeight="700" fill={k === b ? 'var(--on-accent)' : INKS.ink} style={serif}>{k}</text>
           </g>

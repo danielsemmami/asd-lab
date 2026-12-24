@@ -89,7 +89,7 @@ export function VeroFalso() {
   if (phase === 'intro')
     return (
       <Intro title="Vero o falso" ink={ink} art={<FormatArt id="verofalso" play />} onStart={start}>
-        Leggi la frase sulla carta e trascinala a destra se è vera, a sinistra se è falsa. Da tastiera usa le frecce ← e →. Hai 45 secondi, e alla fine trovi la spiegazione di quelle sbagliate.
+        A destra se è vera, a sinistra se è falsa. Vanno bene anche le frecce ← e →. Hai 45 secondi.
       </Intro>
     )
   if (phase === 'over')

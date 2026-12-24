@@ -1,3 +1,4 @@
+import { ConNome } from '../../../components/Tex'
 import { Check, X as Croce } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { M } from '../../../components/Tex'
@@ -41,7 +42,7 @@ export function PixelNumeri() {
           {Array.from({ length: 25 }, (_, k) => {
             const [i, j] = [i0 + Math.floor(k / 5), j0 + (k % 5)]
             const v = B[i][j]
-            return <button key={k} type="button" onClick={() => setC([i, j])} aria-label={`Pixel riga ${i} colonna ${j}`} className={`grid aspect-square place-items-center rounded-md text-[15px] font-semibold tabular-nums ${i === c[0] && j === c[1] ? 'outline-[3px] outline-offset-1 outline-(--color-segno)' : ''}`} style={{ background: `rgb(${Math.round(v * 255)} ${Math.round(v * 255)} ${Math.round(v * 255)})`, color: v > 0.5 ? '#111' : '#fff' }}>{v.toFixed(2)}</button>
+            return <button key={k} type="button" onClick={() => setC([i, j])} aria-label={`Pixel riga ${i} colonna ${j}, ${v.toFixed(2)}`} className={`grid aspect-square place-items-center rounded-md text-[15px] font-semibold tabular-nums ${i === c[0] && j === c[1] ? 'outline-[3px] outline-offset-1 outline-(--color-segno)' : ''}`} style={{ background: `rgb(${Math.round(v * 255)} ${Math.round(v * 255)} ${Math.round(v * 255)})`, color: v > 0.458 ? '#000' : '#fff' }}>{v.toFixed(2)}</button>
           })}
         </div>
       </div>
@@ -155,7 +156,7 @@ export function ModelloImmagine() {
       </div>
       <div className="mt-4 flex flex-wrap gap-2.5">
         {([['a', 'y^\\delta = Kx + \\delta'], ['b', 'y^\\delta = K(x + \\delta)'], ['c', 'y^\\delta = Kx + K\\delta']] as const).map(([k, t]) => (
-          <button key={k} type="button" onClick={() => setQ(k)} aria-pressed={q === k} className={`btn ${q === k ? (k === 'a' ? '!bg-(--t-verde)' : '!bg-(--t-rosa)') : ''}`}><M>{t}</M>{q === k && (k === 'a' ? <Check size={17} /> : <Croce size={17} />)}</button>
+          <button key={k} type="button" onClick={() => setQ(k)} aria-pressed={q === k} className={`btn ${q === k ? (k === 'a' ? '!bg-(--t-verde)' : '!bg-(--t-rosa)') : ''}`}><ConNome s={`$${t}$`}><M>{t}</M></ConNome>{q === k && (k === 'a' ? <Check size={17} /> : <Croce size={17} />)}</button>
         ))}
       </div>
     </Fig>

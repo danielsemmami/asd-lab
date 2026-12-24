@@ -1,6 +1,7 @@
 import { Check, Copy, Download, Eye, EyeOff } from 'lucide-react'
 import { useId, useState } from 'react'
 import type { Guasto } from '../lib/cloud'
+import { forzaPassword } from '../lib/password'
 
 export const FRASI: Record<Guasto, string> = {
   rete: 'Non c’è connessione, o il servizio non risponde. Riprova tra poco.',
@@ -13,18 +14,24 @@ export const FRASI: Record<Guasto, string> = {
   altro: 'Qualcosa non ha funzionato dalla nostra parte. Riprova tra qualche minuto.',
 }
 
-export function Campo({ etichetta, aiuto, errore, ...input }: { etichetta: string; aiuto?: string; errore?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+/** `azione` sta a destra dell'etichetta, per esempio il collegamento per chi ha dimenticato la password. */
+export function Campo({ etichetta, aiuto, errore, azione, ...input }: { etichetta: string; aiuto?: string; errore?: string; azione?: React.ReactNode } & React.InputHTMLAttributes<HTMLInputElement>) {
   const id = useId()
   const [vedi, setVedi] = useState(false)
+  const [maiuscole, setMaiuscole] = useState(false)
   const segreto = input.type === 'password'
-  const sotto = errore || aiuto
+  const sotto = errore || (maiuscole ? 'Le maiuscole sono bloccate.' : aiuto)
+  const tasto = segreto ? (e: React.KeyboardEvent) => setMaiuscole(e.getModifierState('CapsLock')) : undefined
   return (
     <div>
-      <label htmlFor={id} className="block text-[16px] font-semibold">
-        {etichetta}
-      </label>
+      <div className="flex items-baseline justify-between gap-4">
+        <label htmlFor={id} className="text-[16px] font-semibold">
+          {etichetta}
+        </label>
+        {azione}
+      </div>
       <span className="relative mt-1.5 block">
-        <input {...input} id={id} type={segreto && vedi ? 'text' : input.type} aria-invalid={!!errore} aria-describedby={sotto ? `${id}-a` : undefined} spellCheck={false} autoCapitalize="none" autoCorrect="off" className={`field w-full !py-3 !text-[18px] font-medium ${segreto ? '!pr-14' : ''} ${errore ? '!border-red' : ''}`} />
+        <input {...input} id={id} type={segreto && vedi ? 'text' : input.type} onKeyDown={tasto} onKeyUp={tasto} aria-invalid={!!errore} aria-describedby={sotto ? `${id}-a` : undefined} spellCheck={false} autoCapitalize="none" autoCorrect="off" className={`field w-full !py-3 !text-[18px] font-medium ${segreto ? '!pr-14' : ''} ${errore ? '!border-red' : ''}`} />
         {segreto && (
           <button type="button" onClick={() => setVedi(!vedi)} aria-label={vedi ? 'Nascondi la password' : 'Mostra la password'} aria-pressed={vedi} className="absolute inset-y-0 right-1 grid w-12 place-items-center text-ink-soft hover:text-ink">
             {vedi ? <EyeOff size={21} /> : <Eye size={21} />}
@@ -36,6 +43,24 @@ export function Campo({ etichetta, aiuto, errore, ...input }: { etichetta: strin
           {sotto}
         </p>
       )}
+    </div>
+  )
+}
+
+const FORZA = ['', 'Accettabile', 'Buona', 'Forte', 'Fortissima']
+/** Quanto regge una password nuova. Il colore ripete quello che dice la parola. */
+export function Forza({ password, nome }: { password: string; nome: string }) {
+  const n = forzaPassword(password, nome)
+  return (
+    <div className="mt-2.5 flex items-center gap-3">
+      <span className="grid flex-1 grid-cols-4 gap-1.5" aria-hidden>
+        {[1, 2, 3, 4].map((k) => (
+          <span key={k} className="h-1.5 overflow-hidden rounded-full bg-paper-deep">
+            <span className="block h-full origin-left rounded-full transition-transform duration-300" style={{ transform: `scaleX(${n >= k ? 1 : 0})`, transitionDelay: `${k * 40}ms`, background: n < 2 ? 'var(--color-orange)' : 'var(--color-green)' }} />
+          </span>
+        ))}
+      </span>
+      <span className="min-w-24 text-right text-[14.5px] font-semibold text-ink-soft" role="status">{FORZA[n]}</span>
     </div>
   )
 }

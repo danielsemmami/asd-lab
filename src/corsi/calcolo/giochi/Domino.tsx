@@ -155,7 +155,7 @@ export default function Domino() {
   if (n < 0)
     return (
       <Intro title="Domino di matrici" ink={INK} art={<FormatArt id="domino" play />} onStart={via}>
-        Due matrici si possono moltiplicare quando le colonne della prima sono quante le righe della seconda. Metti le tessere in fila rispettando questa regola e arriva alle dimensioni richieste. Una tessera girata è la trasposta. Hai quattro minuti per cinque catene.
+        Due matrici si moltiplicano quando le colonne della prima sono quante le righe della seconda. Metti le tessere in fila fino alle dimensioni richieste. Girarne una vuol dire trasporla.
       </Intro>
     )
   if (!giocando) {

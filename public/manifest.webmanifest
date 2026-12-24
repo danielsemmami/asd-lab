@@ -9,7 +9,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5f7fa",
+  "background_color": "#000000",
   "theme_color": "#f5f7fa",
   "categories": [
     "education",
@@ -20,25 +20,25 @@
   },
   "icons": [
     {
-      "src": "icone/icona-192.png",
+      "src": "icone/sigma-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icone/icona-512.png",
+      "src": "icone/sigma-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icone/icona-maskable-192.png",
+      "src": "icone/sigma-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icone/icona-maskable-512.png",
+      "src": "icone/sigma-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -51,7 +51,7 @@
       "url": "./#/carte?oggi=1",
       "icons": [
         {
-          "src": "icone/icona-192.png",
+          "src": "icone/sigma-192.png",
           "sizes": "192x192"
         }
       ]
@@ -62,7 +62,7 @@
       "url": "./#/sfida",
       "icons": [
         {
-          "src": "icone/icona-192.png",
+          "src": "icone/sigma-192.png",
           "sizes": "192x192"
         }
       ]
@@ -73,7 +73,7 @@
       "url": "./#/arena",
       "icons": [
         {
-          "src": "icone/icona-192.png",
+          "src": "icone/sigma-192.png",
           "sizes": "192x192"
         }
       ]

@@ -23,13 +23,10 @@ export default function Formulario() {
   const gruppi = FORMULARIO.filter((g) => !cap || g.ch === cap)
     .map((g) => ({ ch: g.ch, voci: g.voci.filter((v) => !q || semplice(`${v.n} ${v.t} ${chapters[g.ch - 1].title}`).includes(q)) }))
     .filter((g) => g.voci.length)
-  const tot = FORMULARIO.reduce((s, g) => s + g.voci.length, 0)
   const scopri = (k: string) => setViste((s) => new Set(s).add(k))
   return (
     <div className="formulario">
-      <Testata titolo="Formulario" oggetto="lente" frasi={['Copri le formule e prova a dirle prima di scoprirle.', 'Se una non ti viene, apri il capitolo e guarda da dove arriva.', 'La sera prima dell’esame basta una passata qui.']}>
-        Le {tot} formule del corso, ognuna con una frase che la spiega.
-      </Testata>
+      <Testata titolo="Formulario" />
       <div className="non-stampare sticky top-0 z-20 -mx-4 mt-6 bg-paper/95 px-4 py-3 sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-2.5">
           <label className="relative min-w-0 flex-1 basis-56">
@@ -49,7 +46,7 @@ export default function Formulario() {
           ))}
         </div>
       </div>
-      {!gruppi.length && <p className="mt-8 text-[17px]">Nessuna formula con questo nome. Prova con una parola sola, per esempio norma o passo.</p>}
+      {!gruppi.length && <p className="mt-8 text-[17px]">Nessuna formula con questo nome.</p>}
       {gruppi.map((g) => (
         <section key={g.ch} className="mt-9" style={chVars(g.ch)} aria-labelledby={`f${g.ch}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-[3px] pb-2" style={{ borderColor: chInk(g.ch) }}>

@@ -82,7 +82,7 @@ export default function Bit() {
   if (fase === 'intro')
     return (
       <Intro title="Interruttori" ink={INK} art={<FormatArt id="bit" play />} onStart={via}>
-        Ogni interruttore vale una potenza di 2. Accendi quelli giusti finché la somma fa il numero scritto in alto, prima che finiscano i novanta secondi. Più avanti arrivano le cifre dopo la virgola, poi i valori sopra agli interruttori spariscono.
+        Ogni interruttore vale una potenza di 2. Accendi quelli che sommati fanno il numero in alto, in novanta secondi.
       </Intro>
     )
   if (fase === 'fine' || !b)

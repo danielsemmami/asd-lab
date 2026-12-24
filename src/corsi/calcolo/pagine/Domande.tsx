@@ -69,9 +69,7 @@ export default function Domande() {
   const n = conta(scelte)
   return (
     <div>
-      <Testata titolo="Domande d’esame" oggetto="tocco" frasi={['Prima di guardare le tre risposte, prova a dire la tua.', 'Nessuna delle altre a volte è quella giusta. Non scartarla per abitudine.', 'Quelle sbagliate tornano domani, quelle sapute fra qualche giorno.']}>
-        {QUESITI.length} domande a tre risposte, come nella prova vera. Ne fai dieci alla volta e l’app si ricorda quali sbagli.
-      </Testata>
+      <Testata titolo="Domande d’esame" />
 
       <section className="mt-7 rounded-(--radius-scheda) border-[1.5px] border-line bg-white p-5 sm:p-7" aria-labelledby="stato-domande">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
@@ -116,7 +114,7 @@ export default function Domande() {
 function Elenco({ lista, apri, oggi }: { lista: Quesito[]; apri: (q: Quesito) => void; oggi: string }) {
   const { p } = useProgress()
   const [quante, setQuante] = useState(15)
-  if (!lista.length) return <p className="mt-6 text-[17px]">Qui non c’è niente. Vuol dire che le hai già viste, oppure che non ne hai sbagliata nessuna.</p>
+  if (!lista.length) return <p className="mt-6 text-[17px]">Nessuna domanda qui.</p>
   return (
     <>
       <ul className="mt-5 border-t border-line">
@@ -224,7 +222,7 @@ function Fine({ domande, esiti, chiudi, ancora }: { domande: Quesito[]; esiti: b
   return (
     <div className="mx-auto max-w-3xl" ref={box}>
       <h1 className="font-display text-[clamp(32px,6vw,52px)] font-semibold leading-[1.08]">{giuste} giuste su {domande.length}</h1>
-      <p className="mt-2 text-[17px]">{male.length ? `${male.length === 1 ? 'Quella sbagliata torna' : 'Quelle sbagliate tornano'} domani. Intanto riguardale con calma.` : 'Nessun errore. Torneranno fra qualche giorno, per vedere se te le ricordi ancora.'}</p>
+      <p className="mt-2 text-[17px]">{male.length ? `${male.length === 1 ? 'Quella sbagliata torna' : 'Quelle sbagliate tornano'} domani. ` : 'Nessun errore. Torneranno fra qualche giorno.'}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button type="button" autoFocus onClick={ancora} className="btn btn-pink"><RotateCcw size={18} /> Altre {GIRO}</button>
         <button type="button" onClick={chiudi} className="btn">Torna alle domande</button>

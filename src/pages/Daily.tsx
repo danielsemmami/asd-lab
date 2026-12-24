@@ -79,7 +79,7 @@ function Month({ day, onPick }: { day: string; onPick: (d: string) => void }) {
           )
         })}
       </div>
-      <p className="mt-3 text-[13px] leading-snug text-lead">Il giallo pieno segna i giorni che hai fatto in tempo, quello chiaro i giorni che hai recuperato dopo.</p>
+      <p className="mt-3 text-[13px] leading-snug text-lead">Giallo pieno se fatti in giornata, chiaro se recuperati dopo.</p>
     </section>
   )
 }
@@ -203,7 +203,7 @@ export default function Daily() {
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div className="min-w-0 flex-1 basis-full lg:basis-[480px]">
           <Testata titolo={isToday ? 'Esercizi di oggi' : cap(fmtDay(d, { day: 'numeric', month: 'long' }))}>
-        {isToday ? `${cap(fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' }))}. Sei esercizi da sei argomenti diversi, gli stessi per tutti. Prenditi il tempo che ti serve.` : 'Questi sono di un altro giorno. '}
+        {isToday ? `${cap(fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' }))}` : 'Questi sono di un altro giorno. '}
             {!isToday && (
               <button onClick={() => setSp({})} className="font-semibold text-ink underline decoration-pink decoration-2 underline-offset-4">
                 Torna a quelli di oggi

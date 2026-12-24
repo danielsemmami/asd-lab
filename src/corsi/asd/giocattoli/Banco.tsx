@@ -61,12 +61,12 @@ export function Tavolo({ id, titolo: H = 'h3' }: { id: GiocoId; titolo?: 'h2' | 
       <div className="relative z-10 flex flex-col gap-4 bg-white/45 px-4 py-4 sm:px-7 md:flex-row md:items-center">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <motion.span key={voce.u === 'calma' ? 'calma' : voce.n} animate={fermo || voce.u === 'calma' ? undefined : voce.u === 'felice' ? { scale: [1, 1.14, 1] } : { x: [0, -5, 5, 0] }} transition={{ duration: 0.6 }} className="block w-[46px] shrink-0 sm:w-[54px]">
-            <SegnoGuida umore={voce.u} className="block w-full" />
+            <SegnoGuida umore={voce.u} passo={voce.n} className="block w-full" />
           </motion.span>
           <div className="min-h-[52px] min-w-0 flex-1 content-center" role="status">
             <AnimatePresence mode="wait" initial={false}>
               <motion.p key={voce.n} initial={fermo ? false : { opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.13 }} className={`w-fit max-w-[62ch] origin-bottom-left rounded-2xl rounded-bl-sm px-4 py-2.5 text-[16px] font-medium leading-snug ${vinta ? 'bg-pine text-white' : 'bg-white'}`}>
-                {voce.n ? voce.t : 'Fai la tua prima mossa. Se ti blocchi, chiedimi un consiglio.'}
+                {voce.n ? voce.t : 'Fai la prima mossa.'}
               </motion.p>
             </AnimatePresence>
           </div>

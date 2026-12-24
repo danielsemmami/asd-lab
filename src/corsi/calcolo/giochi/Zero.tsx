@@ -132,7 +132,7 @@ export default function Zero() {
   if (n < 0)
     return (
       <Intro title="Caccia allo zero" ink={INK} art={<FormatArt id="zero" play />} onStart={via}>
-        Da qualche parte sull’asse la funzione passa per lo zero, ma la curva non si vede. A ogni prova scopri quanto vale in quel punto. La bisezione taglia sempre a metà, tu puoi fare di meglio guardando quanto sono alte le colonnine.
+        La curva è nascosta. Tocca l’asse, guarda quanto vale lì e trova lo zero in meno tentativi della bisezione.
       </Intro>
     )
   if (n >= GIRI) {

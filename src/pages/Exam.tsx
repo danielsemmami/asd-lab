@@ -68,9 +68,7 @@ function Exam() {
       <div className="mx-auto max-w-4xl">
         {corso.scritto && <Link to="/esame" className="link mb-3 inline-flex min-h-11 items-center gap-1.5 text-[16px]"><ArrowLeft size={17} aria-hidden /> Prova d’esame</Link>}
         <header className="rounded-(--radius-scheda) bg-(--t-verde) p-6 sm:p-8">
-          <Testata titolo={corso.esame.titolo ?? 'Prova d’esame'} oggetto="tocco" frasi={['Leggi tutte le domande prima di cominciare. Parti da quella più facile.', 'Se ti blocchi per cinque minuti, passa oltre e torna dopo.', 'Tieni gli ultimi minuti per ricontrollare i conti.']}>
-        {corso.esame.intro}
-      </Testata>
+          <Testata titolo={corso.esame.titolo ?? 'Prova d’esame'}>{corso.esame.intro}</Testata>
         </header>
         <div className="paper-flat mt-6 flex flex-col gap-6 p-6">
           <fieldset>
@@ -106,7 +104,6 @@ function Exam() {
         {corso.esame.compiti && (
           <section className="mt-10" aria-labelledby="compiti">
             <h2 id="compiti" className="font-display text-2xl font-semibold">Prove già pronte</h2>
-            <p className="mt-1 max-w-[62ch] text-[16.5px] text-ink-soft">Sono sempre le stesse, così puoi rifarne una dopo qualche giorno e vedere quanto sei migliorato.</p>
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {corso.esame.compiti.map((c) => (
                 <li key={c.id}>
@@ -167,7 +164,7 @@ function Exam() {
             <div className="mt-1 text-sm font-semibold text-ink-soft">{score} giuste su {qs.length}</div>
           </div>
           <div>
-            <p className="text-[17px] font-medium">{vote >= 27 ? 'Molto bene. Dai un’occhiata agli errori qui sotto e sei a posto.' : vote >= 18 ? 'Ci sei. Guarda dove hai perso qualche punto e torna su quei capitoli.' : `Ci vuole ancora un po’. Riparti dai capitoli con più errori e rifai i loro ${corso.parole.algoritmi} un passo alla volta.`}</p>
+            <p className="text-[17px] font-medium">{vote >= 27 ? 'Molto bene.' : vote >= 18 ? 'Superata.' : `Non ancora. Riparti dai capitoli con più errori.`}</p>
             <h2 className="mt-4 text-sm font-semibold text-lead">Giuste per capitolo</h2>
             <div className="mt-2 flex flex-col gap-1.5" role="table" aria-label="Risultati per capitolo">
               {rows.map(([c, r]) => (

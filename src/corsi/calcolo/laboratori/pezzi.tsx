@@ -1,7 +1,7 @@
 import { ImageUp, RotateCcw } from 'lucide-react'
 import { useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { inline } from '../../../components/Md'
-import { M } from '../../../components/Tex'
+import { ConNome, M } from '../../../components/Tex'
 import { provaFormula, type Formula, type Var } from '../num/espressione'
 import type { Mat } from '../num/matrici'
 import { QUADRI, quadro } from '../num/quadri'
@@ -63,7 +63,9 @@ export function CampoFunzione({ nome, stato, esempi, onScelta }: { nome: string;
   return (
     <div>
       <label htmlFor={id} className="flex items-baseline gap-2 text-[16px] font-semibold">
-        <M>{nome}</M>
+        <ConNome s={`$${nome}$`}>
+          <M>{nome}</M>
+        </ConNome>
       </label>
       <input id={id} value={stato.testo} onChange={(e) => stato.setTesto(e.target.value)} maxLength={120} autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-invalid={!!stato.errore} aria-describedby={`${id}-e`} className={`field mt-1 w-full text-[17px] ${stato.errore ? '!border-red' : ''}`} style={{ fontFamily: 'var(--font-mono)' }} />
       <p id={`${id}-e`} aria-live="polite" className={`mt-1.5 min-h-[1.6em] text-[15.5px] ${stato.errore ? 'font-medium text-red' : ''}`}>
@@ -82,7 +84,9 @@ export function CampoFunzione({ nome, stato, esempi, onScelta }: { nome: string;
               aria-pressed={stato.testo === e.s}
               className="chip !px-3 !py-1.5 text-[15px]"
             >
-              <M>{provaFormula(e.s, ['x', 'y', 't']).ok!.tex}</M>
+              <ConNome s={`$${provaFormula(e.s, ['x', 'y', 't']).ok!.tex}$`}>
+                <M>{provaFormula(e.s, ['x', 'y', 't']).ok!.tex}</M>
+              </ConNome>
             </button>
           ))}
         </div>

@@ -308,7 +308,7 @@ export default function AlgorithmPage() {
           {mode === 'try' && (
             <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className={`mb-4 flex max-w-[80ch] items-start gap-2 rounded-2xl border-[1.5px] border-line bg-yellow-soft px-4 py-2.5 text-[15px] font-medium ${tried ? 'max-md:hidden' : ''}`}>
               <Hand size={18} className="mt-0.5 shrink-0" />
-              <span>L'animazione si ferma {asks ? `${asks} volte` : 'nei punti chiave'} e ti chiede cosa succede dopo. Tocca l’elemento giusto oppure scrivi la risposta. Se sbagli non perdi niente, puoi riprovare quante volte vuoi.</span>
+              <span>L’animazione si ferma {asks ? `${asks} volte` : 'nei punti chiave'}. Tocca l’elemento giusto o scrivi la risposta.</span>
             </motion.p>
           )}
           <Player key={`${algo.id}-${mode}`} frames={frames} pseudo={pseudo} mode={mode} onAnswer={(ok, first) => record(`algo:${algo.id}`, ok && first, 6, algo.chapter)} sotto={dati} />

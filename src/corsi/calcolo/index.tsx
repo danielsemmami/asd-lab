@@ -59,7 +59,7 @@ export const calcolo: Corso = {
     minuti: 40,
     scelteQuante: [10, 20, 30],
     scelteMinuti: [20, 40, 60, 90],
-    intro: 'Venti domande a tre risposte, una sola giusta. Dentro ci sono teoria, conti brevi e righe di Python da leggere. Alla fine trovi le spiegazioni, un voto e i capitoli da rivedere.',
+    intro: 'Domande a tre risposte, una sola giusta.',
     compiti: [...PROVE_APPUNTI.map(prova('simulazione', 'Simulazione', 'su tutto il programma')), ...PROVE.map(prova('compito', 'Compito', 'con teoria, conti e codice'))],
     componi,
   },

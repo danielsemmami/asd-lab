@@ -112,9 +112,9 @@ export function StackGame() {
     return (
       <Intro title="La pila" ink={VIOLET} art={<FormatArt id="pila" play />} onStart={start} cta="Comincia">
         <p>
-          Parti con {START} fogli. Ogni risposta giusta ne aggiunge qualcuno, da uno a tre secondo la difficoltà, e un errore ne toglie {POP}. Vai avanti finché resta almeno un foglio e guarda a che altezza arrivi.
+          Parti con {START} fogli. Una risposta giusta ne aggiunge da uno a tre, un errore ne toglie {POP}.
         </p>
-        <p className="mt-2">Più sali, più gli esercizi diventano difficili. Non c’è fretta, il tempo non conta.</p>
+        <p className="mt-2">Più sali, più è difficile. Il tempo non conta.</p>
       </Intro>
     )
   if (phase === 'over') return <GameOver game="pila" score={peak} unit={peak === 1 ? 'foglio' : 'fogli'} onAgain={start} detail={`${stats.ok} risposte giuste su ${stats.n}.`} xp={peak} again="Ricomincia la pila" />

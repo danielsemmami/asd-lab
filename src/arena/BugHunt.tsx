@@ -118,7 +118,7 @@ export function BugHunt() {
   if (phase === 'intro')
     return (
       <Intro title="Caccia al bug" ink={RED} art={<FormatArt id="bug" play />} onStart={start} cta="Comincia">
-        <p>Ti aspettano otto algoritmi, e in ognuno si è nascosta una riga sbagliata. Tocca la riga che non ti convince e scegli come sistemarla. Hai tre tentativi da sprecare.</p>
+        <p>Otto algoritmi, ognuno con una riga sbagliata. Toccala e scegli come correggerla. Puoi sbagliare tre volte.</p>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Argomento">
           {aree().map((a) => (
             <button key={a.id} className="chip" aria-pressed={area === a.id} onClick={() => setArea(a.id)}>

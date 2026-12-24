@@ -1,3 +1,4 @@
+import { ConNome } from '../components/Tex'
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { inline } from '../components/Md'
 
@@ -59,7 +60,7 @@ export function Pick<T extends string | number>({ value, options, onChange, labe
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => (
         <button key={String(o.id)} role="radio" aria-checked={value === o.id} onClick={() => onChange(o.id)} className={`rounded-xl border-[1.5px] border-line px-3 py-1.5 text-[15.5px] font-semibold transition ${value === o.id ? 'bg-pine text-white' : 'bg-white hover:bg-paper'}`}>
-          {inline(o.label, '', false)}
+          <ConNome s={o.label}>{inline(o.label, '', false)}</ConNome>
         </button>
       ))}
     </div>

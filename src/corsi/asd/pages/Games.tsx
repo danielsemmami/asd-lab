@@ -101,7 +101,7 @@ function Lampo() {
   if (phase === 'intro')
     return (
       <Intro title="Complessità lampo" ink={ink} art={<FormatArt id="lampo" play />} onStart={start}>
-        Compare il nome di un algoritmo, con il caso ottimo, medio o pessimo, e tu scegli quanto costa. Hai un minuto. Da tastiera puoi usare i tasti da 1 a 4, e se ne indovini tante di fila valgono di più.
+        Scegli il costo dell’algoritmo che compare. Hai un minuto, e le risposte di fila valgono di più.
       </Intro>
     )
   if (phase === 'over') return <GameOver game="lampo" unit="punti" score={score} onAgain={start} detail={`${stats.ok} giuste su ${stats.n}`} />
@@ -195,7 +195,7 @@ function Indovina() {
   if (phase === 'intro')
     return (
       <Intro title="Indovina l’ordinamento" ink={ink} art={<FormatArt id="indovina" play />} onStart={start}>
-        Guarda le barre che si spostano e prova a capire chi le sta ordinando. Il giallo è un confronto, il rosa una scrittura, il verde un elemento già al suo posto e il viola il pivot. Un aiuto per cominciare. SelectionSort sistema un elemento alla volta da sinistra, HeapSort da destra e MergeSort lavora a blocchi.
+        Chi sta ordinando queste barre? Giallo è un confronto, rosa una scrittura, verde un elemento a posto, viola il pivot.
       </Intro>
     )
   if (phase === 'over')

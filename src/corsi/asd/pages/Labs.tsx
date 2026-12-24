@@ -10,11 +10,11 @@ import { medio } from '../../../lib/palette'
 import { useProgress } from '../../../lib/progress'
 
 export const LABS = [
-  { id: 'grafi', name: 'Disegna un grafo', ink: '#4fc0b5', icon: Network, ch: '11–14', desc: 'Metti dei punti sul foglio, collegali con il dito o con il mouse e scegli un algoritmo da far partire. Lo guardi mentre esplora il tuo disegno, oppure indovini tu la prossima mossa.', el: <GraphLab /> },
-  { id: 'strutture', name: 'Costruisci un albero', ink: '#7550cf', icon: Binary, ch: '5, 6, 8, 9', desc: 'Aggiungi un numero, cercalo, toglilo e guarda come si riorganizza l’albero. Ci sono i BST, gli AVL, gli heap e gli insiemi di Union-Find, e ogni passo è spiegato.', el: <StructLab /> },
-  { id: 'gara', name: 'Gara degli ordinamenti', ink: '#ee829c', icon: Timer, ch: '3', desc: 'Sei algoritmi partono insieme con gli stessi numeri da ordinare. Guarda chi arriva prima, poi cambia i numeri e scopri che a volte vince un altro.', el: <SortRace /> },
-  { id: 'pivot', name: 'Il pivot di QuickSort', ink: '#f29c55', icon: Shuffle, ch: '3', desc: 'QuickSort divide i numeri intorno a uno di loro, il pivot. Prova a sceglierlo in modi diversi e guarda quanto lavoro si risparmia, o quanto se ne aggiunge.', el: <PivotLab /> },
-  { id: 'hash', name: 'Riempi una tabella hash', ink: '#d03a28', icon: Hash, ch: '7', desc: 'Finché c’è spazio ogni chiave trova subito il suo posto. Aggiungine ancora e guarda dove cominciano ad accumularsi e quanto si allunga la ricerca.', el: <HashLab /> },
+  { id: 'grafi', name: 'Disegna un grafo', ink: '#4fc0b5', icon: Network, ch: '11–14', desc: 'Disegna un grafo e fai partire un algoritmo.', el: <GraphLab /> },
+  { id: 'strutture', name: 'Costruisci un albero', ink: '#7550cf', icon: Binary, ch: '5, 6, 8, 9', desc: 'BST, AVL, heap e Union-Find, un’operazione alla volta.', el: <StructLab /> },
+  { id: 'gara', name: 'Gara degli ordinamenti', ink: '#ee829c', icon: Timer, ch: '3', desc: 'Sei algoritmi, gli stessi numeri. Chi arriva prima?', el: <SortRace /> },
+  { id: 'pivot', name: 'Il pivot di QuickSort', ink: '#f29c55', icon: Shuffle, ch: '3', desc: 'Quanto conta scegliere bene il pivot di QuickSort.', el: <PivotLab /> },
+  { id: 'hash', name: 'Riempi una tabella hash', ink: '#d03a28', icon: Hash, ch: '7', desc: 'Riempi la tabella e guarda dove si accumulano le chiavi.', el: <HashLab /> },
 ]
 
 export default function Labs() {
@@ -47,9 +47,7 @@ export default function Labs() {
 
   return (
     <div>
-      <Testata titolo="Laboratori" oggetto="ampolla" frasi={['Qui non si rompe niente. Prova anche i valori assurdi.', 'Prima di premere, indovina cosa succederà. Poi guarda se avevi ragione.', 'La gara degli ordinamenti con i numeri già in ordine riserva sorprese.']}>
-        Qui non ci sono domande né punteggi. Metti i numeri che vuoi, sposta un cursore e guarda cosa cambia.
-      </Testata>
+      <Testata titolo="Laboratori" />
       <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
         {LABS.map((l, i) => {
           const visited = (p.flags[`lab:${l.id}`] ?? 0) > 0

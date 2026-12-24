@@ -32,12 +32,14 @@ export function corsoDaIndirizzo(): string | null {
   window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/${altro}${primo ? via : '/'}`)
   return altro
 }
-/** Veste la pagina con i colori e i caratteri di un corso, o con quelli dell'ingresso. */
-export function vesti(id: string | null) {
+/** Veste la pagina con i colori e i caratteri di un corso, o con quelli dell'ingresso. La barra del telefono prende il colore che ha sotto. */
+export function vesti(id: string | null, barra = '#ffffff') {
   const c = id ? schedaDi(id) : undefined
-  if (c) document.documentElement.dataset.corso = c.id
-  else delete document.documentElement.dataset.corso
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c?.colori.fondo ?? '#f5f7fa')
+  const pagina = document.documentElement
+  if (c) pagina.dataset.corso = c.id
+  else delete pagina.dataset.corso
+  const colore = c ? getComputedStyle(pagina).getPropertyValue('--color-paper').trim() : barra
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colore)
   document.title = c ? `${c.nome}, Mathsterclass` : 'Mathsterclass'
 }
 export const vaiAlCorso = (id: string, dove = '/') => {

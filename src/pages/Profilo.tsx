@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Flame } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
-import { Avatar, curvaDi } from '../components/Avatar'
+import { Avatar } from '../components/Avatar'
 import { corso } from '../corsi/attivo'
 import { useAccount } from '../lib/account'
 import { useProgress } from '../lib/progress'
@@ -21,7 +21,6 @@ export default function Profilo() {
   const [sp, setSp] = useSearchParams()
   const vista = VISTE.find((v) => v.id === sp.get('vista'))?.id ?? 'progressi'
   if (!conto) return null
-  const c = curvaDi(conto.nome)
   const pct = Math.min(100, Math.round(((xpTotali - level.from) / (level.to - level.from)) * 100))
   return (
     <div>
@@ -29,9 +28,6 @@ export default function Profilo() {
         <Avatar nome={conto.nome} size={136} className="h-[92px] w-[92px] sm:h-[136px] sm:w-[136px]" />
         <div className="min-w-0">
           <h1 className="font-display font-semibold leading-[1.08] [overflow-wrap:anywhere]" style={{ fontSize: `clamp(17px, calc((100vw - 188px) / ${(conto.nome.length * 0.71).toFixed(2)}), 54px)` }}>{conto.nome}</h1>
-          <p className="mt-1.5 text-[16px] sm:text-[17px]">
-            Il ritratto è la curva del tuo nome, con {c.a} {c.a === 1 ? 'oscillazione' : 'oscillazioni'} in orizzontale e {c.b} in verticale.
-          </p>
         </div>
         <div className="col-span-2 flex flex-wrap items-end gap-x-10 gap-y-4">
           <div className="min-w-0 flex-1 basis-72">

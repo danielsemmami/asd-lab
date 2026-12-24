@@ -29,42 +29,43 @@ export default function Scelta() {
         <Logo size={40} />
         <span className="marca text-[24px]">Mathsterclass</span>
         <span className="ml-auto flex min-w-0 items-center gap-2.5 font-semibold">
-          <span className="truncate">{conto?.nome}</span>
+          <span className="truncate max-sm:sr-only">{conto?.nome}</span>
           <Avatar nome={conto?.nome ?? ''} size={40} />
         </span>
       </header>
-      <h1 className="mt-12 font-display text-[clamp(34px,6vw,64px)] font-semibold leading-[1.05]">Cosa studi adesso?</h1>
-      <p className="mt-3 max-w-[56ch] text-[18px] text-ink-soft">Ogni corso tiene i suoi progressi per conto proprio, e i punti si sommano nel tuo profilo. Puoi cambiare quando vuoi.</p>
-      <div role="radiogroup" aria-label="Corsi" className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-        {CORSI.map((c) => {
-          const on = id === c.id
-          return (
-            <motion.button key={c.id} role="radio" aria-checked={on} onClick={() => setId(c.id)} whileHover={fermo ? undefined : { y: -4 }} className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-white text-left ${on ? 'border-ink outline-3 outline-offset-2 outline-ink' : 'border-line'}`}>
-              <c.figura className="h-44 w-full sm:h-52" />
-              <span className="flex flex-1 flex-col p-5 sm:p-6">
-                <span className="font-display text-[26px] font-semibold leading-tight">{c.nome}</span>
-                <span className="mt-2 flex-1 text-[16.5px] leading-snug text-ink-soft">{c.descrizione}</span>
-                <span className="mt-4 text-[15px] font-semibold">{c.capitoli} capitoli</span>
-              </span>
-            </motion.button>
-          )
-        })}
-      </div>
-      <form
-        className="mt-8 flex flex-wrap items-end gap-x-5 gap-y-4"
-        onSubmit={(e) => {
-          e.preventDefault()
-          via()
-        }}
-      >
-        <label className="text-[16px] font-semibold">
-          Quando hai l’esame? <span className="font-normal text-ink-soft">Se non lo sai, lascia vuoto.</span>
-          <input type="date" value={data} min={min} onChange={(e) => setData(e.target.value)} className="field mt-1.5 block w-full max-w-64 !text-[17px]" aria-invalid={!dataOk} />
-        </label>
-        <button disabled={!scelto || !dataOk} className="btn btn-ink !px-7 !py-3 text-[18px]">
-          {scelto ? `Comincia ${scelto.breve}` : 'Scegli un corso'}
-        </button>
-      </form>
+      <main>
+        <h1 className="mt-12 font-display text-[clamp(34px,6vw,64px)] font-semibold leading-[1.05]">Cosa studi adesso?</h1>
+        <div role="radiogroup" aria-label="Corsi" className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {CORSI.map((c) => {
+            const on = id === c.id
+            return (
+              <motion.button key={c.id} role="radio" aria-checked={on} onClick={() => setId(c.id)} whileHover={fermo ? undefined : { y: -4 }} className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-white text-left ${on ? 'border-ink outline-3 outline-offset-2 outline-ink' : 'border-line'}`}>
+                <c.figura className="h-44 w-full sm:h-52" />
+                <span className="flex flex-1 flex-col p-5 sm:p-6">
+                  <span className="font-display text-[26px] font-semibold leading-tight">{c.nome}</span>
+                  <span className="mt-2 flex-1 text-[16.5px] leading-snug text-ink-soft">{c.descrizione}</span>
+                  <span className="mt-4 text-[15px] font-semibold">{c.capitoli} capitoli</span>
+                </span>
+              </motion.button>
+            )
+          })}
+        </div>
+        <form
+          className="mt-8 flex flex-wrap items-end gap-x-5 gap-y-4"
+          onSubmit={(e) => {
+            e.preventDefault()
+            via()
+          }}
+        >
+          <label className="text-[16px] font-semibold">
+            Quando hai l’esame? <span className="font-normal text-ink-soft">Se non lo sai, lascia vuoto.</span>
+            <input type="date" value={data} min={min} onChange={(e) => setData(e.target.value)} className="field mt-1.5 block w-full max-w-64 !text-[17px]" aria-invalid={!dataOk} />
+          </label>
+          <button disabled={!scelto || !dataOk} className="btn btn-ink !px-7 !py-3 text-[18px]">
+            {scelto ? `Comincia ${scelto.breve}` : 'Scegli un corso'}
+          </button>
+        </form>
+      </main>
     </div>
   )
 }

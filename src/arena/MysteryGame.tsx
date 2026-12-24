@@ -104,7 +104,7 @@ export function MysteryGame() {
                         <Md text={c} className="[&_p]:!m-0" />
                       </motion.div>
                     ) : (
-                      <span className="flex-1" aria-label="Indizio coperto">
+                      <span className="flex-1" role="img" aria-label="Indizio coperto">
                         <span className="block h-3.5 rounded bg-paper-deep" style={{ width: `${62 + ((i * 37) % 30)}%` }} />
                         <span className="mt-2 block h-3.5 rounded bg-paper-deep" style={{ width: `${30 + ((i * 23) % 40)}%` }} />
                       </span>

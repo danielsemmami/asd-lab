@@ -28,9 +28,7 @@ export default function Algorithms() {
   const lista = algorithms.filter((a) => (!cap || a.chapter === cap) && semplice(`${a.name} ${a.blurb}`).includes(semplice(cerca.trim())))
   return (
     <div>
-      <Testata titolo="Algoritmi" oggetto="lente" frasi={['Prima gioca, poi guarda come se la cava l’algoritmo. Di solito fa la tua stessa mossa, solo che non sbaglia mai.', 'Ogni disegno qui sotto si muove davvero. Passaci sopra e va più veloce.', 'Se uno ti piace aprilo, puoi cambiare i numeri e rifarlo a mano.']}>
-        Qui si tocca tutto. Comincia da un giochino, oppure scendi e apri un algoritmo per vederlo lavorare e rifarlo a mano.
-      </Testata>
+      <Testata titolo="Algoritmi" />
 
       <section className="mt-7" aria-label="Giochini">
         <Banco scelto={gioco && giocoById[gioco] ? gioco : 'fila'} scegli={(id) => setParams({ gioco: id }, { replace: true })} titolo="h2" />
@@ -62,7 +60,7 @@ export default function Algorithms() {
             ))}
           </ul>
         ) : (
-          <p className="mt-6 text-[17px] text-ink-soft">Non ne trovo nessuno con questo nome. Prova con una parola più corta.</p>
+          <p className="mt-6 text-[17px] text-ink-soft">Nessuno con questo nome.</p>
         )}
       </section>
 
@@ -70,7 +68,6 @@ export default function Algorithms() {
         <h2 id="costruisci" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">
           Costruiscili da te
         </h2>
-        <p className="mt-2 max-w-[60ch] text-[17px] text-ink-soft">Disegni il tuo grafo o il tuo albero, poi gli fai girare sopra un algoritmo.</p>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5">
           {LABORATORI.map((l, i) => (
             <motion.li key={l.id} initial="rest" animate="rest" whileHover="hover" whileFocus="hover" className={i === 4 ? 'max-lg:col-span-2' : ''}>

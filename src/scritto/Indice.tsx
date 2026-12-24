@@ -64,13 +64,11 @@ export function IndiceScritto({ s }: { s: Scritto }) {
   const fatti = s.famiglie.reduce((t, f) => t + svolte(p, f), 0)
   return (
     <div>
-      <Testata titolo="Esercizi d’esame">
-        Il compito ha sempre quattro esercizi, uno per tipo e in quest’ordine. Qui trovi gli argomenti usciti nelle ultime {s.prove.length} prove. I dati cambiano ogni volta, e ti puoi correggere un passo dopo l’altro.
-      </Testata>
-      <div className="mt-6 flex flex-wrap gap-3">
+      <Testata titolo="Esercizi d’esame">Gli argomenti usciti nelle ultime {s.prove.length} prove, nell’ordine del compito.</Testata>
+      <div className="tasti mt-6">
         <button type="button" onClick={unoACaso} className="btn btn-ink"><Shuffle size={18} aria-hidden /> Uno a caso</button>
-        <Link to="/esame" className="btn"><GraduationCap size={18} aria-hidden /> Prova d’esame intera</Link>
-        <Link to="/esercizi?vista=brevi" className="btn"><Dumbbell size={18} aria-hidden /> Esercizi brevi per capitolo</Link>
+        <Link to="/esame" className="btn"><GraduationCap size={18} aria-hidden /> Prova intera</Link>
+        <Link to="/esercizi?vista=brevi" className="btn"><Dumbbell size={18} aria-hidden /> Esercizi brevi</Link>
       </div>
       {fatti > 0 && <p className="mt-4 text-[16.5px] font-medium">Ne hai svolti {fatti} su {tot}, con almeno 5 punti su 8.</p>}
       {s.tipi.map((t) => {

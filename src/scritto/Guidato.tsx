@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Check, Eye, FileText, Lightbulb, ListChecks } from 'lucide-react'
+import { Check, ChevronDown, Eye, FileText, Lightbulb, ListChecks } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { celebrate, bus } from '../lib/bus'
 import { chInk, chOnInk, chVars } from '../lib/palette'
@@ -29,9 +29,10 @@ export function Consegna({ s, fam, tipo, numero, senzaTitolo, titolo: H = 'h2' }
 
 export function Svolto({ s, aperto = true }: { s: Svolgimento; aperto?: boolean }) {
   return (
-    <details open={aperto} className="paper overflow-hidden">
+    <details open={aperto} className="paper group overflow-hidden">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-2.5 px-4 py-3 font-display text-[21px] font-semibold sm:px-6 [&::-webkit-details-marker]:hidden">
-        <FileText size={21} aria-hidden /> Come si scrive sul foglio
+        <FileText size={21} aria-hidden /> <span className="flex-1">Come si scrive sul foglio</span>
+        <ChevronDown size={21} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden />
       </summary>
       <div className="border-t border-line px-4 py-5 sm:px-6"><Svolgi t={s.soluzione} /></div>
     </details>
@@ -217,7 +218,7 @@ export function Guidato({ s, fam, tipo, l, setL, onFine, dopo }: Props) {
         ) : !l.visto ? (
           <div className="paper p-5 sm:p-6">
             <h2 className="font-display text-[21px] font-semibold">Prendi un foglio</h2>
-            <p className="mt-1.5 max-w-[58ch] text-[17px] leading-relaxed">All’esame avrai solo la consegna, quindi prova così. Scrivi la soluzione completa, poi confrontala con lo svolgimento.</p>
+            <p className="mt-1.5 max-w-[58ch] text-[17px] leading-relaxed">Scrivi la soluzione su un foglio, poi confrontala con lo svolgimento.</p>
             <button type="button" onClick={() => setL((q) => ({ ...q, visto: true }))} className="btn btn-ink mt-4 !whitespace-normal"><Eye size={18} aria-hidden /> Ho finito, mostra lo svolgimento</button>
           </div>
         ) : (
@@ -231,7 +232,7 @@ export function Guidato({ s, fam, tipo, l, setL, onFine, dopo }: Props) {
           <>
             <div ref={fondo} tabIndex={-1} className="paper p-5 outline-none sm:p-6">
               <h2 className="font-display text-[clamp(26px,5vw,34px)] font-semibold leading-tight">{punti(presi)} punti su 8</h2>
-              <p className="mt-1 text-[16.5px]">{presi >= 7 ? 'All’esame sarebbe un esercizio pieno.' : presi >= 5 ? 'Buono. Rifanne uno dello stesso tipo e guarda se migliora.' : 'Leggi lo svolgimento con calma, poi rifallo con altri dati.'}</p>
+              <p className="mt-1 text-[16.5px]">{presi >= 7 ? 'All’esame sarebbe un esercizio pieno.' : presi >= 5 ? 'Buono.' : 'Leggi lo svolgimento, poi rifallo con altri dati.'}</p>
               <div className="mt-4 flex flex-wrap gap-2.5">{dopo}</div>
             </div>
             {!l.carta && <Svolto s={s} />}

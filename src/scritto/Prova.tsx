@@ -94,19 +94,17 @@ function Inizio({ s, comincia }: { s: Scritto; comincia: (carta: boolean, orolog
   return (
     <div className="mx-auto max-w-4xl">
       <header className="rounded-(--radius-scheda) bg-(--t-verde) p-6 sm:p-8">
-        <Testata titolo="Prova d’esame" oggetto="tocco" frasi={['Leggi tutte e quattro le consegne prima di cominciare. Parti da quella che sai fare meglio.', 'Se ti blocchi per dieci minuti, passa oltre e torna dopo.', 'Tieni gli ultimi minuti per ricontrollare i costi e i casi di base.']}>
-          Quattro esercizi in due ore, dello stesso tipo e nello stesso ordine di quelli del compito. Ognuno vale {PUNTI_SCRITTO / 4} punti, e da 31 in su è 30 e lode.
-        </Testata>
+        <Testata titolo="Prova d’esame">Quattro esercizi in due ore, come nel compito. Ognuno vale {PUNTI_SCRITTO / 4} punti.</Testata>
       </header>
       <div className="paper-flat mt-6 flex flex-col gap-6 p-5 sm:p-6">
-        <Scelte nome="Come vuoi farla" v={carta} cambia={setCarta} voci={[{ v: false, nome: 'Qui, un passo alla volta', nota: 'Rispondi ai passi di ogni esercizio. La correzione arriva solo alla consegna.', I: ListChecks }, { v: true, nome: 'Su un foglio', nota: 'Vedi solo le consegne, come in aula. Alla fine ti correggi con gli svolgimenti.', I: FileText }]} />
-        <Scelte nome="Tempo" v={orologio} cambia={setOrologio} voci={[{ v: true, nome: `${s.minuti} minuti`, nota: 'Come all’esame. Quando finisce il tempo la prova si consegna da sola.', I: Clock }, { v: false, nome: 'Senza orologio', nota: 'Per le prime volte, quando serve calma.', I: SkipForward }]} />
+        <Scelte nome="Come vuoi farla" v={carta} cambia={setCarta} voci={[{ v: false, nome: 'Qui, un passo alla volta', nota: 'La correzione arriva alla consegna.', I: ListChecks }, { v: true, nome: 'Su un foglio', nota: 'Ti correggi alla fine con gli svolgimenti.', I: FileText }]} />
+        <Scelte nome="Tempo" v={orologio} cambia={setOrologio} voci={[{ v: true, nome: `${s.minuti} minuti`, nota: 'Allo scadere si consegna da sola.', I: Clock }, { v: false, nome: 'Senza orologio', nota: 'Senza limite di tempo.', I: SkipForward }]} />
         <button type="button" onClick={() => comincia(carta, orologio)} className="btn btn-ink self-start !px-6 !py-3 text-lg">Comincia una prova nuova</button>
       </div>
 
       <section className="mt-11" aria-labelledby="passate">
         <h2 id="passate" className="font-display text-[clamp(25px,3.4vw,33px)] font-semibold">Sul modello delle prove passate</h2>
-        <p className="mt-1.5 max-w-[66ch] text-[17px] leading-relaxed text-ink-soft">Hanno gli argomenti delle prove vere, con testi e dati nuovi. Ognuna resta sempre uguale, così puoi rifarla dopo qualche giorno e vedere quanto sei migliorato.</p>
+        <p className="mt-1.5 max-w-[66ch] text-[17px] leading-relaxed text-ink-soft">Stessi argomenti, con testi e dati nuovi.</p>
         {anni.map((a) => (
           <div key={a} className="mt-6">
             <h3 className="font-display text-[21px] font-semibold">{a}</h3>
@@ -185,7 +183,7 @@ function Compito({ s, e, numero, f, setF, avanti }: { s: Scritto; e: Scelta; num
           ))}
         </ol>
         {f.n < passi.length ? (
-          <p className="px-1 text-[15.5px] text-ink-soft">Dopo la conferma non si torna indietro, perché il passo seguente può contenere la risposta. Un errore non rovina i passi dopo.</p>
+          <p className="px-1 text-[15.5px] text-ink-soft">Dopo la conferma non si torna indietro.</p>
         ) : (
           <div className="paper flex flex-wrap items-center justify-between gap-3 p-5">
             <p className="text-[17px] font-medium">Hai finito l’esercizio {numero}.</p>
@@ -241,7 +239,7 @@ function InAula({ s, es, x, setX, consegna, lascia }: { s: Scritto; es: Scelta[]
       {x.carta ? (
         <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6">
           <h1 className="font-display text-[clamp(28px,4vw,38px)] font-semibold">Prova d’esame</h1>
-          <p className="senza-stampa -mt-3 text-[17px] leading-relaxed">Scrivi tutto su un foglio. Quando hai finito trovi gli svolgimenti e ti correggi da solo.</p>
+          <p className="senza-stampa -mt-3 text-[17px] leading-relaxed">Scrivi tutto su un foglio. Gli svolgimenti arrivano alla fine.</p>
           {es.map((e, k) => <Consegna key={k} s={e.s} fam={e.fam} tipo={s.tipi[k]} numero={k + 1} />)}
         </div>
       ) : (
@@ -288,7 +286,7 @@ function Correzione({ s, es, f, setF, salva, altra }: { s: Scritto; es: Scelta[]
           <p className="mt-1 text-[16.5px] font-medium">{punti(tot)} punti su {PUNTI_SCRITTO}</p>
         </div>
         <div className="min-w-0">
-          <p className="text-[17px] leading-relaxed">{f.prova.carta && !f.salvata ? 'Apri gli svolgimenti e segna che cosa c’era sul tuo foglio. Il voto si aggiorna da solo.' : v.v >= 27 ? 'Una prova molto buona. Guarda dove hai perso gli ultimi punti.' : v.v >= 18 ? 'La prova è passata. Rifai gli esercizi in cui hai perso più punti.' : 'Qui non basta ancora. Rileggi gli svolgimenti, poi rifai gli stessi esercizi con altri dati.'}</p>
+          <p className="text-[17px] leading-relaxed">{f.prova.carta && !f.salvata ? 'Apri gli svolgimenti e segna che cosa c’era sul tuo foglio. Il voto si aggiorna da solo.' : v.v >= 27 ? 'Molto buona.' : v.v >= 18 ? 'Passata.' : 'Non basta ancora. Rifai gli stessi esercizi con altri dati.'}</p>
           <ol className="mt-4 grid gap-3">
             {es.map((e, k) => (
               <li key={k} className="grid grid-cols-[minmax(0,1fr)_3.4rem] items-center gap-x-4 gap-y-1">

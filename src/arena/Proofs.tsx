@@ -39,7 +39,7 @@ export function Proofs() {
               Dimostrazioni a pezzi
             </h1>
             <p className="mt-3 max-w-[56ch] text-[16.5px] text-ink-soft">
-              Una dimostrazione è un ragionamento che va avanti un passo alla volta. Qui i passi sono mescolati, e qualcuno sembra vero ma nasconde un errore che si fa spesso. Ne hai ricostruite {solved} su {corso.proofs.length}.
+              Rimetti in ordine i passi e lascia fuori quelli falsi. Ne hai ricostruite {solved} su {corso.proofs.length}.
             </p>
           </div>
           <button onClick={() => open(makeRng().pick(solved < corso.proofs.length ? corso.proofs.filter((x) => !done(x.id)) : corso.proofs).id)} className="btn btn-ink">

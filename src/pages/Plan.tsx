@@ -46,7 +46,7 @@ function GiorniLiberi() {
       <legend className="text-[16px] font-semibold">Giorni in cui non studi</legend>
       <div className="mt-2 grid grid-cols-7 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
         {GIORNI.map(([n, nome]) => (
-          <button key={n} type="button" aria-pressed={g.includes(n)} aria-label={nome} onClick={() => cambia(n)} className={`min-h-11 rounded-(--radius-tasto) border-[1.5px] text-[15.5px] font-semibold sm:px-3 ${g.includes(n) ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-edge'}`}>
+          <button key={n} type="button" aria-pressed={g.includes(n)} onClick={() => cambia(n)} className={`min-h-11 rounded-(--radius-tasto) border-[1.5px] text-[15.5px] font-semibold sm:px-3 ${g.includes(n) ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-edge'}`}>
             <span className="sm:hidden">{nome.slice(0, 3)}</span>
             <span className="max-sm:hidden">{nome}</span>
           </button>
@@ -71,13 +71,13 @@ export default function Plan() {
     <div className="mx-auto max-w-5xl">
       <header className="grid grid-cols-1 items-end gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <Testata titolo={active ? leftText(left) : 'Piano di studio'} oggetto="calendario" frasi={['Poco ogni giorno è più facile di tanto tutto insieme.', 'Se salti un giorno, il piano si sistema da solo.', 'Lascia l’ultimo giorno per dormire.']}>
+          <Testata titolo={active ? leftText(left) : 'Piano di studio'}>
         {active
-              ? `L’esame è ${dt(p.esame, { weekday: 'long', day: 'numeric', month: 'long' })}. ${left > 0 ? `Ti bastano circa ${hours(avg)} ${liberi ? 'nei giorni in cui studi' : 'al giorno'}.` : ''}`
-              : 'Scegli il giorno dell’esame e troverai poche cose da fare ogni giorno. Prima le lezioni e gli esercizi, poi il ripasso, e verso la fine qualche prova completa.'}{' '}
-            {active && left > 0 && 'Se salti un giorno non succede niente, il piano si riorganizza da solo.'}
+              ? `L’esame è ${dt(p.esame, { weekday: 'long', day: 'numeric', month: 'long' })}. ${left > 0 ? `Circa ${hours(avg)} ${liberi ? 'nei giorni in cui studi' : 'al giorno'}.` : ''}`
+              : 'Scegli il giorno dell’esame.'}
+            
       </Testata>
-          {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È parecchio. Se non ci sta tutto, parti dagli esercizi e dalle prove d’esame.</p>}
+          {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È parecchio. Parti dagli esercizi e dalle prove d’esame.</p>}
         </div>
         <div className="flex flex-wrap items-end gap-3">
           <ExamDate key={p.esame} />

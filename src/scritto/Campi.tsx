@@ -1,3 +1,4 @@
+import { ConNome } from '../components/Tex'
 import { Check, X } from 'lucide-react'
 import { Fragment, useRef } from 'react'
 import { Md, inline } from '../components/Md'
@@ -37,7 +38,9 @@ function Scelta({ p, r, cambia, fermo, esito, mostra }: Props<'scelta'> | Props<
             <span className={`grid h-6 w-6 shrink-0 place-items-center border-[1.5px] border-edge bg-white text-[13px] font-semibold ${tante ? 'rounded-md' : 'rounded-full'}`} aria-hidden>
               {mostra && giusta ? <Check size={15} strokeWidth={3.4} /> : esito && presa && !giusta ? <X size={15} strokeWidth={3.4} /> : presa ? <span className={`h-3 w-3 bg-ink ${tante ? 'rounded-[3px]' : 'rounded-full'}`} /> : null}
             </span>
-            <span className="min-w-0">{inline(o)}</span>
+            <ConNome s={o}>
+              <span className="min-w-0">{inline(o)}</span>
+            </ConNome>
           </button>
         )
       })}

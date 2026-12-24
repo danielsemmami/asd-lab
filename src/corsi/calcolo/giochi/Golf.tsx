@@ -196,7 +196,7 @@ export default function Golf() {
   if (n < 0)
     return (
       <Intro title="Golf in discesa" ink={INK} art={<FormatArt id="golf" play />} onStart={via}>
-        La pallina parte sempre nella direzione opposta al gradiente, che è quella in cui si scende di più. Tu decidi quanto forte tirare e devi arrivare alla bandierina con meno colpi possibile. Il verde scuro è in basso.
+        La pallina parte nella direzione opposta al gradiente. Tu scegli quanto forte tirare, per arrivare alla bandierina in pochi colpi.
       </Intro>
     )
   if (n >= BUCHE.length)

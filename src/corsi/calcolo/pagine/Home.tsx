@@ -6,6 +6,7 @@ import { Md } from '../../../components/Md'
 import { Missions } from '../../../components/Missions'
 import { PlanBand } from '../../../components/PlanToday'
 import { Poster } from '../../../components/Poster'
+import { TitoloSezione } from '../../../components/TitoloSezione'
 import { UnaAlVolo } from '../../../components/UnaAlVolo'
 import { dailyMystery, mysteryKey } from '../../../lib/arena'
 import { DAILY_COUNT, dailyResults, dailySet, dailyStreak, hashStr } from '../../../lib/daily'
@@ -22,7 +23,6 @@ import { SchedaMetodo } from '../componenti/SchedaMetodo'
 import { chapters } from '../content/capitoli'
 import { FORMATI } from '../content/formati'
 import { LEZIONI } from '../content/lezioni'
-import { QUESITI } from '../content/quesiti'
 import { LABORATORI } from '../laboratori/elenco'
 import { Richiamo } from '../../../sfide/Richiamo'
 
@@ -35,9 +35,9 @@ function Apertura() {
   const iniziato = Object.keys(p.lette).length > 0
   return (
     <RottaViva>
-      <h1 className="font-display text-[clamp(30px,4vw,40px)] font-semibold leading-[1.06]">Calcolo numerico, un passo alla volta</h1>
-      <p className="mt-2.5 text-[17px] leading-relaxed">Questa carta è una funzione vera, e dove il colore è scuro vale meno. Tocca un punto e guarda la discesa cercare il fondo.</p>
-      <div className="mt-4 flex flex-wrap gap-2.5">
+      <h1 className="font-display text-[clamp(30px,4vw,40px)] font-semibold leading-[1.06]">Calcolo numerico</h1>
+      <p className="mt-2.5 text-[17px] leading-relaxed">Tocca la carta e guarda la discesa cercare il fondo.</p>
+      <div className="tasti mt-5">
         <Link to={prossima ? `/studia/${prossima.n}` : '/esame'} className="btn btn-pink text-[17px]">
           {!prossima ? 'Fai una prova d’esame' : iniziato ? `Continua il capitolo ${prossima.n}` : 'Comincia dal primo capitolo'}
         </Link>
@@ -68,8 +68,8 @@ function SeiEsercizi({ day }: { day: string }) {
             </span>
           ))}
         </span>
-        <span className="mt-2.5 block text-[16.5px] underline decoration-rule decoration-2 underline-offset-4 group-hover:decoration-pink">
-          {fatti ? `Finiti, ${res.filter(Boolean).length} giusti su ${DAILY_COUNT}. Rivedi le risposte` : res.length ? `Ne restano ${DAILY_COUNT - res.length}, continua` : 'Uno per argomento, comincia da qui'}
+        <span className="btn mt-3.5">
+          {fatti ? `Finiti, ${res.filter(Boolean).length} giusti su ${DAILY_COUNT}. Rivedi le risposte` : res.length ? `Ne restano ${DAILY_COUNT - res.length}, continua` : 'Comincia'}
         </span>
       </Link>
     </div>
@@ -113,13 +113,7 @@ const VETRINA = ['newton', 'gradiente', 'lu', 'bisezione', 'convoluzione', 'eule
 function Vetrina() {
   return (
     <section className="mt-20" aria-labelledby="vetrina">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="vetrina" className={h2}>Guarda i metodi lavorare</h2>
-          <p className="mt-1.5 max-w-[60ch] text-[17px] text-ink-soft">Ogni disegno si muove davvero. Aprine uno, cambia i numeri e poi rifai i conti tu.</p>
-        </div>
-        <Link to="/metodi" className="btn btn-ink">Tutti e {algorithms.length}</Link>
-      </div>
+      <TitoloSezione id="vetrina" a="/metodi" vedi={`Tutti e ${algorithms.length}`}>Guardali lavorare</TitoloSezione>
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
         {VETRINA.map((id) => <li key={id}><SchedaMetodo a={algoDi(id)!} breve /></li>)}
       </ul>
@@ -131,13 +125,7 @@ function Vetrina() {
 function Banchi() {
   return (
     <section className="mt-20" aria-labelledby="banchi">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="banchi" className={h2}>Decidi tu i numeri</h2>
-          <p className="mt-1.5 max-w-[60ch] text-[17px] text-ink-soft">Nei laboratori scrivi una tua funzione o carichi una tua foto, poi vedi che cosa ne fa il metodo.</p>
-        </div>
-        <Link to="/laboratorio" className="btn">Tutti i laboratori</Link>
-      </div>
+      <TitoloSezione id="banchi" a="/laboratorio">Laboratori</TitoloSezione>
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {['zeri', 'comprimi', 'discesa', 'filtri'].map((id) => {
           const l = LABORATORI.find((x) => x.id === id)!
@@ -161,10 +149,7 @@ function Giochi() {
   const [tre] = useState(() => makeRng(hashStr(`calcolo-formati-${dayKey()}`)).sample(FORMATI.filter((f) => f.id !== 'mistero' && f.id !== 'duello'), 3))
   return (
     <section className="mt-20" aria-labelledby="giochi">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="giochi" className={h2}>Ripassa giocando</h2>
-        <Link to="/arena" className="btn">Tutti i {FORMATI.length} giochi</Link>
-      </div>
+      <TitoloSezione id="giochi" a="/arena">Gioca</TitoloSezione>
       <Richiamo className="mt-5" />
       <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
         {tre.map((f) => <li key={f.id} className="flex"><Poster f={f} best={p.best[f.id]} className="w-full" /></li>)}
@@ -182,18 +167,13 @@ export default function Home() {
       <Oggi />
       <PlanBand />
       <section className="mt-20" aria-labelledby="mappa">
-        <h2 id="mappa" className={h2}>La strada fino all’esame</h2>
-        <p className="mb-5 mt-1.5 max-w-[62ch] text-[17px] text-ink-soft">Tredici tappe lungo una valle, con l’esame nel punto più basso. L’anello intorno a un numero si chiude man mano che lo impari.</p>
+        <TitoloSezione id="mappa" className="mb-5">La strada fino all’esame</TitoloSezione>
         <MappaProgramma />
       </section>
       <Vetrina />
       <div className="mt-20"><UnaAlVolo /></div>
       <Banchi />
       <Giochi />
-      <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 text-[15.5px] text-ink-soft">
-        <span>13 capitoli, {algorithms.length} metodi e {QUESITI.length} domande d’esame.</span>
-        <Link to="/arte" className="link !text-ink">Disegna con il metodo di Newton</Link>
-      </footer>
     </div>
   )
 }

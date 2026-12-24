@@ -1,6 +1,7 @@
 import { StrictMode, useCallback, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
+import './lib/indietro'
 import './index.css'
 import { App } from './App'
 import { AccountProvider, useAccount } from './lib/account'
@@ -74,10 +75,11 @@ function NelCorso({ id, conto }: { id: string; conto: string }) {
 function Cancello() {
   const { conto } = useAccount()
   const id = useCorso()
-  const fuori = !conto || !id
+  const dentro = !!conto
   useEffect(() => {
-    if (fuori) vesti(null)
-  }, [fuori])
+    if (!dentro) vesti(null, '#000000')
+    else if (!id) vesti(null)
+  }, [dentro, id])
   if (!conto) return <Accesso />
   if (!id) return <Scelta />
   return <NelCorso key={`${conto.id}:${id}`} id={id} conto={conto.id} />

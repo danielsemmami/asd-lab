@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { LinkDa } from '../components/Ritorna'
 import { chInk, chVars } from '../lib/palette'
 import { useProgress } from '../lib/progress'
+import { TitoloSezione } from '../components/TitoloSezione'
 import { makeRng } from '../lib/rng'
 import { svolte } from './esiti'
 import { pesca, uscite } from './genera'
@@ -16,16 +17,7 @@ export function Foglio({ s }: { s: Scritto }) {
   const nav = useNavigate()
   return (
     <section className="mt-16" aria-labelledby="compito">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="compito" className="font-display text-[clamp(28px,4vw,40px)] font-semibold">Quattro esercizi, come al compito</h2>
-          <p className="mt-1 max-w-[62ch] text-[17px] text-ink-soft">Tocca un tipo e ne arriva uno, scelto fra gli argomenti che escono più spesso.</p>
-        </div>
-        <span className="flex flex-wrap gap-2.5">
-          <Link to="/esercizi" className="btn">Vedili tutti</Link>
-          <Link to="/esame" className="btn btn-ink"><GraduationCap size={18} aria-hidden /> Prova intera</Link>
-        </span>
-      </div>
+      <TitoloSezione id="compito" a="/esercizi">Come al compito</TitoloSezione>
       <ol className="mt-5 overflow-hidden rounded-(--radius-scheda) border border-line bg-white">
         {s.tipi.map((t) => {
           const fam = s.famiglie.filter((f) => f.tipo === t.n)
@@ -49,6 +41,7 @@ export function Foglio({ s }: { s: Scritto }) {
           )
         })}
       </ol>
+      <Link to="/esame" className="btn btn-ink mt-4 max-sm:w-full"><GraduationCap size={18} aria-hidden /> Fai una prova intera</Link>
     </section>
   )
 }
@@ -70,7 +63,6 @@ export function DaCompito({ s, ch }: { s: Scritto; ch: number }) {
   return (
     <section ref={qui} className="mt-12 scroll-mt-24" aria-labelledby="compito">
       <h2 id="compito" className="font-display text-3xl font-semibold">Come al compito</h2>
-      <p className="mt-1.5 max-w-[62ch] text-[17px] text-ink-soft">Esercizi interi, come quelli delle prove passate, in cui serve questo capitolo.</p>
       <ul className="mt-4 overflow-hidden rounded-(--radius-scheda) border border-line bg-white">
         {fam.map((f) => (
           <li key={f.id} className="border-b border-rule last:border-0" style={chVars(f.cap[0])}>

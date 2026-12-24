@@ -28,9 +28,7 @@ export default function Laboratori() {
   if (!lab)
     return (
       <div>
-        <Testata titolo="Laboratori" oggetto="ampolla" frasi={['Prova anche i valori assurdi. È lì che si capisce come funziona.', 'Prima di spostare un cursore, prova a indovinare che cosa succederà.', 'Nel laboratorio degli zeri puoi scrivere la funzione dell’esercizio che stai facendo.']}>
-          Qui decidi tu i numeri. Scrivi una funzione, carica una foto, sposta le frecce e guarda che cosa cambia.
-        </Testata>
+        <Testata titolo="Laboratori" />
         <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {LABORATORI.map((l) => (
             <li key={l.id} className="flex">

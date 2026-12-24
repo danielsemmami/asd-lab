@@ -191,6 +191,76 @@
     border-radius: calc(var(--radius-tasto) * 0.8);
     font-size: 0.9rem;
   }
+  /* i due tasti in alto sul telefono, grandi quanto un polpastrello */
+  .tasto-testa {
+    display: grid;
+    height: 44px;
+    width: 44px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--color-ink);
+    transition:
+      transform 0.15s cubic-bezier(0.3, 1.8, 0.5, 1),
+      background-color 0.15s;
+  }
+  .tasto-testa:active {
+    transform: scale(0.92);
+    background: var(--color-paper-deep);
+  }
+  /* solo icona, senza bordo */
+  .tasto-piano {
+    display: grid;
+    height: 44px;
+    width: 44px;
+    place-items: center;
+    border-radius: 12px;
+  }
+  .barra .tasto-piano {
+    height: 36px;
+    width: 36px;
+  }
+  @media (hover: hover) {
+    .tasto-piano:hover {
+      background: var(--nav-hover);
+    }
+  }
+  .voce-menu {
+    display: flex;
+    height: 100%;
+    min-height: 54px;
+    align-items: center;
+    gap: 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: #fff;
+    padding: 0.4rem 0.6rem 0.4rem 0.5rem;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    transition: transform 0.15s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+  .voce-menu:active {
+    transform: scale(0.96);
+  }
+  .voce-menu[aria-current] {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .voce-barra {
+    display: flex;
+    min-height: var(--nav-riga);
+    align-items: center;
+    gap: 0.65rem;
+    border-radius: 11px;
+    padding-inline: 0.5rem;
+    font-size: 15.5px;
+    font-weight: 500;
+    transition: background-color 0.15s;
+  }
   /* verde per andare avanti, blu per controllare, giallo per i premi */
   .btn-pink,
   .btn-ink,
@@ -219,6 +289,26 @@
   .btn-green {
     --btn-bg: var(--color-green-soft);
     --btn-line: color-mix(in srgb, var(--color-green) 60%, #fff);
+  }
+
+  /* un gruppo di tasti: in fila sul computer, sul telefono il primo tutto largo e gli altri a coppie */
+  .tasti {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  @media (max-width: 639px) {
+    .tasti {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .tasti > * {
+      padding-inline: 0.7rem;
+    }
+    .tasti > :first-child,
+    .tasti > :nth-child(even):last-child {
+      grid-column: 1 / -1;
+    }
   }
 
   /* chip/filtro */
@@ -507,6 +597,28 @@
 @media (hover: hover) {
   .tocca:hover .su {
     transform: scale(1.09);
+  }
+}
+
+/* la chiocciola del marchio: un giro quando ci passi sopra, giri continui mentre si aspetta */
+@keyframes gira {
+  60%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.gira {
+  animation: gira 1.4s cubic-bezier(0.5, 0.05, 0.2, 1) infinite;
+}
+.rotola {
+  transition: transform 0.7s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+:is(a, button):focus-visible .rotola {
+  transform: rotate(360deg);
+}
+@media (hover: hover) {
+  :is(a, button):hover .rotola {
+    transform: rotate(360deg);
   }
 }
 

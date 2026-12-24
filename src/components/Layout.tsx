@@ -1,34 +1,36 @@
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion'
-import { ArrowLeftRight, CalendarDays, CircleUser, Download, Dumbbell, Flame, GraduationCap, Home, Layers, Menu, NotebookPen, Search, Puzzle, Sun, Swords, Vibrate, Volume2, VolumeX, X, type LucideIcon } from 'lucide-react'
-import { useContext, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, UNSAFE_LocationContext as Indirizzo, useLocation, useOutlet } from 'react-router-dom'
-import { ErrorBoundary } from './ErrorBoundary'
+import { ArrowLeftRight, Download, Dumbbell, Flame, Home, Layers, Puzzle, Search, Vibrate, VibrateOff, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { Link, UNSAFE_LocationContext as Indirizzo, useLocation, useOutlet } from 'react-router-dom'
 import { algoDi, capitolo, corso } from '../corsi/attivo'
-import { DAILY_COUNT, dailyKey } from '../lib/daily'
-import { chInk, chOnInk, medio } from '../lib/palette'
 import { useAccount } from '../lib/account'
-import { dayKey, useProgress } from '../lib/progress'
+import { chInk, chOnInk, medio } from '../lib/palette'
+import { useProgress } from '../lib/progress'
+import { isApp } from '../lib/pwa'
 import { useScorrimento } from '../lib/ritorno'
-import { dueCards } from '../lib/ripasso'
-import { daGiocare, daVedere, useAggiornaMie, useMie, usePremiVittorie } from '../sfide/stato'
-import { Avatar } from './Avatar'
+import { useScorribili } from '../lib/scorribili'
+import { useAggiornaMie, usePremiVittorie } from '../sfide/stato'
 import { UpdateToast } from './AppStrips'
+import { Avatar } from './Avatar'
 import { CommandPalette } from './CommandPalette'
+import { ErrorBoundary } from './ErrorBoundary'
 import { FxLayer } from './FxLayer'
 import { Logo } from './Marchio'
+import { MenuTelefono, TastoMenu } from './Menu'
 import { Ritorna } from './Ritorna'
+import { qui, useVoci, type Voce } from './voci'
 
-function Brand({ onNavigate }: { onNavigate?: () => void }) {
+function Brand() {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      <NavLink to="/" onClick={onNavigate} aria-label="Mathsterclass, pagina iniziale" className="shrink-0 rounded-[11px]">
-        <Logo fondo="var(--nav-logo)" />
-      </NavLink>
+      <Link to="/" aria-label="Mathsterclass, pagina iniziale" className="shrink-0 rounded-[10px]">
+        <Logo />
+      </Link>
       <span className="min-w-0 leading-none">
-        <NavLink to="/" onClick={onNavigate} tabIndex={-1} className="block font-display text-[21px] font-semibold tracking-tight">
+        <Link to="/" tabIndex={-1} aria-hidden className="marca block text-[20px] leading-none">
           Mathsterclass
-        </NavLink>
-        <Link to="/profilo?vista=corsi" onClick={onNavigate} className="tocco-largo mt-1 inline-flex items-center gap-1 text-[13px] text-(--nav-soft) underline-offset-2 hover:underline" aria-label={`Corso aperto, ${corso.scheda.nome}. Cambia corso`}>
+        </Link>
+        <Link to="/profilo?vista=corsi" className="tocco-largo mt-1.5 inline-flex items-center gap-1 text-[13.5px] text-(--nav-soft) underline-offset-2 hover:underline" aria-label={`${corso.scheda.nome}. Cambia corso`}>
           {corso.scheda.breve} <ArrowLeftRight size={12} aria-hidden />
         </Link>
       </span>
@@ -36,71 +38,58 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-function LevelCard({ onNavigate }: { onNavigate?: () => void }) {
+function LevelCard() {
   const { level, xpTotali, streakDays, combo } = useProgress()
   const { conto } = useAccount()
   const pct = Math.min(1, (xpTotali - level.from) / (level.to - level.from))
-  const R = 24
+  const R = 22
   const C = 2 * Math.PI * R
   return (
-    <NavLink to="/profilo" onClick={onNavigate} className="group flex items-center gap-3 rounded-(--radius-scheda) border border-(--nav-line) bg-(--nav-card) px-3 py-2.5 transition" aria-label={`Il tuo profilo, livello ${level.n}, ${xpTotali} XP`}>
-      <span className="relative grid h-[54px] w-[54px] shrink-0 place-items-center">
-        <svg viewBox="0 0 54 54" className="absolute inset-0" aria-hidden>
-          <circle cx="27" cy="27" r={R} fill="none" stroke="var(--nav-line)" strokeWidth="4.5" />
-          <motion.circle cx="27" cy="27" r={R} fill="none" stroke="var(--color-green)" strokeWidth="4.5" strokeLinecap="round" transform="rotate(-90 27 27)" strokeDasharray={C} initial={false} animate={{ strokeDashoffset: C * (1 - pct) }} transition={{ type: 'spring', stiffness: 80, damping: 16 }} />
+    <Link to="/profilo" className="flex items-center gap-3 rounded-(--radius-scheda) border border-(--nav-line) bg-(--nav-card) px-3 py-2 transition hover:border-(--nav-soft)">
+      <span className="sr-only">Il tuo profilo, </span>
+      <span className="relative grid h-[50px] w-[50px] shrink-0 place-items-center">
+        <svg viewBox="0 0 50 50" className="absolute inset-0" aria-hidden>
+          <circle cx="25" cy="25" r={R} fill="none" stroke="var(--nav-line)" strokeWidth="4" />
+          <motion.circle cx="25" cy="25" r={R} fill="none" stroke="var(--color-green)" strokeWidth="4" strokeLinecap="round" transform="rotate(-90 25 25)" strokeDasharray={C} initial={false} animate={{ strokeDashoffset: C * (1 - pct) }} transition={{ type: 'spring', stiffness: 80, damping: 16 }} />
         </svg>
-        <Avatar nome={conto?.nome ?? ''} size={38} />
+        <Avatar nome={conto?.nome ?? ''} size={36} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-display text-[16px] font-semibold leading-tight">{conto?.nome}</span>
-        <span className="block text-[13px] text-(--nav-soft)">
-          Livello {level.n}, {xpTotali} XP
-        </span>
-        <span className="mt-0.5 flex items-center gap-2 text-[13px] font-semibold">
-          <span className="inline-flex items-center gap-0.5" title="Giorni di studio consecutivi">
-            <Flame size={14} className="text-orange" /> {streakDays} {streakDays === 1 ? 'giorno' : 'giorni'}
-          </span>
+        <span className="block truncate text-[16px] font-bold leading-tight">{conto?.nome}</span>
+        <span className="mt-0.5 flex items-center gap-2 text-[13.5px] text-(--nav-soft)">
+          Livello {level.n}
+          {streakDays > 0 && (
+            <span className="inline-flex items-center gap-0.5 font-semibold" title="Giorni di fila">
+              <Flame size={14} className="text-orange" aria-hidden /> {streakDays}
+            </span>
+          )}
           {combo >= 2 && (
-            <motion.span key={combo} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className="rounded-full bg-yellow px-1.5 text-ink" title="Risposte giuste di fila">
+            <motion.span key={combo} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className="rounded-full bg-yellow px-1.5 font-semibold text-ink" title="Risposte giuste di fila">
               ×{combo}
             </motion.span>
           )}
         </span>
       </span>
-    </NavLink>
+    </Link>
   )
 }
-
-const linkCls = ({ isActive }: { isActive: boolean }) =>
-  `group flex items-center gap-2.5 rounded-xl px-2 py-[4.5px] text-[15.5px] font-medium transition ${isActive ? 'bg-(--nav-on) font-semibold text-(--nav-on-ink)' : 'text-(--nav-text) hover:bg-(--nav-hover)'}`
 
 /** Icona su un tassello colorato, si inclina quando ci passi sopra. */
 function Ico({ i: I, c }: { i: LucideIcon; c: string }) {
   return (
-    <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] text-ink transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110" style={{ background: c }} aria-hidden>
-      <I size={17} />
+    <span className="grid h-[min(28px,var(--nav-riga)-3px)] w-7 shrink-0 place-items-center rounded-[9px] text-ink transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110" style={{ background: c }} aria-hidden>
+      <I size={16} />
     </span>
   )
 }
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <div className="mb-1 px-2.5 text-[13px] font-medium text-(--nav-soft)">
-        {title}
-      </div>
-      <div className="flex flex-col gap-0.5">{children}</div>
-    </div>
-  )
-}
-
 /** I capitoli come tasselli: il nome compare sotto quando ci passi sopra. */
-function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
+function ChapterGrid() {
   const loc = useLocation()
   const [hover, setHover] = useState<number | null>(null)
   const [, sec, id] = loc.pathname.split('/')
-  const qui = sec === 'capitolo' || sec === 'studia' ? Number(id) : sec === 'algoritmo' ? algoDi(id)?.chapter : undefined
-  const here = corso.chapters.some((c) => c.n === qui) ? qui! : null
+  const aperto = sec === 'capitolo' || sec === 'studia' ? Number(id) : sec === 'algoritmo' ? algoDi(id)?.chapter : undefined
+  const here = corso.chapters.some((c) => c.n === aperto) ? aperto! : null
   const shown = hover ?? here
   return (
     <div className="px-1.5" onMouseLeave={() => setHover(null)}>
@@ -109,13 +98,12 @@ function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
           <li key={c.n}>
             <Link
               to={`/capitolo/${c.n}`}
-              onClick={onNavigate}
               onMouseEnter={() => setHover(c.n)}
               onFocus={() => setHover(c.n)}
               onBlur={() => setHover(null)}
               aria-label={`Capitolo ${c.n}, ${c.title}`}
               aria-current={here === c.n ? 'page' : undefined}
-              className={`grid aspect-square place-items-center rounded-lg text-[14px] text-ink transition hover:-translate-y-0.5 ${here === c.n ? 'font-bold outline-2 outline-offset-1 outline-(--nav-text)' : 'font-semibold'}`}
+              className={`grid h-7 place-items-center rounded-lg text-[14px] text-ink transition hover:-translate-y-0.5 ${here === c.n ? 'font-bold outline-2 outline-offset-1 outline-(--nav-text)' : 'font-semibold'}`}
               style={here === c.n ? { background: chInk(c.n), color: chOnInk(c.n) } : { background: medio(chInk(c.n)) }}
             >
               {c.n}
@@ -123,114 +111,71 @@ function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
           </li>
         ))}
       </ol>
-      <p className="mt-1.5 h-5 truncate text-[13.5px] font-medium text-(--nav-soft)" aria-hidden>
-        {shown ? capitolo(shown).title : `I ${corso.chapters.length} capitoli`}
+      <p className="nome-capitolo mt-1 h-5 truncate text-[13.5px] font-medium text-(--nav-soft)" aria-hidden>
+        {shown ? capitolo(shown).title : 'Capitoli'}
       </p>
     </div>
   )
 }
 
-/** Sfide in cui tocca a chi guarda, più quelle finite mentre era altrove. */
-function useSfideAperte() {
-  const mie = useMie()
-  return daGiocare(mie.dati).length + daVedere(mie).length
-}
-const sotto = (path: string, to: string) => path === to || path.startsWith(`${to}/`) || (to === corso.principale.to && path.startsWith('/algoritmo/'))
-
-function Nav({ onNavigate }: { onNavigate?: () => void }) {
+function Riga({ v }: { v: Voce }) {
   const { pathname } = useLocation()
-  const { p } = useProgress()
-  const due = dueCards(p, dayKey()).length
-  const todo = (p.flags[dailyKey()] ?? 0) < DAILY_COUNT
-  const sfide = useSfideAperte()
-  const P = corso.principale
+  const acceso = qui(pathname, v.to)
   return (
-    <nav aria-label="Navigazione principale" className="flex flex-col gap-5">
-      <Link to={P.to} onClick={onNavigate} aria-current={sotto(pathname, P.to) ? 'page' : undefined} className="btn btn-yellow group !justify-start !px-3 text-[17px]">
-        <P.icona size={22} /> {P.nome}
-        <span className="ml-auto text-[14px] font-medium">da giocare</span>
+    <Link to={v.to} aria-current={acceso ? 'page' : undefined} className={`voce-barra group ${acceso ? 'bg-(--nav-on) font-semibold text-(--nav-on-ink)' : 'text-(--nav-text) hover:bg-(--nav-hover)'}`}>
+      <Ico i={v.icona} c={v.tinta} /> {v.nome}
+      {!!v.n && (
+        <span className="ml-auto rounded-full bg-yellow px-1.5 text-[12.5px] font-bold leading-[1.5] text-ink">
+          {v.n}
+          <span className="sr-only"> {v.cosa}</span>
+        </span>
+      )}
+    </Link>
+  )
+}
+
+function Nav() {
+  const { pathname, gruppi, principale: P } = useVoci()
+  return (
+    <nav aria-label="Navigazione principale" className="flex flex-col gap-(--nav-stacco)">
+      <Link to={P.to} aria-current={qui(pathname, P.to) ? 'page' : undefined} className="btn btn-yellow !justify-start !px-3 text-[17px]">
+        <P.icona size={21} aria-hidden /> {P.nome}
       </Link>
-      <Group title="Studia">
-        <ChapterGrid onNavigate={onNavigate} />
-        <NavLink to="/carte" className={linkCls} onClick={onNavigate}>
-          <Ico i={Layers} c="var(--t-viola)" /> Carte da ripassare
-          {due > 0 && <span className="ml-auto rounded-full bg-yellow px-1.5 text-[12.5px] font-semibold leading-[1.5] text-ink">{due}</span>}
-        </NavLink>
-        <NavLink to="/piano" className={linkCls} onClick={onNavigate}>
-          <Ico i={CalendarDays} c="var(--t-blu)" /> Piano di studio
-        </NavLink>
-        {corso.menu.map((v) => (
-          <NavLink key={v.to} to={v.to} className={linkCls} onClick={onNavigate}>
-            <Ico i={v.icona} c={v.tinta} /> {v.nome}
-          </NavLink>
-        ))}
-      </Group>
-      <Group title="Prova tu">
-        <NavLink to="/sfida" className={linkCls} onClick={onNavigate}>
-          <Ico i={Sun} c="var(--t-giallo)" /> Domande di oggi
-          {todo && (
-            <span className="ml-auto h-2.5 w-2.5 rounded-full bg-yellow">
-              <span className="sr-only">da fare</span>
-            </span>
-          )}
-        </NavLink>
-        <NavLink to="/esercizi" className={linkCls} onClick={onNavigate}>
-          <Ico i={Dumbbell} c="var(--t-arancio)" /> Esercizi
-        </NavLink>
-        <NavLink to="/arena" className={linkCls} onClick={onNavigate}>
-          <Ico i={Puzzle} c="var(--t-rosa)" /> Giochi
-        </NavLink>
-        <NavLink to="/sfide" className={linkCls} onClick={onNavigate}>
-          <Ico i={Swords} c="var(--t-teal)" /> Sfide online
-          {sfide > 0 && (
-            <span className="ml-auto rounded-full bg-yellow px-1.5 text-[12.5px] font-semibold leading-[1.5] text-ink">
-              {sfide}
-              <span className="sr-only"> da guardare</span>
-            </span>
-          )}
-        </NavLink>
-      </Group>
-      <Group title="A che punto sei">
-        <NavLink to="/esame" className={linkCls} onClick={onNavigate}>
-          <Ico i={GraduationCap} c="var(--t-verde)" /> Prova d’esame
-        </NavLink>
-        <NavLink to="/libretto" className={linkCls} onClick={onNavigate}>
-          <Ico i={NotebookPen} c="var(--t-viola)" /> Libretto
-        </NavLink>
-        <NavLink to="/profilo" className={linkCls} onClick={onNavigate}>
-          <Ico i={CircleUser} c="var(--t-blu)" /> Il tuo profilo
-        </NavLink>
-        <NavLink to="/telefono" className={linkCls} onClick={onNavigate}>
-          <Ico i={Download} c="var(--t-notte)" /> Installa l’app
-        </NavLink>
-      </Group>
+      <ChapterGrid />
+      {gruppi.map((g) => (
+        <div key={g.titolo}>
+          <div className="titolo-gruppo mb-0.5 px-2.5 text-[13px] font-medium text-(--nav-soft)">{g.titolo}</div>
+          <div className="flex flex-col">
+            {g.voci.map((v) => (
+              <Riga key={v.to} v={v} />
+            ))}
+          </div>
+        </div>
+      ))}
     </nav>
   )
 }
 
 /** Barra in basso sul telefono: le cinque destinazioni di ogni giorno a portata di pollice. */
 function TabBar() {
-  const { p } = useProgress()
-  const { pathname } = useLocation()
-  const due = dueCards(p, dayKey()).length
-  const sfide = useSfideAperte()
-  const tabs = [
-    { to: '/', icon: Home, label: 'Home', c: 'var(--t-verde)' },
-    { to: corso.principale.to, icon: corso.principale.icona, label: corso.principale.nome, c: 'var(--t-giallo)' },
-    { to: '/esercizi', icon: Dumbbell, label: 'Esercizi', c: 'var(--t-arancio)' },
-    { to: '/carte', icon: Layers, label: 'Carte', n: due, cosa: 'da ripassare', c: 'var(--t-viola)' },
-    { to: '/arena', icon: Puzzle, label: 'Giochi', n: sfide, cosa: 'sfide da guardare', c: 'var(--t-rosa)' },
+  const { pathname, carte, sfide, principale: P } = useVoci()
+  const tabs: Voce[] = [
+    { to: '/', nome: 'Home', icona: Home, tinta: 'var(--t-verde)' },
+    { ...P, tinta: 'var(--t-giallo)' },
+    { to: '/esercizi', nome: 'Esercizi', icona: Dumbbell, tinta: 'var(--t-arancio)' },
+    { to: '/carte', nome: 'Carte', icona: Layers, n: carte, cosa: 'da ripassare', tinta: 'var(--t-viola)' },
+    { to: '/arena', nome: 'Giochi', icona: Puzzle, n: sfide, cosa: 'sfide da guardare', tinta: 'var(--t-rosa)' },
   ]
   return (
     <nav aria-label="Sezioni principali" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
       <ul className="mx-auto grid max-w-lg grid-cols-5">
         {tabs.map((t) => {
-          const qui = t.to === '/' ? pathname === '/' : sotto(pathname, t.to) || (t.to === '/arena' && sotto(pathname, '/sfide'))
+          const acceso = t.to === '/' ? pathname === '/' : qui(pathname, t.to) || (t.to === '/arena' && qui(pathname, '/sfide'))
           return (
             <li key={t.to}>
-              <Link to={t.to} aria-current={qui ? 'page' : undefined} className={`flex flex-col items-center gap-0.5 py-2 text-[12.5px] font-medium ${qui ? 'text-ink' : 'text-lead'}`}>
-                <span className={`relative grid h-8 w-14 place-items-center rounded-full transition duration-300 ease-[cubic-bezier(0.3,1.8,0.5,1)] ${qui ? '-translate-y-0.5 scale-110' : 'scale-95'}`} style={{ background: qui ? t.c : undefined }}>
-                  <t.icon size={20} strokeWidth={qui ? 2.6 : 2} />
+              <Link to={t.to} aria-current={acceso ? 'page' : undefined} className={`flex flex-col items-center gap-0.5 py-2 text-[12.5px] font-medium ${acceso ? 'text-ink' : 'text-lead'}`}>
+                <span className={`relative grid h-8 w-14 place-items-center rounded-full transition duration-300 ease-[cubic-bezier(0.3,1.8,0.5,1)] ${acceso ? '-translate-y-0.5 scale-110' : 'scale-95'}`} style={{ background: acceso ? t.tinta : undefined }}>
+                  <t.icona size={20} strokeWidth={acceso ? 2.6 : 2} aria-hidden />
                   {!!t.n && (
                     <span className="absolute -right-0.5 -top-1 min-w-5 rounded-full bg-pink px-1 text-center text-[11px] font-bold leading-[1.55] text-ink">
                       {t.n}
@@ -238,7 +183,7 @@ function TabBar() {
                     </span>
                   )}
                 </span>
-                {t.label}
+                {t.nome}
               </Link>
             </li>
           )
@@ -248,39 +193,30 @@ function TabBar() {
   )
 }
 
-function SearchButton({ onOpen }: { onOpen: () => void }) {
-  return (
-    <button onClick={onOpen} className="flex items-center gap-2.5 rounded-xl border-[1.5px] border-edge bg-white px-3 py-2 text-left text-[14.5px] font-medium text-ink-soft transition hover:border-ink">
-      <Search size={17} /> Cerca <span className="kbd ml-auto">Ctrl K</span>
-    </button>
-  )
-}
-
-function SoundToggle() {
+function Sidebar({ onSearch }: { onSearch: () => void }) {
   const { p, setSound, patch } = useProgress()
-  const buzz = typeof navigator !== 'undefined' && 'vibrate' in navigator && navigator.maxTouchPoints > 0
+  const vibra = typeof navigator !== 'undefined' && 'vibrate' in navigator && navigator.maxTouchPoints > 0
   return (
     <>
-    <button onClick={() => setSound(!p.sound)} aria-pressed={p.sound} className="flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm font-medium text-(--nav-soft) hover:bg-(--nav-hover)">
-      {p.sound ? <Volume2 size={16} /> : <VolumeX size={16} />} Suoni {p.sound ? 'attivi' : 'spenti'}
-    </button>
-      {buzz && (
-        <button onClick={() => patch((q) => ({ vibra: !q.vibra }))} aria-pressed={p.vibra} className="flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm font-medium text-(--nav-soft) hover:bg-(--nav-hover)">
-          <Vibrate size={16} /> Vibrazione {p.vibra ? 'attiva' : 'spenta'}
+      <LevelCard />
+      <button type="button" onClick={onSearch} className="flex items-center gap-2.5 rounded-xl border-[1.5px] border-edge bg-white px-3 py-1.5 text-left text-[14.5px] font-medium text-ink-soft transition hover:border-ink">
+        <Search size={17} aria-hidden /> Cerca <span className="kbd ml-auto">Ctrl K</span>
+      </button>
+      <Nav />
+      <div className="mt-auto flex items-center gap-1 pt-1 text-(--nav-soft)">
+        <button type="button" onClick={() => setSound(!p.sound)} aria-pressed={p.sound} aria-label="Suoni" title={p.sound ? 'Suoni attivi' : 'Suoni spenti'} className="tasto-piano">
+          {p.sound ? <Volume2 size={18} aria-hidden /> : <VolumeX size={18} aria-hidden />}
         </button>
-      )}
-    </>
-  )
-}
-
-function Sidebar({ onNavigate, onSearch }: { onNavigate?: () => void; onSearch: () => void }) {
-  return (
-    <>
-      <LevelCard onNavigate={onNavigate} />
-      <SearchButton onOpen={onSearch} />
-      <Nav onNavigate={onNavigate} />
-      <div className="mt-auto pt-2">
-        <SoundToggle />
+        {vibra && (
+          <button type="button" onClick={() => patch((q) => ({ vibra: !q.vibra }))} aria-pressed={p.vibra} aria-label="Vibrazione" title={p.vibra ? 'Vibrazione attiva' : 'Vibrazione spenta'} className="tasto-piano">
+            {p.vibra ? <Vibrate size={18} aria-hidden /> : <VibrateOff size={18} aria-hidden />}
+          </button>
+        )}
+        {!isApp() && (
+          <Link to="/telefono" className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-[14px] font-medium hover:bg-(--nav-hover)">
+            <Download size={16} aria-hidden /> Installa l’app
+          </Link>
+        )}
       </div>
     </>
   )
@@ -300,16 +236,19 @@ export function Layout() {
   const [find, setFind] = useState(false)
   const loc = useLocation()
   const outlet = useOutlet()
+  const righe = useVoci().gruppi.reduce((n, g) => n + g.voci.length, 0)
   useAggiornaMie()
   usePremiVittorie()
   useScorrimento()
-  useEffect(() => setOpen(false), [loc.pathname])
+  useScorribili()
+  const chiudi = useCallback(() => setOpen(false), [])
+  useEffect(chiudi, [loc, chiudi])
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1560px]">
       <a href="#contenuto" className="sr-only-focusable fixed left-3 top-3 z-[120] rounded-lg border-[1.5px] border-line bg-yellow px-3 py-2 font-semibold">
         Vai al contenuto
       </a>
-      <aside className="barra sticky top-0 hidden h-screen w-[272px] shrink-0 flex-col gap-4 overflow-y-auto px-4 py-5 lg:flex" aria-label="Barra laterale">
+      <aside className="barra sticky top-0 hidden h-screen w-[272px] shrink-0 flex-col gap-(--nav-stacco) overflow-y-auto px-4 pb-3 pt-5 lg:flex" style={{ ['--voci' as string]: righe }} aria-label="Barra laterale">
         <Brand />
         <Sidebar onSearch={() => setFind(true)} />
       </aside>
@@ -317,36 +256,20 @@ export function Layout() {
         <header className="testa sticky top-0 z-30 flex items-center justify-between gap-3 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] backdrop-blur lg:hidden">
           <Brand />
           <span className="flex shrink-0 gap-2">
-            <button onClick={() => setFind(true)} aria-label="Cerca" className="btn btn-sm">
-              <Search size={18} />
+            <button type="button" onClick={() => setFind(true)} aria-label="Cerca" className="tasto-testa max-[359px]:hidden">
+              <Search size={20} aria-hidden />
             </button>
-            <button onClick={() => setOpen(true)} aria-label="Apri menu" aria-expanded={open} className="btn btn-sm">
-              <Menu size={18} />
-            </button>
+            <TastoMenu aperto={open} apri={() => setOpen(true)} />
           </span>
         </header>
-        <AnimatePresence>
-          {open && (
-            <>
-              <motion.div className="fixed inset-0 z-40 bg-ink/40 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
-              <motion.aside role="dialog" aria-modal="true" aria-label="Menu" className="barra fixed inset-y-0 left-0 z-50 flex w-[290px] flex-col gap-5 overflow-y-auto px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] lg:hidden" initial={{ x: -310 }} animate={{ x: 0 }} exit={{ x: -310 }} transition={{ type: 'spring', stiffness: 420, damping: 38 }}>
-                <div className="flex items-center justify-between">
-                  <Brand onNavigate={() => setOpen(false)} />
-                  <button onClick={() => setOpen(false)} aria-label="Chiudi menu" className="btn btn-sm">
-                    <X size={18} />
-                  </button>
-                </div>
-                <Sidebar
-                  onNavigate={() => setOpen(false)}
-                  onSearch={() => {
-                    setOpen(false)
-                    setFind(true)
-                  }}
-                />
-              </motion.aside>
-            </>
-          )}
-        </AnimatePresence>
+        <MenuTelefono
+          aperto={open}
+          chiudi={chiudi}
+          cerca={() => {
+            chiudi()
+            setFind(true)
+          }}
+        />
         <main id="contenuto" tabIndex={-1} className="px-4 pb-10 pt-6 outline-none [overflow-x:clip] sm:px-6 lg:px-10 lg:pt-8">
           <Ritorna />
           <AnimatePresence mode="wait" initial={false}>

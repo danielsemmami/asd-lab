@@ -56,15 +56,13 @@ export default function Costs() {
     <div>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0 flex-1 basis-full lg:basis-[640px]">
-          <Testata titolo="Tabella dei costi" oggetto="lente" frasi={['Copri la colonna e prova a ricordarla. Funziona meglio che rileggere.', 'Quando vedi un logaritmo, chiediti cosa si sta dimezzando.', 'Due cicli uno dentro l’altro fanno spesso n², ma controlla sempre dove finiscono.']}>
-        Quanta fatica fa ogni algoritmo, tutto in una pagina sola. Per ripassare puoi coprire i costi e scoprirli uno alla volta, come le risposte di un quaderno.
-      </Testata>
+          <Testata titolo="Tabella dei costi" />
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative">
             <span className="sr-only">Cerca un algoritmo</span>
             <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lead" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca un nome, per esempio Dijkstra" className="field !pl-9" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca un algoritmo" className="field !pl-9" />
           </label>
           <button
             onClick={() => {
@@ -113,12 +111,12 @@ export default function Costs() {
                         <tr key={key} className={`border-t ${k === 0 ? 'border-ink/20' : 'border-paper-deep'}`}>
                           <th scope="row" className="px-4 py-2 text-left font-medium">
                             {k === 0 && a.costs!.length > 1 && (
-                              <Link to={`/algoritmo/${a.id}?vista=teoria`} className="mb-0.5 block text-xs font-bold text-ink-soft hover:text-ink hover:underline">
+                              <Link to={`/algoritmo/${a.id}?vista=teoria`} className="tocco-largo mb-0.5 block w-fit text-xs font-bold text-ink-soft hover:text-ink hover:underline">
                                 {a.name}
                               </Link>
                             )}
                             {a.costs!.length === 1 ? (
-                              <Link to={`/algoritmo/${a.id}?vista=teoria`} className="hover:underline">
+                              <Link to={`/algoritmo/${a.id}?vista=teoria`} className="tocco-largo hover:underline">
                                 {row.op}
                               </Link>
                             ) : (

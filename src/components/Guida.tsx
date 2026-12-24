@@ -1,64 +1,18 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { BookOpen, Brush, CalendarDays, Dices, FlaskConical, Glasses, GraduationCap, Layers, Pencil, Search, Smartphone, Trophy, type LucideIcon } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import { bus } from '../lib/bus'
+import { motion } from 'framer-motion'
 import { Marchio } from './Marchio'
 
-export type Oggetto = 'matita' | 'tocco' | 'dadi' | 'carte' | 'ampolla' | 'occhiali' | 'coppa' | 'lente' | 'calendario' | 'telefono' | 'pennello' | 'libro'
 export type Umore = 'calma' | 'felice' | 'triste'
 
-const ICONE: Record<Oggetto, LucideIcon> = { matita: Pencil, tocco: GraduationCap, dadi: Dices, carte: Layers, ampolla: FlaskConical, occhiali: Glasses, coppa: Trophy, lente: Search, calendario: CalendarDays, telefono: Smartphone, pennello: Brush, libro: BookOpen }
-
-/** Il segno di chi commenta: il marchio quando ascolta, una spunta o una croce quando risponde. */
-export function SegnoGuida({ umore = 'calma', oggetto, className = '' }: { umore?: Umore; oggetto?: Oggetto; className?: string }) {
-  const Icona = oggetto && ICONE[oggetto]
+/** Accompagna le animazioni. A ogni passo la chiocciola fa un giro, e quando rispondi diventa una spunta o una croce. */
+export function SegnoGuida({ umore = 'calma', passo = 0, className = '' }: { umore?: Umore; passo?: number; className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden fill="none">
-      <motion.rect width="40" height="40" rx="10" initial={false} animate={{ fill: umore === 'felice' ? 'var(--color-pine)' : umore === 'triste' ? 'var(--color-red)' : 'var(--color-ink)' }} transition={{ duration: 0.25 }} />
+      <motion.rect width="40" height="40" rx="10" initial={false} animate={{ fill: umore === 'felice' ? 'var(--color-pine)' : umore === 'triste' ? 'var(--color-red)' : '#000000' }} transition={{ duration: 0.25 }} />
       {umore === 'calma' ? (
-        Icona ? <Icona x={9} y={9} width={22} height={22} color="var(--color-yellow)" strokeWidth={1.7} /> : <Marchio vivo />
+        <Marchio giri={passo} />
       ) : (
         <motion.path key={umore} d={umore === 'felice' ? 'M11.5 20.8 L17.6 26.8 L29 14.4' : 'M13.5 13.5 L26.5 26.5 M26.5 13.5 L13.5 26.5'} stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35 }} />
       )}
     </svg>
-  )
-}
-
-/** Il segno da toccare, che risponde con uno dei suoi consigli. */
-export function Guida({ frasi, oggetto, umore = 'calma', className = 'w-14', lato = 'sinistra' }: { frasi: string[]; oggetto?: Oggetto; umore?: Umore; className?: string; lato?: 'sinistra' | 'sotto' }) {
-  const fermo = useReducedMotion()
-  const [detta, setDetta] = useState<number | null>(null)
-  const prossima = useRef(0)
-  const timer = useRef<number>()
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-  const parla = () => {
-    bus.emit({ type: 'sound', kind: 'tick' })
-    setDetta(prossima.current % frasi.length)
-    prossima.current++
-    window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setDetta(null), 7000)
-  }
-  return (
-    <span className={`relative inline-block shrink-0 ${className}`}>
-      <motion.button type="button" onClick={parla} whileHover={fermo ? undefined : { y: -3 }} whileTap={{ scale: 0.94 }} className="block w-full" aria-label="Chiedi un consiglio" title="Un consiglio">
-        <SegnoGuida umore={umore} oggetto={oggetto} className="block w-full" />
-      </motion.button>
-      <span role="status" className="contents">
-        <AnimatePresence mode="wait">
-          {detta !== null && (
-            <motion.span
-              key={detta}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              className={`sopra pointer-events-none absolute z-40 block w-[min(260px,66vw)] rounded-xl bg-ink px-4 py-3 text-left text-[15.5px] font-medium leading-snug text-white ${lato === 'sinistra' ? 'bottom-0 right-[calc(100%+10px)]' : 'right-0 top-[calc(100%+10px)]'}`}
-            >
-              {frasi[detta]}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </span>
-    </span>
   )
 }

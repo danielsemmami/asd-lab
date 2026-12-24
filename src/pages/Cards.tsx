@@ -29,9 +29,7 @@ function Decks() {
     <div>
       <header className="grid grid-cols-1 items-end gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <Testata titolo="Carte" oggetto="carte" frasi={['Rispondi ad alta voce prima di girare la carta. Vale il doppio.', 'Cinque carte al giorno battono cinquanta la sera prima.', 'Se una carta torna spesso, riscrivila con parole tue.']}>
-        Ci sono {carteDelCorso().length} domande brevi da ripassare quando hai cinque minuti. Quelle che sai tornano dopo qualche giorno e poi dopo qualche settimana, mentre quelle che non ricordi tornano subito.{k > 0 && ` Ne sai già ${k}.`}
-      </Testata>
+          <Testata titolo="Carte">{carteDelCorso().length} carte{k > 0 && `, ne sai già ${k}`}</Testata>
         </div>
         <Link to="/carte?oggi=1" className="btn btn-ink !px-6 !py-3 text-[17px]">
           <Layers size={19} /> {due ? `Ripassa oggi, ${due} da rivedere` : 'Ripasso di oggi'}
@@ -45,7 +43,7 @@ function Decks() {
           const fresh = newCards(p, c.n).length
           return (
             <li key={c.n}>
-              <Link to={`/carte?cap=${c.n}`} className="group block" aria-label={`Mazzo ${c.title}, ${ok} carte imparate su ${all.length}`}>
+              <Link to={`/carte?cap=${c.n}`} className="group block">
                 <span className="relative block aspect-[5/6] [container-type:inline-size]">
                   {[2, 1].map((i) => (
                     <span key={i} className="absolute inset-0 rounded-2xl border-[1.5px] border-line bg-white transition-transform duration-200 group-hover:[transform:var(--open)]" style={{ transform: `translate(${i * 4}px, ${i * 4}px)`, ['--open' as string]: `translate(${i * 9}px, ${i * 5}px) rotate(${i * 4}deg)` }} />
@@ -203,7 +201,7 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
           </button>
         )}
       </div>
-      <p className="mt-4 text-center text-[15px] text-ink-soft">{flip ? 'Puoi anche trascinarla, a destra se la sapevi e a sinistra se no.' : 'Prova prima a rispondere da te, anche a voce.'}</p>
+      <p className="mt-4 text-center text-[15px] text-ink-soft">{flip ? 'Trascinala a destra se la sapevi, a sinistra se no.' : 'Rispondi, poi girala.'}</p>
     </div>
   )
 }
@@ -233,7 +231,8 @@ function FlipCard({ c, flip, onFlip, onSwipe }: { c: Card; flip: boolean; onFlip
       animate={{ scale: 1, y: 0 }}
       exit="exit"
     >
-      <motion.button data-carta type="button" onClick={() => !moved.current && onFlip()} aria-label={flip ? 'Risposta. Tocca per rivedere la domanda' : 'Domanda. Tocca per girare la carta'} className="relative block h-full w-full text-left [transform-style:preserve-3d]" initial={false} animate={{ rotateY: flip ? 180 : 0 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
+      <motion.button data-carta type="button" onClick={() => !moved.current && onFlip()} className="relative block h-full w-full text-left [transform-style:preserve-3d]" initial={false} animate={{ rotateY: flip ? 180 : 0 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
+        <span className="sr-only">{flip ? 'Risposta' : 'Domanda, tocca per girare la carta'}</span>
         <span className="absolute inset-0 flex flex-col justify-between overflow-y-auto rounded-3xl border-[1.5px] border-line bg-white p-6 [backface-visibility:hidden] sm:p-9" aria-hidden={flip}>
           <span className="block h-3 w-16 rounded-full border-[1.5px] border-line" style={{ background: 'var(--accent)' }} />
           <span className="my-auto block">

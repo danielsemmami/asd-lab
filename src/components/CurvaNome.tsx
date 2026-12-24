@@ -62,7 +62,7 @@ export function CurvaNome({ nome, className = '' }: { nome: string; className?: 
   }, [a, b, delta, fermo])
 
   return (
-    <svg viewBox={`0 0 ${W} ${top + L + 8}`} className={className} role="img" aria-label={`Curva con ${a} oscillazioni in orizzontale e ${b} in verticale`}>
+    <svg viewBox={`0 0 ${W} ${top + L + 8}`} className={className} aria-hidden>
       <rect x={M} y={top} width={L} height={L} rx="4" fill="#fff" fillOpacity="0.07" />
       {Array.from({ length: 11 }, (_, i) => (
         <g key={i} stroke="#fff" strokeOpacity={i === 5 ? 0.4 : 0.12} strokeWidth="1">
@@ -73,10 +73,10 @@ export function CurvaNome({ nome, className = '' }: { nome: string; className?: 
       <path d={ondaY} fill="none" stroke="#f3a5bb" strokeWidth="2" strokeOpacity="0.85" />
       <path d={curva} fill="none" stroke="#fff" strokeWidth="2.6" strokeOpacity="0.9" strokeLinejoin="round" />
       <path ref={guida} fill="none" stroke="#fff" strokeOpacity="0.45" strokeDasharray="3 5" />
-      <path ref={scia} fill="none" stroke="#f4c54a" strokeWidth="5" strokeLinecap="round" />
+      <path ref={scia} fill="none" stroke="#ffc933" strokeWidth="5" strokeLinecap="round" />
       <circle ref={suX} r="4.5" fill="#8fd3cf" />
       <circle ref={suY} r="4.5" fill="#f3a5bb" />
-      <circle ref={punto} r="8" fill="#f4c54a" />
+      <circle ref={punto} r="8" fill="#ffc933" />
     </svg>
   )
 }

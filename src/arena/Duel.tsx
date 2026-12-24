@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, RotateCcw, Trophy, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useSoloQui } from '../lib/soloQui'
 import { useNavigate } from 'react-router-dom'
 import { FormatArt } from '../components/DalCorso'
 import { Intro } from '../components/GameKit'
@@ -40,8 +41,8 @@ export function Duel() {
   return (
     <>
       <Intro title="Testa a testa" ink={PINK} art={<FormatArt id="duello" play />} onStart={() => setOn(true)} cta="Cominciate">
-        <p className="lg:hidden">Mettete il telefono sul tavolo e sedetevi uno di fronte all’altro. La domanda è la stessa per tutti e due, e il punto va a chi tocca per primo la risposta giusta. Chi sbaglia resta fermo un turno.</p>
-        <p className="max-lg:hidden">Si gioca in due sulla stessa tastiera. Il rosa usa i tasti A, S, D e il blu J, K, L. Prende il punto chi risponde giusto per primo, e chi sbaglia resta fermo un turno. Sul telefono lo schermo si divide a metà.</p>
+        <p className="lg:hidden">Telefono sul tavolo, uno di fronte all’altro. Il punto va a chi tocca per primo la risposta giusta, chi sbaglia salta un turno.</p>
+        <p className="max-lg:hidden">In due sulla stessa tastiera, rosa con A, S, D e blu con J, K, L. Il punto va al primo che risponde giusto, chi sbaglia salta un turno.</p>
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Argomenti">
           {argomenti().map((t, i) => (
             <button key={t.id} aria-pressed={topic === i} onClick={() => setTopic(i)} className="chip !px-3.5 !py-1.5 text-[15px]">
@@ -100,13 +101,7 @@ function Match({ ch, goal, onClose }: { ch: number[]; goal: number; onClose: () 
     return () => window.clearTimeout(id)
   }, [count])
 
-  useEffect(() => {
-    const o = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = o
-    }
-  }, [])
+  useSoloQui(box)
 
   const answer = (who: 0 | 1, i: number) => {
     const x = cur.current
@@ -224,7 +219,7 @@ function Match({ ch, goal, onClose }: { ch: number[]; goal: number; onClose: () 
 
   const lead = (s.score[1] - s.score[0]) / goal // -1 rosa, +1 blu
   return createPortal(
-    <div ref={box} role="dialog" aria-modal="true" aria-label="Testa a testa" className={`fixed inset-0 z-[90] flex bg-ink ${desk ? 'flex-row' : 'flex-col'}`}>
+    <div ref={box} role="dialog" aria-modal="true" aria-label="Testa a testa" tabIndex={-1} className={`outline-none fixed inset-0 z-[90] flex bg-ink ${desk ? 'flex-row' : 'flex-col'}`}>
       {half(0)}
       <div className={`relative z-10 flex shrink-0 items-center gap-3 border-line bg-white ${desk ? 'w-20 flex-col border-x py-5' : 'h-14 border-y px-4'}`}>
         <span className={`font-display text-3xl font-semibold tabular-nums text-pink-deep ${desk ? '' : 'rotate-180'}`} aria-label={`Rosa ${s.score[0]}`}>

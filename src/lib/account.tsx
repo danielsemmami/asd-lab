@@ -59,6 +59,8 @@ interface Ctx {
   recupera: (nome: string, codice: string, nuova: string) => Promise<{ codice: string; continua: () => Promise<void> }>
   cambiaPassword: (vecchia: string, nuova: string) => Promise<void>
   nuovoCodice: (password: string) => Promise<string>
+  /** Chiude le sessioni rimaste aperte altrove, per esempio su un computer condiviso. Il loro permesso già dato scade entro un'ora. */
+  esciAltrove: () => Promise<void>
   esci: () => Promise<void>
   elimina: (password: string) => Promise<void>
 }
@@ -137,6 +139,10 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       async nuovoCodice(password: string) {
         await conferma(password)
         return chiama<string>('nuovo_recupero')
+      },
+      async esciAltrove() {
+        const { error } = await auth.signOut({ scope: 'others' })
+        if (error) throw new Problema(tipoErrore(error))
       },
       async esci() {
         const c = ref.current

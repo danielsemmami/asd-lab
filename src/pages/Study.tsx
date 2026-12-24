@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Dumbbell, FileText, GraduationCap, Layers } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { startTransition, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ChapterCover } from '../components/DalCorso'
 import { inline } from '../components/Md'
@@ -30,6 +30,19 @@ function LessonView({ num }: { num: number }) {
   const [params] = useSearchParams()
   const at = Number(params.get('s') ?? 0)
   const refs = useRef<(HTMLElement | null)[]>([])
+  // la prima sezione subito, le altre una alla volta appena il telefono ha un momento libero: così la pagina risponde prima
+  const quante = lesson.sections.length
+  const [pronte, setPronte] = useState(at || params.get('b') ? quante : 1)
+  useEffect(() => {
+    if (pronte >= quante) return
+    const avanti = () => startTransition(() => setPronte((k) => k + 1))
+    if (!('requestIdleCallback' in window)) {
+      const id = setTimeout(avanti, 40)
+      return () => clearTimeout(id)
+    }
+    const id = window.requestIdleCallback(avanti, { timeout: 250 })
+    return () => window.cancelIdleCallback(id)
+  }, [pronte, quante])
   const read = lesson.sections.map((_, i) => !!p.lette[readKey(num, i)])
   const readRef = useRef(read)
   readRef.current = read
@@ -86,7 +99,9 @@ function LessonView({ num }: { num: number }) {
 
   const go = (i: number) => {
     setOpen(false)
-    refs.current[i]?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    setPronte(quante)
+    // se la sezione non c'era ancora, il tempo di disegnarla
+    requestAnimationFrame(() => requestAnimationFrame(() => refs.current[i]?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })))
   }
   const { scrollYProgress } = useScroll()
   const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 40 })
@@ -148,7 +163,7 @@ function LessonView({ num }: { num: number }) {
           </h1>
           <p className="lettura mt-5 !text-[1.25rem] !leading-[1.6]">{inline(lesson.intro, '', false)}</p>
           <p className="mt-4 text-[15.5px] font-semibold">
-            Si legge in circa {readingMinutes(lesson)} minuti, e le figure si possono toccare. {doneCount > 0 && `Hai letto ${doneCount} sezioni su ${lesson.sections.length}.`}
+            Circa {readingMinutes(lesson)} minuti{doneCount > 0 && `, ${doneCount} ${doneCount === 1 ? 'sezione letta' : 'sezioni lette'} su ${quante}`}
           </p>
         </div>
         <div className="relative h-44 md:h-auto">
@@ -158,7 +173,7 @@ function LessonView({ num }: { num: number }) {
 
       <div className="mt-4 grid grid-cols-1 gap-x-12 xl:grid-cols-[minmax(0,46rem)_minmax(190px,250px)] xl:justify-between">
         <article className="min-w-0">
-          {lesson.sections.map((s, i) => (
+          {lesson.sections.slice(0, pronte).map((s, i) => (
             <section key={i} ref={(el) => (refs.current[i] = el)} className="scroll-mt-32 pt-10 xl:scroll-mt-6">
               <h2 className="font-display text-[clamp(26px,3.6vw,38px)] font-semibold leading-[1.12]">
                 {inline(s.title, '', false)}
@@ -179,7 +194,6 @@ function LessonView({ num }: { num: number }) {
 
           <section className="mt-16 rounded-2xl border-[1.5px] border-line p-6 sm:p-8" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
             <h2 className="font-display text-[clamp(26px,3.6vw,36px)] font-semibold leading-tight">Vediamo cosa ti è rimasto</h2>
-            <p className="mt-2 max-w-[52ch] text-[17px] font-semibold">Hai finito la lezione. Prova a rispondere alle {lesson.cards.length} carte senza riguardarla, poi passa agli esercizi.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <LinkDa nome="alla lezione" to={`/carte?cap=${num}`} className="btn btn-ink">
                 <Layers size={18} /> Carte del capitolo

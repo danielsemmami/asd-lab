@@ -102,7 +102,7 @@ export default function Fette() {
   if (fase === 'intro')
     return (
       <Intro title="Taglia la matrice" ink={INK} art={<FormatArt id="fette" play />} onStart={via}>
-        Le caselle gialle sono quelle da prendere. Scegli l’espressione che restituisce proprio quelle, contando righe e colonne da zero e ricordando che l’ultimo indice resta fuori. Hai novanta secondi. Quando sbagli il tempo si ferma e vedi che cosa avresti preso.
+        Scegli l’espressione che prende proprio le caselle gialle. Si conta da zero e l’ultimo indice resta fuori. Hai novanta secondi.
       </Intro>
     )
   if (fase === 'fine' || !d) return <GameOver game="fette" unit="punti" score={punti} onAgain={via} detail={`${conta.si} ${conta.si === 1 ? 'giusta' : 'giuste'}, ${conta.no} ${conta.no === 1 ? 'sbagliata' : 'sbagliate'}`} />

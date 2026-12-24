@@ -35,7 +35,7 @@ export function SfideOnline() {
           </ul>
           {!!p.best.sfide && <p className="mt-2.5 text-[16px] text-ink-soft">Il tuo punteggio più alto in una sfida è {p.best.sfide}.</p>}
         </>
-      ) : <p className="mt-2 text-[16.5px] leading-relaxed text-ink-soft">Le prime partite finite compariranno qui, con le vittorie e i punti.</p>}
+      ) : <p className="mt-2 text-[16.5px] leading-relaxed text-ink-soft">Nessuna partita finita.</p>}
       <Link to="/sfide" className="btn mt-4"><Swords size={17} aria-hidden /> Vai alle sfide</Link>
     </section>
   )

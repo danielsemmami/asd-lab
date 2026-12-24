@@ -306,3 +306,41 @@ export function splitMath(text: string): (string | { m: string })[] {
   if (buf) out.push(buf)
   return out
 }
+
+/** Una formula detta con parole semplici. Serve da nome ai pulsanti fatti solo di matematica, che altrimenti non ne avrebbero uno. */
+export function leggibile(s: string): string {
+  let t = s.replace(/\$/g, '')
+  for (let prima = ''; prima !== t; ) {
+    prima = t
+    t = t
+      .replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, ' $1 fratto $2 ')
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g, ' radice di $1 ')
+      .replace(/\\(?:text|mathrm|mathbf|mathbb|mathcal|operatorname|alg|tilde|hat|bar|vec)\s*\{([^{}]*)\}/g, ' $1 ')
+      .replace(/\^\{([^{}]*)\}/g, ' alla $1 ')
+      .replace(/_\{([^{}]*)\}/g, ' $1 ')
+  }
+  return t
+    .replace(/\^T\b/g, ' trasposta')
+    .replace(/\^(\w)/g, ' alla $1 ')
+    .replace(/_(\w)/g, ' $1 ')
+    .replace(/\\(?:cdot|times)\b/g, ' per ')
+    .replace(/\\leq?\b|≤/g, ' minore o uguale a ')
+    .replace(/\\geq?\b|≥/g, ' maggiore o uguale a ')
+    .replace(/\\neq?\b|≠/g, ' diverso da ')
+    .replace(/\\infty\b|∞/g, ' infinito ')
+    .replace(/\\(?:left|right|big|Big|quad|qquad|displaystyle|,|;|!|:| )/g, ' ')
+    .replace(/\\([a-zA-Z]+)/g, ' $1 ')
+    .replace(/[\\{}&]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+/** Il nome da dare a un pulsante, solo se dentro non c'è nemmeno una parola. */
+export function nomeFormula(s: string): string | undefined {
+  const parole = /\p{L}{3}/u
+  if (s.includes('$')) return parole.test(s.replace(/\$[^$]*\$/g, '')) ? undefined : leggibile(s)
+  // nei corsi senza dollari la formula si riconosce dal testo, oppure sta fra apici inversi come `n/2`
+  const nudo = s.replaceAll('`', '')
+  const pezzi = splitMath(nudo)
+  if (pezzi.some((x) => typeof x === 'string' && parole.test(x))) return undefined
+  return nudo !== s || pezzi.some((x) => typeof x !== 'string') ? leggibile(uniToTex(nudo)) : undefined
+}

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { serviceWorker } from './fidato'
 
 /*
   App installabile: il service worker tiene i file sul dispositivo, il browser
@@ -83,7 +84,7 @@ export function startPwa() {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
   const start = async () => {
     try {
-      const reg = await navigator.serviceWorker.register('./sw.js')
+      const reg = await navigator.serviceWorker.register(serviceWorker())
       const watch = (w: ServiceWorker | null) => {
         if (!w) return
         const ready = () => w.state === 'installed' && navigator.serviceWorker.controller && set({ update: w })

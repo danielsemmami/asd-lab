@@ -152,8 +152,16 @@ public final class Principale extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (senzaRete.getVisibility() != View.VISIBLE && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (senzaRete.getVisibility() == View.VISIBLE) {
+            super.onBackPressed();
+            return;
+        }
+        // prima si chiude il menu o la finestra aperta sopra la pagina, poi si torna indietro
+        web.evaluateJavascript("!!window.mathsterclassIndietro && window.mathsterclassIndietro()", chiuso -> {
+            if ("true".equals(chiuso)) return;
+            if (web.canGoBack()) web.goBack();
+            else super.onBackPressed();
+        });
     }
 
     /* ------------------------------------------------- foto per i laboratori */

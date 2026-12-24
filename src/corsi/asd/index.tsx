@@ -96,7 +96,7 @@ export const asd: Corso = {
     minuti: 45,
     scelteQuante: [8, 12, 16, 20],
     scelteMinuti: [20, 45, 60, 90],
-    intro: 'Esercizi brevi presi da tutti i capitoli, con un orologio che scorre. Va bene quando hai meno di un’ora e vuoi vedere quali argomenti hai lasciato indietro.',
+    intro: 'Esercizi brevi da tutti i capitoli, con l’orologio.',
     componi: gensComponi(generators),
   },
   lampo,

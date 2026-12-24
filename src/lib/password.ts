@@ -22,3 +22,10 @@ export function problemaPassword(pw: string, nome = ''): string {
   if (resto.length < 5 || new Set(s).size < 5) return 'È una password molto comune e si indovina facilmente. Tre parole a caso vanno molto meglio.'
   return ''
 }
+
+/** Da 0 a 4 per la barra sotto il campo. Zero vuol dire che così non va. */
+export function forzaPassword(pw: string, nome = ''): number {
+  if (problemaPassword(pw, nome)) return 0
+  const tipi = [/[a-z]/, /[A-Z]/, /\d/, /[^a-zA-Z0-9]/].filter((r) => r.test(pw)).length
+  return 1 + Number(pw.length >= 14) + Number(pw.length >= 18 || tipi >= 3) + Number(new Set(pw.toLowerCase()).size >= 10)
+}

@@ -54,7 +54,10 @@ Per usare l'app serve un account con nome utente e password, senza email. Dietro
 - L'app non scrive SQL. Chiama funzioni del database passando i valori come parametri tipizzati, quindi quello che si digita resta testo.
 - Con la Row Level Security ogni persona legge e scrive solo la propria riga, anche interrogando il database senza passare dall'app.
 - Eliminare l'account o creare un codice di recupero richiede la password digitata negli ultimi cinque minuti.
+- Dal profilo si può uscire da tutti gli altri dispositivi, per esempio da un computer condiviso lasciato aperto.
 - Una Content Security Policy fa eseguire alla pagina solo i propri file e la fa parlare solo con il proprio database. Dentro la pagina di un altro sito l'app non si apre.
+- Un solo punto del codice, `src/lib/fidato.ts`, può creare HTML, e lo usa per le formule. Nei browser con i Trusted Types ogni altro tentativo viene bloccato.
+- La pubblicazione usa azioni fissate alla loro impronta, installa le librerie senza far eseguire loro comandi e ne controlla le firme.
 - Nelle sfide è il database a scegliere le domande, correggere le risposte e misurare il tempo. L'app non gli manda mai un punteggio.
 - L'app Android accetta solo gli indirizzi del sito, manda gli altri al browser e non ha nessun ponte fra la pagina e il telefono.
 - `src/account.test.ts` e `src/sfide/*.test.ts` provano questi attacchi su un Postgres vero a ogni pubblicazione.

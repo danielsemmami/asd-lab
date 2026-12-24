@@ -37,7 +37,7 @@ export function Tombola() {
   if (phase === 'intro')
     return (
       <Intro title="Tombola dei costi" ink={INK} art={<FormatArt id="tombola" play />} onStart={() => setPhase('play')} cta="Prendi la cartella">
-        <p>Il banco chiama un’operazione e tu cerchi il suo costo sulla cartella. Se non c’è, tocca “Non ce l’ho”. Anche il banco ha la sua cartella, e i premi vanno a chi ci arriva prima.</p>
+        <p>Il banco chiama un’operazione e tu cerchi il suo costo sulla cartella. I premi vanno a chi ci arriva prima.</p>
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Ritmo">
           <span className="font-semibold text-ink">Ritmo</span>
           {PACES.map((x, i) => (

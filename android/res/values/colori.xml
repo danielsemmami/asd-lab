@@ -2,5 +2,5 @@
 <resources>
     <color name="carta">#F5F7FA</color>
     <color name="inchiostro">#15213A</color>
-    <color name="notte">#10243F</color>
+    <color name="notte">#000000</color>
 </resources>

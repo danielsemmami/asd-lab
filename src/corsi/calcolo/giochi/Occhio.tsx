@@ -98,7 +98,7 @@ export default function Occhio() {
   if (n < 0)
     return (
       <Intro title="Retta a occhio" ink={INK} art={<FormatArt id="occhio" play />} onStart={via}>
-        Cinque fogli pieni di punti. In ognuno metti la retta dove ti sembra che stia meglio, poi compare quella dei minimi quadrati e vedi quanto ci sei andato vicino. Cento vuol dire che sono la stessa.
+        Cinque fogli di punti. Metti la retta dove ti sembra stia meglio e confrontala con quella dei minimi quadrati.
       </Intro>
     )
   if (n >= NUVOLE.length) return <GameOver game="occhio" unit="punti" score={punti} onAgain={via} detail={`La retta migliore era giusta al ${num(Math.max(...voti), 1)} per cento, in media ${num(voti.reduce((a, b) => a + b, 0) / voti.length, 1)}.`} />

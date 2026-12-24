@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nome">Mathsterclass</string>
-    <string name="versione">1</string>
+    <string name="versione">2</string>
     <string name="senza_rete">Non c’è connessione</string>
     <string name="senza_rete_testo">La prima volta serve internet. Dopo, l’app si apre anche senza rete.</string>
     <string name="riprova">Riprova</string>

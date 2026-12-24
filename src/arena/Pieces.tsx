@@ -49,7 +49,7 @@ export function Pieces() {
               Codice a pezzi
             </h1>
             <p className="mt-3 max-w-[56ch] text-[16.5px] text-ink-soft">
-              Le righe di un algoritmo si sono mescolate. Rimettile in ordine, un pezzo alla volta. Per ora ne hai ricomposti {solved} su {corso.puzzles.length}.
+              Rimetti in ordine le righe. Ne hai ricomposti {solved} su {corso.puzzles.length}.
             </p>
           </div>
           <button onClick={surprise} className="btn btn-ink">

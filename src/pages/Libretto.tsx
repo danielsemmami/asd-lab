@@ -74,9 +74,7 @@ function Booklet() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div className="min-w-0 flex-1 basis-full lg:basis-[640px]">
-          <Testata titolo="Libretto" oggetto="libro" frasi={['Un voto rifiutato non se lo ricorda nessuno.', 'Comincia dal capitolo che ti fa meno paura.', 'Quattro giusti su sei e la prova è passata.']}>
-        Ogni capitolo ha una piccola prova con {PROVA_COUNT} esercizi e {PROVA_MINUTES} minuti di tempo. Le soluzioni arrivano dopo la consegna. Se il voto non ti convince puoi rifiutarlo e riprovare quando vuoi.
-      </Testata>
+          <Testata titolo="Libretto">Una prova per capitolo, {PROVA_COUNT} esercizi in {PROVA_MINUTES} minuti.</Testata>
         </div>
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
           <div>
@@ -109,7 +107,7 @@ function Booklet() {
         </div>
       </div>
       <p className="mt-6 text-ink-soft">
-        Se vuoi provare tutti i capitoli insieme c’è la{' '}
+        Per provare tutti i capitoli insieme c’è la{' '}
         <Link to="/esame" className="font-semibold text-ink underline decoration-pink decoration-2 underline-offset-4">
           prova d’esame
         </Link>
@@ -202,7 +200,7 @@ function Prova({ n }: { n: number }) {
           <ul className="mt-5 flex max-w-[60ch] flex-col gap-2 text-[17px] text-ink-soft">
             <li>{PROVA_COUNT} esercizi, cinque punti l’uno. Si passa con 20, cioè con quattro giusti.</li>
             <li>{PROVA_MINUTES} minuti in tutto. Puoi saltare un esercizio e tornarci.</li>
-            <li>Per la lode servono sei esercizi giusti su sei, consegnati entro metà del tempo.</li>
+            <li>Per la lode servono sei giusti su sei entro metà del tempo.</li>
           </ul>
           {old && <p className="mt-4 font-semibold">Sul libretto hai già {voteText(old.v, old.lode)}. Cambia solo se accetti un voto nuovo.</p>}
           <div className="mt-7 flex flex-wrap gap-3">
@@ -230,7 +228,7 @@ function Prova({ n }: { n: number }) {
               {voto.lode ? 'Trenta e lode' : pass ? `Le proponiamo ${voto.v}` : 'Riprova quando vuoi'}
             </h1>
             <p className="mt-3 text-[17px] text-ink-soft">
-              {good} esercizi giusti su {PROVA_COUNT}, consegna dopo {mmss(total - left)}. {pass ? (old ? `Sul libretto hai ${voteText(old.v, old.lode)}. Se accetti, il voto nuovo prende il suo posto.` : 'Puoi accettarlo e segnarlo sul libretto, oppure rifiutarlo e riprovare con altri esercizi.') : 'Qui sotto trovi le soluzioni. Le prove sono sempre nuove, quindi puoi riprovare quando vuoi.'}
+              {good} esercizi giusti su {PROVA_COUNT}, consegna dopo {mmss(total - left)}. {pass ? (old ? `Sul libretto hai ${voteText(old.v, old.lode)}. Se accetti, il voto nuovo prende il suo posto.` : 'Accettalo per segnarlo sul libretto, oppure rifiutalo e riprova.') : 'Le soluzioni sono qui sotto.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {pass && (
