@@ -11,6 +11,7 @@ import { chInk, chOnInk } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { dayKey, useProgress } from '../lib/progress'
 import { totalOk, totalTries, traguardi } from '../lib/traguardi'
+import { SfideOnline } from './SfideOnline'
 import { useLargo } from '../viz/Piano'
 
 const STICKER: [string, string][] = [
@@ -242,6 +243,8 @@ export function Progressi() {
             </p>
           )}
         </section>
+        <div className="grid min-w-0 gap-6">
+        <SfideOnline />
         <section className="paper p-5">
           <h2 className="font-display text-2xl font-semibold">I tuoi record nei giochi</h2>
           <ul className="mt-2">
@@ -265,6 +268,7 @@ export function Progressi() {
             )}
           </ul>
         </section>
+        </div>
       </div>
 
       <section className="mt-12" aria-labelledby="traguardi">
@@ -311,7 +315,7 @@ export function Progressi() {
 
       <section className="mt-10 rounded-2xl border-[1.5px] border-dashed border-red/50 p-5">
         <h2 className="font-display text-lg font-semibold">Ricomincia da zero</h2>
-        <p className="mt-1 text-sm text-ink-soft">Cancella punti, traguardi e record di questo corso dal tuo account e da tutti i dispositivi che usi. Gli altri corsi restano come sono. Dopo non si può tornare indietro.</p>
+        <p className="mt-1 text-sm text-ink-soft">Cancella punti, traguardi e record di questo corso dal tuo account e da tutti i dispositivi che usi. Gli altri corsi e le sfide online restano come sono. Dopo non si può tornare indietro.</p>
         <button
           onClick={() => {
             if (window.confirm('Cancellare tutti i progressi di questo corso, su questo e sugli altri dispositivi? Non si può annullare.')) reset()

@@ -245,7 +245,8 @@ export function ProgressProvider({ conto, corso = 'asd', altri = 0, children }: 
   const setSound = useCallback((on: boolean) => setP((q) => ({ ...q, sound: on })), [])
   const reset = useCallback(() => {
     annunciati.current.clear()
-    setP((q) => ({ ...empty, sound: q.sound, vibra: q.vibra, azzerato: Date.now() }))
+    // le sfide online restano nel database: ricordando quante sono, i loro premi non si prendono due volte
+    setP((q) => ({ ...empty, sound: q.sound, vibra: q.vibra, flags: Object.fromEntries(Object.entries(q.flags).filter(([k]) => k.startsWith('sfide'))), azzerato: Date.now() }))
   }, [])
 
   const streakDays = useMemo(() => streakOf(p.days), [p.days])

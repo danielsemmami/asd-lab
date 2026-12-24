@@ -10,6 +10,7 @@
     "db:locale": "node scripts/supabase-locale.mjs",
     "dev:locale": "VITE_SUPABASE_URL=http://127.0.0.1:54321 VITE_SUPABASE_KEY=prova vite",
     "test": "vitest run",
+    "banca": "AGGIORNA=1 vitest run src/sfide/banca.test.ts",
     "art": "node scripts/build-art.mjs"
   },
   "dependencies": {

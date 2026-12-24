@@ -87,7 +87,7 @@ export function RottaViva({ children }: { children: ReactNode }) {
   }
   const top = SOPRA[p.id]
   return (
-    <section className="relative -mx-4 -mt-6 border-b-[1.5px] border-line sm:-mx-6 lg:-mx-10 lg:-mt-8" aria-label="Presentazione">
+    <section className="relative -mx-4 border-b-[1.5px] border-line first:-mt-6 sm:-mx-6 lg:-mx-10 lg:first:-mt-8" aria-label="Presentazione">
       <Piano x={p.x} y={p.y} uguali forma={0.52} max={620} min={290} assi="no" griglia={false} tacche={false} margini={{ l: 0, r: 0, t: 0, b: 0 }} sfondo="#e3f0ea" nome={`Mappa a curve di livello di ${p.nome}, con una discesa del gradiente`} tocca={(x, y) => setDa([x, y])}>
         <Livelli f={p.f} soglie={soglie} />
         <Curva pts={vista} colore="#fff" spesso={6} opaca={0.9} />

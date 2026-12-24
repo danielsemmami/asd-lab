@@ -52,6 +52,8 @@ export const traguardi = perCorso<Achievement[]>((c) => {
     { id: 'studio14', title: 'Tutta la teoria', desc: `Hai letto tutte e ${n} le lezioni.`, icon: 'Library', goal: n, got: (p) => lessonsRead(p) },
     { id: 'carte50', title: 'Memoria lunga', desc: '50 carte imparate.', icon: 'Layers', goal: 50, got: (p) => Object.entries(p.carte).filter(([k, c]) => c.b >= 3 && !k.startsWith('q:')).length },
     { id: 'duello', title: 'Rivali', desc: 'Una partita a Testa a testa.', icon: 'Swords', goal: 1, got: (p) => (p.best.duello ?? 0) },
+    { id: 'sfida1', title: 'Prima vittoria', desc: 'Hai vinto una sfida online.', icon: 'Trophy', goal: 1, got: (p) => (p.flags.sfideVinte ?? 0) },
+    { id: 'sfida10', title: 'Dieci vittorie', desc: 'Hai vinto 10 sfide online.', icon: 'Crown', goal: 10, got: (p) => (p.flags.sfideVinte ?? 0) },
     { id: 'level5', title: 'A metà strada', desc: 'Sei al livello 5.', icon: 'Mountain', goal: 5, got: (p) => (p.xp > 0 ? levelFor(p.xp).n : 0) },
     { id: 'level10', title: 'Leggenda', desc: 'Sei al livello 10.', icon: 'Gem', goal: 10, got: (p) => (p.xp > 0 ? levelFor(p.xp).n : 0) },
     ...c.traguardi,

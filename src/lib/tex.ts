@@ -167,7 +167,7 @@ const OPS = new Set(['=', '≤', '≥', '<', '>', '≠', '≈', '+', '−', '·'
 
 function mathInside(s: string): boolean {
   // contenuto di una parentesi: tutto ciò che c'è dentro deve essere matematico
-  return atoms(s.replace(/,/g, ' ')).every((a) => !a.s || a.k !== 'word' || /^\p{Lu}$/u.test(a.s) || /^[a-z]$/.test(a.s))
+  return atoms(s.replace(/,/g, ' ')).every((a) => !a.s || a.k !== 'word' || /^\p{Lu}$/u.test(a.s) || /^[a-z]$/.test(a.s) || /^(log|ln|max|min|deg)\([a-z]\)$/.test(a.s))
 }
 
 function kind(a: string): Kind {

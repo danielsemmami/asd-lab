@@ -18,6 +18,7 @@ import { DAILY_COUNT, dailyResults, hashStr, dailySet, dailyStreak } from '../..
 import { INK, chInk, chOnInk } from '../../../lib/palette'
 import { dayKey, useProgress } from '../../../lib/progress'
 import { makeRng } from '../../../lib/rng'
+import { Richiamo } from '../../../sfide/Richiamo'
 
 const Banco = lazy(() => import('../giocattoli/Banco'))
 
@@ -151,6 +152,7 @@ function Formats() {
           Vedi tutti i giochi
         </Link>
       </div>
+      <Richiamo className="mt-6" />
       <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
         {pick.map((f) => (
           <li key={f.id} className="flex">
@@ -201,6 +203,7 @@ export default function Home() {
   return (
     <div>
       <InstallStrip />
+      <Richiamo soloNovita className="mb-5" />
       <Hero />
       <Algoritmi />
       <Today />

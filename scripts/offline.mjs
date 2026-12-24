@@ -2,7 +2,7 @@
 // sul dispositivo, così l'app si installa e funziona anche senza connessione.
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
-import { join, relative, sep } from 'node:path'
+import { join, relative, resolve, sep } from 'node:path'
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
 
@@ -54,7 +54,7 @@ export function offline() {
     name: 'asd-lab-offline',
     apply: 'build',
     configResolved(c) {
-      out = join(c.root, c.build.outDir)
+      out = resolve(c.root, c.build.outDir)
     },
     closeBundle() {
       const files = walk(out)

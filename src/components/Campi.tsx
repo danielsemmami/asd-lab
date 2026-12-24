@@ -9,6 +9,7 @@ export const FRASI: Record<Guasto, string> = {
   debole: 'Questa password è troppo facile da indovinare, oppure è uguale a prima.',
   troppi: 'Ci sono stati troppi tentativi. Aspetta cinque minuti e riprova.',
   sessione: 'La sessione è scaduta. Esci ed entra di nuovo.',
+  assente: 'Questa parte non è ancora attiva. Riprova più avanti.',
   altro: 'Qualcosa non ha funzionato dalla nostra parte. Riprova tra qualche minuto.',
 }
 

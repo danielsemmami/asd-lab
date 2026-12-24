@@ -9,6 +9,7 @@ import { chInk, chOnInk, medio } from '../lib/palette'
 import { useAccount } from '../lib/account'
 import { dayKey, useProgress } from '../lib/progress'
 import { dueCards } from '../lib/ripasso'
+import { daGiocare, daVedere, useAggiornaMie, useMie, usePremiVittorie } from '../sfide/stato'
 import { Avatar } from './Avatar'
 import { UpdateToast } from './AppStrips'
 import { CommandPalette } from './CommandPalette'
@@ -126,6 +127,11 @@ function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
+/** Sfide in cui tocca a chi guarda, più quelle finite mentre era altrove. */
+function useSfideAperte() {
+  const mie = useMie()
+  return daGiocare(mie.dati).length + daVedere(mie).length
+}
 const sotto = (path: string, to: string) => path === to || path.startsWith(`${to}/`) || (to === corso.principale.to && path.startsWith('/algoritmo/'))
 
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
@@ -133,6 +139,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const { p } = useProgress()
   const due = dueCards(p, dayKey()).length
   const todo = (p.flags[dailyKey()] ?? 0) < DAILY_COUNT
+  const sfide = useSfideAperte()
   const P = corso.principale
   return (
     <nav aria-label="Navigazione principale" className="flex flex-col gap-5">
@@ -172,6 +179,12 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
         </NavLink>
         <NavLink to="/sfide" className={linkCls} onClick={onNavigate}>
           <Ico i={Swords} c="var(--t-teal)" /> Sfide online
+          {sfide > 0 && (
+            <span className="ml-auto rounded-full bg-yellow px-1.5 text-[12.5px] font-semibold leading-[1.5] text-ink">
+              {sfide}
+              <span className="sr-only"> da guardare</span>
+            </span>
+          )}
         </NavLink>
       </Group>
       <Group title="A che punto sei">
@@ -197,18 +210,19 @@ function TabBar() {
   const { p } = useProgress()
   const { pathname } = useLocation()
   const due = dueCards(p, dayKey()).length
+  const sfide = useSfideAperte()
   const tabs = [
     { to: '/', icon: Home, label: 'Home', c: 'var(--t-verde)' },
     { to: corso.principale.to, icon: corso.principale.icona, label: corso.principale.nome, c: 'var(--t-giallo)' },
     { to: '/esercizi', icon: Dumbbell, label: 'Esercizi', c: 'var(--t-arancio)' },
-    { to: '/carte', icon: Layers, label: 'Carte', n: due, c: 'var(--t-viola)' },
-    { to: '/arena', icon: Puzzle, label: 'Giochi', c: 'var(--t-rosa)' },
+    { to: '/carte', icon: Layers, label: 'Carte', n: due, cosa: 'da ripassare', c: 'var(--t-viola)' },
+    { to: '/arena', icon: Puzzle, label: 'Giochi', n: sfide, cosa: 'sfide da guardare', c: 'var(--t-rosa)' },
   ]
   return (
     <nav aria-label="Sezioni principali" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
       <ul className="mx-auto grid max-w-lg grid-cols-5">
         {tabs.map((t) => {
-          const qui = t.to === '/' ? pathname === '/' : sotto(pathname, t.to)
+          const qui = t.to === '/' ? pathname === '/' : sotto(pathname, t.to) || (t.to === '/arena' && sotto(pathname, '/sfide'))
           return (
             <li key={t.to}>
               <Link to={t.to} aria-current={qui ? 'page' : undefined} className={`flex flex-col items-center gap-0.5 py-2 text-[12.5px] font-medium ${qui ? 'text-ink' : 'text-lead'}`}>
@@ -217,7 +231,7 @@ function TabBar() {
                   {!!t.n && (
                     <span className="absolute -right-0.5 -top-1 min-w-5 rounded-full bg-pink px-1 text-center text-[11px] font-bold leading-[1.55] text-ink">
                       {t.n}
-                      <span className="sr-only"> da ripassare</span>
+                      <span className="sr-only"> {t.cosa}</span>
                     </span>
                   )}
                 </span>
@@ -274,6 +288,8 @@ export function Layout() {
   const [find, setFind] = useState(false)
   const loc = useLocation()
   const outlet = useOutlet()
+  useAggiornaMie()
+  usePremiVittorie()
   useEffect(() => {
     window.scrollTo({ top: 0 })
     setOpen(false)

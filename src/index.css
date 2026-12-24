@@ -162,10 +162,12 @@
       box-shadow 0.09s ease;
     white-space: nowrap;
   }
-  .btn:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--btn-bg, var(--color-yellow-soft)) 90%, var(--color-yellow));
-    transform: translateY(-1px);
-    box-shadow: 0 calc(var(--alto) + 1px) 0 var(--btn-sotto);
+  @media (hover: hover) {
+    .btn:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--btn-bg, var(--color-yellow-soft)) 90%, var(--color-yellow));
+      transform: translateY(-1px);
+      box-shadow: 0 calc(var(--alto) + 1px) 0 var(--btn-sotto);
+    }
   }
   .btn:active:not(:disabled),
   .btn[aria-checked='true'] {
@@ -178,8 +180,10 @@
   .btn svg {
     transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
   }
-  .btn:hover:not(:disabled) svg {
-    transform: rotate(-8deg) scale(1.14);
+  @media (hover: hover) {
+    .btn:hover:not(:disabled) svg {
+      transform: rotate(-8deg) scale(1.14);
+    }
   }
   .btn-sm {
     --alto: 3px;
@@ -200,11 +204,13 @@
     --btn-fg: #fff;
     --btn-line: var(--color-blue);
   }
-  .btn-pink:hover:not(:disabled),
-  .btn-ink:hover:not(:disabled),
-  .btn-orange:hover:not(:disabled),
-  .btn-blue:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--btn-bg) 92%, var(--color-ink));
+  @media (hover: hover) {
+    .btn-pink:hover:not(:disabled),
+    .btn-ink:hover:not(:disabled),
+    .btn-orange:hover:not(:disabled),
+    .btn-blue:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--btn-bg) 92%, var(--color-ink));
+    }
   }
   .btn-yellow {
     --btn-bg: var(--color-yellow);
@@ -230,9 +236,11 @@
       background-color 0.15s,
       transform 0.18s cubic-bezier(0.3, 1.8, 0.5, 1);
   }
-  .chip:hover {
-    background: var(--color-yellow-soft);
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .chip:hover {
+      background: var(--color-yellow-soft);
+      transform: translateY(-2px);
+    }
   }
   .chip:active {
     transform: scale(0.95);
@@ -280,10 +288,15 @@
       transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1),
       box-shadow 0.22s ease;
   }
-  .salta:hover,
   .salta:focus-visible {
     transform: translateY(-5px);
     box-shadow: 0 16px 26px -18px rgb(15 90 110 / 0.55);
+  }
+  @media (hover: hover) {
+    .salta:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 26px -18px rgb(15 90 110 / 0.55);
+    }
   }
   .salta:active {
     transform: scale(0.985);
@@ -297,8 +310,10 @@
     text-decoration-color: color-mix(in srgb, var(--color-pine) 40%, transparent);
     text-underline-offset: 3px;
   }
-  .link:hover {
-    text-decoration-color: currentColor;
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
   }
 
   .kbd {
@@ -458,8 +473,10 @@
   transform-origin: 50% 100%;
   transition: transform 0.25s cubic-bezier(0.3, 1.9, 0.5, 1);
 }
-.tocca:hover .su {
-  transform: scale(1.09);
+@media (hover: hover) {
+  .tocca:hover .su {
+    transform: scale(1.09);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -492,11 +509,17 @@ input[type='checkbox'] {
     transform 0.24s cubic-bezier(0.3, 1.6, 0.5, 1),
     box-shadow 0.24s ease;
 }
-.poster:hover,
 .poster:focus-visible {
   border-radius: 16px;
   transform: translateY(-6px) rotate(-0.6deg);
   box-shadow: 0 20px 30px -20px rgb(15 90 110 / 0.6);
+}
+@media (hover: hover) {
+  .poster:hover {
+    border-radius: 16px;
+    transform: translateY(-6px) rotate(-0.6deg);
+    box-shadow: 0 20px 30px -20px rgb(15 90 110 / 0.6);
+  }
 }
 .poster:active {
   transform: scale(0.985);
@@ -574,11 +597,17 @@ input[type='checkbox'] {
   background: linear-gradient(var(--c), var(--c)) no-repeat left / 0% 100% #fff;
   transition: background-size 0.22s ease-out, color 0.12s, transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
-.exam-chip:hover,
 .exam-chip:focus-visible {
   background-size: 100% 100%;
   color: var(--on);
   transform: translateY(-3px) rotate(-1deg);
+}
+@media (hover: hover) {
+  .exam-chip:hover {
+    background-size: 100% 100%;
+    color: var(--on);
+    transform: translateY(-3px) rotate(-1deg);
+  }
 }
 
 @media (min-width: 640px) {

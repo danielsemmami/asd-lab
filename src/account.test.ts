@@ -50,14 +50,14 @@ describe('ognuno vede solo i propri progressi', () => {
     for (const q of ['select * from public.progressi', 'select public.leggi_progressi()', `select public.salva_progressi('{}', 0)`, 'select public.nuovo_recupero()', 'select public.elimina_conto()']) await expect(come(null, q)).rejects.toThrow(/permission denied/)
   })
   it('utenti, password e codici non si raggiungono', async () => {
-    for (const chi of [null, ada]) for (const q of ['select * from auth.users', 'select * from auth.sessions', 'select * from privato.recupero', 'select privato.appena_entrato()']) await expect(come(chi, q)).rejects.toThrow(/permission denied/)
+    for (const chi of [null, ada]) for (const q of ['select * from auth.users', 'select * from auth.sessions', 'select * from privato.recupero', 'select privato.appena_entrato()', 'select * from privato.banca', 'select * from privato.sfide', 'select * from privato.mosse', `update privato.punteggi set punti = 9999`, `select privato.sistema(gen_random_uuid())`]) await expect(come(chi, q)).rejects.toThrow(/permission denied/)
   })
   it('i permessi sono esattamente quelli previsti', async () => {
     const f = await db.query(`select r.rolname || ' ' || p.proname as x from pg_proc p join pg_namespace n on n.oid = p.pronamespace cross join pg_roles r
       where n.nspname in ('public', 'privato') and r.rolname in ('anon', 'authenticated') and has_schema_privilege(r.oid, n.oid, 'usage') and has_function_privilege(r.oid, p.oid, 'execute') order by 1`)
-    expect(f.rows.map((r) => r.x)).toEqual(['anon recupera_conto', 'authenticated elimina_conto', 'authenticated leggi_progressi', 'authenticated nuovo_recupero', 'authenticated recupera_conto', 'authenticated salva_progressi'])
+    expect(f.rows.map((r) => r.x)).toEqual(['anon recupera_conto', 'authenticated elimina_conto', 'authenticated leggi_progressi', 'authenticated nuovo_recupero', 'authenticated recupera_conto', 'authenticated salva_progressi', ...['apri', 'crea', 'lascia', 'rispondi'].map((x) => `authenticated sfida_${x}`), ...['classifica', 'mie', 'preferenze'].map((x) => `authenticated sfide_${x}`)])
     const t = await db.query(`select c.relname, c.relrowsecurity as rls from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public', 'privato') and c.relkind = 'r'`)
-    expect(t.rows.length).toBe(2)
+    expect(t.rows.length).toBe(9)
     expect(t.rows.every((r) => r.rls)).toBe(true)
     const mobile = await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'privato') and p.prosecdef and not coalesce(p.proconfig::text, '') like '%search_path%'`)
     expect(mobile.rows).toEqual([])

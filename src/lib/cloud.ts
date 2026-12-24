@@ -23,10 +23,11 @@ export const auth = new AuthClient({
 export const EMAIL = '@danielsemmami.github.io' // solo un'etichetta richiesta da Supabase: nessun messaggio parte
 export const NOME = /^[a-z0-9_]{3,20}$/
 
-export type Guasto = 'rete' | 'credenziali' | 'preso' | 'debole' | 'troppi' | 'sessione' | 'altro'
+export type Guasto = 'rete' | 'credenziali' | 'preso' | 'debole' | 'troppi' | 'sessione' | 'assente' | 'altro'
 export class Problema extends Error {
-  constructor(public tipo: Guasto) {
-    super(tipo)
+  /** `motivo` è il messaggio scritto nelle funzioni del database, per esempio 'sconosciuto'. */
+  constructor(public tipo: Guasto, public motivo = '') {
+    super(motivo || tipo)
   }
 }
 
@@ -61,6 +62,11 @@ export async function chiama<T>(funzione: string, dati: Record<string, unknown> 
   } catch {
     throw new Problema('rete')
   }
-  if (!res.ok) throw new Problema(res.status >= 500 ? 'rete' : tipoErrore({ status: res.status }))
+  if (!res.ok) {
+    if (res.status >= 500) throw new Problema('rete')
+    if (res.status === 404) throw new Problema('assente') // la funzione non c'è: lo schema pubblicato è più vecchio dell'app
+    const e = (await res.json().catch(() => ({}))) as { code?: string; message?: string }
+    throw new Problema(tipoErrore({ status: res.status }), e.code === 'P0001' ? e.message : '')
+  }
   return (await res.json().catch(() => null)) as T
 }

@@ -4,7 +4,7 @@
 import { PGlite } from '@electric-sql/pglite'
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'
 import { createHmac, randomBytes, randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 
@@ -21,10 +21,16 @@ const AUTH = `
   alter default privileges in schema public grant all on tables to anon, authenticated;
   alter default privileges in schema public grant all on functions to anon, authenticated;`
 
+const SCHEMA = new URL('../supabase/schema.sql', import.meta.url)
+export const leggiSchema = () => readFileSync(SCHEMA, 'utf8')
+export const scriviSchema = (testo) => writeFileSync(SCHEMA, testo)
+/** `npm run banca` riscrive le risposte giuste dentro lo schema, il test normale le confronta. */
+export const aggiorna = Boolean(process.env.AGGIORNA)
+
 export async function creaDb() {
   const db = await PGlite.create({ extensions: { pgcrypto } })
   await db.exec(AUTH)
-  await db.exec(readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8'))
+  await db.exec(leggiSchema())
   return db
 }
 
@@ -55,7 +61,11 @@ class Errore extends Error {
     this.codice = codice
   }
 }
-const FUNZIONI = { leggi_progressi: [], salva_progressi: ['nuovi', 'da_versione'], nuovo_recupero: [], recupera_conto: ['nome', 'codice', 'nuova'], elimina_conto: [] }
+const FUNZIONI = {
+  leggi_progressi: [], salva_progressi: ['nuovi', 'da_versione'], nuovo_recupero: [], recupera_conto: ['nome', 'codice', 'nuova'], elimina_conto: [],
+  sfida_crea: ['materia', 'tipo', 'avversario', 'argomenti'], sfida_apri: ['quale', 'parti'], sfida_rispondi: ['quale', 'numero', 'risposta'], sfida_lascia: ['quale'],
+  sfide_mie: [], sfide_classifica: ['materia'], sfide_preferenze: ['classifica', 'inviti'],
+}
 
 export async function avvia(porta = 54321, { durata = 3600 } = {}) {
   const db = await creaDb()
@@ -130,8 +140,8 @@ export async function avvia(porta = 54321, { durata = 3600 } = {}) {
       if (req.headers.authorization && !io) throw new Errore(401, 'bad_jwt')
       const rpc = u.pathname.match(/^\/rest\/v1\/rpc\/(\w+)$/)?.[1]
       if (rpc && Object.hasOwn(FUNZIONI, rpc)) {
-        const nomi = FUNZIONI[rpc]
-        const valori = nomi.map((n) => (typeof corpo[n] === 'object' ? JSON.stringify(corpo[n]) : corpo[n]))
+        const nomi = FUNZIONI[rpc].filter((n) => corpo[n] !== undefined)
+        const valori = nomi.map((n) => (corpo[n] && typeof corpo[n] === 'object' && !Array.isArray(corpo[n]) ? JSON.stringify(corpo[n]) : corpo[n]))
         const r = await come(db, io, `select public.${rpc}(${nomi.map((n, i) => `${n} => $${i + 1}`)}) as x`, valori)
         return manda(200, r[0]?.x ?? null)
       }

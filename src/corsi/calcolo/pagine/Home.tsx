@@ -1,4 +1,4 @@
-import { Check, Swords, X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { InstallStrip } from '../../../components/AppStrips'
@@ -24,6 +24,7 @@ import { FORMATI } from '../content/formati'
 import { LEZIONI } from '../content/lezioni'
 import { QUESITI } from '../content/quesiti'
 import { LABORATORI } from '../laboratori/elenco'
+import { Richiamo } from '../../../sfide/Richiamo'
 
 const h2 = 'font-display text-[clamp(28px,4vw,40px)] font-semibold leading-[1.1]'
 
@@ -164,14 +165,7 @@ function Giochi() {
         <h2 id="giochi" className={h2}>Ripassa giocando</h2>
         <Link to="/arena" className="btn">Tutti i {FORMATI.length} giochi</Link>
       </div>
-      <Link to="/sfide" className="salta mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-(--radius-scheda) bg-ink p-5 text-white sm:p-6">
-        <Swords size={40} strokeWidth={1.7} className="shrink-0 text-yellow" aria-hidden />
-        <span className="min-w-0 flex-1 basis-64">
-          <span className="block font-display text-[1.5rem] font-semibold leading-tight">Sfida qualcuno online</span>
-          <span className="mt-1 block text-[16.5px]">Stesse domande per tutti e due, conta chi risponde bene e chi lo fa prima.</span>
-        </span>
-        <span className="btn btn-yellow">Trova un avversario</span>
-      </Link>
+      <Richiamo className="mt-5" />
       <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
         {tre.map((f) => <li key={f.id} className="flex"><Poster f={f} best={p.best[f.id]} className="w-full" /></li>)}
       </ul>
@@ -183,6 +177,7 @@ export default function Home() {
   return (
     <div>
       <InstallStrip />
+      <Richiamo soloNovita className="mb-5" />
       <Apertura />
       <Oggi />
       <PlanBand />

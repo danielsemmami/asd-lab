@@ -20,6 +20,7 @@ import { corso } from '../corsi/attivo'
 import { medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
+import { Richiamo } from '../sfide/Richiamo'
 
 /** Giochi che funzionano con i contenuti di qualunque corso. */
 const PAGES: Record<string, { el: ComponentType; wide?: boolean }> = {
@@ -73,6 +74,8 @@ function ArenaIndex() {
       </Testata>
         </div>
       </div>
+
+      <Richiamo className="mt-7" />
 
       {/* i due appuntamenti: settimana e libretto */}
       <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
