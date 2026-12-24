@@ -11,6 +11,7 @@ import { chiaveProva } from '../lib/documento'
 import { chInk } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { sospendi, useRipresa } from '../lib/ritorno'
+import { puoStampare } from '../lib/pwa'
 import { makeRng } from '../lib/rng'
 import { PUNTI_SCRITTO, votoProva } from '../lib/voti'
 import { CampoPasso, Testo } from './Campi'
@@ -232,7 +233,7 @@ function InAula({ s, es, x, setX, consegna, lascia }: { s: Scritto; es: Scelta[]
           </div>
         )}
         <span className={`ml-auto flex flex-wrap gap-2 ${x.carta ? '' : 'max-sm:hidden'}`}>
-          {x.carta && <button type="button" onClick={() => window.print()} className="btn btn-sm min-h-10 max-sm:hidden"><Printer size={16} aria-hidden /> Stampa</button>}
+          {x.carta && puoStampare() && <button type="button" onClick={() => window.print()} className="btn btn-sm min-h-10 max-sm:hidden"><Printer size={16} aria-hidden /> Stampa</button>}
           <button type="button" onClick={lascia} className="btn btn-sm min-h-10" aria-label="Lascia la prova"><LogOut size={16} aria-hidden /> <span className="max-sm:sr-only">Lascia</span></button>
           <button type="button" onClick={chiedi} className="btn btn-sm btn-ink min-h-10"><Flag size={16} aria-hidden /> {x.carta ? 'Ho finito' : 'Consegna'}</button>
         </span>

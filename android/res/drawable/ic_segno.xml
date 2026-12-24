@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- lo stesso segno di public/favicon.svg, ingrandito dentro il quadrato delle icone Android -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="1.85" android:scaleY="1.85" android:translateX="17" android:translateY="15.7">
+        <path android:pathData="M7.5,31C10,20 11.2,10.4 14,10.4C16.7,10.4 17.3,22.6 20,22.6C22.7,22.6 23.3,10.4 26,10.4C28.8,10.4 30,20 32.5,31" android:strokeColor="#FFFFFF" android:strokeWidth="3.3" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M16.1,22.6a3.9,3.9 0,1 1,7.8 0a3.9,3.9 0,1 1,-7.8 0z" android:fillColor="#F4C54A" android:strokeColor="#10243F" android:strokeWidth="1.5" />
+    </group>
+</vector>

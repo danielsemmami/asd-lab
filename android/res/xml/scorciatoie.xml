@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="carte" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/carte" android:shortcutLongLabel="@string/carte_lungo">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.danielsemmami.mathsterclass" android:targetClass="io.github.danielsemmami.mathsterclass.Principale" android:data="https://danielsemmami.github.io/asd-lab/#/carte?oggi=1" />
+    </shortcut>
+    <shortcut android:shortcutId="oggi" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/oggi" android:shortcutLongLabel="@string/oggi_lungo">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.danielsemmami.mathsterclass" android:targetClass="io.github.danielsemmami.mathsterclass.Principale" android:data="https://danielsemmami.github.io/asd-lab/#/sfida" />
+    </shortcut>
+    <shortcut android:shortcutId="giochi" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/giochi" android:shortcutLongLabel="@string/giochi">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.danielsemmami.mathsterclass" android:targetClass="io.github.danielsemmami.mathsterclass.Principale" android:data="https://danielsemmami.github.io/asd-lab/#/arena" />
+    </shortcut>
+</shortcuts>

@@ -3,3 +3,8 @@ dist
 *.log
 .DS_Store
 *.tsbuildinfo
+
+# chiavi della firma Android: stanno fuori dal repository, e qui non devono finire mai
+*.p12
+*.jks
+*.keystore

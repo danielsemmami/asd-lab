@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome">Mathsterclass</string>
+    <string name="versione">1</string>
+    <string name="senza_rete">Non c’è connessione</string>
+    <string name="senza_rete_testo">La prima volta serve internet. Dopo, l’app si apre anche senza rete.</string>
+    <string name="riprova">Riprova</string>
+    <string name="carte">Carte</string>
+    <string name="carte_lungo">Carte da ripassare</string>
+    <string name="oggi">Oggi</string>
+    <string name="oggi_lungo">Domande di oggi</string>
+    <string name="giochi">Giochi</string>
+</resources>

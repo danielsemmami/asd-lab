@@ -21,7 +21,10 @@ export default function Phone() {
           <FromDesktop />
         </>
       ) : (
-        <InstallHere kind={kind} />
+        <>
+          <InstallHere kind={kind} />
+          {kind === 'android' && !isApp() && <FileAndroid />}
+        </>
       )}
       <section className="mt-12 border-t border-line pt-6" aria-labelledby="ovunque">
         <h2 id="ovunque" className="font-display text-[clamp(24px,3.6vw,36px)] font-semibold">
@@ -112,7 +115,25 @@ function FromDesktop() {
             </li>
           ))}
         </ol>
+        <p className="text-[16px] leading-relaxed text-ink-soft">
+          Per Android c’è anche il <a href={APK} download className="link">file da installare a mano</a>. Va scaricato dal telefono.
+        </p>
       </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------ il file per Android */
+const APK = './mathsterclass.apk'
+function FileAndroid() {
+  return (
+    <section className="mt-6 rounded-(--radius-scheda) border border-line bg-white p-5 sm:p-7" aria-labelledby="file">
+      <h2 id="file" className="font-display text-[clamp(22px,3.2vw,28px)] font-semibold leading-tight">Oppure con un file</h2>
+      <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed">
+        È la stessa app, da installare a mano. Il telefono chiede se vuoi permettere le installazioni da questo browser, perché non arriva dal Play Store. Gli aggiornamenti arrivano da soli, il file si scarica una volta sola.
+      </p>
+      <a href={APK} download className="btn mt-4"><Download size={18} aria-hidden /> Scarica per Android</a>
+      <p className="mt-3 text-[15.5px] text-ink-soft">Pesa meno di 100 KB e serve Android 7 o più recente.</p>
     </section>
   )
 }

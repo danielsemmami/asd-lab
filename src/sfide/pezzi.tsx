@@ -3,6 +3,7 @@ import { Check, Copy, Minus, QrCode, Share2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { curvaDi } from '../components/Avatar'
 import { Qr } from '../components/Qr'
+import { condividi, puoCondividere } from '../lib/pwa'
 import type { Mossa } from './rete'
 import { indirizzo } from './stato'
 
@@ -52,8 +53,8 @@ export function Invito({ corso, id }: { corso: string; id: string }) {
   const url = indirizzo(corso, id)
   const [detto, setDetto] = useState('')
   const [qr, setQr] = useState(false)
-  const puo = typeof navigator !== 'undefined' && 'share' in navigator
-  const manda = () => navigator.share({ title: 'Mathsterclass', text: 'Ti sfido a sette domande.', url }).catch(() => {})
+  const puo = puoCondividere()
+  const manda = () => condividi('Ti sfido a sette domande.', url)
   const copia = () =>
     navigator.clipboard.writeText(url).then(
       () => {

@@ -17,7 +17,16 @@ export function device(): Device {
   if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'ios'
   return 'desktop'
 }
-export const isApp = () => typeof window !== 'undefined' && (window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true)
+/** L'app Android scaricata come file: il sito dentro una finestra sua, senza stampa né menu di condivisione del browser. */
+export const inApk = () => typeof navigator !== 'undefined' && / MathsterclassApp\/\d+$/.test(navigator.userAgent)
+export const isApp = () => typeof window !== 'undefined' && (inApk() || window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true)
+export const puoStampare = () => typeof window !== 'undefined' && !inApk() && typeof window.print === 'function'
+export const puoCondividere = () => typeof navigator !== 'undefined' && ('share' in navigator || inApk())
+/** Apre la finestra di condivisione del telefono. Che cosa farne lo decide la persona. */
+export function condividi(testo: string, url: string) {
+  if (inApk()) window.location.href = `condividi:${encodeURIComponent(`${testo} ${url}`)}`
+  else void navigator.share({ title: 'Mathsterclass', text: testo, url }).catch(() => {})
+}
 export const isLocal = () => ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) || window.location.protocol === 'file:'
 export const appUrl = () => window.location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '')
 

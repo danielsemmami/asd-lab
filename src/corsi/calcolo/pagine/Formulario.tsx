@@ -5,6 +5,7 @@ import { inline } from '../../../components/Md'
 import { Testata } from '../../../components/Testata'
 import { M } from '../../../components/Tex'
 import { chInk, chSoft, chVars } from '../../../lib/palette'
+import { puoStampare } from '../../../lib/pwa'
 import { chapters } from '../content/capitoli'
 import { FORMULARIO } from '../content/formulario'
 
@@ -38,7 +39,7 @@ export default function Formulario() {
           <button type="button" aria-pressed={coperte} onClick={() => { setCoperte(!coperte); setViste(new Set()) }} className={`btn ${coperte ? 'btn-pink' : ''}`}>
             {coperte ? <Eye size={18} /> : <EyeOff size={18} />} {coperte ? 'Mostra tutte' : 'Copri le formule'}
           </button>
-          <button type="button" onClick={() => window.print()} className="btn max-sm:hidden"><Printer size={18} /> Stampa</button>
+          {puoStampare() && <button type="button" onClick={() => window.print()} className="btn max-sm:hidden"><Printer size={18} /> Stampa</button>}
         </div>
         <div className="-mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" style={{ scrollbarWidth: 'none' }} role="group" aria-label="Capitolo">
           {[{ n: 0, short: 'Tutte' }, ...chapters].map((c) => (
