@@ -41,7 +41,7 @@ Sul computer `Ctrl K` o `/` apre la ricerca.
 
 - **Android dal browser.** Con Chrome apri l'indirizzo e tocca *Installa*, nella pagina iniziale o in *Installa l'app*.
 - **Android con un file.** Nella stessa pagina c'è [`mathsterclass.apk`](public/mathsterclass.apk), 33 KB. Il telefono chiede il permesso di installare da questo browser, perché non arriva dal Play Store.
-- **iPhone.** Con Safari tocca *Condividi* e poi *Aggiungi alla schermata Home*.
+- **iPhone e iPad.** Con Safari tocca *Condividi*, scegli *Aggiungi alla schermata Home*, attiva *Apri come app web* e tocca *Aggiungi*.
 - **Computer.** Con Chrome, Chromium o Edge apri *Installa l'app* e tocca *Installa qui*.
 
 Dopo la prima apertura si studia anche senza rete. I progressi si salvano sul dispositivo e si uniscono a quelli dell'account appena torna la connessione. Quando esce una versione nuova l'app propone di aggiornarsi. Se cambiano il nome o l'icona, i file delle icone prendono un nome nuovo, perché è da quello che il telefono se ne accorge.

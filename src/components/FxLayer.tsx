@@ -7,10 +7,15 @@ import { AchIcon } from './AchIcon'
 
 /* ------------------------------------------------------------------ suoni */
 let actx: AudioContext | null = null
+/** Su iPhone l'audio nasce fermo, e si ferma di nuovo quando il telefono si blocca. */
+function audio() {
+  actx ??= new AudioContext()
+  if (actx.state !== 'running') void actx.resume().catch(() => {})
+  return actx
+}
 function blip(kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop' | 'qua') {
   try {
-    actx ??= new AudioContext()
-    const ctx = actx
+    const ctx = audio()
     const seq: Record<typeof kind, [number, number][]> = {
       ok: [
         [660, 0],
@@ -55,7 +60,7 @@ function blip(kind: 'ok' | 'ko' | 'tick' | 'win' | 'pop' | 'qua') {
 /** Una nota sola, più acuta se il numero è più grande. */
 function nota(f: number) {
   try {
-    actx ??= new AudioContext()
+    const actx = audio()
     const o = actx.createOscillator()
     const g = actx.createGain()
     const t = actx.currentTime

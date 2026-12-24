@@ -7,6 +7,8 @@ import { M } from '../components/Tex'
 import { AlberoVivo } from './AlberoVivo'
 import { norma, uguali, vuota } from './correggi'
 import type { Esito, Nodo, Passo, Risposta } from './tipi'
+import { CambiaSegno } from '../components/CambiaSegno'
+import { SENZA_MENO } from '../lib/tastiera'
 
 interface Props<K extends Passo['k'] = Passo['k']> {
   p: Extract<Passo, { k: K }>
@@ -79,6 +81,7 @@ function Celle({ p, r, cambia, fermo, esito, mostra }: Props<'celle'>) {
   const largo = Math.max(1, ...p.righe.flatMap((x) => x.ok.map((v) => v.length + (/.∞/.test(v) ? 1 : 0))))
   const testata = p.righe.some((x) => x.nome) ? Math.max(p.angolo?.length ?? 0, ...p.righe.map((x) => x.nome.replace(/[$\\{}]/g, '').length)) : 0
   const stile = p.opz ? { minWidth: '7rem' } : { width: `clamp(${Math.max(2.05, largo * 0.55 + 0.95)}rem, calc((100cqw - ${testata ? testata * 0.52 + 0.8 : 0}rem) / ${n} - 6px), ${Math.max(2.75, largo * 0.62 + 1.5)}rem)` }
+  const meno = SENZA_MENO && p.righe.some((x) => x.ok.some((v) => /^[-−]/.test(v)))
   const cella = (i: number, j: number) => {
     const riga = p.righe[i]
     const ok = riga.ok[j]
@@ -96,7 +99,7 @@ function Celle({ p, r, cambia, fermo, esito, mostra }: Props<'celle'>) {
             {p.opz.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         ) : (
-          <input data-c={`${i},${j}`} aria-label={nome} readOnly={fermo} value={v} inputMode={p.tasti ? 'text' : 'decimal'} autoCapitalize="off" autoComplete="off" spellCheck={false} onFocus={() => (ultima.current = [i, j])} onChange={(e) => metti(i, j, e.target.value.slice(0, 12))} onKeyDown={(e) => sposta(e, i, j)} className={`h-11 rounded-md border-[1.5px] border-edge px-1 text-center text-[16px] font-medium outline-none focus:border-pine focus:ring-3 focus:ring-pine/25 ${tinta}`} style={stile} />
+          <input data-c={`${i},${j}`} aria-label={nome} readOnly={fermo} value={v} inputMode={p.tasti || meno ? 'text' : 'decimal'} autoCapitalize="off" autoComplete="off" spellCheck={false} onFocus={() => (ultima.current = [i, j])} onChange={(e) => metti(i, j, e.target.value.slice(0, 12))} onKeyDown={(e) => sposta(e, i, j)} className={`h-11 rounded-md border-[1.5px] border-edge px-1 text-center text-[16px] font-medium outline-none focus:border-pine focus:ring-3 focus:ring-pine/25 ${tinta}`} style={stile} />
         )}
         {mostra && s === false && <span className="mt-0.5 block text-center text-[14px] font-semibold text-pine">{ok === '' ? 'vuota' : voce(ok)}</span>}
       </>
@@ -192,7 +195,7 @@ function Buchi({ p, r, cambia, fermo, esito, mostra }: Props<'codice'>) {
               const data = !!mostra && s === false && !a[n]
               return (
                 <Fragment key={j}>
-                  <select aria-label={`Buco ${n + 1}, riga ${i + 1}`} disabled={fermo} value={data ? ok : (a[n] ?? '')} onChange={(e) => cambia(p.buchi.map((_, k) => (k === n ? e.target.value : (a[k] ?? ''))))} className={`h-10 max-w-full rounded-md border-[1.5px] px-1.5 align-middle text-[14.5px] font-semibold disabled:opacity-100 ${data ? `border-edge ${DATA}` : s === false ? 'border-red bg-red-soft' : s ? 'border-pine bg-green-soft' : a[n] ? 'border-ink bg-yellow-soft' : 'border-dashed border-ink bg-yellow-soft'}`}>
+                  <select aria-label={`Buco ${n + 1}, riga ${i + 1}`} disabled={fermo} value={data ? ok : (a[n] ?? '')} onChange={(e) => cambia(p.buchi.map((_, k) => (k === n ? e.target.value : (a[k] ?? ''))))} className={`h-10 max-w-full rounded-md border-[1.5px] px-1.5 align-middle text-[16px] font-semibold disabled:opacity-100 ${data ? `border-edge ${DATA}` : s === false ? 'border-red bg-red-soft' : s ? 'border-pine bg-green-soft' : a[n] ? 'border-ink bg-yellow-soft' : 'border-dashed border-ink bg-yellow-soft'}`}>
                     <option value="">scegli</option>
                     {opz.map((o, k) => <option key={k} value={k}>{o}</option>)}
                   </select>
@@ -267,6 +270,7 @@ export function CampoPasso(x: Props) {
         <div>
           <span className="flex max-w-md items-center gap-2.5">
             <input aria-label="Risposta" readOnly={fermo} value={data ? giusta : String(r ?? '')} onChange={(e) => cambia(e.target.value.slice(0, 90))} inputMode={p.k === 'numero' ? 'decimal' : 'text'} autoComplete="off" autoCapitalize="off" placeholder={p.k === 'fila' ? (p.segnaposto ?? 'separati da una virgola') : ''} className={`field h-12 min-w-0 text-[17px] font-medium ${p.k === 'numero' ? 'w-32' : 'flex-1'} ${data ? '!bg-yellow-soft' : esito ? (esito.quota === 1 ? '!bg-green-soft' : '!bg-red-soft') : ''}`} />
+            {p.k === 'numero' && !fermo && <CambiaSegno valore={String(r ?? '')} cambia={cambia} />}
             {esito && !data && segno(esito.quota === 1)}
           </span>
           {mostra && !data && esito?.quota !== 1 && <p className="mt-1.5 text-[16px] font-semibold text-pine">{inline(giusta)}</p>}

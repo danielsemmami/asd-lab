@@ -249,7 +249,7 @@ function TreeLab({ avl, ink }: { avl: boolean; ink: string }) {
           >
             <Eraser size={14} /> Svuota
           </button>
-          <select value={badges ?? ''} onChange={(e) => setBadges((e.target.value || null) as 'bf' | 'height' | null)} className="field !py-1 text-sm" aria-label="Etichette sui nodi">
+          <select value={badges ?? ''} onChange={(e) => setBadges((e.target.value || null) as 'bf' | 'height' | null)} className="field !py-1 text-[16px]" aria-label="Etichette sui nodi">
             <option value="">nessuna etichetta</option>
             <option value="bf">fattore β</option>
             <option value="height">altezza</option>

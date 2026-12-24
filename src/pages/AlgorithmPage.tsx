@@ -141,14 +141,14 @@ function InputEditor({ algo, input, onApply }: { algo: Algorithm; input: Input; 
                 setDraft(d)
                 apply(d)
               }}
-              className="field !py-1.5 text-sm font-medium"
+              className="field !py-1.5 text-[16px] font-medium"
             >
               {f.options.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
             </select>
           ) : (
-            <input value={draft[f.key] ?? ''} onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })} className={`field !py-1.5 font-mono text-[15px] font-medium ${f.type === 'number' ? 'w-24' : ''}`} />
+            <input value={draft[f.key] ?? ''} onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })} className={`field !py-1.5 font-mono text-[16px] font-medium ${f.type === 'number' ? 'w-24' : ''}`} />
           )}
         </label>
       ))}

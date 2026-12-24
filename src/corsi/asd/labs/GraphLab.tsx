@@ -312,7 +312,7 @@ export function GraphLab() {
                 setEdges(parseEdges(edgeText, n))
               }}
               rows={2}
-              className="field mt-1 w-full font-mono text-sm"
+              className="field mt-1 w-full font-mono text-[16px]"
             />
           </label>
         </div>

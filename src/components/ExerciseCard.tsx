@@ -1,4 +1,5 @@
 import { COL_MOUSE } from '../lib/tastiera'
+import { CambiaSegno } from './CambiaSegno'
 import { AnimatePresence, Reorder, motion, useDragControls } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUp, Check, Delete, Eye, GripVertical, Lightbulb, MousePointerClick, RotateCcw, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -299,6 +300,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                   aria-invalid={state === 'ko'}
                   className={`field min-w-0 flex-1 font-mono ${state === 'ko' ? '!border-red' : state === 'ok' ? '!border-green' : ''}`}
                 />
+                {ex.kind === 'number' && corso.testi === 'chiaro' && !finished && <CambiaSegno valore={val} cambia={set} fermo={locked} />}
                 {!examMode && !finished && <button className="btn btn-blue">Verifica</button>}
               </div>
               {ex.kind === 'sequence' && tokens.length > 0 && !locked && !reveal && (

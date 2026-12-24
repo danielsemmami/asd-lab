@@ -1,4 +1,4 @@
-import { Check, Download, MoreVertical, PlusSquare, Share, Smartphone, X } from 'lucide-react'
+import { Check, Download, MoreVertical, PlusSquare, Share, Smartphone, ToggleRight, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useSoloQui } from '../lib/soloQui'
@@ -120,7 +120,7 @@ function FromDesktop() {
           <p className="rounded-xl border-[1.5px] border-line bg-red-soft px-4 py-3 text-[15.5px] font-medium leading-snug">Stai usando la copia che gira sul tuo computer, e il telefono non la vede. Il codice funziona quando apri questa pagina dal sito pubblicato.</p>
         )}
         <ol className="flex flex-col gap-4 text-[18px] leading-snug">
-          {['Inquadra il codice con la fotocamera.', 'Entra con il tuo account.', 'Tocca Installa.'].map((t, i) => (
+          {['Inquadra il codice con la fotocamera.', 'Entra con il tuo account.', 'Su Android tocca Installa. Su iPhone apri Condividi e scegli Aggiungi alla schermata Home.'].map((t, i) => (
             <li key={t} className="grid grid-cols-[38px_minmax(0,1fr)] items-start gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-full border-[1.5px] border-line bg-white font-display text-lg font-semibold">{i + 1}</span>
               <span className="pt-1.5">{t}</span>
@@ -168,8 +168,9 @@ function InstallHere({ kind }: { kind: 'android' | 'ios' }) {
           { icon: Smartphone, t: 'Apri Mathsterclass dalla nuova icona.' },
         ]
       : [
-          { icon: Share, t: 'In Safari tocca Condividi.' },
-          { icon: PlusSquare, t: 'Scegli Aggiungi alla schermata Home.' },
+          { icon: Share, t: 'In Safari tocca Condividi. Se non lo vedi, è nel menu della pagina.' },
+          { icon: PlusSquare, t: 'Scorri e scegli Aggiungi alla schermata Home.' },
+          { icon: ToggleRight, t: 'Attiva Apri come app web e tocca Aggiungi.' },
           { icon: Smartphone, t: 'Apri Mathsterclass dalla nuova icona.' },
         ]
   return (

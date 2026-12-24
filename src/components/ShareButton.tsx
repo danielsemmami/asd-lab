@@ -18,7 +18,7 @@ export function ShareButton({ text, label = 'Copia il risultato', className = 'b
       <button onClick={copy} className={className}>
         {state === 'ok' ? <Check size={16} /> : <Copy size={16} />} <span aria-live="polite">{state === 'ok' ? 'Copiato' : label}</span>
       </button>
-      {state === 'show' && <textarea readOnly value={text} rows={4} onFocus={(e) => e.currentTarget.select()} aria-label="Risultato da copiare" className="field mt-3 w-full text-left font-mono text-sm" />}
+      {state === 'show' && <textarea readOnly value={text} rows={4} onFocus={(e) => e.currentTarget.select()} aria-label="Risultato da copiare" className="field mt-3 w-full text-left font-mono text-[16px]" />}
     </>
   )
 }
