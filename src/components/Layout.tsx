@@ -1,7 +1,7 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useIsPresent } from 'framer-motion'
 import { ArrowLeftRight, CalendarDays, CircleUser, Download, Dumbbell, Flame, GraduationCap, Home, Layers, Menu, NotebookPen, Search, Puzzle, Sun, Swords, Vibrate, Volume2, VolumeX, X, type LucideIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { Link, NavLink, UNSAFE_LocationContext as Indirizzo, useLocation, useOutlet } from 'react-router-dom'
 import { ErrorBoundary } from './ErrorBoundary'
 import { algoDi, capitolo, corso } from '../corsi/attivo'
 import { DAILY_COUNT, dailyKey } from '../lib/daily'
@@ -285,6 +285,15 @@ function Sidebar({ onNavigate, onSearch }: { onNavigate?: () => void; onSearch: 
   )
 }
 
+/** Mentre sfuma, la pagina vecchia continua a leggere il suo indirizzo e non quello nuovo. */
+function Uscente({ children }: { children: React.ReactNode }) {
+  const presente = useIsPresent()
+  const ora = useContext(Indirizzo)
+  const suo = useRef(ora)
+  if (presente) suo.current = ora
+  return <Indirizzo.Provider value={suo.current}>{children}</Indirizzo.Provider>
+}
+
 export function Layout() {
   const [open, setOpen] = useState(false)
   const [find, setFind] = useState(false)
@@ -341,7 +350,9 @@ export function Layout() {
           <Ritorna />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
-              <ErrorBoundary resetKey={loc.pathname}>{outlet}</ErrorBoundary>
+              <Uscente>
+                <ErrorBoundary resetKey={loc.pathname}>{outlet}</ErrorBoundary>
+              </Uscente>
             </motion.div>
           </AnimatePresence>
         </main>

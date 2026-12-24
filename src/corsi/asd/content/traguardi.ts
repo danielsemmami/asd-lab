@@ -1,6 +1,11 @@
 import type { Achievement } from '../../tipi'
+import { svolte } from '../../../scritto/esiti'
+import { scritto } from '../scritto'
 
+const tipiFatti = (p: Parameters<Achievement['got']>[0]) => scritto.tipi.filter((t) => scritto.famiglie.some((f) => f.tipo === t.n && svolte(p, f) > 0)).length
 export const traguardi: Achievement[] = [
+  { id: 'compito4', title: 'Uno per tipo', desc: 'Un esercizio d’esame svolto per ognuno dei quattro tipi.', icon: 'BadgeCheck', goal: 4, got: tipiFatti },
+  { id: 'compitoTutto', title: 'Niente sorprese', desc: 'Hai svolto almeno un esercizio d’esame di ogni argomento.', icon: 'Library', goal: scritto.famiglie.length, got: (p) => scritto.famiglie.filter((f) => svolte(p, f) > 0).length },
   { id: 'explorer', title: 'Esploratore', desc: 'Hai aperto 10 algoritmi diversi.', icon: 'Compass', goal: 10, got: (p) => Object.keys(p.seen).length },
   { id: 'collector', title: 'Collezionista', desc: 'Hai aperto 30 algoritmi diversi.', icon: 'Library', goal: 30, got: (p) => Object.keys(p.seen).length },
   { id: 'mani', title: 'Mani in pasta', desc: 'Una partita perfetta in ognuno dei dieci giochini.', icon: 'Bean', goal: 10, got: (p) => Object.keys(p.flags).filter((k) => k.startsWith('gioco:')).length },

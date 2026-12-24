@@ -5,6 +5,7 @@ import type { Lesson } from '../lesson/tipi'
 import type { Format, WeekTheme } from '../lib/arena'
 import type { Progress } from '../lib/progress'
 import type { Algorithm, Rng } from '../lib/types'
+import type { Scritto } from '../scritto/tipi'
 
 /*
   Un corso è un insieme di contenuti (capitoli, lezioni, esercizi, giochi) più il
@@ -106,6 +107,7 @@ export interface VoceMenu {
 }
 
 export interface FormatoEsame {
+  titolo?: string
   quante: number
   minuti: number
   scelteQuante: number[]
@@ -147,6 +149,8 @@ export interface Corso {
   aree: { id: string; nome: string; ch: number[] }[]
   traguardi: Achievement[]
   esame: FormatoEsame
+  /** Gli esercizi del compito scritto, per i corsi in cui la prova si svolge su carta. */
+  scritto?: Scritto
   /** Una domanda veloce propria del corso, sui capitoli dati (tutti se non ce ne sono). */
   lampo: (r: Rng, capitoli: number[], usate: Set<string>) => DomandaLampo | null
   /** Nei testi le formule stanno tra $…$ ('dollari') oppure sono scritte in chiaro e vengono riconosciute ('chiaro'). */

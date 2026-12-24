@@ -1,7 +1,8 @@
 import { Testata } from '../components/Testata'
 import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Clock, Flag, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Clock, Flag, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ExerciseCard } from '../components/ExerciseCard'
 import { corso } from '../corsi/attivo'
 import type { Q } from '../corsi/tipi'
@@ -10,9 +11,16 @@ import { useProgress } from '../lib/progress'
 import { chInk, chOnInk } from '../lib/palette'
 import { makeRng } from '../lib/rng'
 import { segnaQuesiti } from '../lib/ripasso'
+import { votoProva } from '../lib/voti'
+import { ProvaScritta } from '../scritto/Prova'
 
-export default function Exam() {
-  const { saveExam, patch, p } = useProgress()
+export default function PaginaEsame() {
+  const [q] = useSearchParams()
+  return corso.scritto && q.get('vista') !== 'brevi' ? <ProvaScritta s={corso.scritto} /> : <Exam />
+}
+
+function Exam() {
+  const { saveExam, addXp, patch, p } = useProgress()
   const [phase, setPhase] = useState<'setup' | 'run' | 'done'>('setup')
   const [count, setCount] = useState(corso.esame.quante)
   const [minutes, setMinutes] = useState(corso.esame.minuti)
@@ -42,7 +50,9 @@ export default function Exam() {
   const score = useMemo(() => qs.reduce((s, q, k) => s + (ans[k] && checkExercise(q.ex, ans[k]) ? 1 : 0), 0), [qs, ans])
   const finish = () => {
     setPhase('done')
-    saveExam(score, qs.length)
+    // dove c'è il compito scritto questo è solo un ripasso, e non conta fra le prove
+    if (corso.scritto) addXp(score * 5)
+    else saveExam(score, qs.length)
     patch(segnaQuesiti(qs.flatMap((q, k): [string, boolean][] => (q.ex.id ? [[q.ex.id, !!ans[k] && checkExercise(q.ex, ans[k])]] : []))))
     window.scrollTo({ top: 0 })
   }
@@ -53,11 +63,12 @@ export default function Exam() {
   }
 
   if (phase === 'setup') {
-    const last = p.exams.slice(-6).reverse()
+    const last = corso.scritto ? [] : p.exams.slice(-6).reverse()
     return (
       <div className="mx-auto max-w-4xl">
+        {corso.scritto && <Link to="/esame" className="link mb-3 inline-flex min-h-11 items-center gap-1.5 text-[16px]"><ArrowLeft size={17} aria-hidden /> Prova d’esame</Link>}
         <header className="rounded-(--radius-scheda) bg-(--t-verde) p-6 sm:p-8">
-          <Testata titolo="Prova d’esame" oggetto="tocco" frasi={['Leggi tutte le domande prima di cominciare. Parti da quella più facile.', 'Se ti blocchi per cinque minuti, passa oltre e torna dopo.', 'Tieni gli ultimi minuti per ricontrollare i conti.']}>
+          <Testata titolo={corso.esame.titolo ?? 'Prova d’esame'} oggetto="tocco" frasi={['Leggi tutte le domande prima di cominciare. Parti da quella più facile.', 'Se ti blocchi per cinque minuti, passa oltre e torna dopo.', 'Tieni gli ultimi minuti per ricontrollare i conti.']}>
         {corso.esame.intro}
       </Testata>
         </header>
@@ -89,7 +100,7 @@ export default function Exam() {
             </div>
           </fieldset>
           <button onClick={() => start(corso.esame.componi(makeRng(), count, chs))} className="btn btn-orange self-start !px-6 !py-3 text-lg">
-            <Clock size={20} /> Comincia la prova
+            <Clock size={20} /> Comincia {corso.scritto ? 'il ripasso' : 'la prova'}
           </button>
         </div>
         {corso.esame.compiti && (
@@ -116,7 +127,7 @@ export default function Exam() {
             <h2 className="font-display text-2xl font-semibold">Le ultime che hai fatto</h2>
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {last.map((e, k) => {
-                const v = Math.round((e.score / e.total) * 30)
+                const { v } = votoProva(e)
                 return (
                   <li key={k} className="paper-flat flex items-center gap-3 px-4 py-2.5">
                     <span className={`grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-line font-display text-lg font-black ${v >= 18 ? 'bg-green text-ink' : 'bg-red-soft'}`}>{v}</span>

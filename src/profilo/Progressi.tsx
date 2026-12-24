@@ -11,6 +11,7 @@ import { chInk, chOnInk } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { dayKey, useProgress } from '../lib/progress'
 import { totalOk, totalTries, traguardi } from '../lib/traguardi'
+import { votoProva } from '../lib/voti'
 import { SfideOnline } from './SfideOnline'
 import { useLargo } from '../viz/Piano'
 
@@ -146,7 +147,7 @@ export function Progressi() {
     .map((a) => ({ a, v: Math.min(a.goal, a.got(p, streakDays)) }))
     .sort((x, y) => y.v / y.a.goal - x.v / x.a.goal)
   const weekBest = p.best[`settimana:${weekKey()}`]
-  const exams = p.exams.map((e, i) => [i + 1, Math.round((e.score / e.total) * 30)] as [number, number])
+  const exams = p.exams.map((e, i) => [i + 1, votoProva(e).v] as [number, number])
 
   return (
     <div>

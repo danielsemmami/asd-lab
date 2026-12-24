@@ -14,7 +14,7 @@ export function Ritorna() {
   const { da, torna } = useDa()
   if (!da) return null
   return (
-    <div className="sticky top-[calc(66px+env(safe-area-inset-top))] z-20 mb-4 lg:top-3">
+    <div className="senza-stampa sticky top-[calc(66px+env(safe-area-inset-top))] z-20 mb-4 lg:top-3">
       <button type="button" onClick={torna} className="btn btn-ink sopra !py-2.5">
         <ArrowLeft size={18} aria-hidden /> Torna {da.nome}
       </button>

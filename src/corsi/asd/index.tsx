@@ -24,6 +24,7 @@ import { generators } from './exercises'
 import { Tavolo } from './giocattoli/Banco'
 import { GIOCHI, giocoDi, type GiocoId } from './giocattoli/tipi'
 import { WIDGETS } from './lesson/widgets'
+import { scritto } from './scritto'
 import Home from './pages/Home'
 import { Dati } from './viz/Dati'
 import { Anteprima } from './viz/Mini'
@@ -88,12 +89,14 @@ export const asd: Corso = {
     { id: 'grafi', nome: 'Grafi', ch: [11, 12, 13, 14] },
   ],
   traguardi,
+  scritto,
   esame: {
+    titolo: 'Ripasso a tempo',
     quante: 12,
     minuti: 45,
     scelteQuante: [8, 12, 16, 20],
     scelteMinuti: [20, 45, 60, 90],
-    intro: 'Un po’ di esercizi da tutti i capitoli, con un orologio che scorre come in un esame vero. Alla fine trovi le soluzioni, un voto e gli argomenti da rivedere. Conviene arrivarci dopo aver studiato con calma.',
+    intro: 'Esercizi brevi presi da tutti i capitoli, con un orologio che scorre. Va bene quando hai meno di un’ora e vuoi vedere quali argomenti hai lasciato indietro.',
     componi: gensComponi(generators),
   },
   lampo,

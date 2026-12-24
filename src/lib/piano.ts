@@ -3,12 +3,15 @@ import { readingMinutes } from '../lesson/tipi'
 import { chapterMastery } from './mastery'
 import { dayKey, readKey, type Progress } from './progress'
 import { addDays, chiaveQ, daysBetween, dueCards } from './ripasso'
+import { svolte } from '../scritto/esiti'
+import { famiglia, piuUscite } from '../scritto/genera'
+import type { Famiglia } from '../scritto/tipi'
 
 /*
   Piano d'esame: quello che manca, diviso tra i giorni che restano. Si rifà
   ogni mattina, quindi un giorno saltato si ridistribuisce da solo.
 */
-export type TaskKind = 'lezione' | 'esercizi' | 'domande' | 'prova' | 'carte' | 'simulazione'
+export type TaskKind = 'lezione' | 'esercizi' | 'domande' | 'prova' | 'scritto' | 'carte' | 'simulazione'
 export interface Task {
   id: string
   kind: TaskKind
@@ -31,8 +34,11 @@ const quante = (ch: number) => corso.quesiti.filter((q) => q.ch === ch).length
 const domande = (ch: number): Task => ({ id: `domande:${ch}`, kind: 'domande', ch, text: `${Math.min(DOMANDE_PIANO, quante(ch))} domande d’esame di ${capitolo(ch).short}`, to: `/domande?cap=${ch}&via=1`, min: 14 })
 const saputeDi = (p: Progress, ch: number) => corso.quesiti.filter((q) => q.ch === ch && (p.carte[chiaveQ(q.id)]?.b ?? 0) > 0).length
 const prova = (ch: number): Task => ({ id: `prova:${ch}`, kind: 'prova', ch, text: `Prova di ${capitolo(ch).short}`, to: `/libretto/${ch}`, min: 15 })
+/** Solo nei corsi con un compito scritto. Con pochi giorni restano gli argomenti usciti più spesso. */
+const scritto = (f: Famiglia): Task => ({ id: `scritto:${f.id}`, kind: 'scritto', ch: f.cap[0], text: `Esercizio d’esame, ${f.nome[0].toLowerCase()}${f.nome.slice(1)}`, to: `/scritto/${f.id}`, min: 20 })
+const scritti = (giorni: number) => (corso.scritto ? piuUscite(corso.scritto, giorni >= 14 ? Infinity : giorni >= 5 ? 12 : 4) : [])
 const cards = (n: number, later = false): Task => ({ id: 'carte', kind: 'carte', text: later ? 'Carte da ripassare' : n ? `Ripassa ${n} ${n === 1 ? 'carta' : 'carte'}` : 'Qualche carta nuova', to: '/carte?oggi=1', min: Math.max(5, Math.round(n / 2)) })
-const mock = (k: number): Task => ({ id: `simulazione:${k}`, kind: 'simulazione', text: 'Prova d’esame', to: '/esame', min: corso.esame.minuti + 5 })
+const mock = (k: number): Task => ({ id: `simulazione:${k}`, kind: 'simulazione', text: 'Prova d’esame', to: '/esame', min: (corso.scritto ?? corso.esame).minuti + 5 })
 
 /** Ricostruisce un'attività dal suo id, per l'elenco fissato stamattina. */
 export function taskById(p: Progress, id: string, day = dayKey()): Task {
@@ -43,6 +49,8 @@ export function taskById(p: Progress, id: string, day = dayKey()): Task {
   if (k === 'domande') return domande(n)
   if (k === 'prova') return prova(n)
   if (k === 'simulazione') return mock(n)
+  const f = k === 'scritto' && corso.scritto ? famiglia(corso.scritto, x) : undefined
+  if (f) return scritto(f)
   return cards(dueCards(p, day).length)
 }
 export function taskDone(p: Progress, id: string, day = dayKey()): boolean {
@@ -54,11 +62,16 @@ export function taskDone(p: Progress, id: string, day = dayKey()): boolean {
   if (k === 'domande') return saputeDi(p, n) >= Math.min(DOMANDE_PIANO, quante(n))
   if (k === 'prova') return (p.libretto[n]?.v ?? 0) >= 18
   if (k === 'simulazione') return p.exams.some((e) => dayKey(new Date(e.date)) === day)
+  if (k === 'scritto') {
+    const f = corso.scritto && famiglia(corso.scritto, x)
+    return !f || svolte(p, f) > 0
+  }
   return (t?.games.carta ?? 0) >= 3 && dueCards(p, day).length === 0
 }
 
 /** Ciò che resta da fare per capitolo, in ordine di programma. */
-export function backlog(p: Progress, day = dayKey()): Task[] {
+export function backlog(p: Progress, day = dayKey(), giorni = Infinity): Task[] {
+  const esami = scritti(giorni).filter((f) => !taskDone(p, `scritto:${f.id}`, day))
   return corso.chapters.flatMap((c) => {
     const l = corso.lessons[c.n]
     const todo = l.sections.filter((_, i) => !p.lette[readKey(c.n, i)]).length
@@ -67,6 +80,8 @@ export function backlog(p: Progress, day = dayKey()): Task[] {
     if (!taskDone(p, `esercizi:${c.n}`, day)) out.push(drills(c.n))
     if (quante(c.n) && !taskDone(p, `domande:${c.n}`, day)) out.push(domande(c.n))
     if (!taskDone(p, `prova:${c.n}`, day)) out.push(prova(c.n))
+    // un esercizio d'esame arriva quando si è visto tutto quello che serve
+    out.push(...esami.filter((f) => Math.max(...f.cap) === c.n).map(scritto))
     return out
   })
 }
@@ -80,7 +95,7 @@ export function minutiAlGiorno(piano: PlanDay[]): number {
 export function buildPlan(p: Progress, exam: string, today = dayKey()): PlanDay[] {
   const D = daysBetween(today, exam) // giorni utili, oggi compreso
   if (!exam || D <= 0) return []
-  const list = backlog(p, today)
+  const list = backlog(p, today, D)
   const days: PlanDay[] = Array.from({ length: D }, (_, i) => ({ day: addDays(today, i), tasks: [], min: 0 }))
   // i giorni liberi restano vuoti, a meno che non lo siano tutti
   const utili = days.filter((d) => !p.riposo.g.includes(new Date(`${d.day}T12:00:00`).getDay()))

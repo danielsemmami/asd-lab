@@ -1,12 +1,12 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { BookOpen, Dumbbell, GraduationCap, Layers, ListChecks, NotebookPen, type LucideIcon } from 'lucide-react'
+import { BookOpen, Dumbbell, FileText, GraduationCap, Layers, ListChecks, NotebookPen, type LucideIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { buildPlan, minutiAlGiorno, type Task, type TaskKind } from '../lib/piano'
 import { chInk, chOnInk, medio } from '../lib/palette'
 import { dayKey, useProgress } from '../lib/progress'
 import { addDays } from '../lib/ripasso'
 
-const ICONE: Record<TaskKind, LucideIcon> = { lezione: BookOpen, esercizi: Dumbbell, domande: ListChecks, prova: NotebookPen, carte: Layers, simulazione: GraduationCap }
+const ICONE: Record<TaskKind, LucideIcon> = { lezione: BookOpen, esercizi: Dumbbell, domande: ListChecks, prova: NotebookPen, scritto: FileText, carte: Layers, simulazione: GraduationCap }
 const colore = (t?: Task) => (!t ? ['var(--color-paper-deep)', 'var(--color-ink)'] : t.kind === 'simulazione' ? ['var(--color-yellow)', 'var(--color-ink)'] : t.ch ? [chInk(t.ch), chOnInk(t.ch)] : ['var(--t-viola)', 'var(--color-ink)'])
 const titolo = (t: Task) => (t.kind === 'lezione' ? `Lezione, ${t.text}` : t.text)
 const durata = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h${m % 60 ? ` e ${m % 60} min` : ''}`)

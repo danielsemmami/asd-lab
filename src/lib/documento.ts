@@ -42,4 +42,10 @@ export function scriviLocale(conto: string, corso: string, p: Progress) {
     /* spazio pieno o memoria disattivata */
   }
 }
-export const cancellaLocali = (conto: string) => CORSI.forEach((c) => localStorage.removeItem(chiaveProgressi(conto, c.id)))
+/** Dove sta sul dispositivo la prova d'esame lasciata a metà. */
+export const chiaveProva = (conto: string, corso: string) => `mathsterclass:prova:${corso}:${conto}`
+export const cancellaLocali = (conto: string) =>
+  CORSI.forEach((c) => {
+    localStorage.removeItem(chiaveProgressi(conto, c.id))
+    localStorage.removeItem(chiaveProva(conto, c.id))
+  })

@@ -11,7 +11,7 @@ const dt = (day: string, o: Intl.DateTimeFormatOptions) => new Date(`${day}T12:0
 const hours = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`)
 
 function Tag({ t }: { t: Task }) {
-  const verb = { lezione: 'Lezione', esercizi: 'Esercizi', domande: 'Domande', prova: 'Prova', carte: 'Carte', simulazione: 'Simulazione' }[t.kind]
+  const verb = { lezione: 'Lezione', esercizi: 'Esercizi', domande: 'Domande', prova: 'Prova', scritto: 'Esame', carte: 'Carte', simulazione: 'Simulazione' }[t.kind]
   return (
     <span className="inline-flex items-center overflow-hidden rounded-lg text-[14px] font-semibold" style={{ background: t.kind === 'simulazione' ? 'var(--color-yellow)' : t.ch ? medio(chInk(t.ch)) : 'var(--color-violet-soft)' }}>
       {t.ch && (

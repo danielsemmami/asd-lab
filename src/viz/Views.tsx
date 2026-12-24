@@ -139,7 +139,7 @@ export function TreeRender({ v }: { v: TreeView }) {
   // sul telefono si stringono le colonne, non le scritte: in un albero binario due nodi
   // sulla stessa riga hanno sempre almeno una colonna in mezzo
   const cornice = useRef<HTMLDivElement>(null)
-  const [largo, setLargo] = useState(900)
+  const [largo, setLargo] = useState(0) // finché non si conosce la larghezza non si disegna niente
   useLayoutEffect(() => {
     const el = cornice.current
     if (!el) return
@@ -169,7 +169,7 @@ export function TreeRender({ v }: { v: TreeView }) {
     <div>
       <Title>{v.title}</Title>
       <div ref={cornice} className="overflow-x-auto">
-        <svg viewBox={`0 0 ${W} ${H}`} width={W > largo ? W : Math.min(W * 1.3, largo, 900)} className="mx-auto block" style={{ height: 'auto', maxWidth: 'none' }} role="img" aria-label="Albero">
+        {largo > 0 && <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block" style={{ width: W > largo ? W : Math.min(W * 1.3, largo, 900), height: 'auto', maxWidth: 'none' }} role="img" aria-label="Albero">
           {edges.map((e) => (
             <motion.line key={e.k} initial={false} animate={{ x1: px(e.a), y1: py(e.a), x2: px(e.b), y2: py(e.b) }} transition={spring} stroke={edgeColor[e.tone]} strokeWidth={e.tone === 'idle' ? 2.8 : 4.6} strokeLinecap="round" />
           ))}
@@ -205,7 +205,7 @@ export function TreeRender({ v }: { v: TreeView }) {
               </motion.g>
             )
           })}
-        </svg>
+        </svg>}
       </div>
     </div>
   )
@@ -577,7 +577,8 @@ export function ViewRender({ v }: { v: View }) {
       )
     case 'stack':
       return (
-        <div className={v.row ? 'flex flex-wrap items-start gap-x-3 gap-y-5 sm:gap-6' : 'flex min-w-0 flex-col gap-3.5 sm:gap-4'}>
+        // due alberi a confronto si dividono lo spazio, così ognuno si stringe quanto serve
+        <div className={v.row && v.views.every((x) => x.kind === 'tree') ? 'grid grid-cols-1 gap-5 sm:grid-cols-2' : v.row ? 'flex flex-wrap items-start gap-x-3 gap-y-5 sm:gap-6' : 'flex min-w-0 flex-col gap-3.5 sm:gap-4'}>
           {v.views.map((x, i) => (
             <ViewRender key={i} v={x} />
           ))}

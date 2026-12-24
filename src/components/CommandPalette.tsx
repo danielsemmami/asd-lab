@@ -25,7 +25,7 @@ const voci = perCorso<Item[]>((c) => [
     ['Sfide online', '/sfide', 'duello avversario amico classifica'],
     ['Libretto', '/libretto', 'prove voto media trentesimi'],
     ['Prova d’esame', '/esame', 'voto simulazione'],
-    ['Tutti gli esercizi', '/esercizi', 'domande'],
+    ['Tutti gli esercizi', '/esercizi', 'domande compito scritto'],
     ['Giochi', '/arena', 'arena'],
     ['Carte da ripassare', '/carte', 'flashcard memoria teoria'],
     ['Piano di studio', '/piano', 'data esame calendario giorni'],
@@ -35,6 +35,8 @@ const voci = perCorso<Item[]>((c) => [
     ['Installa l’app', '/telefono', 'telefono computer pc android iphone qr'],
   ].map(([label, to, extra]) => ({ label, kind: 'Pagina', to, icon: LayoutGrid, extra })),
   ...c.laboratori.map((l) => ({ label: l.nome, kind: 'Laboratorio', to: `/laboratorio/${l.id}`, icon: FlaskConical })),
+  ...(c.scritto?.famiglie ?? []).map((f) => ({ label: f.nome, kind: 'Esercizio d’esame', to: `/scritto/${f.id}`, icon: Dumbbell, extra: `compito scritto ${f.cap.map((n) => c.chapters[n - 1].title).join(' ')}` })),
+  ...(c.scritto ? [{ label: 'Esercizi brevi', kind: 'Pagina', to: '/esercizi?vista=brevi', icon: Dumbbell, extra: 'veloci per capitolo' }, { label: 'Ripasso a tempo', kind: 'Pagina', to: '/esame?vista=brevi', icon: Dumbbell, extra: 'orologio veloce' }] : []),
   ...c.generators.map((g) => ({ label: g.name, kind: `Esercizio, cap. ${g.chapter}`, to: `/esercizi?tipo=${g.id}`, icon: Dumbbell })),
 ])
 

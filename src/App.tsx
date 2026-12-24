@@ -17,6 +17,7 @@ const Arena = lazy(() => import('./pages/Arena'))
 const Libretto = lazy(() => import('./pages/Libretto'))
 const Profilo = lazy(() => import('./pages/Profilo'))
 const Sfide = lazy(() => import('./pages/Sfide'))
+const Scritto = lazy(() => import('./scritto/Pagina'))
 
 /** Le pagine comuni a tutti i corsi, più quelle del corso aperto. Gli indirizzi sono relativi al corso. */
 export function App({ corso }: { corso: Corso }) {
@@ -33,6 +34,7 @@ export function App({ corso }: { corso: Corso }) {
             <Route path="telefono" element={<Phone />} />
             <Route path="algoritmo/:id" element={<AlgorithmPage />} />
             <Route path="esercizi" element={<Practice />} />
+            <Route path="scritto/:fam" element={<Scritto />} />
             <Route path="sfida" element={<Daily />} />
             <Route path="esame" element={<Exam />} />
             <Route path="arena" element={<Arena />} />

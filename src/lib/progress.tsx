@@ -219,8 +219,9 @@ export function ProgressProvider({ conto, corso = 'asd', altri = 0, children }: 
   }, [])
   const markSeen = useCallback((id: string) => setP((q) => ({ ...q, seen: { ...q.seen, [id]: (q.seen[id] ?? 0) + 1 } })), [])
   const saveExam = useCallback((score: number, total: number) => {
-    setP((q) => touch({ ...q, exams: [...q.exams, { date: Date.now(), score, total }].slice(-50) }, score * 5, 0, 0))
-    bus.emit({ type: 'xp', amount: score * 5 })
+    const xp = Math.round(score * 5) // nei compiti scritti ci sono anche i mezzi punti
+    setP((q) => touch({ ...q, exams: [...q.exams, { date: Date.now(), score, total }].slice(-50) }, xp, 0, 0))
+    bus.emit({ type: 'xp', amount: xp })
   }, [])
   const flag = useCallback((key: string, by = 1) => setP((q) => ({ ...q, flags: { ...q.flags, [key]: (q.flags[key] ?? 0) + by } })), [])
   const setBest = useCallback((game: string, score: number) => {

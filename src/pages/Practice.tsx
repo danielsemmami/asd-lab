@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Flame, Shuffle, Target, X } from 'lucide-react'
+import { ArrowLeft, Flame, Shuffle, Target, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ExerciseCard, type Ripresa } from '../components/ExerciseCard'
 import { corso } from '../corsi/attivo'
 import type { Exercise, Generator } from '../exercises/types'
@@ -10,6 +10,7 @@ import { Testata } from '../components/Testata'
 import { mastery, useProgress } from '../lib/progress'
 import { sospendi, useRipresa } from '../lib/ritorno'
 import { makeRng } from '../lib/rng'
+import { IndiceScritto } from '../scritto/Indice'
 
 function Ring({ pct, size = 86, color = 'var(--color-green)', label }: { pct: number; size?: number; color?: string; label: string }) {
   const R = size / 2 - 7
@@ -39,7 +40,13 @@ const SOSPESO = 'esercizi'
 /** Due esercizi con lo stesso testo e la stessa figura per chi studia sono lo stesso esercizio. */
 const impronta = (ex: Exercise) => ex.prompt + JSON.stringify(ex.view ?? '')
 
-export default function Practice() {
+/** Nei corsi con un compito scritto gli esercizi d'esame vengono prima, quelli brevi restano a un tocco. */
+export default function PaginaEsercizi() {
+  const [q] = useSearchParams()
+  return corso.scritto && !['cap', 'tipo', 'vista'].some((k) => q.has(k)) ? <IndiceScritto s={corso.scritto} /> : <Practice />
+}
+
+function Practice() {
   const [params, setParams] = useSearchParams()
   const { p, record, combo } = useProgress()
   const chParam = params.get('cap') ?? ''
@@ -51,6 +58,7 @@ export default function Practice() {
       const q: Record<string, string> = {}
       if (ch.length) q.cap = ch.join(',')
       if (tipo) q.tipo = tipo
+      if (!ch.length && !tipo && corso.scritto) q.vista = 'brevi'
       setParams(q, { replace: true })
     },
     [setParams],
@@ -120,7 +128,8 @@ export default function Practice() {
   return (
     <div className="grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_330px]">
       <div className="min-w-0">
-        <Testata titolo="Esercizi">
+        {corso.scritto && <Link to="/esercizi" className="link mb-2 inline-flex min-h-11 items-center gap-1.5 text-[16px]"><ArrowLeft size={17} aria-hidden /> Esercizi d’esame</Link>}
+        <Testata titolo={corso.scritto ? 'Esercizi brevi' : 'Esercizi'}>
           I numeri cambiano ogni volta, così puoi rifare lo stesso esercizio finché ti viene naturale. Se ti blocchi apri la soluzione, che ti spiega come si fa, e poi riprova.
         </Testata>
 

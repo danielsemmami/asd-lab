@@ -9,6 +9,7 @@ import { chInk, chInk2, chOnInk, chVars, medio } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { mastery, readKey, useProgress } from '../lib/progress'
 import { LinkDa } from '../components/Ritorna'
+import { DaCompito } from '../scritto/Foglio'
 
 function Near({ title, ns }: { title: string; ns: number[] }) {
   return (
@@ -174,9 +175,11 @@ export default function ChapterPage() {
         </section>
       )}
 
+      {corso.scritto && <DaCompito s={corso.scritto} ch={num} />}
+
       <section className="mt-12" aria-labelledby="tipi">
           <h2 id="tipi" className="font-display text-3xl font-semibold">
-            Tipi di esercizio
+            {corso.scritto ? 'Esercizi brevi' : 'Tipi di esercizio'}
           </h2>
           <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {gens.map((g) => {

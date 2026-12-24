@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Dumbbell, GraduationCap, Layers } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Dumbbell, FileText, GraduationCap, Layers } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ChapterCover } from '../components/DalCorso'
@@ -177,6 +177,11 @@ function LessonView({ num }: { num: number }) {
               <LinkDa nome="alla lezione" to={`/esercizi?cap=${num}`} className="btn">
                 <Dumbbell size={18} /> Esercizi
               </LinkDa>
+              {corso.scritto?.famiglie.some((f) => f.cap.includes(num)) && (
+                <LinkDa nome="alla lezione" to={`/capitolo/${num}#compito`} className="btn">
+                  <FileText size={18} /> Esercizi d’esame
+                </LinkDa>
+              )}
               <LinkDa nome="alla lezione" to={`/libretto/${num}`} className="btn">
                 <GraduationCap size={18} /> Prova del libretto
               </LinkDa>

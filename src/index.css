@@ -335,6 +335,37 @@
   }
 }
 
+/* il foglio della prova si può stampare: restano solo le consegne */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .barra,
+  .testa,
+  .senza-stampa,
+  body nav {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  .consegna {
+    border: 0;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+  .consegna > header {
+    padding: 0.4rem 0;
+    border-bottom: 1.5px solid #000;
+    background: none !important;
+    color: #000 !important;
+  }
+  .consegna > div {
+    padding: 0.8rem 0 0;
+  }
+}
+
 /* -------------------------------------------------------------- testo lungo */
 .prose-asd {
   max-width: 70ch;

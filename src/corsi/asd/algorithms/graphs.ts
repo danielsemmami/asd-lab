@@ -58,8 +58,56 @@ export function adj(g: G): { v: number; w: number; e: number }[][] {
   return A
 }
 
+interface OpzioniGrafo {
+  n?: number
+  directed?: boolean
+  weighted?: boolean
+  minW?: number
+  maxW?: number
+  extra?: number
+  connected?: boolean
+}
+/** Quanto è confuso un disegno: vertici a ridosso di un arco non loro, archi quasi sovrapposti, incroci. */
+export function confusione(pos: [number, number][], archi: { u: number; v: number }[]): number {
+  let c = 0
+  const P = (i: number) => pos[i - 1]
+  const lato = (a: [number, number], b: [number, number], p: [number, number]) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+  archi.forEach((e, i) => {
+    const [a, b] = [P(e.u), P(e.v)]
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
+    pos.forEach((p, k) => {
+      if (k + 1 === e.u || k + 1 === e.v) return
+      const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+      if (Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]) < 11) c += 3
+    })
+    for (const f of archi.slice(i + 1)) {
+      const comune = [e.u, e.v].find((x) => x === f.u || x === f.v)
+      if (comune === undefined) {
+        const [q, r] = [P(f.u), P(f.v)]
+        if (lato(a, b, q) * lato(a, b, r) < 0 && lato(q, r, a) * lato(q, r, b) < 0) c++
+        continue
+      }
+      const o = P(comune)
+      const [p, q] = [P(e.u === comune ? e.v : e.u), P(f.u === comune ? f.v : f.u)]
+      const angolo = Math.abs(Math.atan2(p[1] - o[1], p[0] - o[0]) - Math.atan2(q[1] - o[1], q[0] - o[0]))
+      if (Math.min(angolo, 2 * Math.PI - angolo) < 0.33) c += 3
+    }
+  })
+  return c
+}
+/** Fra qualche disegno a caso tiene il primo che si legge bene, o il migliore. */
+export function randomGraph(r: Rng, opts: OpzioniGrafo = {}): Input {
+  let meglio: { c: number; g: Input } | undefined
+  for (let k = 0; k < 24; k++) {
+    const { pos, edges, g } = unGrafo(r, opts)
+    const c = confusione(pos, edges)
+    if (!meglio || c < meglio.c) meglio = { c, g }
+    if (c <= 1) break
+  }
+  return meglio!.g
+}
 // Grafo casuale "quasi planare": punti su griglia perturbata, archi tra vicini
-export function randomGraph(r: Rng, opts: { n?: number; directed?: boolean; weighted?: boolean; minW?: number; maxW?: number; extra?: number; connected?: boolean } = {}): Input {
+function unGrafo(r: Rng, opts: OpzioniGrafo) {
   const n = opts.n ?? r.int(5, 8)
   const cols = n <= 4 ? 2 : n <= 9 ? 3 : 4
   const slots = r.shuffle(Array.from({ length: Math.ceil(n / cols) * cols }, (_, i) => i)).slice(0, n)
@@ -103,7 +151,8 @@ export function randomGraph(r: Rng, opts: { n?: number; directed?: boolean; weig
       added++
     }
   }
-  return { n, edges: edgesToString(edges, opts.weighted !== false), directed: opts.directed ? 'yes' : 'no', pos }
+  const g: Input = { n, edges: edgesToString(edges, opts.weighted !== false), directed: opts.directed ? 'yes' : 'no', pos }
+  return { pos, edges, g }
 }
 
 export function graphView(g: G, opts: { nodeTones?: Record<number, Tone>; edgeTones?: Record<number, Tone>; badges?: Record<number, string>; weighted?: boolean; title?: string } = {}): GraphView {

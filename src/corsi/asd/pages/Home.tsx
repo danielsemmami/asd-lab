@@ -19,6 +19,8 @@ import { INK, chInk, chOnInk } from '../../../lib/palette'
 import { dayKey, useProgress } from '../../../lib/progress'
 import { makeRng } from '../../../lib/rng'
 import { Richiamo } from '../../../sfide/Richiamo'
+import { Foglio } from '../../../scritto/Foglio'
+import { scritto } from '../scritto'
 
 const Banco = lazy(() => import('../giocattoli/Banco'))
 
@@ -206,6 +208,7 @@ export default function Home() {
       <Richiamo soloNovita className="mb-5" />
       <Hero />
       <Algoritmi />
+      <Foglio s={scritto} />
       <Today />
       <div className="mt-16">
         <UnaAlVolo />

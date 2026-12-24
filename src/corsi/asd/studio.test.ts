@@ -11,6 +11,7 @@ import { generators } from './exercises'
 import { asd } from '.'
 import { attiva } from '../attivo'
 import { nextSteps } from '../../arena/prove'
+import { scritto } from './scritto'
 import { buildPlan, taskById, taskDone } from '../../lib/piano'
 import { emptyProgress, readKey, type Progress } from '../../lib/progress'
 import { traguardi } from '../../lib/traguardi'
@@ -105,6 +106,19 @@ describe('piano d’esame', () => {
     expect(ids.filter((i) => i.startsWith('prova:'))).toHaveLength(14)
     // ogni capitolo: prima la lezione, poi gli esercizi, poi la prova
     for (let c = 1; c <= 14; c++) expect(ids.indexOf(`lezione:${c}`)).toBeLessThan(ids.indexOf(`prova:${c}`))
+  })
+  it('gli esercizi d’esame arrivano dopo i capitoli che servono', () => {
+    const ids = (n: number) => buildPlan(base(), addDays(OGGI, n), OGGI).flatMap((d) => d.tasks.map((t) => t.id))
+    const lungo = ids(30)
+    for (const f of scritto.famiglie) expect(lungo.indexOf(`scritto:${f.id}`), f.id).toBeGreaterThan(lungo.indexOf(`lezione:${Math.max(...f.cap)}`))
+    // con pochi giorni restano quelli usciti più spesso, almeno uno per tipo
+    const corto = ids(3).filter((x) => x.startsWith('scritto:'))
+    expect(corto).toHaveLength(4)
+    expect(new Set(corto.map((x) => scritto.famiglie.find((f) => `scritto:${f.id}` === x)!.tipo)).size).toBe(4)
+    expect(taskById(base(), 'scritto:avl', OGGI)).toMatchObject({ to: '/scritto/avl', kind: 'scritto' })
+    expect(taskDone(base(), 'scritto:avl', OGGI)).toBe(false)
+    expect(taskDone(base({ best: { 's:avl:1': 6 } }), 'scritto:avl', OGGI)).toBe(true)
+    expect(taskById(base(), 'simulazione:1', OGGI).min).toBe(125)
   })
   it('i giorni di studio sono equilibrati', () => {
     const plan = buildPlan(base(), addDays(OGGI, 23), OGGI)

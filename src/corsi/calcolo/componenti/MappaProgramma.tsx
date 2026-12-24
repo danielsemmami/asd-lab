@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { chInk, chOnInk, chSoft, chVars } from '../../../lib/palette'
 import { suggest, useChapterMastery } from '../../../lib/padronanza'
 import { useProgress } from '../../../lib/progress'
+import { votoProva } from '../../../lib/voti'
 import { FONDALI } from '../../../viz/Piano'
 import { algorithms } from '../algorithms'
 import { chapters, edges } from '../content/capitoli'
@@ -124,7 +125,7 @@ export function MappaProgramma() {
   const prossimo = suggest(m)
   const [scelto, setScelto] = useState<number | null>(null)
   const n = scelto ?? prossimo
-  const voto = p.exams.length ? Math.max(...p.exams.map((e) => Math.round((30 * e.score) / e.total))) : null
+  const voto = p.exams.length ? Math.max(...p.exams.map((e) => votoProva(e).v)) : null
   const prima = diretti(n)
   return (
     <div className="overflow-hidden rounded-(--radius-scheda) border-[1.5px] border-line bg-white">
