@@ -2,6 +2,7 @@ import { leggiNumero } from '../lib/numero'
 import type { Rng, View } from '../lib/types'
 
 export interface Exercise {
+  id?: string // solo per le domande della banca, che sono sempre le stesse
   prompt: string // mini-markdown
   view?: View
   kind: 'choice' | 'number' | 'sequence' | 'text' | 'order'

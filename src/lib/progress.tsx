@@ -55,6 +55,7 @@ export interface Progress {
   esame: string // data dell'esame (YYYY-MM-DD), vuota se non impostata
   esameT: number // quando è stata scelta la data (timestamp): tra due dispositivi vale l'ultima
   piano: { day: string; esame: string; ids: string[] } // attività fissate per oggi dal piano d'esame
+  riposo: { g: number[]; t: number } // giorni della settimana liberi (0 = domenica) e quando sono stati scelti
   azzerato: number // ultimo azzeramento (timestamp)
 }
 
@@ -69,7 +70,7 @@ export const readKey = (chapter: number, section: number) => `${chapter}:${secti
 /** Copia sul dispositivo. Algoritmi tiene la chiave che aveva quando era l'unico corso; senza account, i progressi raccolti prima che gli account esistessero. */
 export const chiaveProgressi = (conto = '', corso = 'asd') => (corso === 'asd' ? `asd-lab-progress-v1${conto && `:${conto}`}` : `mathsterclass:${corso}:${conto}`)
 const noToday = (day = ''): Today => ({ day, ok: 0, combo: 0, moves: 0, ch: {}, games: {} })
-export const emptyProgress: Progress = { xp: 0, days: [], topics: {}, seen: {}, exams: [], log: {}, ach: {}, flags: {}, best: {}, sound: false, vibra: true, bestCombo: 0, today: noToday(), daily: {}, libretto: {}, tentativi: {}, ghost: [], lette: {}, carte: {}, esame: '', esameT: 0, piano: { day: '', esame: '', ids: [] }, azzerato: 0 }
+export const emptyProgress: Progress = { xp: 0, days: [], topics: {}, seen: {}, exams: [], log: {}, ach: {}, flags: {}, best: {}, sound: false, vibra: true, bestCombo: 0, today: noToday(), daily: {}, libretto: {}, tentativi: {}, ghost: [], lette: {}, carte: {}, esame: '', esameT: 0, piano: { day: '', esame: '', ids: [] }, riposo: { g: [], t: 0 }, azzerato: 0 }
 const empty = emptyProgress
 
 export function caricaProgressi(conto = '', corso = 'asd'): Progress {

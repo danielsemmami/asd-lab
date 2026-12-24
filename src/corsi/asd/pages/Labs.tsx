@@ -18,7 +18,7 @@ export const LABS = [
 ]
 
 export default function Labs() {
-  const { id } = useParams()
+  const { tab: id } = useParams()
   const { p } = useProgress()
   const lab = LABS.find((l) => l.id === id)
 

@@ -268,3 +268,17 @@ html:not([data-corso]) {
   border-top: 1px dashed var(--color-line);
   background: #fff;
 }
+
+/* Il formulario su carta: due colonne, solo formule. */
+@media print {
+  body:has(.formulario) :is(nav, aside, header, footer, .non-stampare) {
+    display: none !important;
+  }
+  .formulario .voce {
+    break-inside: avoid;
+    padding-block: 0.5rem;
+  }
+  .formulario section {
+    margin-top: 1rem;
+  }
+}

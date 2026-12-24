@@ -28,14 +28,14 @@ export default function Profilo() {
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-5 rounded-(--radius-scheda) bg-(--t-notte) p-5 sm:gap-x-8 sm:p-8">
         <Avatar nome={conto.nome} size={136} className="h-[92px] w-[92px] sm:h-[136px] sm:w-[136px]" />
         <div className="min-w-0">
-          <h1 className="font-display font-semibold leading-[1.08] [overflow-wrap:anywhere]" style={{ fontSize: `clamp(20px, calc((100vw - 168px) / ${(conto.nome.length * 0.68).toFixed(2)}), 54px)` }}>{conto.nome}</h1>
+          <h1 className="font-display font-semibold leading-[1.08] [overflow-wrap:anywhere]" style={{ fontSize: `clamp(17px, calc((100vw - 188px) / ${(conto.nome.length * 0.71).toFixed(2)}), 54px)` }}>{conto.nome}</h1>
           <p className="mt-1.5 text-[16px] sm:text-[17px]">
             Il ritratto è la curva del tuo nome, con {c.a} {c.a === 1 ? 'oscillazione' : 'oscillazioni'} in orizzontale e {c.b} in verticale.
           </p>
         </div>
         <div className="col-span-2 flex flex-wrap items-end gap-x-10 gap-y-4">
           <div className="min-w-0 flex-1 basis-72">
-            <p className="flex items-baseline justify-between gap-3">
+            <p className="flex flex-wrap items-baseline justify-between gap-x-3">
               <span className="font-display text-[22px] font-semibold">
                 Livello {level.n}, {level.name}
               </span>
@@ -63,7 +63,7 @@ export default function Profilo() {
       <div role="tablist" aria-label="Sezioni del profilo" className="mt-6 flex gap-1 overflow-x-auto border-b border-line">
         {VISTE.map((v) => (
           <button key={v.id} role="tab" id={`tab-${v.id}`} aria-selected={vista === v.id} aria-controls="pannello" onClick={() => setSp({ vista: v.id }, { replace: true })} className={`relative min-h-12 whitespace-nowrap px-4 text-[17px] font-semibold ${vista === v.id ? 'text-ink' : 'text-lead hover:text-ink'}`}>
-            {v.id === 'progressi' ? `Progressi in ${corso.scheda.breve}` : v.nome}
+            {v.nome}{v.id === 'progressi' && <span className="max-sm:hidden"> in {corso.scheda.breve}</span>}
             {vista === v.id && <motion.span layoutId="profilo-tab" className="absolute inset-x-2 -bottom-px h-1 rounded-full bg-pine" />}
           </button>
         ))}

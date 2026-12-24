@@ -9,9 +9,10 @@ import { checkExercise } from '../exercises/types'
 import { useProgress } from '../lib/progress'
 import { chInk, chOnInk } from '../lib/palette'
 import { makeRng } from '../lib/rng'
+import { segnaQuesiti } from '../lib/ripasso'
 
 export default function Exam() {
-  const { saveExam, p } = useProgress()
+  const { saveExam, patch, p } = useProgress()
   const [phase, setPhase] = useState<'setup' | 'run' | 'done'>('setup')
   const [count, setCount] = useState(corso.esame.quante)
   const [minutes, setMinutes] = useState(corso.esame.minuti)
@@ -42,6 +43,7 @@ export default function Exam() {
   const finish = () => {
     setPhase('done')
     saveExam(score, qs.length)
+    patch(segnaQuesiti(qs.flatMap((q, k): [string, boolean][] => (q.ex.id ? [[q.ex.id, !!ans[k] && checkExercise(q.ex, ans[k])]] : []))))
     window.scrollTo({ top: 0 })
   }
   const askFinish = () => {

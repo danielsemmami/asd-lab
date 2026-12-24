@@ -239,9 +239,11 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
   }
   frames.forEach((f) => vedi(f.view))
   const askIdx = frames.map((f, k) => (f.ask ? k : -1)).filter((k) => k >= 0)
+  // il riquadro del codice si allarga quanto serve alla riga più lunga
+  const codice = Math.round(Math.min(500, Math.max(360, Math.max(...pseudo.map((l) => l.length)) * 7.9 + 60)))
 
   return (
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_var(--codice)]" style={{ ['--codice' as string]: `${codice}px` }}>
       <div className="min-w-0">
         <div className="paper overflow-hidden">
           {/* il racconto di quello che succede */}

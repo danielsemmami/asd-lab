@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { FormatArt } from '../components/DalCorso'
 import { Intro } from '../components/GameKit'
 import { inline } from '../components/Md'
-import { M, T } from '../components/Tex'
+import { M } from '../components/Tex'
 import { corso } from '../corsi/attivo'
 import type { DomandaLampo } from '../corsi/tipi'
 import { bus, celebrate } from '../lib/bus'
@@ -182,12 +182,12 @@ function Match({ ch, goal, onClose }: { ch: number[]; goal: number; onClose: () 
           <>
             <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden text-center">
               <p className="text-[clamp(18px,2.6dvh,30px)] font-semibold leading-snug [&_code]:!text-inherit" style={{ fontFamily: 'var(--font-read)' }}>
-                {s.q.math ? inline(s.q.q, '', false) : <T s={s.q.q} />}
+                {s.q.math ? inline(s.q.q, '', false) : inline(s.q.q)}
               </p>
               {s.done ? (
                 <p className="mt-2 text-[15px] font-semibold leading-snug">
                   {s.won === who ? 'Punto tuo. ' : s.won !== null ? 'Punto all’altro. ' : 'Nessun punto. '}
-                  <T s={s.q.why} />
+                  {inline(s.q.why)}
                 </p>
               ) : (
                 mine !== null && <p className="mt-2 text-[15px] font-semibold">Non era questa, aspetta la prossima.</p>
@@ -208,7 +208,7 @@ function Match({ ch, goal, onClose }: { ch: number[]; goal: number; onClose: () 
                     disabled={s.done || mine !== null}
                     className={`relative grid min-h-[clamp(64px,11dvh,110px)] touch-none select-none place-items-center rounded-2xl border-[1.5px] border-line text-ink transition-transform active:scale-95 ${right ? 'bg-yellow' : bad ? 'shake bg-red-soft' : 'bg-white'} ${(mine !== null || s.done) && !right && !bad ? 'opacity-55' : ''}`}
                   >
-                    {s.q.math ? <M className="text-[clamp(19px,2.6vw,27px)]">{o}</M> : <span className="font-display text-[clamp(20px,2.8vw,30px)] font-semibold"><T s={o} /></span>}
+                    {s.q.math && corso.testi === 'chiaro' ? <M className="text-[clamp(19px,2.6vw,27px)]">{o}</M> : <span className={`px-1.5 font-display font-semibold leading-tight ${s.q.math ? 'text-[clamp(16px,2.2vw,23px)]' : 'text-[clamp(20px,2.8vw,30px)]'}`}>{inline(o)}</span>}
                     {right && <Check size={18} strokeWidth={4} className="absolute right-2 top-2" />}
                     {bad && <X size={18} strokeWidth={4} className="absolute right-2 top-2" />}
                     {desk && <span className="kbd absolute bottom-2 left-2 uppercase">{KEYS[who][i]}</span>}

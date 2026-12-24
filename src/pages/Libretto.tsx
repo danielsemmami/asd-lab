@@ -14,6 +14,7 @@ import { PROVA_COUNT, PROVA_MINUTES, librettoStats, provaSet, provaVoto, type Q 
 import { bus, celebrate } from '../lib/bus'
 import { chInk, chOnInk, chSoft, chVars } from '../lib/palette'
 import { useProgress } from '../lib/progress'
+import { segnaQuesiti } from '../lib/ripasso'
 
 export default function Libretto() {
   const { n } = useParams()
@@ -163,6 +164,7 @@ function Prova({ n }: { n: number }) {
     qs.forEach((q, k) => (xp += record(q.gen.id, oks[k], 10 + q.gen.level * 4, q.gen.chapter, true)))
     bus.emit({ type: 'xp', amount: xp })
     patch((q) => ({ tentativi: { ...q.tentativi, [n]: (q.tentativi[n] ?? 0) + 1 } }))
+    patch(segnaQuesiti(qs.flatMap((q, k): [string, boolean][] => (q.ex.id ? [[q.ex.id, oks[k]]] : []))))
     played('prova')
     window.scrollTo({ top: 0 })
     window.setTimeout(() => {

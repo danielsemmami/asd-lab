@@ -57,6 +57,7 @@ export function merge(a: Progress, b: Progress): Progress {
     esame: data.v,
     esameT: data.t,
     piano: meglio(a.piano, b.piano, (x) => x.day),
+    riposo: meglio(a.riposo, b.riposo, (x) => x.t),
     today:
       a.today.day === b.today.day
         ? {
@@ -105,5 +106,7 @@ export function ripulisci(raw: unknown, vuoto: Progress): Progress {
     if (typeof x === 'number' && !Number.isFinite(x)) continue
     out[k] = v && typeof v === 'object' && !Array.isArray(v) ? { ...v, ...(x as object) } : x
   }
-  return out as unknown as Progress
+  const p = out as unknown as Progress
+  if (!Array.isArray(p.riposo.g)) p.riposo = vuoto.riposo
+  return p
 }

@@ -1,0 +1,117 @@
+/* Le formule da ricordare, capitolo per capitolo. `t` è la frase che le spiega. */
+const r = String.raw
+export interface Formula {
+  n: string
+  f: string
+  t: string
+}
+export const FORMULARIO: { ch: number; voci: Formula[] }[] = [
+  { ch: 1, voci: [
+    { n: 'Errore assoluto e relativo', f: r`|\tilde x - x| \qquad \frac{|\tilde x - x|}{|x|}`, t: r`Il relativo dice quante cifre sono giuste. Con i vettori si mettono le norme.` },
+    { n: 'Numero macchina', f: r`x = \pm\,0.d_1d_2\dots d_t \cdot \beta^p`, t: r`La prima cifra non è mai zero e $L \le p \le U$.` },
+    { n: 'Quanti sono', f: r`2(\beta - 1)\beta^{t-1}(U - L + 1) + 1`, t: r`Segno, mantisse, esponenti e alla fine lo zero.` },
+    { n: 'Il più piccolo positivo', f: r`\beta^{L-1}`, t: r`Mantissa $0.1$ ed esponente minimo.` },
+    { n: 'Il più grande', f: r`\beta^U(1 - \beta^{-t})`, t: r`Tutte le cifre al massimo ed esponente massimo.` },
+    { n: 'Precisione con arrotondamento', f: r`\tfrac12\,\beta^{1-t}`, t: r`Con il troncamento è il doppio, $\beta^{1-t}$.` },
+    { n: 'Doppia precisione', f: r`F(2, 53, -1024, 1023)`, t: r`Circa 16 cifre decimali. La singola è $F(2, 24, -128, 127)$, circa 7 cifre.` },
+    { n: 'Un’operazione in macchina', f: r`x \odot y = \mathrm{fl}\big(\mathrm{fl}(x) \cdot \mathrm{fl}(y)\big)`, t: r`Tre tagli. La somma non è più associativa.` },
+  ] },
+  { ch: 2, voci: [
+    { n: 'Prodotto e shape', f: r`(m, n) \;@\; (n, p) \to (m, p)`, t: r`La dimensione in mezzo deve coincidere e sparisce.` },
+    { n: 'Matrice per vettore', f: r`(m, n) \;@\; (n,) \to (m,)`, t: r`Un vettore di NumPy ha una dimensione sola.` },
+    { n: 'Lunghezza di una fetta', f: r`\left\lceil \frac{\text{fine} - \text{inizio}}{\text{passo}} \right\rceil`, t: r`L’estremo finale non è compreso, in ~a:b:h~ come in ~arange~.` },
+    { n: 'Passo di linspace', f: r`\frac{b - a}{n - 1}`, t: r`Gli estremi sono compresi e gli intervalli sono uno in meno dei punti.` },
+    { n: 'Asse 0 e asse 1', f: r`\texttt{axis=0} \to \text{colonne} \qquad \texttt{axis=1} \to \text{righe}`, t: r`~axis=0~ dà un risultato per colonna, ~axis=1~ uno per riga.` },
+  ] },
+  { ch: 3, voci: [
+    { n: 'Perdita quadratica', f: r`\sum_{i=1}^m \big(f_\theta(x_i) - y_i\big)^2`, t: r`Pesa molto gli errori grandi.` },
+    { n: 'Centroide di una classe', f: r`c = \frac1m\sum_{i=1}^m x_i`, t: r`La media degli esempi di quella classe, colonna per colonna.` },
+    { n: 'Standardizzare', f: r`z = \frac{x - \mu}{\sigma}`, t: r`Media 0 e deviazione standard 1, così le unità di misura non contano più.` },
+    { n: 'Overfitting', f: r`E_{\text{train}} \ll E_{\text{test}}`, t: r`Se i due errori sono alti tutti e due, è underfitting.` },
+  ] },
+  { ch: 4, voci: [
+    { n: 'Norme di un vettore', f: r`\|x\|_1 = \sum_i|x_i| \quad \|x\|_2 = \sqrt{\sum_i x_i^2} \quad \|x\|_\infty = \max_i|x_i|`, t: r`Vale sempre $\|x\|_\infty \le \|x\|_2 \le \|x\|_1$.` },
+    { n: 'Norma 1 di una matrice', f: r`\|A\|_1 = \max_j\sum_i|a_{ij}|`, t: r`Colonne.` },
+    { n: 'Norma infinito', f: r`\|A\|_\infty = \max_i\sum_j|a_{ij}|`, t: r`Righe.` },
+    { n: 'Norma 2', f: r`\|A\|_2 = \sqrt{\rho(A^TA)} = \sigma_1`, t: r`Se $A$ è simmetrica è uguale a $\rho(A)$.` },
+    { n: 'Norma di Frobenius', f: r`\|A\|_F = \sqrt{\sum_{i,j}a_{ij}^2} = \sqrt{\sum_i\sigma_i^2}`, t: r`La norma 2 della matrice srotolata.` },
+    { n: 'Raggio spettrale', f: r`\rho(A) = \max_i|\lambda_i(A)|`, t: r`Non è una norma, ma è sempre più piccolo di ogni norma indotta.` },
+    { n: 'Autovalori', f: r`\det(A - \lambda I) = 0`, t: r`Per una $2 \times 2$ basta $\lambda^2 - \mathrm{tr}(A)\,\lambda + \det A = 0$.` },
+    { n: 'Traccia e determinante', f: r`\sum_i\lambda_i = \mathrm{tr}(A) \qquad \prod_i\lambda_i = \det A`, t: r`Il modo più rapido per controllare gli autovalori.` },
+    { n: 'Matrice ortogonale', f: r`Q^TQ = I \qquad Q^{-1} = Q^T \qquad \|Qx\|_2 = \|x\|_2`, t: r`$\det Q = \pm1$, ma avere determinante 1 non basta.` },
+    { n: 'Definita positiva', f: r`x^TAx > 0 \iff \lambda_i > 0 \iff \text{minori di testa} > 0`, t: r`Per una matrice simmetrica e per ogni $x \ne 0$.` },
+    { n: 'Teorema spettrale', f: r`A = V\Lambda V^T`, t: r`Se $A$ è simmetrica, con $V$ ortogonale e autovalori reali.` },
+    { n: 'Rango e nucleo', f: r`\operatorname{rg}(A) + \dim\ker(A) = n`, t: r`$n$ è il numero di colonne.` },
+  ] },
+  { ch: 5, voci: [
+    { n: 'Moltiplicatore', f: r`\ell_{ik} = \frac{a_{ik}^{(k)}}{a_{kk}^{(k)}}`, t: r`Elemento da cancellare diviso il pivot. Va in $L$ con il suo segno.` },
+    { n: 'Quando esiste la LU', f: r`A = LU \iff \text{minori di testa} \ne 0`, t: r`Con $L$ a diagonale unitaria e $U$ non singolare.` },
+    { n: 'LU con gli scambi', f: r`PA = LU`, t: r`Esiste sempre, e con il pivoting parziale $|\ell_{ik}| \le 1$.` },
+    { n: 'Risolvere un sistema', f: r`Ly = Pb \qquad Ux = y`, t: r`Prima in avanti, poi all’indietro.` },
+    { n: 'Cholesky', f: r`A = LL^T`, t: r`Solo per matrici simmetriche e definite positive.` },
+    { n: 'Costi', f: r`\underbrace{\tfrac{n^3}3}_{LU} \qquad \underbrace{\tfrac{n^3}6}_{\text{Cholesky}} \qquad \underbrace{\tfrac{n^2}2}_{\text{triangolare}}`, t: r`Se $n$ raddoppia la fattorizzazione costa 8 volte tanto.` },
+    { n: 'Determinante dalla LU', f: r`\det A = \pm\prod_i u_{ii}`, t: r`Il segno cambia a ogni scambio di righe.` },
+  ] },
+  { ch: 6, voci: [
+    { n: 'SVD', f: r`A = U\Sigma V^T \qquad \sigma_1 \ge \sigma_2 \ge \dots \ge 0`, t: r`Esiste per qualunque matrice.` },
+    { n: 'Valori singolari', f: r`\sigma_i = \sqrt{\lambda_i(A^TA)}`, t: r`Mai negativi, dal più grande al più piccolo.` },
+    { n: 'Legame fra u e v', f: r`Av_i = \sigma_iu_i`, t: r`Trovati i $v_i$, gli $u_i$ arrivano dividendo.` },
+    { n: 'Rango', f: r`\operatorname{rg}(A) = \#\{\sigma_i > 0\}`, t: r`$u_1, \dots, u_r$ generano l’immagine, $v_{r+1}, \dots, v_n$ il nucleo.` },
+    { n: 'Somma di diadi', f: r`A = \sum_{i=1}^r\sigma_iu_iv_i^T`, t: r`Ogni pezzo ha rango 1.` },
+    { n: 'Errore di rango k', f: r`\|A - A_k\|_2 = \sigma_{k+1} \qquad \|A - A_k\|_F = \sqrt{\sum_{i>k}\sigma_i^2}`, t: r`Nessuna matrice di rango $k$ può fare meglio.` },
+    { n: 'Memoria', f: r`k(m + n + 1)`, t: r`Contro gli $mn$ numeri della matrice intera.` },
+    { n: 'Pseudoinversa', f: r`A^+ = V_r\Sigma_r^{-1}U_r^T`, t: r`Si invertono solo i valori singolari diversi da zero.` },
+    { n: 'Componenti principali', f: r`X_c = U\Sigma V^T \qquad \mathrm{var}_i = \frac{\sigma_i^2}{N - 1}`, t: r`Prima si toglie la media da ogni colonna. Le coordinate nuove sono $X_cV = U\Sigma$.` },
+  ] },
+  { ch: 7, voci: [
+    { n: 'Numero di condizionamento', f: r`K(A) = \|A\|\,\|A^{-1}\| \ge 1`, t: r`In norma 2 diventa $\frac{\sigma_{\max}}{\sigma_{\min}}$.` },
+    { n: 'Quanto cresce l’errore', f: r`\frac{\|\delta x\|}{\|x\|} \le K(A)\,\frac{\|\delta b\|}{\|b\|}`, t: r`È il caso peggiore. Con $K = 10^k$ si possono perdere $k$ cifre.` },
+    { n: 'Sostituzione in avanti', f: r`y_i = \frac{1}{\ell_{ii}}\Big(b_i - \sum_{j<i}\ell_{ij}y_j\Big)`, t: r`Si parte dalla prima riga.` },
+    { n: 'Sostituzione all’indietro', f: r`x_i = \frac{1}{u_{ii}}\Big(y_i - \sum_{j>i}u_{ij}x_j\Big)`, t: r`Si parte dall’ultima riga.` },
+    { n: 'Una sola soluzione', f: r`\det A \ne 0 \iff \operatorname{rg}(A) = n \iff \ker A = \{0\}`, t: r`Sono tutti modi per dire che $A$ è invertibile.` },
+  ] },
+  { ch: 8, voci: [
+    { n: 'Il problema', f: r`\min_x\|Ax - b\|_2^2`, t: r`Ha sempre almeno una soluzione. È unica se le colonne sono indipendenti.` },
+    { n: 'Equazioni normali', f: r`A^TAx = A^Tb`, t: r`Il residuo è perpendicolare alle colonne di $A$.` },
+    { n: 'Con la SVD', f: r`x^\dagger = \sum_{i=1}^r\frac{u_i^Tb}{\sigma_i}\,v_i = A^+b`, t: r`La soluzione di norma minima.` },
+    { n: 'Residuo minimo', f: r`\|Ax^* - b\|_2^2 = \sum_{i>r}(u_i^Tb)^2`, t: r`La parte di $b$ che sta fuori dall’immagine di $A$.` },
+    { n: 'Condizionamento', f: r`K_2(A^TA) = K_2(A)^2`, t: r`Il prezzo delle equazioni normali.` },
+  ] },
+  { ch: 9, voci: [
+    { n: 'Matrice di Vandermonde', f: r`X_{ij} = x_i^{\,j} \qquad m \times (d + 1)`, t: r`Una riga per ogni dato, una colonna per ogni coefficiente.` },
+    { n: 'Errori', f: r`\mathrm{SSE} = \sum_i e_i^2 \qquad \mathrm{MSE} = \frac{\mathrm{SSE}}{m} \qquad \mathrm{RMSE} = \sqrt{\mathrm{MSE}}`, t: r`RMSE ha la stessa unità di misura di $y$.` },
+    { n: 'Coefficiente di determinazione', f: r`R^2 = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}}`, t: r`1 se il modello è perfetto, 0 se fa come la media.` },
+    { n: 'Pendenza della retta', f: r`\theta_1 = \frac{\sum_i(x_i - \bar x)(y_i - \bar y)}{\sum_i(x_i - \bar x)^2} \qquad \theta_0 = \bar y - \theta_1\bar x`, t: r`La retta passa per il punto medio.` },
+    { n: 'Ridge', f: r`(X^TX + \lambda I)\,\theta = X^Ty`, t: r`Per $\lambda > 0$ la soluzione è sempre unica e i coefficienti restano piccoli.` },
+  ] },
+  { ch: 10, voci: [
+    { n: 'Esistenza', f: r`f(a)\,f(b) < 0 \;\Rightarrow\; \text{almeno uno zero in } (a, b)`, t: r`Con $f$ continua. Il viceversa non vale.` },
+    { n: 'Ordine di convergenza', f: r`|x_{k+1} - x^*| \le C\,|x_k - x^*|^p`, t: r`$p = 1$ lineare, $p = 2$ quadratico.` },
+    { n: 'Bisezione', f: r`|c_k - x^*| \le \frac{b - a}{2^k} \qquad k \ge \log_2\frac{b - a}{\varepsilon}`, t: r`Conta solo la lunghezza dell’intervallo, la funzione non c’entra.` },
+    { n: 'Punto fisso', f: r`x_{k+1} = g(x_k) \qquad |x_k - x^*| \le \frac{L^k}{1 - L}\,|x_1 - x_0|`, t: r`Se $g$ porta $[a, b]$ in sé e $|g'| \le L < 1$ converge da ogni punto.` },
+    { n: 'Newton', f: r`x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}`, t: r`Quadratico vicino a uno zero semplice, lineare su uno zero doppio.` },
+    { n: 'Condizionamento di una funzione', f: r`\left|\frac{x\,f'(x)}{f(x)}\right|`, t: r`Di quanto si moltiplica un piccolo errore relativo su $x$.` },
+  ] },
+  { ch: 11, voci: [
+    { n: 'Minimo locale', f: r`\nabla f(x^*) = 0 \quad\text{e}\quad \nabla^2f(x^*) \succ 0`, t: r`Se l’Hessiana è indefinita il punto è una sella.` },
+    { n: 'Funzione quadratica', f: r`f = \tfrac12x^TQx + c^Tx \quad \nabla f = Qx + c \quad \nabla^2f = Q`, t: r`Con $Q$ simmetrica.` },
+    { n: 'Direzione di discesa', f: r`p^T\nabla f(x) < 0`, t: r`Con zero non si può dire niente.` },
+    { n: 'Metodo del gradiente', f: r`x^{(k+1)} = x^{(k)} - \alpha_k\nabla f(x^{(k)})`, t: r`Il gradiente è perpendicolare alla curva di livello.` },
+    { n: 'Passo massimo', f: r`0 < \alpha < \frac{2}{\lambda_{\max}(Q)}`, t: r`Per una quadratica con passo costante.` },
+    { n: 'Condizione di Armijo', f: r`f(x + \alpha p) \le f(x) + c_1\alpha\,p^T\nabla f(x)`, t: r`Finché non vale si accorcia, $\alpha \leftarrow \rho\alpha$.` },
+    { n: 'Passi del gradiente stocastico', f: r`\sum_k\alpha_k = \infty \qquad \sum_k\alpha_k^2 < \infty`, t: r`Per esempio $\alpha_k = \frac1{k+1}$.` },
+  ] },
+  { ch: 12, voci: [
+    { n: 'Problema di Cauchy', f: r`y' = f(t, y) \qquad y(t_0) = y_0`, t: r`Se $f$ è lipschitziana in $y$ la soluzione è una sola.` },
+    { n: 'Eulero esplicito', f: r`y_{n+1} = y_n + h\,f(t_n, y_n)`, t: r`Ordine 1, l’errore è proporzionale a $h$.` },
+    { n: 'Stabilità', f: r`y' = \lambda y,\ \lambda < 0 \;\Rightarrow\; h < \frac{2}{|\lambda|}`, t: r`Sopra questa soglia i valori esplodono.` },
+    { n: 'Eulero implicito', f: r`y_{n+1} = y_n + h\,f(t_{n+1}, y_{n+1})`, t: r`Su $y' = \lambda y$ con $\lambda < 0$ è stabile per ogni passo.` },
+  ] },
+  { ch: 13, voci: [
+    { n: 'Applicare un nucleo', f: r`b_{ij} = \sum_{p,q}K_{pq}\,a_{i+p,\,j+q}`, t: r`Questa è la correlazione. Nella convoluzione prima si gira $K$ di 180 gradi.` },
+    { n: 'Filtro media', f: r`K = \tfrac19\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}`, t: r`Pesi che sommano 1. Una zona uniforme resta com’è.` },
+    { n: 'Modello di un’immagine rovinata', f: r`y^\delta = K * x_{\text{vera}} + \delta`, t: r`Sfocatura più rumore.` },
+    { n: 'Ricostruzione', f: r`\min_x\tfrac12\|Kx - y^\delta\|_2^2 + \tfrac\lambda2\|x\|_2^2`, t: r`$\lambda$ piccolo lascia il rumore, $\lambda$ grande sfoca.` },
+    { n: 'Qualità', f: r`\mathrm{PSNR} = 10\log_{10}\frac{\max(x)^2}{\mathrm{MSE}}`, t: r`In decibel. Più è alto, più le immagini si somigliano.` },
+  ] },
+]

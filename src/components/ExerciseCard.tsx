@@ -7,6 +7,8 @@ import type { Exercise, Generator } from '../exercises/types'
 import { ORDER_SEP, checkExercise, splitSeq } from '../exercises/types'
 import { celebrate } from '../lib/bus'
 import { chInk, chOnInk, chVars, medio } from '../lib/palette'
+import { useProgress } from '../lib/progress'
+import { segnaQuesiti } from '../lib/ripasso'
 import type { View } from '../lib/types'
 import { PickCtx, type PickState } from '../viz/PickContext'
 import { ViewRender } from '../viz/Views'
@@ -121,6 +123,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
   const [pending, setPending] = useState<string | null>(null) // primo vertice di un arco
   const inputRef = useRef<HTMLInputElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
+  const { patch } = useProgress()
 
   useEffect(() => {
     setVal(ex.kind === 'order' ? (value || (ex.items ?? []).join(ORDER_SEP)) : (value ?? ''))
@@ -145,6 +148,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
     if (examMode || state === 'ok' || state === 'shown') return
     if (!String(v).trim()) return
     const ok = checkExercise(ex, v)
+    if (ex.id && state === 'idle') patch(segnaQuesiti([[ex.id, ok]]))
     if (ok) {
       setState('ok')
       onResult?.(true)

@@ -1,5 +1,5 @@
 import { perCorso } from '../corsi/attivo'
-import type { Carta, Progress } from './progress'
+import { dayKey, type Carta, type Progress } from './progress'
 
 /*
   Carte da ripassare con le scatole di Leitner: ogni volta che la sai la carta
@@ -53,3 +53,11 @@ export function session(p: Progress, day: string, ch?: number): Card[] {
   return [...due, ...(first.length ? first : fresh).slice(0, NEW_PER_SESSION)]
 }
 export const known = (p: Progress, ch?: number) => deck(ch).filter((c) => (p.carte[c.id]?.b ?? 0) >= KNOWN).length
+
+/* Le domande a scelta multipla usano le stesse scatole, con una chiave che comincia per "q:". */
+export const chiaveQ = (id: string) => `q:${id}`
+export const eQuesito = (k: string) => k.startsWith('q:')
+/** Da passare a `patch`: segna una o più domande come sapute o sbagliate. */
+export const segnaQuesiti = (esiti: [id: string, ok: boolean][]) => (p: Progress): Partial<Progress> => ({
+  carte: { ...p.carte, ...Object.fromEntries(esiti.map(([id, ok]) => [chiaveQ(id), grade(p.carte[chiaveQ(id)], ok ? 2 : 0, dayKey(), p.esame)])) },
+})

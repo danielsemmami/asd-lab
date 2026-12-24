@@ -121,7 +121,7 @@ export function dailyMissions(p: Progress, day = dayKey()): Mission[] {
       { id: 'ok', text: `${goalOk} risposte giuste in tutto`, goal: goalOk, to: '/esercizi', xp: 40, get: (q) => t(q)?.ok ?? 0 },
       { id: 'carte', text: 'Dieci carte ripassate', goal: 10, to: '/carte', xp: 40, get: (q) => t(q)?.games.carta ?? 0 },
       { id: 'combo', text: `Una serie di ${goalCombo} giuste di fila`, goal: goalCombo, to: '/esercizi', xp: 50, get: (q) => t(q)?.combo ?? 0 },
-      { id: 'mosse', text: `Cinque mosse giuste in "Prova tu", per esempio con ${a.name}`, goal: 5, to: `/algoritmo/${a.id}?vista=prova`, xp: 40, get: (q) => t(q)?.moves ?? 0 },
+      { id: 'mosse', text: `Cinque mosse giuste in “Prova tu”, per esempio con ${a.name}`, goal: 5, to: `/algoritmo/${a.id}?vista=prova`, xp: 40, get: (q) => t(q)?.moves ?? 0 },
     ],
     [
       { id: `gioco:${f.id}`, text: `Una partita a ${f.name}`, goal: 1, to: f.to, xp: 30, get: (q) => t(q)?.games[f.id] ?? 0 },

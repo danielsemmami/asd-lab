@@ -11,7 +11,7 @@ const dt = (day: string, o: Intl.DateTimeFormatOptions) => new Date(`${day}T12:0
 const hours = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`)
 
 function Tag({ t }: { t: Task }) {
-  const verb = { lezione: 'Lezione', esercizi: 'Esercizi', prova: 'Prova', carte: 'Carte', simulazione: 'Simulazione' }[t.kind]
+  const verb = { lezione: 'Lezione', esercizi: 'Esercizi', domande: 'Domande', prova: 'Prova', carte: 'Carte', simulazione: 'Simulazione' }[t.kind]
   return (
     <span className="inline-flex items-center overflow-hidden rounded-lg text-[14px] font-semibold" style={{ background: t.kind === 'simulazione' ? 'var(--color-yellow)' : t.ch ? medio(chInk(t.ch)) : 'var(--color-violet-soft)' }}>
       {t.ch && (
@@ -21,6 +21,38 @@ function Tag({ t }: { t: Task }) {
       )}
       <span className="px-2 py-0.5">{verb}</span>
     </span>
+  )
+}
+
+const GIORNI = [
+  [1, 'lunedì'],
+  [2, 'martedì'],
+  [3, 'mercoledì'],
+  [4, 'giovedì'],
+  [5, 'venerdì'],
+  [6, 'sabato'],
+  [0, 'domenica'],
+] as const
+/** I giorni della settimana in cui non si studia. Il piano li lascia vuoti e sposta il carico sugli altri. */
+function GiorniLiberi() {
+  const { p, patch } = useProgress()
+  const { g } = p.riposo
+  const cambia = (n: number) => {
+    const nuovi = g.includes(n) ? g.filter((x) => x !== n) : [...g, n].sort()
+    if (nuovi.length < 7) patch(() => ({ riposo: { g: nuovi, t: Date.now() }, piano: { day: '', esame: '', ids: [] } }))
+  }
+  return (
+    <fieldset className="mt-7">
+      <legend className="text-[16px] font-semibold">Giorni in cui non studi</legend>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {GIORNI.map(([n, nome]) => (
+          <button key={n} type="button" aria-pressed={g.includes(n)} aria-label={nome} onClick={() => cambia(n)} className={`min-h-11 min-w-11 rounded-(--radius-tasto) border-[1.5px] px-3 text-[15.5px] font-semibold ${g.includes(n) ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-edge'}`}>
+            <span className="sm:hidden">{nome.slice(0, 3)}</span>
+            <span className="max-sm:hidden">{nome}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
   )
 }
 
@@ -44,7 +76,7 @@ export default function Plan() {
               : 'Scegli il giorno dell’esame e troverai poche cose da fare ogni giorno. Prima le lezioni e gli esercizi, poi il ripasso, e verso la fine qualche prova completa.'}{' '}
             {active && left > 0 && 'Se salti un giorno non succede niente, il piano si riorganizza da solo.'}
       </Testata>
-          {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È parecchio. Se non ci sta tutto, parti dagli algoritmi segnati come da sapere e dalle prove d’esame.</p>}
+          {active && avg > 180 && <p className="mt-3 max-w-[56ch] font-semibold">È parecchio. Se non ci sta tutto, parti dagli esercizi e dalle prove d’esame.</p>}
         </div>
         <div className="flex flex-wrap items-end gap-3">
           <ExamDate key={p.esame} />
@@ -56,6 +88,8 @@ export default function Plan() {
         </div>
       </header>
 
+      <GiorniLiberi />
+
       {!active && <ProvaPiano />}
 
       {active && left > 0 && (
@@ -64,7 +98,7 @@ export default function Plan() {
             <h2 id="oggi-p" className="mb-4 font-display text-3xl font-semibold">
               Oggi
             </h2>
-            <TaskList tasks={tasks} />
+            {tasks.length ? <TaskList tasks={tasks} /> : <p className="text-[17px]">Oggi è un giorno libero. Il piano riprende domani.</p>}
           </section>
           {rest.length > 0 && (
             <section className="mt-12" aria-labelledby="poi">
@@ -83,8 +117,9 @@ export default function Plan() {
                       {d.tasks.map((t) => (
                         <Tag key={t.id} t={t} />
                       ))}
+                      {!d.tasks.length && <span className="text-[15.5px] text-ink-soft">giorno libero</span>}
                     </span>
-                    <span className="hidden pt-1 text-right text-[15px] font-semibold text-ink-soft sm:block">{hours(d.min)}</span>
+                    <span className="hidden pt-1 text-right text-[15px] font-semibold text-ink-soft sm:block">{d.min > 0 && hours(d.min)}</span>
                   </li>
                 ))}
                 {rest.length > 10 && (

@@ -11,6 +11,7 @@ import { chInk, chOnInk } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { dayKey, useProgress } from '../lib/progress'
 import { totalOk, totalTries, traguardi } from '../lib/traguardi'
+import { useLargo } from '../viz/Piano'
 
 const STICKER: [string, string][] = [
   ['var(--color-yellow)', 'var(--color-ink)'],
@@ -37,9 +38,9 @@ function XpBars() {
   const { p } = useProgress()
   const days = daysBack(30)
   const data = days.map((d) => ({ d, xp: p.log[d]?.xp ?? 0 }))
-  const W = 640
-  const H = 200
-  const M = { l: 36, r: 8, t: 12, b: 26 }
+  const [rif, W] = useLargo<HTMLElement>(480)
+  const H = 190
+  const M = { l: 40, r: 6, t: 12, b: 28 }
   const x = scaleBand<string>().domain(days).range([M.l, W - M.r]).padding(0.22)
   const max = Math.max(20, ...data.map((v) => v.xp))
   const y = scaleLinear().domain([0, max]).nice().range([H - M.b, M.t])
@@ -48,14 +49,14 @@ function XpBars() {
   const [hov, setHov] = useState<string | null>(null)
   const h = data.find((v) => v.d === hov)
   return (
-    <figure className="m-0">
+    <figure ref={rif} className="m-0">
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-labelledby="xp-t xp-d">
         <title id="xp-t">XP guadagnati negli ultimi 30 giorni</title>
         <desc id="xp-d">{`In tutto ${total} XP. Il giorno migliore è il ${best.d}, con ${best.xp} XP.`}</desc>
         {y.ticks(4).map((t) => (
           <g key={t}>
             <line x1={M.l} x2={W - M.r} y1={y(t)} y2={y(t)} stroke="var(--color-rule)" strokeDasharray="2 4" />
-            <text x={M.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fontWeight={600} fill="var(--color-ink-soft)">
+            <text x={M.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={13} fontWeight={600} fill="var(--color-ink-soft)">
               {t}
             </text>
           </g>
@@ -64,8 +65,8 @@ function XpBars() {
           <g key={v.d} onMouseEnter={() => setHov(v.d)} onMouseLeave={() => setHov(null)}>
             <rect x={x(v.d)} y={M.t} width={x.bandwidth()} height={H - M.b - M.t} fill="transparent" />
             <motion.rect x={x(v.d)} width={x.bandwidth()} rx={3} fill={v.d === dayKey() ? 'var(--color-pink)' : 'var(--color-blue)'} stroke="var(--color-ink)" strokeWidth={v.xp ? 1.5 : 0} initial={{ y: H - M.b, height: 0 }} animate={{ y: y(v.xp), height: H - M.b - y(v.xp) }} transition={{ delay: i * 0.015, type: 'spring', stiffness: 160, damping: 20 }} />
-            {i % 5 === 4 && (
-              <text x={x(v.d)! + x.bandwidth() / 2} y={H - 8} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--color-ink-soft)">
+            {(29 - i) % (W < 420 ? 7 : 5) === 0 && i > 1 && (
+              <text x={x(v.d)! + x.bandwidth() / 2} y={H - 8} textAnchor={i === 29 ? 'end' : 'middle'} dx={i === 29 ? x.bandwidth() / 2 : 0} fontSize={13} fontWeight={600} fill="var(--color-ink-soft)">
                 {Number(v.d.slice(8))}/{Number(v.d.slice(5, 7))}
               </text>
             )}
@@ -73,7 +74,7 @@ function XpBars() {
         ))}
         <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="var(--color-ink)" strokeWidth={2} />
       </svg>
-      <figcaption className="mt-1 h-5 text-sm font-medium text-ink-soft" aria-live="polite">
+      <figcaption className="mt-1 min-h-10 text-[14.5px] leading-snug sm:min-h-5 font-medium text-ink-soft" aria-live="polite">
         {h ? `${new Date(h.d).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })}, ${h.xp} XP${p.log[h.d] ? `, ${p.log[h.d].ok} giuste su ${p.log[h.d].tries}` : ''}` : `${total} XP in 30 giorni${best.xp ? `, con un massimo di ${best.xp} in un giorno` : ''}.`}
       </figcaption>
     </figure>
@@ -83,7 +84,9 @@ function XpBars() {
 /* ---------------------------------------------------------- calendario */
 function Heatmap() {
   const { p } = useProgress()
-  const weeks = 24
+  const [rif, largo] = useLargo<HTMLDivElement>(420)
+  // quante settimane ci stanno, con l’ultima sempre in vista
+  const weeks = Math.max(8, Math.min(26, Math.floor((largo - 22) / 17)))
   const today = new Date()
   // la prima colonna parte da un lunedì
   const first = new Date(today)
@@ -101,9 +104,9 @@ function Heatmap() {
   const [hov, setHov] = useState<{ d: string; xp: number } | null>(null)
   const active = cells.filter((c) => c.xp > 0).length
   return (
-    <div>
+    <div ref={rif}>
       <div className="flex gap-2">
-        <div className="grid grid-rows-7 gap-[3px] pt-0 text-[10px] font-semibold text-lead" aria-hidden>
+        <div className="grid grid-rows-7 gap-[3px] pt-0 text-[12px] font-semibold text-lead" aria-hidden>
           {['L', '', 'M', '', 'V', '', 'D'].map((d, i) => (
             <span key={i} className="flex h-[14px] items-center">
               {d}
@@ -206,7 +209,7 @@ export function Progressi() {
         </ul>
       </section>
 
-      <div className="mt-7 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="mt-7 grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <section className="paper p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-display text-2xl font-semibold">Libretto</h2>
