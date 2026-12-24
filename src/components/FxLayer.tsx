@@ -225,8 +225,8 @@ export function FxLayer() {
           ))}
         </AnimatePresence>
       </div>
-      {/* traguardi */}
-      <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-5 z-[96] lg:bottom-5 flex w-[min(340px,calc(100vw-2.5rem))] flex-col gap-2">
+      {/* traguardi: si guardano soltanto, i tocchi passano a quello che sta sotto */}
+      <div className="pointer-events-none fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-5 z-[96] lg:bottom-5 flex w-[min(340px,calc(100vw-2.5rem))] flex-col gap-2">
         <AnimatePresence>
           {toasts.map((t) => {
             return (

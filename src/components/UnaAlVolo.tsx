@@ -1,13 +1,54 @@
 import { COL_MOUSE } from '../lib/tastiera'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import { Check, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { forwardRef, useState } from 'react'
 import { capitolo, corso } from '../corsi/attivo'
+import type { Fact } from '../corsi/tipi'
 import { bus, celebrate } from '../lib/bus'
 import { medio, chInk } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
 import { T as Testo } from './Tex'
+
+type CartaProps = { fatto: Fact; detto: boolean | null; fermo: boolean | null; onDetto: (v: boolean, el: Element) => void }
+
+/** Ogni carta ha la sua posizione. Con una sola in comune, quella che esce trascina via anche quella che entra. */
+const Carta = forwardRef<HTMLDivElement, CartaProps>(function Carta({ fatto: [cap, frase, vera, perche], detto, fermo, onDetto }, ref) {
+  const x = useMotionValue(0)
+  const gira = useTransform(x, [-220, 220], [-13, 13])
+  const siVero = useTransform(x, [20, 110], [0, 1])
+  const siFalso = useTransform(x, [-110, -20], [1, 0])
+  const ok = detto === null ? null : detto === vera
+  return (
+    <motion.div
+      ref={ref}
+      drag={detto === null ? 'x' : false}
+      dragSnapToOrigin
+      dragElastic={0.7}
+      onDragEnd={(e, g) => Math.abs(g.offset.x) > 90 && onDetto(g.offset.x > 0, e.target as Element)}
+      initial={fermo ? false : { y: 46, opacity: 0, scale: 0.94 }}
+      animate={{ y: 0, opacity: 1, scale: 1 }}
+      exit={fermo ? { opacity: 0 } : { x: detto ? 420 : -420, opacity: 0 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+      style={{ x, rotate: gira }}
+      className={`relative flex min-h-[250px] touch-pan-y flex-col justify-center rounded-3xl bg-white px-6 py-7 text-center sm:px-12 ${detto === null ? 'cursor-grab active:cursor-grabbing' : ''}`}
+    >
+      <motion.span style={{ opacity: siVero }} className="absolute right-5 top-5 rotate-6 rounded-lg bg-green px-3 py-1 font-semibold" aria-hidden>vero</motion.span>
+      <motion.span style={{ opacity: siFalso }} className="absolute left-5 top-5 -rotate-6 rounded-lg bg-pink px-3 py-1 font-semibold" aria-hidden>falso</motion.span>
+      <p className="text-[14.5px] font-semibold text-ink-soft">{capitolo(cap).short}</p>
+      <p className="mx-auto mt-2 max-w-[34ch] select-none font-display text-[clamp(22px,3.4vw,32px)] font-semibold leading-snug">
+        <Testo s={frase} />
+      </p>
+      <div aria-live="polite">
+        {ok !== null && (
+          <motion.p initial={fermo ? false : { scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`mx-auto mt-4 w-fit max-w-[56ch] rounded-2xl px-4 py-2.5 text-[16.5px] leading-snug ${ok ? 'bg-green-soft' : 'bg-yellow-soft'}`}>
+            <b>{ok ? 'Giusto, è ' : 'Invece è '}{vera ? 'vera' : 'falsa'}.</b> <Testo s={perche} />
+          </motion.p>
+        )}
+      </div>
+    </motion.div>
+  )
+})
 
 /** Una frase da giudicare subito, senza tempo e senza punteggio finale. */
 export function UnaAlVolo() {
@@ -17,13 +58,8 @@ export function UnaAlVolo() {
   const [i, setI] = useState(0)
   const [detto, setDetto] = useState<boolean | null>(null)
   const [fila, setFila] = useState(0)
-  const [cap, frase, vera, perche] = mazzo[i % mazzo.length]
-  const ok = detto === null ? null : detto === vera
-  const x = useMotionValue(0)
-  const gira = useTransform(x, [-220, 220], [-13, 13])
-  const siVero = useTransform(x, [20, 110], [0, 1])
-  const siFalso = useTransform(x, [-110, -20], [1, 0])
-  useEffect(() => x.set(0), [i, x])
+  const fatto = mazzo[i % mazzo.length]
+  const [cap, , vera] = fatto
 
   const rispondi = (v: boolean, el?: Element | null) => {
     if (detto !== null) return
@@ -53,33 +89,7 @@ export function UnaAlVolo() {
         {/* le carte sotto */}
         <div className="absolute inset-x-6 bottom-[-9px] top-6 rotate-[1.6deg] rounded-3xl bg-white/55" aria-hidden />
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={i}
-            drag={detto === null ? 'x' : false}
-            dragSnapToOrigin
-            dragElastic={0.7}
-            onDragEnd={(e, g) => Math.abs(g.offset.x) > 90 && rispondi(g.offset.x > 0, e.target as Element)}
-            initial={fermo ? false : { y: 46, opacity: 0, scale: 0.94 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={fermo ? { opacity: 0 } : { x: detto ? 420 : -420, rotate: detto ? 14 : -14, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-            style={{ x, rotate: gira }}
-            className={`relative flex min-h-[250px] touch-pan-y flex-col justify-center rounded-3xl bg-white px-6 py-7 text-center sm:px-12 ${detto === null ? 'cursor-grab active:cursor-grabbing' : ''}`}
-          >
-            <motion.span style={{ opacity: siVero }} className="absolute right-5 top-5 rotate-6 rounded-lg bg-green px-3 py-1 font-semibold" aria-hidden>vero</motion.span>
-            <motion.span style={{ opacity: siFalso }} className="absolute left-5 top-5 -rotate-6 rounded-lg bg-pink px-3 py-1 font-semibold" aria-hidden>falso</motion.span>
-            <p className="text-[14.5px] font-semibold text-ink-soft">{capitolo(cap).short}</p>
-            <p className="mx-auto mt-2 max-w-[34ch] select-none font-display text-[clamp(22px,3.4vw,32px)] font-semibold leading-snug">
-              <Testo s={frase} />
-            </p>
-            <div aria-live="polite">
-              {ok !== null && (
-                <motion.p initial={fermo ? false : { scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`mx-auto mt-4 w-fit max-w-[56ch] rounded-2xl px-4 py-2.5 text-[16.5px] leading-snug ${ok ? 'bg-green-soft' : 'bg-yellow-soft'}`}>
-                  <b>{ok ? 'Giusto, è ' : 'Invece è '}{vera ? 'vera' : 'falsa'}.</b> <Testo s={perche} />
-                </motion.p>
-              )}
-            </div>
-          </motion.div>
+          <Carta key={i} fatto={fatto} detto={detto} fermo={fermo} onDetto={rispondi} />
         </AnimatePresence>
       </div>
       <div className="mt-6 flex justify-center gap-3">

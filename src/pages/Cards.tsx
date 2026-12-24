@@ -207,6 +207,7 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
   )
 }
 
+/** Le due facce scorrono in verticale, quindi vanno segnate touch-pan-y: senza, il telefono si prende anche il gesto orizzontale. */
 function FlipCard({ c, flip, onFlip, onSwipe }: { c: Card; flip: boolean; onFlip: () => void; onSwipe: (g: Grade) => void }) {
   const x = useMotionValue(0)
   const rotate = useTransform(x, [-220, 220], [-12, 12])
@@ -234,14 +235,14 @@ function FlipCard({ c, flip, onFlip, onSwipe }: { c: Card; flip: boolean; onFlip
     >
       <motion.button data-carta type="button" onClick={() => !moved.current && onFlip()} className="relative block h-full w-full text-left [transform-style:preserve-3d]" initial={false} animate={{ rotateY: flip ? 180 : 0 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
         <span className="sr-only">{flip ? 'Risposta' : 'Domanda, tocca per girare la carta'}</span>
-        <span className="absolute inset-0 flex flex-col justify-between overflow-y-auto rounded-3xl border-[1.5px] border-line bg-white p-6 [backface-visibility:hidden] sm:p-9" aria-hidden={flip}>
+        <span className="absolute inset-0 flex flex-col justify-between touch-pan-y overflow-y-auto rounded-3xl border-[1.5px] border-line bg-white p-6 [backface-visibility:hidden] sm:p-9" aria-hidden={flip}>
           <span className="block h-3 w-16 rounded-full border-[1.5px] border-line" style={{ background: 'var(--accent)' }} />
           <span className="my-auto block">
             <Md text={c.front} auto={false} className="lettura !text-[clamp(21px,3.4vw,29px)] !leading-[1.4] !font-medium" />
           </span>
           <span className="block text-[15px] font-medium text-ink-soft">{corso.chapters[c.ch - 1].short}</span>
         </span>
-        <span className="absolute inset-0 flex flex-col justify-center overflow-y-auto rounded-3xl border-[1.5px] border-line p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-9" style={{ background: 'var(--accent-soft)' }} aria-hidden={!flip}>
+        <span className="absolute inset-0 flex flex-col justify-center touch-pan-y overflow-y-auto rounded-3xl border-[1.5px] border-line p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-9" style={{ background: 'var(--accent-soft)' }} aria-hidden={!flip}>
           <Md text={c.back} auto={false} className="lettura !text-[clamp(19px,2.8vw,25px)] !leading-[1.5]" />
         </span>
       </motion.button>
