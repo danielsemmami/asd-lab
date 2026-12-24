@@ -66,6 +66,8 @@ Il codice e i contenuti sono pubblici come il repository, comprese le risposte g
 
 La chiave in `supabase/config.json` è quella pubblica (*publishable*) e può stare nel repository. La chiave segreta (*secret*, *service_role*) non va mai messa qui.
 
+Le pagine [`privacy.html`](public/privacy.html) e [`condizioni.html`](public/condizioni.html) spiegano quali dati si usano e con quali regole. Chi si iscrive conferma di avere almeno 14 anni. Il build raccoglie in `licenze.txt` le licenze delle librerie. Chi pubblica una propria copia deve metterci il proprio nome e i propri contatti.
+
 ### Collegare un database
 
 1. Crea un progetto su Supabase, regione europea.

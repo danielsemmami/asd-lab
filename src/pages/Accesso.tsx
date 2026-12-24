@@ -25,6 +25,7 @@ export default function Accesso() {
   const [nome, setNome] = useState(() => localStorage.getItem('asd-lab-nome') ?? '')
   const [password, setPassword] = useState('')
   const [codice, setCodice] = useState('')
+  const [accetto, setAccetto] = useState(false)
   const [provato, setProvato] = useState(false)
   const [errore, setErrore] = useState('')
   const [occupato, setOccupato] = useState(false)
@@ -48,7 +49,7 @@ export default function Accesso() {
     e.preventDefault()
     setProvato(true)
     setErrore('')
-    if (eNome || ePassword || eCodice) {
+    if (eNome || ePassword || eCodice || (modo === 'crea' && !accetto)) {
       // chi non vede la pagina deve arrivare subito al campo da correggere
       requestAnimationFrame(() => modulo.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
       return
@@ -133,13 +134,29 @@ export default function Accesso() {
                     />
                     {nuova && password && !ePassword && <Forza password={password} nome={nome} />}
                   </div>
+                  {modo === 'crea' && (
+                    <div>
+                      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[16px] leading-snug">
+                        <input type="checkbox" checked={accetto} onChange={(e) => setAccetto(e.target.checked)} aria-invalid={provato && !accetto} aria-describedby={provato && !accetto ? 'serve-accetto' : undefined} className="h-6 w-6 shrink-0 accent-black" />
+                        <span>
+                          Ho almeno 14 anni e accetto le <a href="./condizioni.html" target="_blank" className="font-semibold text-ink underline decoration-line decoration-2 underline-offset-4">condizioni d’uso</a>
+                        </span>
+                      </label>
+                      {provato && !accetto && <p id="serve-accetto" className="mt-1 text-[15.5px] font-medium text-red">Serve la tua conferma per creare l’account.</p>}
+                    </div>
+                  )}
                   {errore && <Errore>{errore}</Errore>}
                   <button disabled={occupato || !configurato} className="btn btn-yellow w-full !py-3.5 text-[19px]">
                     {occupato ? 'Un momento…' : VERBO[modo]}
                   </button>
                 </div>
                 {modo === 'crea' && qui > 0 && <p className="mt-4 text-center text-[15.5px] font-medium">I tuoi {qui} XP passano nell’account.</p>}
-                {modo === 'crea' && <p className="mt-5 text-center text-[14px] leading-relaxed text-ink-soft">Niente email. Conserviamo solo nome, progressi e password cifrata, e puoi cancellare tutto quando vuoi.</p>}
+                {modo !== 'recupera' && (
+                  <p className="mt-5 text-center text-[14px] leading-relaxed text-ink-soft">
+                    {modo === 'crea' && 'Niente email e niente pubblicità. Puoi cancellare tutto quando vuoi. '}
+                    Come trattiamo i dati è scritto nella <a href="./privacy.html" target="_blank" className="font-semibold text-ink underline decoration-line decoration-2 underline-offset-4">privacy</a>.
+                  </p>
+                )}
                 {modo === 'recupera' && (
                   <button type="button" onClick={() => cambia('entra')} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold">
                     <ArrowLeft size={18} aria-hidden /> Torna all’accesso

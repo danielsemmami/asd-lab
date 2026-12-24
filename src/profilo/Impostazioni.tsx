@@ -165,6 +165,10 @@ export function Impostazioni() {
           <Delicata verbo="Elimina per sempre" icona={Trash2} tono="!bg-red !text-white" nome={conto.nome} fai={(a) => elimina(a)} />
         </Voce>
       </div>
+      <p className="mt-6 flex flex-wrap gap-x-6 text-[15.5px] font-semibold">
+        <a href="./privacy.html" className="link inline-flex min-h-11 items-center">Privacy</a>
+        <a href="./condizioni.html" className="link inline-flex min-h-11 items-center">Condizioni d’uso</a>
+      </p>
     </div>
   )
 }
