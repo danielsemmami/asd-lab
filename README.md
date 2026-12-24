@@ -1,6 +1,6 @@
 # Mathsterclass
 
-**Apri l'app:** https://danielsemmami.github.io/asd-lab/
+**Apri l'app:** https://danielsemmami.github.io/mathsterclass/
 
 ![La pagina iniziale di Calcolo numerico, con una mappa a curve di livello e una discesa del gradiente che cerca il fondo](public/schermate/pc-calcolo.webp)
 

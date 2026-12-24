@@ -24,7 +24,7 @@ export function protezioni() {
     'trusted-types mathsterclass',
   ].join('; ')
   return {
-    name: 'asd-lab-protezioni',
+    name: 'mathsterclass-protezioni',
     apply: 'build',
     // p5 crea codice da una stringa solo per trovare l'oggetto globale: glielo si dà direttamente
     transform(code, id) {

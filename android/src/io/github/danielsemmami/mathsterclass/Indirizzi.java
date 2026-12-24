@@ -6,11 +6,11 @@ import java.util.Locale;
 
 /** Quali indirizzi si aprono dentro l'app. Gli altri vanno al browser, oppure da nessuna parte. */
 final class Indirizzi {
-    static final String CASA = "https://danielsemmami.github.io/asd-lab/";
+    static final String CASA = "https://danielsemmami.github.io/mathsterclass/";
     /** La pagina chiede di aprire la finestra di condivisione del telefono. Dopo i due punti c'è solo testo. */
     static final String CONDIVIDI = "condividi:";
     private static final String HOST = "danielsemmami.github.io";
-    private static final String CARTELLA = "/asd-lab/";
+    private static final String CARTELLA = "/mathsterclass/";
 
     private Indirizzi() {}
 

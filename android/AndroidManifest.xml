@@ -35,7 +35,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
                 <data android:host="danielsemmami.github.io" />
-                <data android:pathPrefix="/asd-lab/" />
+                <data android:pathPrefix="/mathsterclass/" />
             </intent-filter>
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/scorciatoie" />
         </activity>

@@ -21,7 +21,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k.startsWith('asd-lab-') && k !== CACHE) await caches.delete(k)
+      // asd-lab è il nome che l'app aveva prima, allo stesso sito ma in un'altra cartella
+      for (const k of await caches.keys()) if (/^(mathsterclass|asd-lab)-/.test(k) && k !== CACHE) await caches.delete(k)
       await self.clients.claim()
     })(),
   )
@@ -58,7 +59,7 @@ self.addEventListener('fetch', (e) => {
 export function offline() {
   let out = 'dist'
   return {
-    name: 'asd-lab-offline',
+    name: 'mathsterclass-offline',
     apply: 'build',
     configResolved(c) {
       out = resolve(c.root, c.build.outDir)
@@ -75,7 +76,7 @@ export function offline() {
         bytes += b.length
         h.update(f).update(b)
       }
-      writeFileSync(join(out, 'sw.js'), worker(`asd-lab-${h.digest('hex').slice(0, 12)}`, files))
+      writeFileSync(join(out, 'sw.js'), worker(`mathsterclass-${h.digest('hex').slice(0, 12)}`, files))
       console.log(`offline: ${files.length} file, ${(bytes / 1e6).toFixed(1)} MB`)
     },
   }
