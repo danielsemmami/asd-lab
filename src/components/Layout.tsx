@@ -8,6 +8,7 @@ import { DAILY_COUNT, dailyKey } from '../lib/daily'
 import { chInk, chOnInk, medio } from '../lib/palette'
 import { useAccount } from '../lib/account'
 import { dayKey, useProgress } from '../lib/progress'
+import { useScorrimento } from '../lib/ritorno'
 import { dueCards } from '../lib/ripasso'
 import { daGiocare, daVedere, useAggiornaMie, useMie, usePremiVittorie } from '../sfide/stato'
 import { Avatar } from './Avatar'
@@ -15,6 +16,7 @@ import { UpdateToast } from './AppStrips'
 import { CommandPalette } from './CommandPalette'
 import { FxLayer } from './FxLayer'
 import { Logo } from './Marchio'
+import { Ritorna } from './Ritorna'
 
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
@@ -290,10 +292,8 @@ export function Layout() {
   const outlet = useOutlet()
   useAggiornaMie()
   usePremiVittorie()
-  useEffect(() => {
-    window.scrollTo({ top: 0 })
-    setOpen(false)
-  }, [loc.pathname])
+  useScorrimento()
+  useEffect(() => setOpen(false), [loc.pathname])
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1560px]">
       <a href="#contenuto" className="sr-only-focusable fixed left-3 top-3 z-[120] rounded-lg border-[1.5px] border-line bg-yellow px-3 py-2 font-semibold">
@@ -338,6 +338,7 @@ export function Layout() {
           )}
         </AnimatePresence>
         <main id="contenuto" tabIndex={-1} className="px-4 pb-10 pt-6 outline-none sm:px-6 lg:px-10 lg:pt-8">
+          <Ritorna />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
               <ErrorBoundary resetKey={loc.pathname}>{outlet}</ErrorBoundary>

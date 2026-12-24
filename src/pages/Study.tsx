@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ChapterCover } from '../components/DalCorso'
 import { inline } from '../components/Md'
+import { LinkDa } from '../components/Ritorna'
 import { corso } from '../corsi/attivo'
 import { readingMinutes } from '../lesson/tipi'
 import { BlockView } from '../lesson/Blocks'
@@ -44,10 +45,14 @@ function LessonView({ num }: { num: number }) {
 
   // arrivo da un segnalibro: si apre alla sezione giusta
   useEffect(() => {
-    if (!at) return
-    const id = setTimeout(() => refs.current[at]?.scrollIntoView({ block: 'start' }), 120)
+    if (!at && !params.get('b')) return
+    const id = setTimeout(() => {
+      const blocco = params.get('b') && document.getElementById(`blocco-${at}-${params.get('b')}`)
+      if (blocco) blocco.scrollIntoView({ block: 'center' })
+      else refs.current[at]?.scrollIntoView({ block: 'start' })
+    }, 200)
     return () => clearTimeout(id)
-  }, [at])
+  }, [at, params])
 
   // sezione corrente e sezioni lette: basta sapere dove sono i loro bordi
   useEffect(() => {
@@ -149,9 +154,15 @@ function LessonView({ num }: { num: number }) {
                 {inline(s.title, '', false)}
               </h2>
               <div className="lezione-blocchi mt-4">
-                {s.blocks.map((b, j) => (
-                  <BlockView key={j} b={b} chapter={num} />
-                ))}
+                {s.blocks.map((b, j) =>
+                  b.k === 'algo' ? (
+                    <div key={j} id={`blocco-${i}-${j}`}>
+                      <BlockView b={b} chapter={num} qui={`/studia/${num}?s=${i}&b=${j}`} />
+                    </div>
+                  ) : (
+                    <BlockView key={j} b={b} chapter={num} />
+                  ),
+                )}
               </div>
             </section>
           ))}
@@ -160,15 +171,15 @@ function LessonView({ num }: { num: number }) {
             <h2 className="font-display text-[clamp(26px,3.6vw,36px)] font-semibold leading-tight">Vediamo cosa ti è rimasto</h2>
             <p className="mt-2 max-w-[52ch] text-[17px] font-semibold">Hai finito la lezione. Prova a rispondere alle {lesson.cards.length} carte senza riguardarla, poi passa agli esercizi.</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link to={`/carte?cap=${num}`} className="btn btn-ink">
+              <LinkDa nome="alla lezione" to={`/carte?cap=${num}`} className="btn btn-ink">
                 <Layers size={18} /> Carte del capitolo
-              </Link>
-              <Link to={`/esercizi?cap=${num}`} className="btn">
+              </LinkDa>
+              <LinkDa nome="alla lezione" to={`/esercizi?cap=${num}`} className="btn">
                 <Dumbbell size={18} /> Esercizi
-              </Link>
-              <Link to={`/libretto/${num}`} className="btn">
+              </LinkDa>
+              <LinkDa nome="alla lezione" to={`/libretto/${num}`} className="btn">
                 <GraduationCap size={18} /> Prova del libretto
-              </Link>
+              </LinkDa>
             </div>
           </section>
           {next && (

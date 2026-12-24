@@ -1,9 +1,28 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { inline } from '../components/Md'
 
 export const INKS = { a: 'var(--color-blue)', b: 'var(--color-pink-deep)', c: '#20702c', d: 'var(--color-orange-deep)', e: 'var(--color-violet)', ink: 'var(--color-ink)', rule: 'var(--color-rule)', lead: 'var(--color-lead)' }
 export const serif = { fontFamily: "var(--font-read)" }
 export const serifI = { fontFamily: "var(--font-read)", fontStyle: 'italic' as const }
+
+/**
+  La larghezza vera a disposizione del disegno. Con questa le figure si ridisegnano su
+  misura: sul telefono si stringono le distanze, le scritte restano grandi uguali.
+*/
+export function useLargo(base = 600, min = 280): [RefObject<HTMLDivElement>, number] {
+  const ref = useRef<HTMLDivElement>(null)
+  const [w, setW] = useState(base)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const misura = () => el.clientWidth && setW(Math.max(min, Math.min(base, Math.round(el.clientWidth))))
+    misura()
+    const o = new ResizeObserver(misura)
+    o.observe(el)
+    return () => o.disconnect()
+  }, [base, min])
+  return [ref, w]
+}
 
 /** Figura da muovere: titolo, disegno, comandi, e una riga che dice cosa si vede. */
 export function Fig({ title, hint, children, say }: { title: string; hint?: string; children: ReactNode; say?: string }) {

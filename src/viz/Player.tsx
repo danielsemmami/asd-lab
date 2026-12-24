@@ -235,6 +235,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
     else if (v.kind === 'tree') Object.values(v.nodes).forEach((n) => n.tone && usati.add(n.tone))
     else if (v.kind === 'graph') [...v.nodes, ...v.edges].forEach((n) => n.tone && usati.add(n.tone))
     else if (v.kind === 'timeline') v.items.forEach((n) => n.tone && usati.add(n.tone))
+    else if (v.kind === 'deposito') v.items.forEach((n) => n.tone && usati.add(n.tone))
     else if ('tones' in v && v.tones) Object.values(v.tones).forEach((t) => usati.add(t))
   }
   frames.forEach((f) => vedi(f.view))
@@ -253,22 +254,35 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
             </motion.span>
             <div className="mb-3.5 flex min-h-[58px] min-w-0 flex-1 items-center rounded-2xl rounded-bl-sm bg-white px-4 py-2.5">
             <motion.p key={idx + (pendingAsk ? 'a' : '')} initial={{ opacity: 0.35, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.14 }} className="text-[16px] font-medium leading-snug sm:text-[17px]" aria-live="polite">
-                {pendingAsk ? <span className="font-display text-lg font-semibold">Tocca a te</span> : <T s={frame.msg} />}
+                {pendingAsk ? <span className="font-display text-[18px] font-semibold">{pendingAsk.type === 'pick' ? <T s={pendingAsk.prompt} /> : 'Tocca a te'}</span> : <T s={frame.msg} />}
               </motion.p>
             </div>
           </div>
           <PickCtx.Provider value={{ enabled: !!pendingAsk && pendingAsk.type === 'pick', target: pendingAsk?.type === 'pick' ? pendingAsk.target : undefined, onPick: (id) => submit(id), wrong: wrongPick, right: rightPick }}>
-            <div ref={stageRef} onClick={(e) => mode === 'watch' && !(e.target as Element).closest('a,input') && (atEnd ? ricomincia() : setPlaying((p) => !p))} className={`relative grid min-h-[270px] grid-cols-[minmax(0,1fr)] items-center overflow-x-auto px-4 py-6 sm:min-h-[320px] sm:px-6 ${mode === 'watch' ? 'cursor-pointer' : ''}`}>
+            <div ref={stageRef} onClick={(e) => mode === 'watch' && !(e.target as Element).closest('a,input') && (atEnd ? ricomincia() : setPlaying((p) => !p))} className={`relative grid min-h-[270px] grid-cols-[minmax(0,1fr)] items-center overflow-x-auto px-4 py-4 sm:min-h-[320px] sm:px-6 sm:py-6 ${mode === 'watch' ? 'cursor-pointer' : ''}`}>
               <ViewRender v={frame.view} />
             </div>
           </PickCtx.Provider>
+
+          {/* i valori delle variabili, vicino alla scena e non in fondo al codice */}
+          {frame.vars && Object.keys(frame.vars).length > 0 && (
+            <dl className="flex flex-wrap gap-1.5 px-4 pb-3 sm:px-6" aria-label="Variabili">
+              {Object.entries(frame.vars).map(([k, v]) => (
+                <motion.div key={k + String(v)} initial={{ backgroundColor: 'var(--color-yellow-soft)' }} animate={{ backgroundColor: '#ffffff' }} transition={{ duration: 0.6 }} className="flex items-baseline gap-1.5 rounded-lg border border-line px-2 py-1 text-[14.5px]">
+                  <dt className="font-medium text-ink-soft">{k}</dt>
+                  <dd className="font-semibold tabular-nums">{String(v)}</dd>
+                </motion.div>
+              ))}
+            </dl>
+          )}
 
           {/* domanda */}
           <AnimatePresence>
             {mode === 'try' && frame.ask && (pendingAsk || feedback) && (
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="border-t border-line bg-yellow-soft">
                 <div className="px-5 py-4">
-                  <p className="font-display text-[18px] font-semibold leading-snug"><T s={frame.ask.prompt} /></p>
+                  {idx > 0 && !frames[idx - 1].ask && <p className="mb-2 text-[15.5px] leading-snug text-ink-soft">Ultimo passo. <T s={frames[idx - 1].msg} /></p>}
+                  {frame.ask.type === 'pick' ? pendingAsk && <p className="text-[16.5px] font-semibold">Tocca la risposta sulla figura.</p> : <p className="font-display text-[18px] font-semibold leading-snug"><T s={frame.ask.prompt} /></p>}
                   {pendingAsk?.type === 'choice' && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {pendingAsk.options.map((o, i) => (
@@ -290,7 +304,6 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
                       <button className="btn btn-blue">Verifica</button>
                     </form>
                   )}
-                  {pendingAsk?.type === 'pick' && <p className="mt-1 text-sm font-semibold text-ink-soft">Tocca direttamente sulla figura qui sopra.</p>}
                   <div className="mt-3 flex flex-wrap items-center gap-3 text-sm" aria-live="assertive">
                     {feedback && (
                       <motion.span initial={{ scale: 0.7 }} animate={{ scale: 1 }} className={`inline-flex items-center gap-1 rounded-full border-[1.5px] border-line px-2.5 py-0.5 font-bold ${feedback.ok ? 'bg-green text-ink' : 'bg-white text-red'}`}>
@@ -373,18 +386,6 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
           </div>
         )}
         <Pseudocode lines={pseudo} active={frame.line} />
-        {frame.vars && Object.keys(frame.vars).length > 0 && (
-          <div className="paper-flat px-3 py-2.5">
-            <div className="mb-1.5 text-xs font-bold text-lead">Variabili</div>
-            <div className="flex flex-wrap gap-1.5">
-              {Object.entries(frame.vars).map(([k, v]) => (
-                <motion.span key={k + String(v)} initial={{ scale: 1.15, backgroundColor: 'var(--color-yellow-soft)' }} animate={{ scale: 1, backgroundColor: '#ffffff' }} className="rounded-lg border-[1.5px] border-ink/80 px-2 py-0.5 font-mono text-[13px]">
-                  <span className="text-pink-deep">{k}</span> = <b>{String(v)}</b>
-                </motion.span>
-              ))}
-            </div>
-          </div>
-        )}
       </aside>
     </div>
   )

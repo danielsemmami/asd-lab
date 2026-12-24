@@ -1,5 +1,5 @@
 import type { Algorithm, Field, GEdge, GNode, GraphView, Input, Rng, Tone, View } from '../../../lib/types'
-import { INF, Rec, fmt } from './common'
+import { INF, Rec, deposito, fmt, scelte } from './common'
 import { UF } from './unionfind'
 
 export interface G {
@@ -153,13 +153,15 @@ export const bfs: Algorithm = {
       kind: 'stack',
       views: [
         graphView(g, { nodeTones: { ...nt, ...Object.fromEntries(Q.map((q) => [q, 'frontier' as Tone])) }, edgeTones: et, badges: Object.fromEntries(dist.map((d, i) => [i, d === INF ? '' : `d${d}`]).slice(1)), weighted: false }),
-        { kind: 'array', title: 'Coda F', key: 'Q', cells: Q.map((q, i) => ({ id: `q${q}-${i}`, v: q })), showIndex: false },
+        deposito('Coda F', 'coda', Q),
+        deposito('Visitati finora', 'elenco', order, 'nessuno'),
       ],
     })
     mark[s] = true
     dist[s] = 0
     R.push(view(), `Si parte da ${s}. Lo marco, gli do distanza 0 e lo metto in coda. I vicini si guardano in ordine crescente.`, 5)
     let asks = 0
+    let domande = 0
     while (Q.length) {
       const u = Q[0]
       if (asks++ < 6 && order.length > 0) R.push(view(), 'Prossima estrazione dalla coda.', 7, undefined, { type: 'pick', target: 'node', prompt: 'Quale vertice viene estratto (Dequeue) adesso?', answer: [`v${u}`], hint: 'È una coda, quindi esce il primo che è entrato.' })
@@ -167,6 +169,12 @@ export const bfs: Algorithm = {
       order.push(u)
       nt[u] = 'active'
       R.push(view(), `Dequeue → ${u}. Visit(${u}).`, 8, { u })
+      const nuovi = A[u].map((x) => x.v).filter((v, i, tutti) => !mark[v] && tutti.indexOf(v) === i)
+      if (nuovi.length && Q.length + nuovi.length > 1 && domande++ < 3) {
+        const q = (a: number[]) => `[${a.join(', ')}]`
+        const o = scelte(q([...Q, ...nuovi]), [q([...nuovi, ...Q]), q([...Q, ...A[u].map((x) => x.v)]), q([u, ...Q, ...nuovi]), q([...Q, ...[...nuovi].reverse()])], u)
+        R.push(view(), `Ora si guardano i vicini di ${u}.`, 9, { u }, { type: 'choice', prompt: `Che cosa c’è in coda dopo aver guardato tutti i vicini di ${u}?`, ...o, hint: 'In coda entrano, in fondo, solo i vicini non ancora marcati. Quelli in coda o già visitati lo sono.' })
+      }
       for (const { v, e } of A[u]) {
         if (!mark[v]) {
           mark[v] = true
@@ -220,14 +228,17 @@ export const dfs: Algorithm = {
     let time = 0
     const R = new Rec()
     const stack: number[] = []
+    const scoperti: number[] = []
+    let chiusure = 0
     const badges = () => Object.fromEntries(Array.from({ length: g.n }, (_, i) => [i + 1, dt[i + 1] ? `${dt[i + 1]}/${ft[i + 1] || '·'}` : '']))
-    const view = (): View => ({ kind: 'stack', views: [graphView(g, { nodeTones: Object.fromEntries(color.map((c, i) => [i, c])), edgeTones: et, badges: badges(), weighted: false }), { kind: 'array', title: 'Pila delle chiamate ricorsive', key: 'S', cells: stack.map((x, i) => ({ id: `s${i}`, v: x })) }] })
+    const view = (): View => ({ kind: 'stack', views: [graphView(g, { nodeTones: Object.fromEntries(color.map((c, i) => [i, c])), edgeTones: et, badges: badges(), weighted: false }), deposito('Chiamate aperte', 'pila', stack, 'nessuna'), deposito('Ordine di scoperta', 'elenco', scoperti, 'nessuno')] })
     R.push(view(), 'All’inizio sono tutti bianchi. Accanto a ogni vertice c’è dt/ft, cioè il tempo di scoperta e quello di fine.', 3)
     let asks = 0
     const visit = (u: number) => {
       color[u] = 'active'
       dt[u] = ++time
       stack.push(u)
+      scoperti.push(u)
       R.push(view(), `Entro in ${u} con DFS-Visit(${u}). Diventa grigio e dt = ${time}.`, 8, { time, u })
       for (const { v, e } of A[u]) {
         if (color[v] === 'idle') {
@@ -238,6 +249,7 @@ export const dfs: Algorithm = {
           color[u] = 'active'
         } else R.push(view(), `${v} ${color[v] === 'active' ? 'è grigio, quindi questo è un arco all’indietro' : 'è nero'}. Non ci entro.`, 10, { u, v })
       }
+      if (chiusure++ < 3) R.push(view(), `Di ${u} ho guardato tutti i vicini.`, 15, { time, u }, { type: 'number', prompt: `Quanto varrà ${u}.ft?`, answer: time + 1, hint: 'Il contatore è uno solo. Cresce di uno a ogni scoperta e a ogni chiusura.' })
       color[u] = 'done'
       ft[u] = ++time
       stack.pop()
@@ -288,7 +300,14 @@ export const connectedComponents: Algorithm = {
     const et: Record<number, Tone> = {}
     const R = new Rec()
     const palette: Tone[] = ['active', 'path', 'done', 'pivot', 'compare', 'frontier', 'swap', 'bad']
-    const view = (): View => graphView(g, { nodeTones: Object.fromEntries(cc.map((c, i) => [i, c < 0 ? 'idle' : palette[c % palette.length]])), edgeTones: et, badges: Object.fromEntries(cc.map((c, i) => [i, c < 0 ? '' : `cc${c}`])), weighted: false })
+    const gruppi = () => Array.from({ length: Math.max(0, ...cc) + 1 }, (_, c) => cc.flatMap((x, i) => (i > 0 && x === c ? [i] : []))).filter((x) => x.length)
+    const view = (): View => ({
+      kind: 'stack',
+      views: [
+        graphView(g, { nodeTones: Object.fromEntries(cc.map((c, i) => [i, c < 0 ? 'idle' : palette[c % palette.length]])), edgeTones: et, badges: Object.fromEntries(cc.map((c, i) => [i, c < 0 ? '' : `cc${c}`])), weighted: false }),
+        deposito('Componenti trovate', 'insiemi', gruppi().map((x) => `{${x.join(', ')}}`), 'ancora nessuna'),
+      ],
+    })
     // risposta
     const tmp = new Array(g.n + 1).fill(-1)
     let comps = 0
@@ -347,7 +366,12 @@ export const kruskal: Algorithm = {
     const R = new Rec()
     let total = 0
     const listView = (cur = -1) => ({ kind: 'array' as const, title: 'Archi ordinati per peso', key: 'E', cells: order.map((i) => ({ id: `e${i}`, v: `${g.edges[i].u}-${g.edges[i].v}:${g.edges[i].w}` })), tones: Object.fromEntries(order.map((i, k) => [k, k === cur ? 'active' : et[i] === 'path' ? 'done' : et[i] === 'muted' ? 'bad' : 'idle'])) as Record<number, Tone> })
-    const view = (cur = -1, extra: Record<number, Tone> = {}): View => ({ kind: 'stack', views: [graphView(g, { edgeTones: { ...et, ...extra } }), listView(cur)] })
+    const insiemi = () => {
+      const m = new Map<number, number[]>()
+      for (let v = 1; v <= g.n; v++) m.set(uf.find(v).root, [...(m.get(uf.find(v).root) ?? []), v])
+      return [...m.values()].map((x) => `{${x.join(', ')}}`)
+    }
+    const view = (cur = -1, extra: Record<number, Tone> = {}): View => ({ kind: 'stack', views: [graphView(g, { edgeTones: { ...et, ...extra } }), listView(cur), deposito('Insiemi di Union-Find', 'insiemi', insiemi())] })
     R.push(view(), 'Ogni vertice è un insieme a sé. Archi ordinati per peso crescente.', 5)
     let asks = 0
     order.forEach((i, k) => {
@@ -415,7 +439,13 @@ export const prim: Algorithm = {
         if (parE[v] >= 0) et[parE[v]] = inM[v] ? 'path' : 'frontier'
       }
       if (cur) nt[cur] = 'active'
-      return graphView(g, { nodeTones: nt, edgeTones: et, badges: Object.fromEntries(dist.map((d, i) => [i, fmt(d)]).slice(1)) })
+      return {
+        kind: 'stack',
+        views: [
+          graphView(g, { nodeTones: nt, edgeTones: et, badges: Object.fromEntries(dist.map((d, i) => [i, fmt(d)]).slice(1)) }),
+          deposito('Coda di priorità Q', 'priorita', [...inQ].sort((a, b) => dist[a] - dist[b] || a - b).map((v) => [v, `dist ${fmt(dist[v])}`])),
+        ],
+      }
     }
     R.push(view(), `Partiamo da ${s}. L’etichetta è v.dist, cioè il peso dell’arco più leggero che collega v all’albero.`, 4)
     let total = 0
@@ -478,6 +508,7 @@ export const dijkstra: Algorithm = {
     const s = Math.max(1, Math.min(g.n, Number(inp.s) || 1))
     const D: number[] = new Array(g.n + 1).fill(INF)
     const predE: number[] = new Array(g.n + 1).fill(-1)
+    const pred: number[] = new Array(g.n + 1).fill(-1)
     const done = new Array(g.n + 1).fill(false)
     const Q = new Set<number>([s])
     D[s] = 0
@@ -496,12 +527,15 @@ export const dijkstra: Algorithm = {
         kind: 'stack',
         views: [
           graphView(g, { nodeTones: nt, edgeTones: et, badges: Object.fromEntries(D.map((d, i) => [i, fmt(d)]).slice(1)) }),
+          deposito('Coda di priorità Q', 'priorita', [...Q].sort((a, b) => D[a] - D[b] || a - b).map((v) => [v, `D ${fmt(D[v])}`])),
           { kind: 'array', title: 'D[v]', key: 'D', cells: D.slice(1).map((d, i) => ({ id: `d${i}`, v: fmt(d) })), tones: Object.fromEntries(D.slice(1).map((_, i) => [i, done[i + 1] ? 'done' : cur === i + 1 ? 'active' : 'idle'])) as Record<number, Tone>, showIndex: true },
+          { kind: 'array', title: 'pred[v]', key: 'P', cells: pred.slice(1).map((d, i) => ({ id: `p${i}`, v: d })), showIndex: true },
         ],
       }
     }
     R.push(view(), `D[${s}] = 0, tutti gli altri +∞.`, 3)
     let asks = 0
+    let rilassati = 0
     while (Q.size) {
       let u = -1
       for (const v of Q) if (u < 0 || D[v] < D[u] || (D[v] === D[u] && v < u)) u = v
@@ -515,14 +549,17 @@ export const dijkstra: Algorithm = {
       for (const { v, w, e } of A[u]) {
         if (done[v]) continue
         const nd = D[u] + w
+        if (D[u] > 0 && nd < D[v] && rilassati++ < 3) R.push(view(u, e), `Guardo l’arco da ${u} a ${v}, di peso ${w}.`, 7, { u, v, [`D[${u}]`]: D[u], [`w(${u}, ${v})`]: w }, { type: 'number', prompt: `Quanto varrà D[${v}] dopo questo rilassamento?`, answer: nd, hint: `Si confronta D[${u}] + w(${u}, ${v}) con il valore di adesso, ${fmt(D[v])}.` })
         if (D[v] === INF) {
           D[v] = nd
+          pred[v] = u
           predE[v] = e
           Q.add(v)
           R.push(view(u, e), `D di ${v} era ∞ e diventa ${nd}. Insert.`, 9, { u, v })
         } else if (nd < D[v]) {
           const old = D[v]
           D[v] = nd
+          pred[v] = u
           predE[v] = e
           R.push(view(u, e), `Per ${v} si ha ${D[u]} + ${w} = ${nd} < ${old}, quindi DecreaseKey.`, 11, { u, v })
         } else R.push(view(u, e), `Per ${v} si ha ${D[u]} + ${w} = ${nd} ≥ ${D[v]}, nessun miglioramento.`, 10, { u, v })
@@ -582,6 +619,8 @@ export const bellmanFord: Algorithm = {
         views: [
           graphView(g, { edgeTones: et, nodeTones: { [s]: 'done' }, badges: Object.fromEntries(D.map((d, i) => [i, fmt(d)]).slice(1)) }),
           { kind: 'array', title: `D[v]${iter ? ` (iterazione ${iter})` : ''}`, key: 'D', cells: D.slice(1).map((d, i) => ({ id: `d${i}`, v: fmt(d) })), showIndex: true },
+          { kind: 'array', title: 'pred[v]', key: 'P', cells: predE.slice(1).map((e, i) => ({ id: `p${i}`, v: e < 0 ? -1 : g.edges[e].u })), showIndex: true },
+          { kind: 'array', title: 'Archi, nell’ordine in cui si rilassano', key: 'E', cells: g.edges.map((e, i) => ({ id: `e${i}`, v: `${e.u}→${e.v}` })), tones: cur >= 0 ? { [cur]: 'active' } : {}, showIndex: false },
         ],
       }
     }

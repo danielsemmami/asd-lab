@@ -3,6 +3,7 @@ import { BookOpen, Dices, Dumbbell, Eye, Hand, Play, Puzzle, Star } from 'lucide
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Md } from '../components/Md'
+import { LinkDa } from '../components/Ritorna'
 import { T } from '../components/Tex'
 import { Pick, Slide } from '../lesson/kit'
 import { algoDi, capitolo, corso } from '../corsi/attivo'
@@ -242,9 +243,9 @@ export default function AlgorithmPage() {
           <p className="mt-2 max-w-[70ch] text-[17px]">{algo.blurb}</p>
         </div>
         {related.length > 0 && (
-          <Link to={`/esercizi?tipo=${related[0].id}`} className="btn">
+          <LinkDa nome="all’algoritmo" to={`/esercizi?tipo=${related[0].id}`} className="btn">
             <Dumbbell size={17} /> Esercizi su questo
-          </Link>
+          </LinkDa>
         )}
       </div>
       </header>

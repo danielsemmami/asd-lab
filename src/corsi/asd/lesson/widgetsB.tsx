@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Plus, RotateCcw, RotateCw, StepBack, StepForward } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { M } from '../../../components/Tex'
-import { Fig, INKS, Pick, Slide, serif, serifI } from '../../../lesson/kit'
+import { Fig, INKS, Pick, Slide, serif, serifI, useLargo } from '../../../lesson/kit'
 
 /* ------------------------------------------- push su array dinamico */
 const cost = (i: number) => (i > 1 && Number.isInteger(Math.log2(i - 1)) ? i : 1)
@@ -11,13 +11,14 @@ export function Amortized() {
   const costs = Array.from({ length: n }, (_, i) => cost(i + 1))
   const tot = costs.reduce((a, b) => a + b, 0)
   const cap = n <= 1 ? 1 : 2 ** Math.ceil(Math.log2(n))
-  const W = 600
+  const [cornice, W] = useLargo()
   const H = 190
   const bw = W / Math.max(24, n)
   const top = Math.max(17, ...costs)
   const y = (v: number) => H - 22 - (v / top) * (H - 40)
   return (
     <Fig title="Quanto costa davvero una push?" hint="Ogni barra è il costo di una push. Quelle alte sono i momenti in cui l’array è pieno e va copiato in uno grande il doppio." say={`${n} push sono costate $${tot}$ in tutto, cioè $${(tot / n).toFixed(2).replace('.', '{,}')}$ l’una. La media non supera mai $3$, per quante push tu faccia.`}>
+      <div ref={cornice}>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Costi di ${n} push, media ${(tot / n).toFixed(2)}`}>
         <line x1="0" x2={W} y1={H - 22} y2={H - 22} stroke={INKS.ink} strokeWidth="2" />
         {costs.map((c, i) => (
@@ -29,6 +30,7 @@ export function Amortized() {
         <line x1="0" x2={W} y1={y(3)} y2={y(3)} stroke={INKS.b} strokeWidth="2.5" strokeDasharray="7 5" />
         <text x={W - 4} y={y(3) - 6} textAnchor="end" fontSize="14" fontWeight="700" fill={INKS.b}>3 a testa</text>
       </svg>
+      </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <button className="btn btn-sm btn-ink" onClick={() => setN(Math.min(129, n + 1))}><Plus size={15} /> push</button>
         <button className="btn btn-sm" onClick={() => setN(Math.min(129, n + 10))}><Plus size={15} /> 10 push</button>
@@ -48,8 +50,8 @@ const TT: Record<string, TN> = {
   A: { k: 'A', x: 90, y: 214 },
   D: { k: 'D', x: 240, y: 214, l: 'C', r: 'E' },
   I: { k: 'I', x: 500, y: 214, l: 'H' },
-  C: { k: 'C', x: 190, y: 296 },
-  E: { k: 'E', x: 290, y: 296 },
+  C: { k: 'C', x: 178, y: 296 },
+  E: { k: 'E', x: 302, y: 296 },
   H: { k: 'H', x: 450, y: 296 },
 }
 const EV: [string, 'pre' | 'in' | 'post'][] = []
@@ -61,8 +63,7 @@ const EV: [string, 'pre' | 'in' | 'post'][] = []
   tour(TT[k].r)
   EV.push([k, 'post'])
 })('F')
-const OFF = { pre: [-32, 0], in: [0, 32], post: [32, 0] }
-const pt = (e: [string, 'pre' | 'in' | 'post']) => [TT[e[0]].x + OFF[e[1]][0], TT[e[0]].y + OFF[e[1]][1]]
+const OFF = { pre: [-1, 0], in: [0, 1], post: [1, 0] }
 const VIS = [
   { id: 'pre', name: 'Pre-ordine', where: 'a sinistra del nodo', c: INKS.a },
   { id: 'in', name: 'In-ordine', where: 'sotto il nodo', c: INKS.b },
@@ -70,22 +71,28 @@ const VIS = [
 ] as const
 export function Tour() {
   const [t, setT] = useState(4)
+  const [cornice, W] = useLargo()
+  const k = W / 600
+  const [r, fuori] = W < 460 ? [17, 25] : [21, 32]
+  const pt = (e: [string, 'pre' | 'in' | 'post']) => [TT[e[0]].x * k + OFF[e[1]][0] * fuori, TT[e[0]].y + OFF[e[1]][1] * fuori]
   const done = EV.slice(0, t)
   const d = done.map((e, i) => { const [x, y] = pt(e); return `${i ? 'L' : 'M'}${x} ${y}` }).join('')
   const last = done[done.length - 1]
   return (
     <Fig title="Un solo giro, tre visite" hint="La penna gira intorno all’albero tenendolo sempre alla sua sinistra. Passa da ogni nodo tre volte, e conta *quando* lo scrivi." say={t === EV.length ? 'Il giro è lo stesso per tutte e tre. L’in-ordine di un albero binario di ricerca esce già ordinato.' : undefined}>
-      <svg viewBox="0 0 600 336" className="w-full" role="img" aria-label="Giro intorno a un albero binario di nove nodi">
-        {Object.values(TT).flatMap((n) => [n.l, n.r].map((c) => c && <line key={n.k + c} x1={n.x} y1={n.y} x2={TT[c].x} y2={TT[c].y} stroke={INKS.lead} strokeWidth="2.5" />))}
+      <div ref={cornice}>
+      <svg viewBox={`0 0 ${W} 336`} className="w-full" role="img" aria-label="Giro intorno a un albero binario di nove nodi">
+        {Object.values(TT).flatMap((n) => [n.l, n.r].map((c) => c && <line key={n.k + c} x1={n.x * k} y1={n.y} x2={TT[c].x * k} y2={TT[c].y} stroke={INKS.lead} strokeWidth="2.5" />))}
         <motion.path d={d} fill="none" stroke="#f7bf3c" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
         {Object.values(TT).map((n) => (
           <g key={n.k}>
-            <circle cx={n.x} cy={n.y} r="21" fill="#fff" stroke={INKS.ink} strokeWidth="2.5" />
-            <text x={n.x} y={n.y} dy="0.34em" textAnchor="middle" fontSize="19" fontWeight="700" fill={INKS.ink} style={serif}>{n.k}</text>
+            <circle cx={n.x * k} cy={n.y} r={r} fill="#fff" stroke={INKS.ink} strokeWidth="2.5" />
+            <text x={n.x * k} y={n.y} dy="0.34em" textAnchor="middle" fontSize={W < 460 ? 17 : 19} fontWeight="700" fill={INKS.ink} style={serif}>{n.k}</text>
           </g>
         ))}
         {EV.map((e, i) => { const [x, y] = pt(e); const v = VIS.find((z) => z.id === e[1])!; return <circle key={i} cx={x} cy={y} r={i === t - 1 ? 9 : 5.5} fill={i < t ? v.c : '#fff'} stroke={v.c} strokeWidth="2.5" /> })}
       </svg>
+      </div>
       <div className="flex items-center gap-3">
         <button className="btn btn-sm" aria-label="Indietro" disabled={t <= 1} onClick={() => setT(t - 1)}><StepBack size={16} /></button>
         <input type="range" aria-label="Avanzamento del giro" min={1} max={EV.length} value={t} onChange={(e) => setT(Number(e.target.value))} className="h-7 min-w-0 flex-1" />
@@ -170,18 +177,22 @@ export function Rotations() {
   const tr = { type: 'spring' as const, stiffness: 120, damping: 19 }
   const inorder = Object.entries(s.p).sort((a, b) => a[1][0] - b[1][0]).map(([n]) => n)
   const heavy = c === 'SS' ? ['T1'] : c === 'DD' ? ['T3'] : ['T2', 'T3']
+  const [cornice, W] = useLargo()
+  const q = W / 600
+  const [lato, latoP] = W < 460 ? [26, 30] : [31, 36]
   return (
     <Fig title="Le quattro rotazioni" say={s.say}>
       <Pick label="Sbilanciamento" value={c} onChange={(v) => { setC(v); setK(0) }} options={['SS', 'DD', 'SD', 'DS'].map((x) => ({ id: x, label: x }))} />
-      <svg viewBox="0 0 600 330" className="mt-3 w-full" role="img" aria-label={`Caso ${c}, passo ${k + 1} di ${S.length}`} key={c}>
+      <div ref={cornice} className="mt-3">
+      <svg viewBox={`0 0 ${W} 330`} className="w-full" role="img" aria-label={`Caso ${c}, passo ${k + 1} di ${S.length}`} key={c}>
         {s.e.map(([a, b]) => (
-          <motion.line key={b} initial={false} animate={{ x1: s.p[a][0], y1: s.p[a][1], x2: s.p[b][0], y2: s.p[b][1] }} transition={tr} stroke={INKS.ink} strokeWidth="2.5" />
+          <motion.line key={b} initial={false} animate={{ x1: s.p[a][0] * q, y1: s.p[a][1], x2: s.p[b][0] * q, y2: s.p[b][1] }} transition={tr} stroke={INKS.ink} strokeWidth="2.5" />
         ))}
         {Object.entries(s.p).map(([n, [x, y]]) => (
-          <motion.g key={n} initial={false} animate={{ x, y }} transition={tr}>
+          <motion.g key={n} initial={false} animate={{ x: x * q, y }} transition={tr}>
             {n[0] === 'T' ? (
               <>
-                <path d={heavy.includes(n) ? 'M0 0 L36 78 H-36 Z' : 'M0 0 L31 58 H-31 Z'} fill={heavy.includes(n) ? 'var(--accent-2)' : '#fff'} stroke={INKS.ink} strokeWidth="2.5" strokeLinejoin="round" />
+                <path d={heavy.includes(n) ? `M0 0 L${latoP} 74 H-${latoP} Z` : `M0 0 L${lato} 58 H-${lato} Z`} fill={heavy.includes(n) ? 'var(--accent-2)' : '#fff'} stroke={INKS.ink} strokeWidth="2.5" strokeLinejoin="round" />
                 <text y="46" textAnchor="middle" fontSize="18" fontWeight="600" fill={INKS.ink} style={serifI}>T<tspan fontSize="13" dy="4">{n[1]}</tspan></text>
               </>
             ) : (
@@ -194,6 +205,7 @@ export function Rotations() {
           </motion.g>
         ))}
       </svg>
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button className="btn btn-sm btn-ink" onClick={() => setK((k + 1) % S.length)}>
           {k === S.length - 1 ? <><RotateCcw size={15} /> Rivedi</> : <><RotateCw size={15} /> Ruota</>}
@@ -207,7 +219,8 @@ export function Rotations() {
 /* ----------------------------------------------- fattore di carico */
 export function HashLoad() {
   const [a, setA] = useState(0.5)
-  const W = 600, H = 250, m = { l: 34, r: 14, t: 12, b: 30 }
+  const [cornice, W] = useLargo()
+  const H = 250, m = { l: 34, r: 14, t: 12, b: 30 }
   const x = (v: number) => m.l + v * (W - m.l - m.r)
   const y = (v: number) => H - m.b - (Math.min(v, 12) / 12) * (H - m.t - m.b)
   const fail = (v: number) => 1 / (1 - v)
@@ -223,18 +236,20 @@ export function HashLoad() {
   const order = useMemo(() => [13, 4, 19, 8, 1, 16, 10, 6, 14, 3, 18, 0, 11, 7, 15, 2, 9, 17, 5, 12], [])
   const full = new Set(order.slice(0, Math.round(a * 20)))
   return (
-    <Fig title="Quando la tabella si riempie" hint="In orizzontale il fattore di carico $\\alpha$, in verticale il numero medio di celle da guardare." say={a > 0.75 ? `Con $\\alpha = ${a.toFixed(2).replace('.', '{,}')}$ una ricerca a vuoto guarda in media fino a $${fail(a).toFixed(1).replace('.', '{,}')}$ celle. Di solito oltre $0{,}75$ si passa a una tabella più grande.` : undefined}>
+    <Fig title="Quando la tabella si riempie" hint="In orizzontale il fattore di carico $\alpha$, in verticale il numero medio di celle da guardare." say={a > 0.75 ? `Con $\\alpha = ${a.toFixed(2).replace('.', '{,}')}$ una ricerca a vuoto guarda in media fino a $${fail(a).toFixed(1).replace('.', '{,}')}$ celle. Di solito oltre $0{,}75$ si passa a una tabella più grande.` : undefined}>
       <div className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]" aria-hidden>
         {Array.from({ length: 20 }, (_, i) => <motion.span key={i} className="h-7 rounded-[5px] border-[1.5px] border-line" animate={{ backgroundColor: full.has(i) ? '#15213a' : '#ffffff' }} />)}
       </div>
-      <div className="mt-3"><Slide label="Fattore di carico $\\alpha = n/m$" value={a} min={0} max={0.95} step={0.05} onChange={setA} show={a.toFixed(2).replace('.', ',')} /></div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full" role="img" aria-label={`Celle esaminate in media con alfa ${a}`}>
+      <div className="mt-3"><Slide label="Fattore di carico $\alpha = n/m$" value={a} min={0} max={0.95} step={0.05} onChange={setA} show={a.toFixed(2).replace('.', ',')} /></div>
+      <div ref={cornice} className="mt-2">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Celle esaminate in media con alfa ${a}`}>
         {[0, 3, 6, 9, 12].map((v) => <g key={v}><line x1={m.l} x2={W - m.r} y1={y(v)} y2={y(v)} stroke={v ? INKS.rule : INKS.ink} strokeWidth={v ? 1 : 2} /><text x={m.l - 8} y={y(v)} dy="0.33em" textAnchor="end" fontSize="13" fill={INKS.lead}>{v}</text></g>)}
         {[0, 0.25, 0.5, 0.75, 1].map((v) => <text key={v} x={x(v)} y={H - 10} textAnchor={v === 1 ? 'end' : 'middle'} fontSize="13" fill={INKS.lead}>{String(v).replace('.', ',')}</text>)}
         <line x1={x(a)} x2={x(a)} y1={m.t} y2={H - m.b} stroke={INKS.ink} strokeWidth="2" />
         {L.map((s) => <path key={s.n} d={line(s.f)} fill="none" stroke={s.c} strokeWidth="3.5" strokeDasharray={s.d} strokeLinecap="round" />)}
         {L.map((s) => <circle key={s.n} cx={x(a)} cy={y(s.f(a))} r="6.5" fill={s.c} stroke="#fff" strokeWidth="2" />)}
       </svg>
+      </div>
       <ul className="grid gap-1.5">
         {L.map((s) => (
           <li key={s.n} className="flex flex-wrap items-center gap-x-3 text-[15.5px]">
@@ -256,29 +271,42 @@ export function HeapIndex() {
   const par = (k: number) => Math.ceil((k - 1) / d)
   const first = d * (i - 1) + 2
   const kids = Array.from({ length: d }, (_, j) => first + j).filter((k) => k <= n)
-  const lev = (k: number): number => (k === 1 ? 0 : 1 + lev(par(k)))
-  const L = Array.from({ length: n }, (_, k) => lev(k + 1))
-  const maxL = Math.max(...L)
-  const pos = (k: number): [number, number] => {
-    const l = L[k - 1]
-    let start = 1
-    for (let q = 0; q < l; q++) start += d ** q
-    return [((k - start + 0.5) / d ** l) * 600, 34 + l * (210 / maxL)]
-  }
+  const [cornice, W] = useLargo()
+  const posti = useMemo(() => {
+    const p: Record<number, [number, number]> = {}
+    let colonne = 0
+    let livelli = 0
+    const posa = (k: number, l: number): number => {
+      livelli = Math.max(livelli, l)
+      const figli = Array.from({ length: d }, (_, j) => d * (k - 1) + 2 + j).filter((x) => x <= n)
+      const xs = figli.map((x) => posa(x, l + 1))
+      const x = xs.length ? (xs[0] + xs[xs.length - 1]) / 2 : colonne++ + 0.5
+      p[k] = [x, l]
+      return x
+    }
+    posa(1, 0)
+    return { p, colonne, livelli }
+  }, [d])
+  const passo = W / posti.colonne
+  const r = Math.min(19, passo / 2 - 1.5)
+  const alto = 40 + posti.livelli * 72 + 34
+  const pos = (k: number): [number, number] => [posti.p[k][0] * passo, 30 + posti.p[k][1] * 72]
   const tone = (k: number) => (k === i ? '#f7bf3c' : kids.includes(k) ? 'var(--accent)' : i > 1 && k === par(i) ? 'var(--accent-2)' : '#fff')
   const fg = (k: number) => (kids.includes(k) ? 'var(--on-accent)' : INKS.ink)
   return (
     <Fig title="Un albero dentro un array" hint="Tocca un nodo o una cella. Gli indici del padre e dei figli si calcolano, non serve nessun puntatore.">
       <Pick label="Numero di figli" value={d} onChange={(v) => { setD(v); setI(2) }} options={[2, 3, 4].map((v) => ({ id: v, label: `$d = ${v}$` }))} />
-      <svg viewBox="0 0 600 280" className="mt-3 w-full" role="group" aria-label="Heap come albero">
+      <div ref={cornice} className="mt-3">
+      <svg viewBox={`0 0 ${W} ${alto}`} className="w-full" role="group" aria-label="Heap come albero">
         {Array.from({ length: n - 1 }, (_, j) => j + 2).map((k) => { const [a, b] = pos(par(k)); const [x, y] = pos(k); const on = par(k) === i || k === i; return <line key={k} x1={a} y1={b} x2={x} y2={y} stroke={on ? INKS.ink : INKS.rule} strokeWidth={on ? 3.5 : 2} /> })}
         {Array.from({ length: n }, (_, j) => j + 1).map((k) => { const [x, y] = pos(k); return (
           <g key={k} role="button" tabIndex={0} aria-label={`Nodo in posizione ${k}`} onClick={() => setI(k)} onKeyDown={(e) => e.key === 'Enter' && setI(k)} className="cursor-pointer">
-            <circle cx={x} cy={y} r="19" fill={tone(k)} stroke={INKS.ink} strokeWidth="2.5" />
-            <text x={x} y={y} dy="0.34em" textAnchor="middle" fontSize="17" fontWeight="700" fill={fg(k)} style={serif}>{HV[k - 1]}</text>
-            <text x={x + 21} y={y - 15} fontSize="12" fontWeight="700" fill={INKS.lead}>{k}</text>
+            <circle cx={x} cy={y} r={r} fill={tone(k)} stroke={INKS.ink} strokeWidth={r < 17 ? 2 : 2.5} />
+            <text x={x} y={y} dy="0.34em" textAnchor="middle" fontSize={r < 17 ? 15 : 17} fontWeight="700" fill={fg(k)} style={serif}>{HV[k - 1]}</text>
+            <text x={x} y={y + r + 13} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INKS.lead} stroke="#fff" strokeWidth="4" paintOrder="stroke">{k}</text>
           </g>) })}
       </svg>
+      </div>
       <ol className="mt-1 grid grid-cols-[repeat(13,minmax(0,1fr))]" aria-label="Heap come array">
         {HV.map((v, j) => (
           <li key={j}>

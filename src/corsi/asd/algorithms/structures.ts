@@ -1,5 +1,5 @@
 import type { Algorithm, Cell, Tone, View } from '../../../lib/types'
-import { Rec } from './common'
+import { Rec, deposito } from './common'
 
 type SOp = { t: 'push' | 'pop'; v?: number }
 export function parseSOps(s: string): SOp[] {
@@ -54,10 +54,11 @@ export const stackQueue: Algorithm = {
     let tail = 0
     let size = 0
     let asks = 0
-    const view = (tn: Record<number, Tone> = {}, out?: number): View => {
+    const usciti: number[] = []
+    const view = (tn: Record<number, Tone> = {}): View => {
       const cells: Cell[] = arr.map((v, i) => ({ id: `s${i}`, v: v ?? '' }))
       const ptr = kind === 'stack' ? (top > 0 ? [{ i: top - 1, label: 'top' }] : []) : head === tail ? [{ i: head, label: 'head/tail' }] : [{ i: head, label: 'head' }, { i: tail, label: 'tail' }]
-      return { kind: 'stack', views: [{ kind: 'array', cells, tones: tn, pointers: ptr, showIndex: true }, ...(out !== undefined ? [{ kind: 'text' as const, lines: [`Restituito: ${out}`] }] : [])] }
+      return { kind: 'stack', views: [{ kind: 'array', cells, tones: tn, pointers: ptr, showIndex: true }, deposito('Valori restituiti finora', 'elenco', usciti, 'nessuno')] }
     }
     R.push(view(), kind === 'stack' ? 'Pila vuota (top = 0).' : 'La coda è vuota e head = tail.', 1)
     for (const o of list) {
@@ -90,12 +91,14 @@ export const stackQueue: Algorithm = {
         R.push(view({ [kind === 'stack' ? top - 1 : head]: 'active' }), kind === 'stack' ? 'pop()' : 'dequeue()', 2, undefined, ask ? { type: 'number', prompt: kind === 'stack' ? 'Quale valore restituisce pop()?' : 'Quale valore restituisce dequeue()?', answer: expected, hint: kind === 'stack' ? 'Nella pila esce l’ultimo inserito.' : 'Nella coda esce chi è dentro da più tempo.' } : undefined)
         if (kind === 'stack') {
           arr[--top] = null
-          R.push(view({}, expected), `pop() restituisce ${expected} e top = ${top}.`, 2, { top })
+          usciti.push(expected)
+          R.push(view(), `pop() restituisce ${expected} e top = ${top}.`, 2, { top })
         } else {
           arr[head] = null
           head = (head + 1) % C
           size--
-          R.push(view({}, expected), `dequeue() restituisce ${expected} e head avanza.`, 2, { head: head + 1, tail: tail + 1, size })
+          usciti.push(expected)
+          R.push(view(), `dequeue() restituisce ${expected} e head avanza.`, 2, { head: head + 1, tail: tail + 1, size })
         }
       }
     }

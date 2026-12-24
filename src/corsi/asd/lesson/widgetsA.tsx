@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, RotateCcw, StepForward } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { M } from '../../../components/Tex'
-import { Fig, INKS, Pick, Slide, serif, serifI } from '../../../lesson/kit'
+import { Fig, INKS, Pick, Slide, serif, serifI, useLargo } from '../../../lesson/kit'
 
 /* --------------------------------------- trova le costanti: O, Ω, Θ */
 type Rel = 'O' | 'W' | 'T'
@@ -19,9 +19,9 @@ export function BoundsLab() {
   const [n0, setN0] = useState(4)
   const F = FS[id]
   const X = 20
-  const W = 620
+  const [cornice, W] = useLargo(620)
   const H = 300
-  const m = { l: 14, r: 92, t: 16, b: 30 }
+  const m = { l: 14, r: W < 460 ? 74 : 92, t: 16, b: 30 }
   const x = (n: number) => m.l + (n / X) * (W - m.l - m.r)
   const y = (v: number) => H - m.b - (Math.min(v, F.top * 1.25) / F.top) * (H - m.b - m.t)
   const ns = Array.from({ length: 101 }, (_, i) => (i / 100) * X)
@@ -51,7 +51,8 @@ export function BoundsLab() {
         <Pick label="Funzione f" value={id} onChange={setId} options={(Object.keys(FS) as (keyof typeof FS)[]).map((k) => ({ id: k, label: `$${FS[k].tex}$` }))} />
         <Pick label="Relazione" value={rel} onChange={setRel} options={[{ id: 'O', label: `$O(${F.gt})$` }, { id: 'W', label: `$\\Omega(${F.gt})$` }, { id: 'T', label: `$\\Theta(${F.gt})$` }]} />
       </div>
-      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full touch-pan-y select-none" onPointerDown={drag} onPointerMove={drag} role="img" aria-label={`Grafico di f e di c per g. ${fail === null ? 'La disuguaglianza vale da n zero in poi' : `Falsa in n = ${fail}`}`}>
+      <div ref={cornice} className="mt-4">
+      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="w-full touch-pan-y select-none" onPointerDown={drag} onPointerMove={drag} role="img" aria-label={`Grafico di f e di c per g. ${fail === null ? 'La disuguaglianza vale da n zero in poi' : `Falsa in n = ${fail}`}`}>
         <defs>
           <pattern id="bl-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="8" height="8" fill="#ffddd6" />
@@ -76,7 +77,7 @@ export function BoundsLab() {
           .sort((a, b) => a.y - b.y)
           .reduce<{ t: string; c: string; y: number }[]>((acc, l) => [...acc, { ...l, y: acc.length ? Math.max(l.y, acc[acc.length - 1].y + 21) : l.y }], [])
           .map((l) => (
-            <text key={l.t} x={W - m.r + 8} y={l.y} dy="0.32em" fontSize="19" fontWeight="600" fill={l.c} style={serifI}>
+            <text key={l.t} x={W - m.r + 6} y={l.y} dy="0.32em" fontSize={W < 460 ? 16 : 19} fontWeight="600" fill={l.c} style={serifI}>
               {l.t}
             </text>
           ))}
@@ -84,11 +85,12 @@ export function BoundsLab() {
           <line x1={x(n0)} x2={x(n0)} y1={m.t - 6} y2={H - m.b} stroke={INKS.ink} strokeWidth="2.5" />
           <circle cx={x(n0)} cy={H - m.b} r="9" fill="#f7bf3c" stroke={INKS.ink} strokeWidth="2.5" />
           <text x={x(n0)} y={H - 4} textAnchor="middle" fontSize="16" fontWeight="600" fill={INKS.ink} style={serifI} />
-          <text x={x(n0) + 14} y={H - 8} fontSize="17" fontWeight="600" fill={INKS.ink} style={serifI}>
+          <text x={x(n0) + (n0 > 13 ? -14 : 14)} textAnchor={n0 > 13 ? 'end' : 'start'} y={H - 8} fontSize="17" fontWeight="600" fill={INKS.ink} style={serifI}>
             n₀ = {n0}
           </text>
         </g>
       </svg>
+      </div>
       <div className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
         {rel === 'T' && <Slide label="$c_1$" value={c1} min={0.1} max={6} step={0.1} onChange={setC1} show={c1.toFixed(1)} />}
         <Slide label={rel === 'T' ? '$c_2$' : '$c$'} value={c} min={0.1} max={6} step={0.1} onChange={setC} show={c.toFixed(1)} />
@@ -163,28 +165,32 @@ export function RecursionTree() {
   const [id, setId] = useState('ms')
   const [d, setD] = useState(1)
   const R = RECS.find((r) => r.id === id)!
-  const W = 520
+  const [cornice, W] = useLargo(520, 190)
   const rowH = 74
   const H = 40 + 3 * rowH + 30
   const pos = (l: number, i: number): [number, number] => [((i + 0.5) / R.a ** l) * W, 30 + l * rowH]
+  const raggio = (l: number) => (W / R.a ** l < 34 ? Math.max(3, Math.min(7, (W / R.a ** l) * 0.4)) : Math.min(23, W / R.a ** l / 2 - 1.5))
   return (
     <Fig title="Albero di ricorsione" hint="Ogni nodo è una chiamata e porta scritto il suo costo locale. Espandi e guarda il totale di ogni livello." say={d < 3 ? undefined : R.why}>
       <Pick label="Ricorrenza" value={id} onChange={(v) => { setId(v); setD(1) }} options={RECS.map((r) => ({ id: r.id, label: `$${r.tex}$` }))} />
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 sm:gap-x-4">
+        <div ref={cornice} className="min-w-0">
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Albero di ricorsione espanso fino al livello ${d}`}>
           <AnimatePresence>
             {Array.from({ length: d + 1 }, (_, l) =>
               Array.from({ length: R.a ** l }, (_, i) => {
                 const [x, y] = pos(l, i)
                 const [px, py] = l ? pos(l - 1, Math.floor(i / R.a)) : [x, y]
-                const small = R.a ** l > 8
-                const rad = small ? 7 : l === 3 ? 21 : 23
+                const passo = W / R.a ** l
+                const small = passo < 34
+                const rad = small ? Math.max(3, Math.min(7, passo * 0.4)) : Math.min(23, passo / 2 - 1.5)
+                const radP = l ? raggio(l - 1) : 0
                 return (
                   <motion.g key={`${id}-${l}-${i}`} initial={l ? { opacity: 0, y: -26 } : false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 24, delay: l ? Math.min(0.25, i * 0.015) : 0 }}>
-                    {l > 0 && <line x1={px} y1={py + (R.a ** (l - 1) > 8 ? 7 : 23)} x2={x} y2={y - rad} stroke={INKS.lead} strokeWidth="1.6" />}
+                    {l > 0 && <line x1={px} y1={py + radP} x2={x} y2={y - rad} stroke={INKS.lead} strokeWidth="1.6" />}
                     <circle cx={x} cy={y} r={rad} fill={l === 0 ? 'var(--accent)' : 'var(--accent-soft)'} stroke={INKS.ink} strokeWidth="2" />
                     {!small && (
-                      <text x={x} y={y} dy="0.34em" textAnchor="middle" fontSize={R.node[l].length > 4 ? 12.5 : 16} fontWeight="600" fill={l === 0 ? 'var(--on-accent)' : INKS.ink} style={serifI}>
+                      <text x={x} y={y} dy="0.34em" textAnchor="middle" fontSize={Math.min(R.node[l].length > 4 ? 12.5 : 16, rad * (R.node[l].length > 2 ? 0.74 : 1))} fontWeight="600" fill={l === 0 ? 'var(--on-accent)' : INKS.ink} style={serifI}>
                         {R.node[l]}
                       </text>
                     )}
@@ -192,9 +198,14 @@ export function RecursionTree() {
                 )
               }),
             )}
+            {/* quando i nodi sono puntini, il costo di ognuno si scrive accanto al livello */}
+            {Array.from({ length: d + 1 }, (_, l) => W / R.a ** l < 34 && (
+              <text key={`c${id}${l}`} x={2} y={30 + l * rowH - 14} fontSize="14" fontWeight="600" fill={INKS.ink} stroke="#fff" strokeWidth="4" paintOrder="stroke" style={serifI}>{R.node[l]} l’uno</text>
+            ))}
           </AnimatePresence>
         </svg>
-        <ol className="relative w-[84px] text-center sm:w-[110px]" aria-label="Costo totale per livello">
+        </div>
+        <ol className="relative w-[62px] text-center sm:w-[110px]" aria-label="Costo totale per livello">
           {Array.from({ length: d + 1 }, (_, l) => (
             <motion.li key={`${id}${l}`} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} className="absolute inset-x-0 -translate-y-1/2 text-[18px]" style={{ top: `${((30 + l * rowH) / H) * 100}%` }}>
               <M>{R.lev[l]}</M>
@@ -226,8 +237,8 @@ export function RecursionTree() {
 interface DNode { q?: [string, string]; leaf?: string; yes?: DNode; no?: DNode; x: number; y: number }
 const DT: DNode = {
   q: ['a', 'b'], x: 300, y: 34,
-  yes: { q: ['b', 'c'], x: 160, y: 104, yes: { leaf: 'a b c', x: 60, y: 176 }, no: { q: ['a', 'c'], x: 236, y: 176, yes: { leaf: 'a c b', x: 180, y: 246 }, no: { leaf: 'c a b', x: 290, y: 246 } } },
-  no: { q: ['a', 'c'], x: 440, y: 104, yes: { leaf: 'b a c', x: 540, y: 176 }, no: { q: ['b', 'c'], x: 400, y: 176, yes: { leaf: 'b c a', x: 380, y: 246 }, no: { leaf: 'c b a', x: 476, y: 246 } } },
+  yes: { q: ['b', 'c'], x: 160, y: 104, yes: { leaf: 'a b c', x: 60, y: 176 }, no: { q: ['a', 'c'], x: 236, y: 176, yes: { leaf: 'a c b', x: 164, y: 246 }, no: { leaf: 'c a b', x: 272, y: 246 } } },
+  no: { q: ['a', 'c'], x: 440, y: 104, yes: { leaf: 'b a c', x: 540, y: 176 }, no: { q: ['b', 'c'], x: 400, y: 176, yes: { leaf: 'b c a', x: 380, y: 246 }, no: { leaf: 'c b a', x: 492, y: 246 } } },
 }
 export function DecisionTree() {
   const [path, setPath] = useState<('yes' | 'no')[]>([])
@@ -243,22 +254,27 @@ export function DecisionTree() {
   walk(DT, '', true)
   let cur: DNode = DT
   for (const s of path) cur = s === 'yes' ? cur.yes! : cur.no!
+  const [cornice, W] = useLargo()
+  const k = W / 600
+  const stretto = W < 460
   return (
     <Fig title="Ordinare tre elementi con sole domande" hint="Pensa a tre numeri $a, b, c$ e rispondi. L’algoritmo scende di un livello a ogni confronto." say={cur.leaf ? `Ordine trovato in ${path.length} confronti, ${cur.leaf.split(' ').join(' < ')}. Le foglie sono $3! = 6$ e un albero binario con 6 foglie ha altezza almeno $\\lceil \\log_2 6 \\rceil = 3$. Con meno di 3 confronti, nel caso pessimo, non ce la fa nessuno.` : undefined}>
-      <svg viewBox="0 0 600 280" className="w-full" role="img" aria-label="Albero di decisione per tre elementi">
+      <div ref={cornice}>
+      <svg viewBox={`0 0 ${W} 280`} className="w-full" role="img" aria-label="Albero di decisione per tre elementi">
         {nodes.map(({ n, key, on, from, ans }) => from && <g key={'e' + key}>
-          <line x1={from.x} y1={from.y} x2={n.x} y2={n.y} stroke={on ? INKS.ink : INKS.rule} strokeWidth={on ? 4 : 2} />
-          <text x={(from.x + n.x) / 2 + (n.x < from.x ? -12 : 12)} y={(from.y + n.y) / 2 - 4} textAnchor="middle" fontSize="14" fontWeight="700" fill={on ? INKS.ink : INKS.lead}>{ans}</text>
+          <line x1={from.x * k} y1={from.y} x2={n.x * k} y2={n.y} stroke={on ? INKS.ink : INKS.rule} strokeWidth={on ? 4 : 2} />
+          <text x={((from.x + n.x) / 2) * k + (n.x < from.x ? -12 : 12)} y={(from.y + n.y) / 2 - 4} textAnchor="middle" fontSize="14" fontWeight="700" fill={on ? INKS.ink : INKS.lead}>{ans}</text>
         </g>)}
         {nodes.map(({ n, key, on }) => (
           <g key={key}>
-            {n.q ? <ellipse cx={n.x} cy={n.y} rx="42" ry="20" fill={n === cur ? '#f7bf3c' : '#fff'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" /> : <rect x={n.x - 40} y={n.y - 17} width="80" height="34" rx="8" fill={on ? 'var(--accent)' : 'var(--accent-soft)'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" />}
-            <text x={n.x} y={n.y} dy="0.33em" textAnchor="middle" fontSize="17" fontWeight="600" fill={n.leaf && on ? 'var(--on-accent)' : INKS.ink} style={serifI}>
+            {n.q ? <ellipse cx={n.x * k} cy={n.y} rx={stretto ? 34 : 42} ry="20" fill={n === cur ? '#f7bf3c' : '#fff'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" /> : <rect x={n.x * k - (stretto ? 25 : 40)} y={n.y - 17} width={stretto ? 50 : 80} height="34" rx="8" fill={on ? 'var(--accent)' : 'var(--accent-soft)'} stroke={on ? INKS.ink : INKS.rule} strokeWidth="2.5" />}
+            <text x={n.x * k} y={n.y} dy="0.33em" textAnchor="middle" fontSize={stretto ? 14 : 17} fontWeight="600" fill={n.leaf && on ? 'var(--on-accent)' : INKS.ink} style={serifI}>
               {n.q ? `${n.q[0]} < ${n.q[1]} ?` : n.leaf!.split(' ').join(', ')}
             </text>
           </g>
         ))}
       </svg>
+      </div>
       <div className="mt-2 flex min-h-[46px] flex-wrap items-center gap-3">
         {cur.q ? (
           <>

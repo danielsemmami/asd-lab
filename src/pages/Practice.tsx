@@ -1,13 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Flame, Shuffle, Target, X } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ExerciseCard } from '../components/ExerciseCard'
+import { ExerciseCard, type Ripresa } from '../components/ExerciseCard'
 import { corso } from '../corsi/attivo'
 import type { Exercise, Generator } from '../exercises/types'
 import { INK, chInk, chOnInk } from '../lib/palette'
 import { Testata } from '../components/Testata'
 import { mastery, useProgress } from '../lib/progress'
+import { sospendi, useRipresa } from '../lib/ritorno'
 import { makeRng } from '../lib/rng'
 
 function Ring({ pct, size = 86, color = 'var(--color-green)', label }: { pct: number; size?: number; color?: string; label: string }) {
@@ -23,6 +24,20 @@ function Ring({ pct, size = 86, color = 'var(--color-green)', label }: { pct: nu
     </svg>
   )
 }
+
+interface Attuale {
+  ex: Exercise
+  gen: Generator
+  key: number
+}
+interface Lasciato {
+  current: Attuale | null
+  session: { ok: number; total: number; xp: number }
+  scheda?: Ripresa
+}
+const SOSPESO = 'esercizi'
+/** Due esercizi con lo stesso testo e la stessa figura per chi studia sono lo stesso esercizio. */
+const impronta = (ex: Exercise) => ex.prompt + JSON.stringify(ex.view ?? '')
 
 export default function Practice() {
   const [params, setParams] = useSearchParams()
@@ -42,8 +57,15 @@ export default function Practice() {
   )
   const setGenId = (id: string | null) => setFilters(selCh, id)
   const [weak, setWeak] = useState(false)
-  const [current, setCurrent] = useState<{ ex: Exercise; gen: Generator; key: number } | null>(null)
-  const [session, setSession] = useState({ ok: 0, total: 0, xp: 0 })
+  const lasciato = useRipresa<Lasciato>(SOSPESO)
+  const [current, setCurrent] = useState<Attuale | null>(lasciato?.current ?? null)
+  const [session, setSession] = useState(lasciato?.session ?? { ok: 0, total: 0, xp: 0 })
+  const scheda = useRef<Ripresa | undefined>(lasciato?.scheda)
+  const viste = useRef<string[]>([]) // testi già usciti: con pochi casi possibili tornerebbero spesso
+  useEffect(() => () => sospendi(SOSPESO, { current, session, scheda: scheda.current }), [current, session])
+  const segna = useCallback((r: Ripresa) => {
+    scheda.current = r
+  }, [])
 
   const pool = useMemo(() => {
     if (genId) return corso.generators.filter((g) => g.id === genId)
@@ -60,16 +82,26 @@ export default function Practice() {
     // evita di ripetere subito lo stesso tipo
     const pickFrom = candidates.length > 1 && current ? candidates.filter((g) => g.id !== current.gen.id) : candidates
     const gen = r.pick(pickFrom)
-    let ex: Exercise
-    try {
-      ex = gen.gen(r)
-    } catch {
-      ex = gen.gen(makeRng(42))
+    let ex: Exercise | null = null
+    for (let k = 0; k < 12; k++) {
+      try {
+        ex = gen.gen(r)
+      } catch {
+        ex = gen.gen(makeRng(42))
+      }
+      if (!viste.current.includes(impronta(ex))) break
     }
-    setCurrent({ ex, gen, key: Date.now() })
+    viste.current = [impronta(ex!), ...viste.current].slice(0, 60)
+    scheda.current = undefined
+    setCurrent({ ex: ex!, gen, key: Date.now() })
   }, [pool, weak, genId, p.topics, current])
 
+  const ripreso = useRef(!!lasciato?.current)
   useEffect(() => {
+    if (ripreso.current) {
+      ripreso.current = false
+      return
+    }
     nextEx()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pool, weak])
@@ -121,7 +153,7 @@ export default function Practice() {
           <AnimatePresence mode="wait">
             {current && (
               <motion.div key={current.key} initial={{ opacity: 0, x: 40, rotate: 1 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -40, rotate: -1 }} transition={{ type: 'spring', stiffness: 300, damping: 28 }}>
-                <ExerciseCard ex={current.ex} gen={current.gen} onResult={onResult} onNext={nextEx} />
+                <ExerciseCard ex={current.ex} gen={current.gen} onResult={onResult} onNext={nextEx} ripresa={current.key === lasciato?.current?.key ? lasciato?.scheda : undefined} onStato={segna} />
               </motion.div>
             )}
           </AnimatePresence>

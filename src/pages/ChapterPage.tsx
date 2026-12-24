@@ -8,6 +8,7 @@ import { algosDi, corso, dopoDi, gensDi, primaDi } from '../corsi/attivo'
 import { chInk, chInk2, chOnInk, chVars, medio } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { mastery, readKey, useProgress } from '../lib/progress'
+import { LinkDa } from '../components/Ritorna'
 
 function Near({ title, ns }: { title: string; ns: number[] }) {
   return (
@@ -56,12 +57,12 @@ export default function ChapterPage() {
               <Link to={`/studia/${num}${started && firstNew > 0 ? `?s=${firstNew}` : ''}`} className="btn btn-ink text-[16px]">
                 <BookOpen size={18} /> {started ? (firstNew < 0 ? 'Rileggi la lezione' : 'Continua a leggere') : 'Leggi la lezione'}
               </Link>
-              <Link to={`/esercizi?cap=${num}`} className="btn text-[16px]">
+              <LinkDa nome="al capitolo" to={`/esercizi?cap=${num}`} className="btn text-[16px]">
                 <Dumbbell size={18} /> Prova gli esercizi
-              </Link>
-              <Link to={`/libretto/${num}`} className="btn text-[16px]">
+              </LinkDa>
+              <LinkDa nome="al capitolo" to={`/libretto/${num}`} className="btn text-[16px]">
                 <GraduationCap size={18} /> {voto ? `Prova superata con ${voto.lode ? '30 e lode' : voto.v}` : 'Fai la prova'}
-              </Link>
+              </LinkDa>
             </div>
             <div className="mt-6 max-w-md">
               <p className="flex justify-between text-[14.5px] font-semibold">
@@ -102,11 +103,11 @@ export default function ChapterPage() {
             ))}
           </ol>
         </div>
-        <Link to={`/carte?cap=${num}`} className="salta group relative self-start rounded-3xl p-6 lg:mt-[52px]" style={{ background: medio(chInk2(num)) }}>
+        <LinkDa nome="al capitolo" to={`/carte?cap=${num}`} className="salta group relative self-start rounded-3xl p-6 lg:mt-[52px]" style={{ background: medio(chInk2(num)) }}>
           <Layers size={30} className="transition " />
           <span className="mt-3 block font-display text-[26px] font-semibold leading-tight">{lesson.cards.length} carte da ricordare</span>
           <span className="mt-1 block text-[16px] leading-snug">Domande brevi su quello che hai letto. Quelle che non ricordi tornano prima delle altre.</span>
-        </Link>
+        </LinkDa>
       </section>
 
       {algos.length > 0 && (
@@ -120,15 +121,15 @@ export default function ChapterPage() {
               const pz = corso.puzzles.find((x) => x.algo === a.id)
               return (
                 <article key={a.id} className={`paper salta flex flex-col p-5 ${algos.length === 1 ? 'md:flex-row md:items-center md:gap-7' : ''} ${algos.length === 1 ? 'sm:col-span-2 xl:col-span-3' : ''}`}>
-                  <Link to={`/algoritmo/${a.id}`} tabIndex={-1} aria-hidden className={`mb-4 block overflow-hidden rounded-2xl px-2 py-2 ${algos.length === 1 ? 'md:mb-0 md:w-[380px] md:shrink-0' : ''}`} style={{ background: `color-mix(in srgb, ${medio(chInk(num))} 34%, #fff)` }}>
+                  <LinkDa nome="al capitolo" to={`/algoritmo/${a.id}`} tabIndex={-1} aria-hidden className={`mb-4 block overflow-hidden rounded-2xl px-2 py-2 ${algos.length === 1 ? 'md:mb-0 md:w-[380px] md:shrink-0' : ''}`} style={{ background: `color-mix(in srgb, ${medio(chInk(num))} 34%, #fff)` }}>
                     <Anteprima id={a.id} />
-                  </Link>
+                  </LinkDa>
                   <div className="flex flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className={`font-display font-semibold leading-tight ${algos.length === 1 ? 'text-3xl' : 'text-xl'}`}>
-                      <Link to={`/algoritmo/${a.id}`} className="decoration-[var(--accent)] decoration-4 underline-offset-4 hover:underline">
+                      <LinkDa nome="al capitolo" to={`/algoritmo/${a.id}`} className="decoration-[var(--accent)] decoration-4 underline-offset-4 hover:underline">
                         {a.name}
-                      </Link>
+                      </LinkDa>
                     </h3>
                     {a.important && (
                       <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-md bg-yellow px-1.5 py-0.5 text-[12.5px] font-semibold" title="Tra quelli che conviene conoscere bene">
@@ -143,16 +144,16 @@ export default function ChapterPage() {
                     </p>
                   )}
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <Link to={`/algoritmo/${a.id}?vista=prova`} className="btn btn-sm" style={{ ['--btn-bg' as string]: chInk(num), ['--btn-fg' as string]: chOnInk(num) }}>
+                    <LinkDa nome="al capitolo" to={`/algoritmo/${a.id}?vista=prova`} className="btn btn-sm" style={{ ['--btn-bg' as string]: chInk(num), ['--btn-fg' as string]: chOnInk(num) }}>
                       <Hand size={15} /> Prova tu
-                    </Link>
-                    <Link to={`/algoritmo/${a.id}?vista=guarda`} className="btn btn-sm">
+                    </LinkDa>
+                    <LinkDa nome="al capitolo" to={`/algoritmo/${a.id}?vista=guarda`} className="btn btn-sm">
                       <Eye size={15} /> Guarda
-                    </Link>
+                    </LinkDa>
                     {pz && (
-                      <Link to={`/arena/pezzi?algo=${pz.id}`} className="btn btn-sm">
+                      <LinkDa nome="al capitolo" to={`/arena/pezzi?algo=${pz.id}`} className="btn btn-sm">
                         <Puzzle size={15} /> Ricomponi
-                      </Link>
+                      </LinkDa>
                     )}
                   </div>
                   </div>
@@ -166,9 +167,9 @@ export default function ChapterPage() {
       {labs.length > 0 && (
         <section className="mt-8 flex flex-wrap gap-3" aria-label="Per sperimentare">
           {labs.map((l) => (
-            <Link key={l.label} to={`/laboratorio/${l.id}`} className="btn btn-green max-w-full !whitespace-normal text-left">
+            <LinkDa nome="al capitolo" key={l.label} to={`/laboratorio/${l.id}`} className="btn btn-green max-w-full !whitespace-normal text-left">
               <FlaskConical size={17} className="shrink-0" /> {l.label}
-            </Link>
+            </LinkDa>
           ))}
         </section>
       )}
@@ -182,7 +183,7 @@ export default function ChapterPage() {
               const m = mastery(p.topics[g.id])
               return (
                 <li key={g.id}>
-                  <Link to={`/esercizi?tipo=${g.id}`} className="paper-flat salta block px-3.5 py-3 text-sm">
+                  <LinkDa nome="al capitolo" to={`/esercizi?tipo=${g.id}`} className="paper-flat salta block px-3.5 py-3 text-sm">
                     <div className="flex justify-between gap-2 font-medium">
                       <span>{g.name}</span>
                       <span className="flex shrink-0 items-center gap-0.5" role="img" aria-label={`difficoltà ${g.level} su 3`}>
@@ -194,7 +195,7 @@ export default function ChapterPage() {
                     <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper-deep">
                       <div className="h-full rounded-full" style={{ width: `${m}%`, background: chInk(num) }} />
                     </div>
-                  </Link>
+                  </LinkDa>
                 </li>
               )
             })}

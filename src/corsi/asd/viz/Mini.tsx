@@ -28,7 +28,7 @@ const PIENO: Record<Tone, [string, string]> = {
 }
 
 /** In un fotogramma con più pezzi si mostra quello che racconta meglio. */
-const PESO: Record<View['kind'], number> = { graph: 9, pegs: 9, tree: 8, hash: 7, matrix: 6, timeline: 5, array: 4, plot: 6, formula: 0, stack: 0, text: 0 }
+const PESO: Record<View['kind'], number> = { graph: 9, pegs: 9, tree: 8, hash: 7, matrix: 6, timeline: 5, array: 4, plot: 6, formula: 0, stack: 0, text: 0, deposito: 0 }
 function viste(v: View): View[] {
   if (v.kind !== 'stack') return (v.kind === 'array' && !v.cells.length) || (v.kind === 'tree' && !v.roots.length) ? [] : [v]
   const tutte = v.views.flatMap(viste)

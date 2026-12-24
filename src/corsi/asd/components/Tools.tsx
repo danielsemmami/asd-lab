@@ -1,5 +1,6 @@
 import { uniToTex } from '../../../lib/tex'
 import { M, T } from '../../../components/Tex'
+import { useLargo } from '../../../lesson/kit'
 import { scaleLinear, scaleLog } from 'd3-scale'
 import { line as d3line } from 'd3-shape'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -40,9 +41,9 @@ export function GrowthChart() {
   const [N, setN] = useState(20)
   const [logScale, setLogScale] = useState(true)
   const [on, setOn] = useState<Record<string, boolean>>({ log: true, n: true, nlogn: true, n2: true, '2n': true })
-  const W = 640
+  const [cornice, W] = useLargo(640)
   const H = 320
-  const m = { l: 52, r: 70, t: 14, b: 34 }
+  const m = { l: 50, r: W < 460 ? 58 : 70, t: 14, b: 34 }
   const active = FUNCS.filter((f) => on[f.id])
   const maxY = Math.max(4, ...active.map((f) => f.f(N)))
   const x = scaleLinear().domain([1, N]).range([m.l, W - m.r])
@@ -65,21 +66,22 @@ export function GrowthChart() {
           </button>
         ))}
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 w-full" role="img" aria-labelledby="gc-t gc-d">
+      <div ref={cornice} className="mt-3">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-labelledby="gc-t gc-d">
         <title id="gc-t">Funzioni di crescita fino a n = {N}</title>
         <desc id="gc-d">{active.map((f) => `${f.label} vale ${fmt(Math.round(f.f(N)))}`).join(', ')}.</desc>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} stroke="#dfe5ee" strokeDasharray="2 4" />
-            <text x={m.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="#546079">
+            <text x={m.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={12} fill="#546079">
               {fmt(t)}
             </text>
           </g>
         ))}
         <line x1={m.l} y1={H - m.b} x2={W - m.r} y2={H - m.b} stroke={INK.ink} strokeWidth={2} />
         <line x1={m.l} y1={m.t} x2={m.l} y2={H - m.b} stroke={INK.ink} strokeWidth={2} />
-        {x.ticks(6).map((t) => (
-          <text key={t} x={x(t)} y={H - m.b + 18} textAnchor="middle" fontSize={11} fill="#546079">
+        {x.ticks(W < 460 ? 4 : 6).map((t) => (
+          <text key={t} x={x(t)} y={H - m.b + 18} textAnchor="middle" fontSize={12} fill="#546079">
             {t}
           </text>
         ))}
@@ -95,33 +97,30 @@ export function GrowthChart() {
           </text>
         ))}
       </svg>
-      <div className="mt-2 flex flex-wrap items-center gap-5 text-sm font-medium">
-        <label className="flex items-center gap-2">
-          n fino a <input type="range" min={4} max={60} value={N} onChange={(e) => setN(Number(e.target.value))} /> <output className="w-7 font-mono font-semibold">{N}</output>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15.5px] font-medium">
+        <label className="flex min-h-11 items-center gap-2.5">
+          <span><M>n</M> fino a</span> <input type="range" min={4} max={60} value={N} onChange={(e) => setN(Number(e.target.value))} /> <output className="w-7 text-[17px] font-semibold tabular-nums">{N}</output>
         </label>
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-11 items-center gap-2.5">
           <input type="checkbox" checked={logScale} onChange={(e) => setLogScale(e.target.checked)} /> scala logaritmica
         </label>
       </div>
       <div className="mt-4 overflow-x-auto rounded-xl border-[1.5px] border-line">
-        <table className="w-full font-mono text-xs">
+        <table className="w-full whitespace-nowrap text-[15px] tabular-nums">
           <thead className="bg-paper-deep">
             <tr>
-              <th className="px-3 py-1.5 text-left">n</th>
-              <th className="px-3 py-1.5 text-left">log n</th>
-              <th className="px-3 py-1.5 text-left">n log n</th>
-              <th className="px-3 py-1.5 text-left">n²</th>
-              <th className="px-3 py-1.5 text-left">2ⁿ</th>
+              {['n', '\\log_2 n', 'n \\log_2 n', 'n^2', '2^n'].map((t) => <th key={t} className="px-3 py-2 text-right"><M>{t}</M></th>)}
             </tr>
           </thead>
           <tbody>
             {[10, 100, 1000, 1e6].map((n) => (
-              <tr key={n} className="border-t border-rule">
+              <tr key={n} className="border-t border-rule text-right">
                 <td className="px-3 py-1.5 font-semibold">{n.toLocaleString('it-IT')}</td>
-                <td className="px-3 py-1.5">≈ {Math.round(Math.log2(n))}</td>
-                <td className="px-3 py-1.5">≈ {Math.round(n * Math.log2(n)).toLocaleString('it-IT')}</td>
-                <td className="px-3 py-1.5">{(n * n).toLocaleString('it-IT')}</td>
-                <td className="px-3 py-1.5">{n <= 100 ? `≈ 10^${Math.round(n * Math.log10(2))}` : 'impraticabile'}</td>
+                <td className="px-3 py-1.5">{Math.round(Math.log2(n))}</td>
+                <td className="px-3 py-1.5">{Math.round(n * Math.log2(n)).toLocaleString('it-IT')}</td>
+                <td className="px-3 py-1.5">{n >= 1e6 ? <M>{'10^{12}'}</M> : (n * n).toLocaleString('it-IT')}</td>
+                <td className="px-3 py-1.5">{n <= 10 ? '1.024' : <M>{`\\approx 10^{${Math.round(n * Math.log10(2)).toLocaleString('it-IT').replace('.', '\\,')}}`}</M>}</td>
               </tr>
             ))}
           </tbody>
@@ -181,12 +180,12 @@ export function MasterCalc() {
       </div>
       <div className="mt-4 flex flex-col gap-1.5" role="img" aria-label={`Il costo per livello ${caseN === 1 ? 'cresce scendendo' : caseN === 2 ? 'resta uguale' : 'cala scendendo'}`}>
         {levels.map((c, i) => (
-          <div key={i} className="grid grid-cols-[72px_1fr_110px] items-center gap-2 text-xs font-medium">
+          <div key={i} className="grid grid-cols-[62px_1fr_96px] items-center gap-2 text-[14px] font-medium sm:grid-cols-[72px_1fr_120px]">
             <span className="text-ink-soft">livello {i}</span>
             <div className="h-5 rounded-md border-[1.5px] border-ink/10 bg-paper">
               <motion.div className="h-full rounded-[4px] border-r border-line" style={{ background: col }} initial={false} animate={{ width: `${Math.max(1.5, (c / maxL) * 100)}%` }} transition={{ type: 'spring', stiffness: 140, damping: 18 }} />
             </div>
-            <span className="font-mono text-lead">{a ** i} {a ** i === 1 ? 'chiamata' : 'chiamate'}</span>
+            <span className="text-right tabular-nums text-ink-soft">{(a ** i).toLocaleString('it-IT')} {a ** i === 1 ? 'nodo' : 'nodi'}</span>
           </div>
         ))}
       </div>
@@ -325,11 +324,11 @@ export function CircularQueue() {
                 <text x={x} y={y} dy="0.35em" textAnchor="middle" fontSize={16} fontWeight={600} fill={INK.ink} style={{ fontFamily: "'Atkinson Hyperlegible Next Variable'" }}>
                   {v ?? ''}
                 </text>
-                <text x={Math.cos(a) * (R + 36)} y={Math.sin(a) * (R + 36)} dy="0.35em" textAnchor="middle" fontSize={11} fill="#546079">
+                <text x={Math.cos(a) * (R + 36)} y={Math.sin(a) * (R + 36)} dy="0.35em" textAnchor="middle" fontSize={13} fill="#546079">
                   {k + 1}
                 </text>
                 {(isH || isT) && (
-                  <text x={Math.cos(a) * (R - 44)} y={Math.sin(a) * (R - 44)} dy="0.35em" textAnchor="middle" fontSize={11} fontWeight={600} fill={isH && isT ? INK.violet : isH ? INK.pink : INK.blue}>
+                  <text x={Math.cos(a) * (R - 44)} y={Math.sin(a) * (R - 44)} dy="0.35em" textAnchor="middle" fontSize={13} fontWeight={600} fill={isH && isT ? INK.violet : isH ? INK.pink : INK.blue}>
                     {isH && isT ? 'h=t' : isH ? 'head' : 'tail'}
                   </text>
                 )}
@@ -339,7 +338,7 @@ export function CircularQueue() {
           <text textAnchor="middle" dy="-0.2em" fontSize={34} fontWeight={600} fill={INK.ink} style={{ fontFamily: "'Literata Variable'" }}>
             {size}
           </text>
-          <text textAnchor="middle" dy="1.6em" fontSize={11} fill="#546079">
+          <text textAnchor="middle" dy="1.7em" fontSize={13} fill="#546079">
             size
           </text>
         </svg>
@@ -356,7 +355,7 @@ export function CircularQueue() {
             </button>
           </div>
           <AnimatePresence mode="wait">
-            <motion.p key={msg} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`mt-4 rounded-xl border-[1.5px] px-3 py-2 font-mono text-sm ${err ? 'border-red bg-red-soft' : 'border-ink bg-white'}`} aria-live="polite">
+            <motion.p key={msg} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`mt-4 rounded-xl border-[1.5px] px-3 py-2 text-[15.5px] ${err ? 'border-red bg-red-soft' : 'border-ink bg-white'}`} aria-live="polite">
               {msg}
             </motion.p>
           </AnimatePresence>
@@ -570,14 +569,14 @@ export function MstRules() {
               note
             )}
           </p>
-          <ul className="space-y-1.5 text-xs font-medium text-ink-soft">
+          <ul className="space-y-1.5 text-[14.5px] font-medium text-ink-soft">
             <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-[1.5px] border-line bg-violet" /> vertice in S</li>
             <li className="flex items-center gap-2"><span className="h-1 w-5 rounded bg-orange" /> arco che attraversa il taglio</li>
             <li className="flex items-center gap-2"><span className="h-1 w-5 rounded bg-pink" /> arco leggero del taglio</li>
             <li className="flex items-center gap-2"><span className="h-1 w-5 rounded bg-blue" /> blu, è nell’MST ({blues}/{g.n - 1})</li>
             <li className="flex items-center gap-2"><span className="h-1 w-5 rounded border border-dashed border-lead" /> rosso: scartato</li>
           </ul>
-          {!respects && <p className="rounded-lg bg-red-soft px-2 py-1 text-xs font-semibold text-red">Un arco blu attraversa questo taglio, quindi il taglio non va bene.</p>}
+          {!respects && <p className="rounded-lg bg-red-soft px-2 py-1 text-[14.5px] font-semibold text-red">Un arco blu attraversa questo taglio, quindi il taglio non va bene.</p>}
         </div>
       </div>
     </ToolCard>

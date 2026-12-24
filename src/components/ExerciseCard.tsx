@@ -1,7 +1,6 @@
 import { AnimatePresence, Reorder, motion, useDragControls } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUp, Check, Delete, Eye, GripVertical, Lightbulb, MousePointerClick, RotateCcw, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { corso } from '../corsi/attivo'
 import type { Exercise, Generator } from '../exercises/types'
 import { ORDER_SEP, checkExercise, splitSeq } from '../exercises/types'
@@ -14,6 +13,7 @@ import { PickCtx, type PickState } from '../viz/PickContext'
 import { ViewRender } from '../viz/Views'
 import { Md, inline } from './Md'
 import { Guida } from './Guida'
+import { LinkDa } from './Ritorna'
 
 const CONSIGLI = [
   'Prova a spiegarmi il problema ad alta voce. Sembra una sciocchezza, ma funziona.',
@@ -113,12 +113,20 @@ interface Props {
   onChange?: (v: string) => void
   reveal?: boolean
   index?: number
+  /** Com'era la scheda quando la si è lasciata, e chi vuole saperlo per la prossima volta. */
+  ripresa?: Ripresa
+  onStato?: (r: Ripresa) => void
+}
+export interface Ripresa {
+  val: string
+  stato: 'idle' | 'ok' | 'ko' | 'shown'
 }
 
-export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onChange, reveal, index }: Props) {
+export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onChange, reveal, index, ripresa, onStato }: Props) {
   const initial = ex.kind === 'order' ? (value || (ex.items ?? []).join(ORDER_SEP)) : (value ?? '')
-  const [val, setVal] = useState(initial)
-  const [state, setState] = useState<'idle' | 'ok' | 'ko' | 'shown'>('idle')
+  const [val, setVal] = useState(ripresa?.val ?? initial)
+  const [state, setState] = useState<Ripresa['stato']>(ripresa?.stato ?? 'idle')
+  const primo = useRef(true)
   const [shake, setShake] = useState(false)
   const [pending, setPending] = useState<string | null>(null) // primo vertice di un arco
   const inputRef = useRef<HTMLInputElement>(null)
@@ -126,6 +134,10 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
   const { patch } = useProgress()
 
   useEffect(() => {
+    if (primo.current) {
+      primo.current = false
+      if (ripresa) return
+    }
     setVal(ex.kind === 'order' ? (value || (ex.items ?? []).join(ORDER_SEP)) : (value ?? ''))
     setState('idle')
     setPending(null)
@@ -134,6 +146,8 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
   useEffect(() => {
     if (!examMode && (ex.kind === 'number' || ex.kind === 'text' || ex.kind === 'sequence')) inputRef.current?.focus({ preventScroll: true })
   }, [ex, examMode])
+
+  useEffect(() => onStato?.({ val, stato: state }), [val, state, onStato])
 
   const set = (v: string) => {
     setVal(v)
@@ -372,9 +386,9 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                     </button>
                   )}
                   {gen.algo && (
-                    <Link to={`/algoritmo/${gen.algo}?vista=prova`} className="btn">
+                    <LinkDa nome="all’esercizio" to={`/algoritmo/${gen.algo}?vista=prova`} className="btn">
                       Rivedilo animato
-                    </Link>
+                    </LinkDa>
                   )}
                 </div>
               )}

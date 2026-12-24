@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion'
-import { useMemo } from 'react'
-import type { ArrayView, BarsView, GraphView, HashView, MatrixView, PegsView, TextView, Tone, TreeView, View } from '../lib/types'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { ArrayView, BarsView, DepositoView, GraphView, HashView, MatrixView, PegsView, TextView, Tone, TreeView, View } from '../lib/types'
 import { M } from '../components/Tex'
 import { usePick } from './PickContext'
 import { PlotRender } from './Plot'
@@ -33,21 +33,22 @@ export function ArrayRender({ v }: { v: ArrayView }) {
   const maxAbs = Math.max(1, ...numeric.filter((x) => Number.isFinite(x)).map(Math.abs))
   const showBars = v.bars && numeric.every((x) => Number.isFinite(x)) && v.cells.length > 0
   const ptrAt = (i: number) => (v.pointers ?? []).filter((p) => p.i === i).map((p) => p.label)
-  const w = v.cells.length > 12 ? 'w-8 sm:w-9' : v.cells.length > 8 ? 'w-9 sm:w-10' : 'w-10 sm:w-11'
+  const lunghe = !showBars && v.cells.some((c) => String(c.v).length > (v.cells.length > 8 ? 2 : 3))
+  const w = lunghe ? 'px-2' : v.cells.length > 12 ? 'w-full sm:w-9' : v.cells.length > 8 ? 'w-full sm:w-10' : 'w-full sm:w-11'
   return (
     <div>
       <Title>{v.title}</Title>
       {v.cells.length === 0 ? (
         <div className="h-12 rounded-xl border-[1.5px] border-dashed border-rule px-3 py-3 text-sm text-lead">vuoto</div>
       ) : (
-        <div className={`flex items-end gap-1.5 overflow-x-auto pb-1 pr-2 pt-4 ${showBars ? 'mx-auto w-full max-w-[720px] justify-center pl-2 sm:gap-2' : ''}`}>
+        <div className={`flex items-end overflow-x-auto pb-1 pr-2 pt-4 ${lunghe ? 'flex-wrap gap-x-1.5 gap-y-1' : v.cells.length > 8 ? 'gap-[3px] sm:gap-1.5' : 'gap-1.5'} ${showBars ? 'mx-auto w-full max-w-[720px] justify-center pl-2 sm:gap-2' : ''}`}>
           {v.cells.map((c, i) => {
             const tone: Tone = v.tones?.[i] ?? 'idle'
             const id = `${key}:${i}`
             const val = c.v
             const digitStr = v.pad && typeof val === 'number' ? String(val).padStart(v.pad, '0') : String(val)
             return (
-              <motion.div layout transition={spring} key={c.id} className={`flex shrink-0 flex-col items-center ${showBars ? 'min-w-8 max-w-[68px] flex-1' : ''}`}>
+              <motion.div layout transition={spring} key={c.id} className={`flex flex-col items-center ${showBars ? 'min-w-7 max-w-[68px] flex-1 sm:min-w-8' : lunghe ? 'shrink-0' : 'min-w-[25px] max-w-[42px] flex-1 sm:max-w-none sm:flex-none'}`}>
                 {showBars && (
                   <div className="flex h-32 w-full items-end sm:h-44">
                     <motion.div
@@ -135,12 +136,27 @@ export function TreeRender({ v }: { v: TreeView }) {
   const pick = usePick()
   const canPick = pick.enabled && pick.target === 'node'
   const { pos, width, depth } = useMemo(() => layoutTree(v), [v])
-  const UX = 52
+  // sul telefono si stringono le colonne, non le scritte: in un albero binario due nodi
+  // sulla stessa riga hanno sempre almeno una colonna in mezzo
+  const cornice = useRef<HTMLDivElement>(null)
+  const [largo, setLargo] = useState(900)
+  useLayoutEffect(() => {
+    const el = cornice.current
+    if (!el) return
+    const misura = () => el.clientWidth && setLargo(el.clientWidth)
+    misura()
+    const o = new ResizeObserver(misura)
+    o.observe(el)
+    return () => o.disconnect()
+  }, [v.roots.length === 0]) // l'albero vuoto non ha cornice da misurare
+  const UX = Math.max(v.binary ? 21 : 29, Math.min(52, (largo - 28) / width))
   const UY = 64
-  const R = 18
-  const W = Math.max(width * UX, 120)
+  const R = v.binary ? 18 : Math.min(18, UX / 2 - 1.5)
+  const bordo = Math.max(0, R + 6 - UX / 2) // i nodi alle estremità non devono uscire dal disegno
+  const targhe = Math.max(0, ...Object.values(v.nodes).map((n) => (n.badge ? n.badge.length * 7.2 + 4 : 0)))
+  const W = Math.max(width * UX + 2 * bordo + Math.max(0, targhe - 6), 120)
   const H = (depth + 1) * UY + 26
-  const px = (p: Pos) => p.x * UX + UX / 2
+  const px = (p: Pos) => bordo + p.x * UX + UX / 2
   const py = (p: Pos) => p.y * UY + R + 14
   const edges: { k: string; a: Pos; b: Pos; tone: Tone }[] = []
   for (const id in v.nodes) {
@@ -152,8 +168,8 @@ export function TreeRender({ v }: { v: TreeView }) {
   return (
     <div>
       <Title>{v.title}</Title>
-      <div className="overflow-x-auto">
-        <svg viewBox={`0 0 ${W} ${H}`} width={Math.min(W * 1.3, 900)} className="mx-auto" style={{ maxWidth: '100%', minWidth: Math.min(W, 240), height: 'auto' }} role="img" aria-label="Albero">
+      <div ref={cornice} className="overflow-x-auto">
+        <svg viewBox={`0 0 ${W} ${H}`} width={W > largo ? W : Math.min(W * 1.3, largo, 900)} className="mx-auto block" style={{ height: 'auto', maxWidth: 'none' }} role="img" aria-label="Albero">
           {edges.map((e) => (
             <motion.line key={e.k} initial={false} animate={{ x1: px(e.a), y1: py(e.a), x2: px(e.b), y2: py(e.b) }} transition={spring} stroke={edgeColor[e.tone]} strokeWidth={e.tone === 'idle' ? 2.8 : 4.6} strokeLinecap="round" />
           ))}
@@ -169,20 +185,20 @@ export function TreeRender({ v }: { v: TreeView }) {
                 {ring && <circle r={R + 6} fill="none" stroke={ring} strokeWidth={4} opacity={0.7} />}
                 {canPick && <circle r={R + 4} fill="none" stroke="var(--color-pink)" strokeWidth={2} strokeDasharray="4 3" />}
                 <motion.circle key={tone} r={R} fill={fill} stroke={stroke} strokeWidth={2.4} initial={{ scale: tone === 'idle' || tone === 'muted' ? 1 : 1.32 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 13 }} />
-                <text textAnchor="middle" dy="0.35em" fontSize={label.length > 4 ? 9 : label.length > 2 ? 11 : 13.5} fontWeight={600} fill={text} style={monoStyle}>
+                <text textAnchor="middle" dy="0.35em" fontSize={label.length > 4 ? 10.5 : label.length > 2 ? 12 : 14.5} fontWeight={600} fill={text} style={monoStyle}>
                   {label}
                 </text>
                 {toneGlyph[tone] && tone !== 'path' && (
-                  <text x={-R + 1} y={-R + 5} fontSize={10} fontWeight={600} fill="var(--color-ink)" aria-hidden>{toneGlyph[tone]}</text>
+                  <text x={-R + 1} y={-R + 5} fontSize={12} fontWeight={700} fill="var(--color-ink)" aria-hidden>{toneGlyph[tone]}</text>
                 )}
                 {n.badge && (
                   <g transform={`translate(${R - 2}, ${-R + 1})`}>
-                    <rect x={-2} y={-9} width={n.badge.length * 6.4 + 7} height={14} rx={7} fill="var(--t-rosa)" />
-                    <text x={1.5} y={1.5} fontSize={9.5} fontWeight={700} fill="var(--color-ink)" style={monoStyle}>{n.badge}</text>
+                    <rect x={-2} y={-11} width={n.badge.length * 7.2 + 7} height={16} rx={8} fill="var(--t-rosa)" />
+                    <text x={1.5} y={1} fontSize={11.5} fontWeight={700} fill="var(--color-ink)" style={monoStyle}>{n.badge}</text>
                   </g>
                 )}
                 {n.sub && (
-                  <text y={R + 13} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--color-ink-soft)" style={monoStyle}>
+                  <text y={R + 14} textAnchor="middle" fontSize={12.5} fontWeight={600} stroke="#fff" strokeWidth={3.5} paintOrder="stroke" fill="var(--color-ink-soft)" style={monoStyle}>
                     {n.sub}
                   </text>
                 )}
@@ -203,6 +219,20 @@ export function GraphRender({ v }: { v: GraphView }) {
   const R = 4.6
   const pairs = new Set(v.edges.map((e) => `${e.u}>${e.v}`))
   const H = 100
+  // dove scrivere ogni peso: a metà dell'arco, oppure un po' più in là se lì c'è già qualcosa
+  const messi: [number, number][] = []
+  const dove = v.edges.map((e) => {
+    const a = byId[e.u]
+    const b = byId[e.v]
+    if (!v.weighted || e.w === undefined || !a || !b) return 0.5
+    const libero = (t: number) => {
+      const [x, y] = [a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t]
+      return messi.every(([p, q]) => Math.abs(p - x) > 6.6 || Math.abs(q - y) > 5.8) && v.nodes.every((n) => n.id === e.u || n.id === e.v || Math.hypot(n.x - x, n.y - y) > 7.4)
+    }
+    const t = v.directed && pairs.has(`${e.v}>${e.u}`) ? 0.5 : ([0.5, 0.4, 0.6, 0.33, 0.67, 0.27, 0.73].find(libero) ?? 0.5)
+    messi.push([a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t])
+    return t
+  })
   return (
     <div>
       <Title>{v.title}</Title>
@@ -214,7 +244,7 @@ export function GraphRender({ v }: { v: GraphView }) {
             </marker>
           ))}
         </defs>
-        {v.edges.map((e, i) => {
+        {[false, true].map((soloPesi) => v.edges.map((e, i) => {
           const a = byId[e.u]
           const b = byId[e.v]
           if (!a || !b) return null
@@ -236,20 +266,25 @@ export function GraphRender({ v }: { v: GraphView }) {
           const my = (a.y + b.y) / 2 + ny
           const d = curved ? `M${x1},${y1} Q${mx},${my} ${x2},${y2}` : `M${x1},${y1} L${x2},${y2}`
           const lw = tone === 'idle' ? 1 : tone === 'muted' ? 0.7 : 1.8
-          return (
-            <g key={i}>
-              <motion.path initial={false} animate={{ d, stroke: edgeColor[tone] }} strokeWidth={lw} strokeLinecap="round" fill="none" markerEnd={v.directed ? `url(#arr-${tone})` : undefined} strokeDasharray={tone === 'frontier' ? '1.6 1.2' : tone === 'muted' ? '1 1' : undefined} />
+          if (soloPesi)
+            return (
+              <g key={`p${i}`}>
               {v.weighted && e.w !== undefined && (
-                <g transform={`translate(${curved ? mx : (a.x + b.x) / 2}, ${curved ? my : (a.y + b.y) / 2})`}>
-                  <rect x={-3.6} y={-2.7} width={7.2} height={5.4} rx={2.7} fill={tone === 'idle' || tone === 'muted' ? '#fff' : edgeColor[tone]} stroke="#93a3bd" strokeWidth={0.4} />
-                  <text textAnchor="middle" dy="0.36em" fontSize={3.5} fontWeight={600} fill={tone === 'idle' ? 'var(--color-ink)' : tone === 'muted' ? '#7a978a' : '#fff'} style={monoStyle}>
+                <g transform={`translate(${curved ? mx : a.x + dx * dove[i]}, ${curved ? my : a.y + dy * dove[i]})`}>
+                  <rect x={-(1.6 + String(e.w).length * 1.25)} y={-2.8} width={3.2 + String(e.w).length * 2.5} height={5.6} rx={2.8} fill={tone === 'idle' || tone === 'muted' ? '#fff' : edgeColor[tone]} stroke="#93a3bd" strokeWidth={0.4} />
+                  <text textAnchor="middle" dy="0.36em" fontSize={3.9} fontWeight={600} fill={tone === 'idle' ? 'var(--color-ink)' : tone === 'muted' ? '#7a978a' : '#fff'} style={monoStyle}>
                     {e.w}
                   </text>
                 </g>
               )}
+              </g>
+            )
+          return (
+            <g key={i}>
+              <motion.path initial={false} animate={{ d, stroke: edgeColor[tone] }} strokeWidth={lw} strokeLinecap="round" fill="none" markerEnd={v.directed ? `url(#arr-${tone})` : undefined} strokeDasharray={tone === 'frontier' ? '1.6 1.2' : tone === 'muted' ? '1 1' : undefined} />
             </g>
           )
-        })}
+        }))}
         {v.nodes.map((n) => {
           const tone = n.tone ?? 'idle'
           const [fill, stroke, text] = toneSvg[tone]
@@ -264,8 +299,8 @@ export function GraphRender({ v }: { v: GraphView }) {
               </text>
               {n.badge && (
                 <g transform={`translate(${R * 0.55}, ${-R - 1.4})`}>
-                  <rect x={-0.6} y={-2.8} width={n.badge.length * 2.25 + 2} height={4} rx={2} fill="var(--t-rosa)" />
-                  <text x={0.4} y={0.15} fontSize={3} fontWeight={700} fill="var(--color-ink)" style={monoStyle}>
+                  <rect x={-0.6} y={-3.3} width={n.badge.length * 2.3 + 2} height={4.7} rx={2.35} fill="var(--t-rosa)" />
+                  <text x={0.4} y={0.35} fontSize={3.7} fontWeight={700} fill="var(--color-ink)" style={monoStyle}>
                     {n.badge}
                   </text>
                 </g>
@@ -459,6 +494,38 @@ export function TimelineRender({ v }: { v: BarsView }) {
   )
 }
 
+/* ------------------------------- strutture d'appoggio ------------------- */
+const CAPI: Record<DepositoView['forma'], [string, string]> = {
+  coda: ['esce', 'entra'],
+  pila: ['fondo', 'cima'],
+  priorita: ['esce il minimo', ''],
+  insiemi: ['', ''],
+  elenco: ['', ''],
+}
+/** Gli elementi in fila, con scritto da che parte si entra e da che parte si esce. */
+export function DepositoRender({ v }: { v: DepositoView }) {
+  const [sx, dx] = CAPI[v.forma]
+  const capo = 'shrink-0 text-[13px] font-semibold text-ink-soft'
+  return (
+    <div className="min-w-0" role="group" aria-label={`${v.title}, ${v.items.length ? v.items.map((x) => `${x.v}${x.sub ? ` ${x.sub}` : ''}`).join(', ') : 'vuoto'}`}>
+      <div className="mb-1.5 text-[14.5px] font-semibold">{v.title}</div>
+      <div className={`flex min-h-[52px] flex-wrap items-center gap-1.5 bg-paper px-2.5 py-1.5 ${v.forma === 'coda' ? 'border-y-2 border-edge' : v.forma === 'pila' ? 'rounded-l-lg border-y-2 border-l-2 border-edge' : 'rounded-lg border-2 border-line'}`}>
+        {v.items.length > 0 && sx && <span className={capo}>{sx}</span>}
+        <AnimatePresence initial={false} mode="popLayout">
+          {v.items.map((x) => (
+            <motion.span key={x.id} layout initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, y: -14 }} transition={spring} className={`inline-flex min-h-9 min-w-9 flex-col items-center justify-center rounded-lg border-[1.5px] px-2 leading-none ${toneCls[x.tone ?? 'idle']}`}>
+              <span className="text-[15.5px] font-semibold tabular-nums">{x.v}</span>
+              {x.sub && <span className="mt-0.5 text-[12.5px] font-medium tabular-nums">{x.sub}</span>}
+            </motion.span>
+          ))}
+        </AnimatePresence>
+        {v.items.length > 0 && dx && <span className={capo}>{dx}</span>}
+        {!v.items.length && <span className="text-[15px] text-lead">{v.vuoto ?? 'vuota'}</span>}
+      </div>
+    </div>
+  )
+}
+
 export function TextRender({ v }: { v: TextView }) {
   return (
     <div>
@@ -490,6 +557,8 @@ export function ViewRender({ v }: { v: View }) {
       return <TimelineRender v={v} />
     case 'text':
       return <TextRender v={v} />
+    case 'deposito':
+      return <DepositoRender v={v} />
     case 'plot':
       return (
         <div className="w-full min-w-0">
@@ -508,7 +577,7 @@ export function ViewRender({ v }: { v: View }) {
       )
     case 'stack':
       return (
-        <div className={v.row ? 'flex flex-wrap items-start gap-x-3 gap-y-5 sm:gap-6' : 'flex min-w-0 flex-col gap-4'}>
+        <div className={v.row ? 'flex flex-wrap items-start gap-x-3 gap-y-5 sm:gap-6' : 'flex min-w-0 flex-col gap-3.5 sm:gap-4'}>
           {v.views.map((x, i) => (
             <ViewRender key={i} v={x} />
           ))}

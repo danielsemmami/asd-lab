@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ChevronDown, Eye, Hand, RotateCcw, TriangleAlert, X } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { Codice } from '../components/Codice'
-import { Md } from '../components/Md'
+import { Md, inline } from '../components/Md'
+import { LinkDa } from '../components/Ritorna'
 import { M } from '../components/Tex'
 import { algoDi, corso } from '../corsi/attivo'
 import type { Block, InkKey } from './tipi'
@@ -60,7 +60,7 @@ function Theorem({ b }: { b: Extract<Block, { k: 'thm' }> }) {
     <section className="theorem">
       <h3 className="theorem-name">
         {b.kind}
-        {b.name && <span className="font-medium">: {b.name}</span>}
+        {b.name && <span className="font-medium">: {inline(b.name, '', false)}</span>}
       </h3>
       <div className="px-5 pb-4 pt-3 sm:px-6">
         <Txt t={b.t} className="!text-[1.12rem]" />
@@ -107,7 +107,7 @@ function Worked({ b }: { b: Extract<Block, { k: 'ex' }> }) {
   const done = n >= b.steps.length
   return (
     <section className="worked">
-      <h3 className="font-display text-[1.25rem] font-semibold">{b.title}</h3>
+      <h3 className="font-display text-[1.25rem] font-semibold">{inline(b.title, '', false)}</h3>
       <Txt t={b.ask} />
       <ol className="mt-3 flex flex-col">
         {b.steps.slice(0, n).map(([tex, note], i) => (
@@ -183,14 +183,14 @@ function Check1({ b, chapter }: { b: Extract<Block, { k: 'q' }>; chapter: number
 }
 
 /* ----------------------------------------------------------- dispaccio */
-export function BlockView({ b, chapter }: { b: Block; chapter: number }) {
+export function BlockView({ b, chapter, qui }: { b: Block; chapter: number; qui?: string }) {
   switch (b.k) {
     case 'p':
       return <Txt t={b.t} />
     case 'def':
       return (
         <section className="definition">
-          <h3>{b.name}</h3>
+          <h3>{inline(b.name, '', false)}</h3>
           <Txt t={b.t} />
         </section>
       )
@@ -225,9 +225,9 @@ export function BlockView({ b, chapter }: { b: Block; chapter: number }) {
       return (
         <p className="my-6 flex flex-wrap items-center gap-2.5">
           {b.ids.map((id) => (
-            <Link key={id} to={`/algoritmo/${id}?vista=prova`} className="btn btn-sm" style={{ ['--btn-bg' as string]: 'var(--accent)', ['--btn-fg' as string]: 'var(--on-accent)' }}>
-              <Hand size={15} /> Prova {algoDi(id)!.name}
-            </Link>
+            <LinkDa key={id} nome="alla lezione" qui={qui} to={`/algoritmo/${id}?vista=prova`} className="btn" style={{ ['--btn-bg' as string]: 'var(--accent)', ['--btn-fg' as string]: 'var(--on-accent)' }}>
+              <Hand size={17} /> Prova {algoDi(id)!.name}
+            </LinkDa>
           ))}
         </p>
       )

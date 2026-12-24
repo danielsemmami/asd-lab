@@ -1,6 +1,6 @@
 import type { Algorithm, ArrayView, Cell, Tone } from '../../../lib/types'
 import { distinctInts, ints } from '../../../lib/rng'
-import { Rec, cellsClone, nums, toCells } from './common'
+import { Rec, cellsClone, nums, toCells, deposito, insieme } from './common'
 
 const arrField = { key: 'A', label: 'Array A (valori separati da virgola)', type: 'numbers' as const, maxLen: 14 }
 
@@ -200,6 +200,7 @@ export const mergeSort: Algorithm = {
     const n = a.length
     const R = new Rec()
     let asks = 0
+    const aperte: string[] = []
     const rangeTones = (p: number, r: number, extra: Record<number, Tone> = {}) => {
       const t: Record<number, Tone> = {}
       for (let x = 0; x < n; x++) if (x < p || x > r) t[x] = 'muted'
@@ -210,12 +211,15 @@ export const mergeSort: Algorithm = {
       views: [
         av(a, rangeTones(p, r, extra), ptr, { title: 'A' }),
         { kind: 'array' as const, title: 'B (array ausiliario)', cells: cellsClone(b), key: 'B', showIndex: true, bars: false },
+        deposito('Chiamate aperte, con p e r', 'pila', aperte, 'nessuna'),
       ],
     })
     R.push(view(0, n - 1, []), 'Chiamata MergeSort(A, 1, n).', 1)
     const ms = (p: number, r: number, depth: number) => {
+      aperte.push(`${p + 1}..${r + 1}`)
       if (p >= r) {
         R.push(view(p, r, [], { [p]: 'active' }), `MergeSort(A, ${p + 1}, ${r + 1}) ha un solo elemento, già ordinato.`, 2, { p: p + 1, r: r + 1 })
+        aperte.pop()
         return
       }
       const q = Math.floor((p + r) / 2)
@@ -247,6 +251,7 @@ export const mergeSort: Algorithm = {
       const t: Record<number, Tone> = {}
       for (let x = p; x <= r; x++) t[x] = 'done'
       R.push(view(p, r, [], t), `Ricopio B in A[${p + 1}..${r + 1}], ora ordinato.`, 16)
+      aperte.pop()
     }
     ms(0, n - 1, 0)
     const t: Record<number, Tone> = {}
@@ -305,6 +310,8 @@ export const quickSort: Algorithm = {
     const n = a.length
     const R = new Rec()
     const fixed = new Set<number>()
+    const aperte: string[] = []
+    const sc = (...x: Parameters<typeof av>) => insieme([av(...x), deposito('Chiamate aperte, con p e r', 'pila', aperte, 'nessuna')])
     const base = (p: number, r: number, extra: Record<number, Tone> = {}) => {
       const t: Record<number, Tone> = {}
       for (let x = 0; x < n; x++) {
@@ -313,19 +320,21 @@ export const quickSort: Algorithm = {
       }
       return { ...t, ...extra }
     }
-    R.push(av(a), 'Chiamata QuickSort(A, 1, n).', 1)
+    R.push(sc(a), 'Chiamata QuickSort(A, 1, n).', 1)
     const qs = (p: number, r: number) => {
       if (p > r) return
+      aperte.push(`${p + 1}..${r + 1}`)
       if (p === r) {
         fixed.add(p)
-        R.push(av(a, base(p, r)), `QuickSort(A, ${p + 1}, ${r + 1}) ha un elemento, già al suo posto.`, 2)
+        R.push(sc(a, base(p, r)), `QuickSort(A, ${p + 1}, ${r + 1}) ha un elemento, già al suo posto.`, 2)
+        aperte.pop()
         return
       }
       const x = a[r].v as number
       // posizione finale del pivot
       let cnt = 0
       for (let k = p; k < r; k++) if ((a[k].v as number) <= x) cnt++
-      R.push(av(a, base(p, r, { [r]: 'pivot' }), [{ i: r, label: 'x' }]), `In Partition(A, ${p + 1}, ${r + 1}) il pivot è x = A[${r + 1}] = ${x}.`, 8, { p: p + 1, r: r + 1, x }, {
+      R.push(sc(a, base(p, r, { [r]: 'pivot' }), [{ i: r, label: 'x' }]), `In Partition(A, ${p + 1}, ${r + 1}) il pivot è x = A[${r + 1}] = ${x}.`, 8, { p: p + 1, r: r + 1, x }, {
         type: 'pick',
         target: 'cell',
         prompt: `In quale posizione finirà il pivot ${x} alla fine di Partition? (conta quanti elementi di A[${p + 1}..${r}] sono ≤ ${x})`,
@@ -337,7 +346,7 @@ export const quickSort: Algorithm = {
         const le = (a[j].v as number) <= x
         const t: Record<number, Tone> = { [r]: 'pivot', [j]: 'compare' }
         for (let k = p; k <= i; k++) t[k] = 'frontier'
-        R.push(av(a, base(p, r, t), [{ i: Math.max(i, p - 1), label: i >= p ? 'i' : '' }, { i: j, label: 'j' }].filter((z) => z.label)), `A[${j + 1}] = ${a[j].v} ≤ ${x}? ${le ? 'Sì → va nella parte sinistra.' : 'No → resta a destra.'}`, 11, { i: i + 1, j: j + 1, x })
+        R.push(sc(a, base(p, r, t), [{ i: Math.max(i, p - 1), label: i >= p ? 'i' : '' }, { i: j, label: 'j' }].filter((z) => z.label)), `A[${j + 1}] = ${a[j].v} ≤ ${x}? ${le ? 'Sì → va nella parte sinistra.' : 'No → resta a destra.'}`, 11, { i: i + 1, j: j + 1, x })
         if (le) {
           swap(a, i + 1, j)
           i++
@@ -345,18 +354,19 @@ export const quickSort: Algorithm = {
           for (let k = p; k <= i; k++) t2[k] = 'frontier'
           t2[i] = 'swap'
           if (j !== i) t2[j] = 'swap'
-          R.push(av(a, base(p, r, t2), [{ i, label: 'i' }, { i: j, label: 'j' }]), `Swap(A, ${i + 1}, ${j + 1}) e i diventa ${i + 1}.`, 12, { i: i + 1, j: j + 1, x })
+          R.push(sc(a, base(p, r, t2), [{ i, label: 'i' }, { i: j, label: 'j' }]), `Swap(A, ${i + 1}, ${j + 1}) e i diventa ${i + 1}.`, 12, { i: i + 1, j: j + 1, x })
         }
       }
       swap(a, i + 1, r)
       const q = i + 1
       fixed.add(q)
-      R.push(av(a, base(p, r, { [q]: 'pivot' }), [{ i: q, label: 'q' }]), `Il pivot ${x} va in posizione q = ${q + 1}. A sinistra sono tutti ≤, a destra tutti >.`, 16, { q: q + 1 })
+      R.push(sc(a, base(p, r, { [q]: 'pivot' }), [{ i: q, label: 'q' }]), `Il pivot ${x} va in posizione q = ${q + 1}. A sinistra sono tutti ≤, a destra tutti >.`, 16, { q: q + 1 })
       qs(p, q - 1)
       qs(q + 1, r)
+      aperte.pop()
     }
     qs(0, n - 1)
-    R.push(av(a, sortedTones(0, n - 1)), 'Array ordinato!', 6)
+    R.push(sc(a, sortedTones(0, n - 1)), 'Array ordinato!', 6)
     return R.frames
   },
   costs: [{ op: 'QuickSort', best: 'Θ(n log n)', avg: 'Θ(n log n)', worst: 'Θ(n²)', note: 'non stabile, in place' }],

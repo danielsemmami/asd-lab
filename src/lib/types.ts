@@ -145,13 +145,26 @@ export interface BarsView {
   items: { id: string; label: string; len: number; tone?: Tone }[]
 }
 
+/**
+  Una struttura d'appoggio con dentro i suoi elementi: la coda di una BFS, la pila delle
+  chiamate, la coda di priorità di Dijkstra, gli insiemi di Kruskal. Sta accanto alla scena
+  e resta visibile anche mentre arriva la domanda.
+*/
+export interface DepositoView {
+  kind: 'deposito'
+  title: string
+  forma: 'coda' | 'pila' | 'priorita' | 'insiemi' | 'elenco'
+  items: { id: string; v: string | number; sub?: string; tone?: Tone }[]
+  vuoto?: string
+}
+
 export interface StackView {
   kind: 'stack'
   views: View[]
   row?: boolean
 }
 
-export type View = ArrayView | TreeView | GraphView | MatrixView | HashView | TextView | StackView | PegsView | BarsView | PlotView | FormulaView
+export type View = ArrayView | TreeView | GraphView | MatrixView | HashView | TextView | StackView | PegsView | BarsView | PlotView | FormulaView | DepositoView
 
 export type Ask =
   | { type: 'pick'; target: 'cell' | 'node' | 'slot' | 'matrix'; prompt: string; answer: (string | number)[]; hint?: string }

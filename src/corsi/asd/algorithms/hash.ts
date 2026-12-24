@@ -1,6 +1,6 @@
 import type { Algorithm, Tone, View } from '../../../lib/types'
 import { distinctInts } from '../../../lib/rng'
-import { Rec, nums } from './common'
+import { Rec, deposito, insieme, nums } from './common'
 
 export type Probe = 'linear' | 'quadratic' | 'double' | 'chain'
 
@@ -77,10 +77,21 @@ export const hashTable: Algorithm = {
     const h2txt = `h₂(k) = (k mod ${M - 1}) + 1`
     const formula =
       meth === 'linear' ? `h(k, i) = (k mod ${M} + i) mod ${M}` : meth === 'quadratic' ? `h(k, i) = (k mod ${M} + i²) mod ${M}` : meth === 'double' ? `h(k, i) = (k mod ${M} + i·h₂(k)) mod ${M}, ${h2txt}` : `h(k) = k mod ${M}`
-    const view = (tn: Record<number, Tone> = {}): View => (meth === 'chain' ? { kind: 'hash', slots: new Array(M).fill(null), chains: chains.map((c) => [...c]), tones: tn } : { kind: 'hash', slots: [...T], tones: tn })
+    let restano = ks
+    let provate: number[] = []
+    let chiave: number | null = null
+    const view = (tn: Record<number, Tone> = {}): View =>
+      insieme([
+        meth === 'chain' ? { kind: 'hash', slots: new Array(M).fill(null), chains: chains.map((c) => [...c]), tones: tn } : { kind: 'hash', slots: [...T], tones: tn },
+        ...(meth !== 'chain' && chiave !== null ? [deposito(`Caselle già provate per ${chiave}`, 'elenco', provate, 'nessuna')] : []),
+        deposito('Ancora da inserire', 'elenco', restano, 'nessuna'),
+      ])
     R.push(view(), `Tabella di ${M} slot. ${formula}.`, 1, { m: M })
     let asks = 0
-    for (const k of ks) {
+    for (const [n, k] of ks.entries()) {
+      restano = ks.slice(n + 1)
+      provate = []
+      chiave = k
       if (meth === 'chain') {
         const s = k % M
         const ask = asks < 5
@@ -111,6 +122,7 @@ export const hashTable: Algorithm = {
           break
         }
         tried[j] = 'bad'
+        provate.push(j)
         R.push(view({ ...tried }), `h(${k}, ${i}) = ${j}, ma lì c’è già ${T[j]}. È una collisione.`, 9, { k, i, j })
         if (i === M - 1) R.push(view(tried), 'La tabella è piena, è un overflow.', 11)
       }

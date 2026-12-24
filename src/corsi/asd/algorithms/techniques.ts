@@ -1,6 +1,6 @@
 import type { Algorithm, Cell, Tone, TreeView, View } from '../../../lib/types'
 import { ints } from '../../../lib/rng'
-import { INF, Rec, fmt, nums } from './common'
+import { INF, Rec, fmt, nums, deposito, insieme } from './common'
 
 /* --------------------------------- Hanoi -------------------------------- */
 export const hanoi: Algorithm = {
@@ -625,7 +625,10 @@ export const huffman: Algorithm = {
       const nn: TreeView['nodes'] = {}
       for (const k in nodes) nn[k] = { ...nodes[k], children: [...nodes[k].children], tone: tm[k] }
       const sorted = [...roots].sort((a, b) => Number(nodes[a].label) - Number(nodes[b].label))
-      return { kind: 'tree', nodes: nn, roots: sorted, binary: true, title: 'Foresta nella coda di priorità (ordinata per frequenza)' }
+      return insieme([
+        { kind: 'tree', nodes: nn, roots: sorted, binary: true },
+        deposito('Coda di priorità', 'priorita', sorted.map((x) => (nodes[x].sub ? [nodes[x].label, nodes[x].sub] : nodes[x].label))),
+      ])
     }
     R.push(view(), 'Ogni carattere è un albero con un solo nodo, pesato con la sua frequenza.', 3)
     let asks = 0

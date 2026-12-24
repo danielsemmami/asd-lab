@@ -1,6 +1,6 @@
 import type { Algorithm, Tone, TreeView, View } from '../../../lib/types'
 import { distinctInts } from '../../../lib/rng'
-import { Rec, nums } from './common'
+import { Rec, deposito, insieme, nums, scelte } from './common'
 
 /* ------------------------------ BST di base ------------------------------ */
 export interface BNode {
@@ -150,11 +150,14 @@ export const treeTraversals: Algorithm = {
     const order: number[] = []
     const visited: Record<string, Tone> = {}
     const L = (l: number) => l
+    const Q: BNode[] = kind === 'bfs' && T.root ? [T.root] : []
+    const aperte: BNode[] = [] // chiamate ricorsive non ancora finite
     const view = (cur?: string, extra: Record<string, Tone> = {}): View => ({
       kind: 'stack',
       views: [
-        snapshot(T, { ...visited, ...(cur ? { [cur]: 'active' } : {}), ...extra }),
-        { kind: 'array', title: 'Ordine di visita', key: 'V', cells: order.map((v, i) => ({ id: `o${i}`, v })), showIndex: true },
+        snapshot(T, { ...visited, ...Object.fromEntries(Q.map((q) => [q.id, 'frontier' as Tone])), ...(cur ? { [cur]: 'active' } : {}), ...extra }),
+        kind === 'bfs' ? deposito('Coda Q', 'coda', Q.map((q) => q.key)) : deposito('Chiamate aperte', 'pila', aperte.map((q) => q.key), 'nessuna'),
+        deposito('Visitati finora', 'elenco', order, 'nessuno'),
       ],
     })
     const ask = (node: BNode) => ({ type: 'pick' as const, target: 'node' as const, prompt: `Quale nodo viene visitato adesso? (visita ${order.length + 1})`, answer: [node.id], hint: kind === 'pre' ? 'In pre-ordine viene prima la radice, poi il sottoalbero sinistro, poi il destro.' : kind === 'in' ? 'In in-ordine si va sinistro, radice, destro. In un BST le chiavi escono in ordine crescente.' : kind === 'post' ? 'In post-ordine si va sinistro, destro, e solo alla fine la radice.' : 'La BFS va livello per livello, da sinistra a destra.' })
@@ -167,23 +170,36 @@ export const treeTraversals: Algorithm = {
       R.push(view(n.id), `Visit(${n.key}).`, L(line))
     }
     if (kind === 'bfs') {
-      const Q: BNode[] = T.root ? [T.root] : []
+      let domande = 0
       while (Q.length) {
-        const x = Q.shift()!
-        visit(x, 6)
-        if (x.left) Q.push(x.left)
-        if (x.right) Q.push(x.right)
-        R.push(view(undefined, Object.fromEntries(Q.map((q) => [q.id, 'frontier' as Tone]))), `In coda [${Q.map((q) => q.key).join(', ')}]`, 8)
+        const x = Q[0]
+        R.push(view(), 'Quale nodo tocca ora?', 5, undefined, ask(x))
+        Q.shift()
+        order.push(x.key)
+        visited[x.id] = 'done'
+        R.push(view(x.id), `Dequeue restituisce ${x.key}, poi Visit(${x.key}).`, 6)
+        const figli = [x.left, x.right].filter((c): c is BNode => !!c)
+        const prima = Q.map((q) => q.key)
+        const dopo = [...prima, ...figli.map((c) => c.key)]
+        if (figli.length && dopo.length > 1 && domande++ < 3) {
+          const q = (a: number[]) => `[${a.join(', ')}]`
+          const o = scelte(q(dopo), [q([...figli.map((c) => c.key), ...prima]), q([x.key, ...dopo]), q([...prima, ...figli.map((c) => c.key).reverse()]), q([...dopo].reverse())], x.key)
+          R.push(view(x.id), `Ora tocca ai figli di ${x.key}.`, 7, undefined, { type: 'choice', prompt: `Che cosa c’è in coda dopo aver inserito i figli di ${x.key}?`, ...o, hint: 'Si entra in fondo. Prima il figlio sinistro, poi il destro.' })
+        }
+        Q.push(...figli)
+        R.push(view(), figli.length ? `Enqueue di ${figli.map((c) => c.key).join(' e ')}.` : `${x.key} è una foglia, non entra nessuno.`, 8)
       }
     } else {
       const go = (t: BNode | null) => {
         if (!t) return
+        aperte.push(t)
         if (kind === 'pre') visit(t, 3)
         if (kind !== 'pre') R.push(view(t.id), `Entro in ${t.key} e vado prima nel sottoalbero sinistro.`, L(3))
         go(t.left)
         if (kind === 'in') visit(t, 4)
         go(t.right)
         if (kind === 'post') visit(t, 5)
+        aperte.pop()
       }
       go(T.root)
     }
@@ -237,8 +253,11 @@ export const bstInsert: Algorithm = {
     const T = new BST()
     const R = new Rec()
     const ks = nums(keys, [5, 3, 8])
-    R.push(snapshot(T), 'Albero vuoto.', 1)
+    let restano = ks
+    const sc = (tm: Record<string, Tone> = {}) => insieme([snapshot(T, tm), deposito('Ancora da inserire', 'elenco', restano, 'nessuna')])
+    R.push(sc(), 'Albero vuoto.', 1)
     ks.forEach((k, idx) => {
+      restano = ks.slice(idx + 1)
       // dove andrà
       let prev: BNode | null = null
       let cur = T.root
@@ -249,17 +268,17 @@ export const bstInsert: Algorithm = {
         cur = k < cur.key ? cur.left : cur.right
       }
       if (prev && idx < 8) {
-        R.push(snapshot(T), `Inseriamo ${k}.`, 2, { k }, { type: 'pick', target: 'node', prompt: `Di quale nodo diventerà figlio ${k}?`, answer: [prev.id], hint: 'Parti dalla radice. Se k < chiave vai a sinistra, altrimenti a destra, finché trovi un posto libero.' })
+        R.push(sc(), `Inseriamo ${k}.`, 2, { k }, { type: 'pick', target: 'node', prompt: `Di quale nodo diventerà figlio ${k}?`, answer: [prev.id], hint: 'Parti dalla radice. Se k < chiave vai a sinistra, altrimenti a destra, finché trovi un posto libero.' })
       }
       const tm: Record<string, Tone> = {}
       cur = T.root
       while (cur) {
         tm[cur.id] = 'compare'
-        R.push(snapshot(T, { ...tm, [cur.id]: 'active' }), `${k} ${k < cur.key ? '<' : '≥'} ${cur.key}, vado a ${k < cur.key ? 'sinistra' : 'destra'}.`, k < cur.key ? 5 : 6, { k, curr: cur.key })
+        R.push(sc({ ...tm, [cur.id]: 'active' }), `${k} ${k < cur.key ? '<' : '≥'} ${cur.key}, vado a ${k < cur.key ? 'sinistra' : 'destra'}.`, k < cur.key ? 5 : 6, { k, curr: cur.key })
         cur = k < cur.key ? cur.left : cur.right
       }
       const node = T.insert(k)
-      R.push(snapshot(T, { ...tm, [node.id]: 'done' }), prev ? `${k} diventa figlio ${k < prev.key ? 'sinistro' : 'destro'} di ${prev.key}.` : `${k} diventa la radice.`, prev ? (k < prev.key ? 11 : 12) : 9, { k })
+      R.push(sc({ ...tm, [node.id]: 'done' }), prev ? `${k} diventa figlio ${k < prev.key ? 'sinistro' : 'destro'} di ${prev.key}.` : `${k} diventa la radice.`, prev ? (k < prev.key ? 11 : 12) : 9, { k })
     })
     R.push(snapshot(T), `Finito. L’albero è alto ${recomputeHeights(T.root)}.`, 13)
     return R.frames
@@ -411,23 +430,27 @@ export const bstDelete: Algorithm = {
     nums(keys, [5, 3, 8]).forEach((x) => T.insert(x))
     const R = new Rec()
     const dels = nums(k, [])
-    R.push(snapshot(T), `Ecco l’albero di partenza. Cancelleremo ${dels.join(', ')}.`, 1)
-    for (const key of dels) {
+    let restano = dels
+    const sc = (tm: Record<string, Tone> = {}) => insieme([snapshot(T, tm), deposito('Ancora da cancellare', 'elenco', restano, 'nessuna')])
+    R.push(sc(), `Ecco l’albero di partenza. Cancelleremo ${dels.join(', ')}.`, 1)
+    for (const [n, key] of dels.entries()) {
+      restano = dels.slice(n + 1)
       const v = T.search(key)
       if (!v) {
-        R.push(snapshot(T), `${key} non è nell’albero, non c’è niente da fare.`, 3)
+        R.push(sc(), `${key} non è nell’albero, non c’è niente da fare.`, 3)
         continue
       }
       const nChildren = (v.left ? 1 : 0) + (v.right ? 1 : 0)
-      R.push(snapshot(T, { [v.id]: 'active' }), `Con delete(${key}) ho trovato il nodo.`, 2, { k: key }, { type: 'choice', prompt: `Quale caso di cancellazione si applica a ${key}?`, options: ['Foglia (0 figli)', 'Un solo figlio', 'Due figli'], answer: nChildren, hint: 'Conta i figli del nodo.' })
+      R.push(sc({ [v.id]: 'active' }), `Con delete(${key}) ho trovato il nodo.`, 2, { k: key }, { type: 'choice', prompt: `Quale caso di cancellazione si applica a ${key}?`, options: ['Foglia (0 figli)', 'Un solo figlio', 'Due figli'], answer: nChildren, hint: 'Conta i figli del nodo.' })
       let target = v
       if (v.left && v.right) {
         const u = predecessor(v)!
-        R.push(snapshot(T, { [v.id]: 'active', [u.id]: 'compare' }), `Ha due figli. Il predecessore è ${u.key}, il massimo del sottoalbero sinistro.`, 5, { k: key, u: u.key })
+        R.push(sc({ [v.id]: 'active' }), 'Ha due figli, quindi serve il predecessore.', 5, { k: key }, { type: 'pick', target: 'node', prompt: `Con quale nodo si scambia ${key}?`, answer: [u.id], hint: 'Il predecessore è il massimo del sottoalbero sinistro. Un passo a sinistra, poi sempre a destra.' })
+        R.push(sc({ [v.id]: 'active', [u.id]: 'compare' }), `Ha due figli. Il predecessore è ${u.key}, il massimo del sottoalbero sinistro.`, 5, { k: key, u: u.key })
         const tmp = v.key
         v.key = u.key
         u.key = tmp
-        R.push(snapshot(T, { [v.id]: 'swap', [u.id]: 'swap' }), `Scambio le chiavi. Ora ${tmp} si trova dove c'era ${v.key}, che ha al massimo un figlio.`, 6)
+        R.push(sc({ [v.id]: 'swap', [u.id]: 'swap' }), `Scambio le chiavi. Ora ${tmp} si trova dove c'era ${v.key}, che ha al massimo un figlio.`, 6)
         target = u
       }
       const p = target.parent
@@ -436,7 +459,7 @@ export const bstDelete: Algorithm = {
       if (!p) T.root = c
       else if (p.left === target) p.left = c
       else p.right = c
-      R.push(snapshot(T, c ? { [c.id]: 'done' } : {}), c ? `Con disconnect il figlio ${c.key} prende il posto del nodo rimosso.` : `Era una foglia, con disconnect la stacco.`, 9)
+      R.push(sc(c ? { [c.id]: 'done' } : {}), c ? `Con disconnect il figlio ${c.key} prende il posto del nodo rimosso.` : `Era una foglia, con disconnect la stacco.`, 9)
     }
     R.push(snapshot(T), `Finito. In pre-ordine l’albero è ${preorderKeys(T.root).join(', ')}.`, 11)
     return R.frames
@@ -592,9 +615,12 @@ export const avlTree: Algorithm = {
   run({ keys, del }) {
     const T = new BST()
     const R = new Rec()
-    const snap = (tm: Record<string, Tone> = {}) => snapshot(T, tm, { badges: 'bf' })
+    let restano: (number | string)[] = nums(keys, [3, 2, 1])
+    let cosa = 'Ancora da inserire'
+    const snap = (tm: Record<string, Tone> = {}) => insieme([snapshot(T, tm, { badges: 'bf' }), deposito(cosa, 'elenco', restano, 'nessuna')])
     R.push(snap(), 'Il numero piccolo su ogni nodo è il fattore di bilanciamento β = h(sx) − h(dx).', 1)
-    for (const k of nums(keys, [3, 2, 1])) {
+    for (const [n, k] of nums(keys, [3, 2, 1]).entries()) {
+      restano = nums(keys, [3, 2, 1]).slice(n + 1)
       const v = T.insert(k)
       let p = v.parent
       while (p && Math.abs(bf(p)) < 2) {
@@ -623,7 +649,9 @@ export const avlTree: Algorithm = {
       recomputeHeights(T.root)
       R.push(snap(), `Ora è bilanciato, con altezza ${T.root!.height}.`, 9)
     }
-    for (const k of nums(del, [])) {
+    for (const [n, k] of nums(del, []).entries()) {
+      cosa = 'Ancora da cancellare'
+      restano = nums(del, []).slice(n + 1)
       if (!T.search(k)) continue
       R.push(snap({ [T.search(k)!.id]: 'active' }), `Cancello ${k} come in un BST, poi risalgo bilanciando. Possono servire più rotazioni.`, 1, { k })
       avlDelete(T, k, (kind, data) => {

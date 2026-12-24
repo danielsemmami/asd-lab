@@ -1,6 +1,6 @@
 import type { Algorithm, Tone, TreeView } from '../../../lib/types'
 import type { Rng } from '../../../lib/types'
-import { Rec } from './common'
+import { Rec, deposito, insieme } from './common'
 
 export type UFKind = 'qf' | 'qfw' | 'qu' | 'qur'
 export type UFOp = { t: 'u'; a: number; b: number } | { t: 'f'; a: number }
@@ -128,21 +128,24 @@ export const unionFind: Algorithm = {
     const u = new UF(N, kind as UFKind)
     const R = new Rec()
     const list = parseOps(ops).filter((o) => o.a <= N && (o.t === 'f' || o.b <= N))
-    R.push(ufView(u), `${names[kind as UFKind]}, con makeSet(1..${N}). Le radici sono i rappresentanti.`, 1)
+    let restano = list
+    const sc = (tn: Record<number, Tone> = {}) => insieme([ufView(u, tn), deposito('Operazioni che restano', 'elenco', restano.map((o) => opsToString([o])), 'nessuna')])
+    R.push(sc(), `${names[kind as UFKind]}, con makeSet(1..${N}). Le radici sono i rappresentanti.`, 1)
     let asks = 0
-    for (const o of list) {
+    for (const [n, o] of list.entries()) {
+      restano = list.slice(n + 1)
       if (o.t === 'f') {
         const { root, path } = u.find(o.a)
         const tn: Record<number, Tone> = {}
         path.forEach((x) => (tn[x] = 'compare'))
-        R.push(ufView(u, { [o.a]: 'active' }), `find(${o.a})`, 2, {}, asks++ < 6 ? { type: 'pick', target: 'node', prompt: `Chi è il rappresentante dell'insieme di ${o.a}?`, answer: kind === 'qf' || kind === 'qfw' ? [`s${root}`] : [`e${root}`], hint: 'Risali fino alla radice.' } : undefined)
-        R.push(ufView(u, { ...tn, [root]: 'done', [-root]: 'done' }), `find(${o.a}) = ${root}${kind === 'qu' || kind === 'qur' ? ` (${path.length - 1} salti)` : ''}.`, 2)
+        R.push(sc({ [o.a]: 'active' }), `find(${o.a})`, 2, {}, asks++ < 6 ? { type: 'pick', target: 'node', prompt: `Chi è il rappresentante dell'insieme di ${o.a}?`, answer: kind === 'qf' || kind === 'qfw' ? [`s${root}`] : [`e${root}`], hint: 'Risali fino alla radice.' } : undefined)
+        R.push(sc({ ...tn, [root]: 'done', [-root]: 'done' }), `find(${o.a}) = ${root}${kind === 'qu' || kind === 'qur' ? ` (${path.length - 1} salti)` : ''}.`, 2)
         continue
       }
       const A = u.find(o.a).root
       const B = u.find(o.b).root
       if (A === B) {
-        R.push(ufView(u, { [o.a]: 'compare', [o.b]: 'compare' }), `Per union(${o.a},${o.b}) non c’è niente da fare, sono già nello stesso insieme, quello di ${A}.`, 3)
+        R.push(sc({ [o.a]: 'compare', [o.b]: 'compare' }), `Per union(${o.a},${o.b}) non c’è niente da fare, sono già nello stesso insieme, quello di ${A}.`, 3)
         continue
       }
       // previsione nuova radice
@@ -151,9 +154,9 @@ export const unionFind: Algorithm = {
       sim.rank = [...u.rank]
       sim.size = [...u.size]
       const res = sim.union(A, B)
-      R.push(ufView(u, { [A]: 'active', [B]: 'active', [-A]: 'active', [-B]: 'active' }), `union(${o.a},${o.b}) = union(find(${o.a}), find(${o.b})) = union(${A}, ${B}).`, 3, { A, B }, asks++ < 6 ? { type: 'pick', target: 'node', prompt: `Quale sarà il rappresentante dopo union(${A}, ${B})?`, answer: kind === 'qf' || kind === 'qfw' ? [`s${res.root}`] : [`e${res.root}`], hint: kind === 'qfw' ? 'Resta la radice dell’insieme con più elementi. A parità resta la prima.' : kind === 'qur' ? 'Resta la radice con rango maggiore. A parità resta la prima.' : 'Per convenzione resta il rappresentante del primo insieme.' } : undefined)
+      R.push(sc({ [A]: 'active', [B]: 'active', [-A]: 'active', [-B]: 'active' }), `union(${o.a},${o.b}) = union(find(${o.a}), find(${o.b})) = union(${A}, ${B}).`, 3, { A, B }, asks++ < 6 ? { type: 'pick', target: 'node', prompt: `Quale sarà il rappresentante dopo union(${A}, ${B})?`, answer: kind === 'qf' || kind === 'qfw' ? [`s${res.root}`] : [`e${res.root}`], hint: kind === 'qfw' ? 'Resta la radice dell’insieme con più elementi. A parità resta la prima.' : kind === 'qur' ? 'Resta la radice con rango maggiore. A parità resta la prima.' : 'Per convenzione resta il rappresentante del primo insieme.' } : undefined)
       const r = u.union(A, B)
-      R.push(ufView(u, { [r.root]: 'done', [-r.root]: 'done' }), `Il nuovo rappresentante è ${r.root}. ${r.changed === 1 ? 'È cambiato un puntatore' : `Sono cambiati ${r.changed} puntatori`}.`, 4)
+      R.push(sc({ [r.root]: 'done', [-r.root]: 'done' }), `Il nuovo rappresentante è ${r.root}. ${r.changed === 1 ? 'È cambiato un puntatore' : `Sono cambiati ${r.changed} puntatori`}.`, 4)
     }
     R.push(ufView(u), 'Fine delle operazioni.', 5)
     return R.frames
