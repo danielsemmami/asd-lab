@@ -55,7 +55,7 @@ export default function Formulario() {
             <h2 id={`f${g.ch}`} className="font-display text-[clamp(22px,3.4vw,30px)] font-semibold">
               <span className="tabular-nums" style={{ color: chInk(g.ch) }}>{g.ch}</span> {chapters[g.ch - 1].title}
             </h2>
-            <Link to={`/studia/${g.ch}`} className="link non-stampare text-[15.5px]">Apri la lezione</Link>
+            <Link to={`/studia/${g.ch}`} className="link tocco non-stampare inline-flex items-center text-[15.5px]">Apri la lezione</Link>
           </div>
           <dl className="mt-1 grid gap-x-10 md:grid-cols-2">
             {g.voci.map((v) => {

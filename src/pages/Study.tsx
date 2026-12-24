@@ -5,17 +5,19 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ChapterCover } from '../components/DalCorso'
 import { inline } from '../components/Md'
 import { LinkDa } from '../components/Ritorna'
+import { NonTrovata } from '../components/NonTrovata'
 import { corso } from '../corsi/attivo'
 import { readingMinutes } from '../lesson/tipi'
 import { BlockView } from '../lesson/Blocks'
 import { chInk, chVars, medio } from '../lib/palette'
 import { readKey, useProgress } from '../lib/progress'
+import { useDa } from '../lib/ritorno'
 
 export default function Study() {
   const { n } = useParams()
   const num = Number(n)
   const lesson = corso.lessons[num]
-  if (!lesson) return <div className="paper p-6">Lezione non trovata.</div>
+  if (!lesson) return <NonTrovata />
   return <LessonView key={num} num={num} />
 }
 
@@ -90,6 +92,7 @@ function LessonView({ num }: { num: number }) {
   const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 40 })
   const next = corso.chapters[num]
   const doneCount = read.filter(Boolean).length
+  const { da, torna } = useDa()
 
   const Index = (
     <ol className="flex flex-col">
@@ -109,14 +112,21 @@ function LessonView({ num }: { num: number }) {
   return (
     <div style={chVars(num)}>
       {/* segnalibro del telefono: resta sotto la testata */}
-      <div className="sticky top-[57px] z-20 -mx-4 mb-4 border-b border-line bg-white sm:-mx-6 lg:hidden">
-        <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] font-semibold sm:px-6">
+      <div className="sticky top-[calc(55px+max(0.625rem,env(safe-area-inset-top)))] z-20 -mx-4 mb-4 border-b border-line bg-white sm:-mx-6 lg:top-0 lg:-mx-10 lg:-mt-8 lg:px-6 xl:hidden">
+        <div className="flex items-stretch">
+        {da && (
+          <button type="button" onClick={torna} className="m-1 mr-0 flex shrink-0 items-center gap-1.5 rounded-lg bg-pine px-3 text-[15px] font-semibold text-white">
+            <ArrowLeft size={17} aria-hidden /> <span className="max-[430px]:sr-only">Torna {da.nome}</span><span className="min-[431px]:hidden" aria-hidden>Torna</span>
+          </button>
+        )}
+        <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 px-4 py-2.5 text-left text-[15px] font-semibold sm:px-6">
           <span className="min-w-0 flex-1 truncate">{inline(lesson.sections[cur].title, '', false)}</span>
           <span className="shrink-0 text-ink-soft">
             {cur + 1} di {lesson.sections.length}
           </span>
           <ChevronDown size={18} className={`shrink-0 transition ${open ? 'rotate-180' : ''}`} />
         </button>
+        </div>
         <motion.div className="h-1.5 origin-left" style={{ scaleX: bar, background: 'var(--accent)' }} />
         <AnimatePresence>
           {open && (
@@ -127,7 +137,7 @@ function LessonView({ num }: { num: number }) {
         </AnimatePresence>
       </div>
 
-      <Link to={`/capitolo/${num}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink-soft hover:text-ink">
+      <Link to={`/capitolo/${num}`} className="tocco inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink-soft hover:text-ink">
         <ArrowLeft size={17} /> {ch.short}, pagina del capitolo
       </Link>
 
@@ -146,10 +156,10 @@ function LessonView({ num }: { num: number }) {
         </div>
       </header>
 
-      <div className="mt-4 grid grid-cols-1 gap-x-12 lg:grid-cols-[minmax(0,46rem)_minmax(190px,250px)] lg:justify-between">
+      <div className="mt-4 grid grid-cols-1 gap-x-12 xl:grid-cols-[minmax(0,46rem)_minmax(190px,250px)] xl:justify-between">
         <article className="min-w-0">
           {lesson.sections.map((s, i) => (
-            <section key={i} ref={(el) => (refs.current[i] = el)} className="scroll-mt-32 pt-10 lg:scroll-mt-6">
+            <section key={i} ref={(el) => (refs.current[i] = el)} className="scroll-mt-32 pt-10 xl:scroll-mt-6">
               <h2 className="font-display text-[clamp(26px,3.6vw,38px)] font-semibold leading-[1.12]">
                 {inline(s.title, '', false)}
               </h2>
@@ -198,7 +208,7 @@ function LessonView({ num }: { num: number }) {
           )}
         </article>
 
-        <aside className="hidden lg:block" aria-label="Sezioni della lezione">
+        <aside className="hidden xl:block" aria-label="Sezioni della lezione">
           <div className="sticky top-6 pt-10">
             <div className="mb-3 h-2 overflow-hidden rounded-full bg-paper-deep">
               <motion.div className="h-full origin-left rounded-full" style={{ scaleX: bar, background: 'var(--accent)' }} />

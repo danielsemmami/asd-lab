@@ -96,8 +96,8 @@ export function RottaViva({ children }: { children: ReactNode }) {
         <Punto x={qui[0]} y={qui[1]} r={8} colore={ferma && k >= ultima ? 'var(--color-yellow)' : 'var(--color-segno)'} bordo={ferma && k >= ultima ? 'var(--color-ink)' : '#fff'} />
         <Maniglia x={da[0]} y={da[1]} nome="Punto di partenza della discesa" su={(x, y) => setDa([x, y])} passo={0.1} />
       </Piano>
-      <div className="border-ink bg-white p-1.5 max-lg:border-t-[1.5px] lg:absolute lg:bottom-6 lg:left-8 lg:w-[430px] lg:border-2">
-        <div className="border border-ink/35 p-4 sm:p-5">
+      <div className="border-ink bg-white max-lg:border-t-[1.5px] lg:absolute lg:bottom-6 lg:left-8 lg:w-[430px] lg:border-2 lg:p-1.5">
+        <div className="border-ink/35 px-4 py-5 sm:px-6 lg:border lg:p-5">
           {children}
           <div className="mt-5 border-t border-line pt-3.5">
             <div className="flex items-center gap-3">

@@ -27,7 +27,7 @@ export function Missions({ className = '' }: { className?: string }) {
             {done ? (
               <span className={`min-w-0 flex-1 text-[15px] font-medium leading-snug ${claimed ? 'text-lead' : ''}`}>{m.text}</span>
             ) : (
-              <Link to={m.to} className="min-w-0 flex-1 text-[15px] font-medium leading-snug underline decoration-rule decoration-2 underline-offset-4 hover:decoration-pink">
+              <Link to={m.to} className="tocco-largo min-w-0 flex-1 text-[15px] font-medium leading-snug underline decoration-rule decoration-2 underline-offset-4 hover:decoration-pink">
                 {m.text}
               </Link>
             )}

@@ -12,9 +12,11 @@ export function LinkDa({ nome, qui, ...altro }: ComponentProps<typeof Link> & { 
 /** Il tasto per tornare, sempre in vista in cima alla pagina di arrivo. */
 export function Ritorna() {
   const { da, torna } = useDa()
+  const { pathname } = useLocation()
   if (!da) return null
+  // nelle lezioni, finché l'indice sta in una barra, il tasto è lì dentro
   return (
-    <div className="senza-stampa sticky top-[calc(66px+env(safe-area-inset-top))] z-20 mb-4 lg:top-3">
+    <div className={`${pathname.startsWith('/studia/') ? 'max-xl:hidden ' : ''}senza-stampa sticky top-[calc(66px+env(safe-area-inset-top))] z-20 mb-4 lg:top-3`}>
       <button type="button" onClick={torna} className="btn btn-ink sopra !py-2.5">
         <ArrowLeft size={18} aria-hidden /> Torna {da.nome}
       </button>

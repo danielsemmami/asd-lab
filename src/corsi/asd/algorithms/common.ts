@@ -36,6 +36,12 @@ export function nums(x: any, fallback: number[]): number[] {
   return fallback
 }
 
+/** Come `nums`, per gli algoritmi che senza dati non hanno niente da fare: un campo vuoto torna all'esempio. */
+export function dati(x: any, esempio: number[], va: (n: number) => boolean = () => true): number[] {
+  const v = nums(x, esempio).filter(va)
+  return v.length ? v : esempio
+}
+
 /** Una struttura d'appoggio da tenere accanto alla scena. Ogni elemento può avere un secondo valore, per esempio la priorità. */
 export function deposito(title: string, forma: DepositoView['forma'], cose: (string | number | [string | number, string])[], vuoto?: string): DepositoView {
   const visti = new Map<string, number>()

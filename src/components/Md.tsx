@@ -14,7 +14,7 @@ const inChiaro = () => corso?.testi !== 'dollari'
 export function inline(s: string, keyBase = '', auto = inChiaro()): ReactNode[] {
   const out: ReactNode[] = []
   // il corsivo *così* vale solo nei testi scritti con $…$: altrove l'asterisco è una nota
-  const re = auto ? /(\*\*[^*]+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~)/g : /(\*\*(?:[^*$]|\$[^$]+\$)+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~|\*[^*\s][^*]*\*)/g
+  const re = auto ? /(\*\*[^*]+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~)/g : /(\*\*(?:[^*$]|\$[^$]+\$)+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~|\*(?:[^*\s$]|\$[^$]+\$)(?:[^*$]|\$[^$]+\$)*\*)/g
   let last = 0
   let m: RegExpExecArray | null
   let k = 0
@@ -27,7 +27,7 @@ export function inline(s: string, keyBase = '', auto = inChiaro()): ReactNode[] 
     const t = m[0]
     const body = t.slice(1, -1)
     if (t.startsWith('**')) out.push(<strong key={keyBase + k++} className={/[.:]$/.test(t.slice(0, -2)) ? 'capo' : undefined}>{inline(t.slice(2, -2), keyBase + k, auto)}</strong>)
-    else if (t[0] === '*') out.push(<em key={keyBase + k++}>{body}</em>)
+    else if (t[0] === '*') out.push(<em key={keyBase + k++}>{inline(body, keyBase + k, auto)}</em>)
     else if (t[0] === '$') out.push(<M key={keyBase + k++}>{body}</M>)
     else if (t[0] === '`' && looksMath(body)) out.push(<M key={keyBase + k++}>{uniToTex(body)}</M>)
     else out.push(<code key={keyBase + k++}>{body}</code>)

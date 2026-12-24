@@ -25,7 +25,7 @@ export function SchedaAlgo({ a }: { a: Algorithm }) {
         <Anteprima algo={a} corre={sopra} />
       </span>
       <span className="flex flex-1 items-start justify-between gap-1.5 px-1.5 pb-1.5 pt-2.5 sm:px-2">
-        <span className="line-clamp-2 font-display text-[15.5px] font-semibold leading-tight sm:text-[19px]">{a.name.replace(/\s*\((?!BFS|DFS).*\)/, '')}</span>
+        <span className="line-clamp-3 font-display text-[15.5px] font-semibold leading-tight sm:text-[17px] lg:text-[19px]">{a.name.replace(/\s*\((?!BFS|DFS).*\)/, '')}</span>
         {provato && (
           <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-pine text-white">
             <Check size={13} strokeWidth={4} aria-label="già provato" />

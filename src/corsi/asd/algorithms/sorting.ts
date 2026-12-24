@@ -1,6 +1,6 @@
 import type { Algorithm, ArrayView, Cell, Tone } from '../../../lib/types'
 import { distinctInts, ints } from '../../../lib/rng'
-import { Rec, cellsClone, nums, toCells, deposito, insieme } from './common'
+import { Rec, cellsClone, toCells, deposito, insieme, dati } from './common'
 
 const arrField = { key: 'A', label: 'Array A (valori separati da virgola)', type: 'numbers' as const, maxLen: 14 }
 
@@ -48,7 +48,7 @@ export const selectionSort: Algorithm = {
   defaults: { A: [29, 10, 14, 37, 13, 5, 22] },
   random: (r) => ({ A: ints(r, r.int(6, 9), 1, 50) }),
   run({ A }) {
-    const a = toCells(nums(A, [5, 3, 1]))
+    const a = toCells(dati(A, [5, 3, 1]))
     const n = a.length
     const R = new Rec()
     R.push(av(a), 'Array iniziale. La parte ordinata crescerà da sinistra.', 1)
@@ -116,7 +116,7 @@ export const insertionSort: Algorithm = {
   defaults: { A: [31, 41, 59, 26, 41, 58, 12] },
   random: (r) => ({ A: ints(r, r.int(6, 9), 1, 50) }),
   run({ A }) {
-    const a = toCells(nums(A, [5, 3, 1]))
+    const a = toCells(dati(A, [5, 3, 1]))
     const n = a.length
     const R = new Rec()
     const sortedPart = (k: number, extra: Record<number, Tone> = {}) => {
@@ -196,7 +196,7 @@ export const mergeSort: Algorithm = {
   defaults: { A: [38, 27, 43, 3, 9, 82, 10, 15] },
   random: (r) => ({ A: ints(r, r.int(6, 9), 1, 60) }),
   run({ A }) {
-    const a = toCells(nums(A, [5, 3, 1]))
+    const a = toCells(dati(A, [5, 3, 1]))
     const n = a.length
     const R = new Rec()
     let asks = 0
@@ -306,7 +306,7 @@ export const quickSort: Algorithm = {
   defaults: { A: [2, 8, 7, 1, 3, 5, 6, 4] },
   random: (r) => ({ A: ints(r, r.int(6, 9), 1, 50) }),
   run({ A }) {
-    const a = toCells(nums(A, [5, 3, 1]))
+    const a = toCells(dati(A, [5, 3, 1]))
     const n = a.length
     const R = new Rec()
     const fixed = new Set<number>()
@@ -416,7 +416,7 @@ export const countingSort: Algorithm = {
     return { A: ints(r, r.int(7, 10), a, a + r.int(4, 7)) }
   },
   run({ A }) {
-    const vals = nums(A, [3, 1, 2]).map((x) => Math.round(x))
+    const vals = dati(A, [3, 1, 2]).map((x) => Math.round(x))
     const n = vals.length
     const lo = Math.min(...vals)
     const hi = Math.max(...vals)
@@ -503,7 +503,7 @@ export const radixSort: Algorithm = {
   defaults: { A: [329, 457, 657, 839, 436, 720, 355] },
   random: (r) => ({ A: distinctInts(r, r.int(6, 8), 10, 999) }),
   run({ A }) {
-    const vals = nums(A, [329, 457]).map((x) => Math.abs(Math.round(x)))
+    const vals = dati(A, [329, 457]).map((x) => Math.abs(Math.round(x)))
     const d = Math.max(...vals.map((v) => String(v).length))
     let a = toCells(vals)
     const R = new Rec()
@@ -575,7 +575,7 @@ export const binarySearch: Algorithm = {
     return { A, x: r.next() < 0.8 ? r.pick(A) : r.int(1, 99) }
   },
   run({ A, x }) {
-    const vals = nums(A, [1, 2, 3]).slice().sort((p, q) => p - q)
+    const vals = dati(A, [1, 2, 3]).slice().sort((p, q) => p - q)
     const target = Number(x)
     const a = toCells(vals)
     const R = new Rec()

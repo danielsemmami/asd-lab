@@ -8,6 +8,7 @@ import { algosDi, corso, dopoDi, gensDi, primaDi } from '../corsi/attivo'
 import { chInk, chInk2, chOnInk, chVars, medio } from '../lib/palette'
 import { chapterMastery } from '../lib/mastery'
 import { mastery, readKey, useProgress } from '../lib/progress'
+import { NonTrovata } from '../components/NonTrovata'
 import { LinkDa } from '../components/Ritorna'
 import { DaCompito } from '../scritto/Foglio'
 
@@ -29,7 +30,7 @@ export default function ChapterPage() {
   const num = Number(n)
   const ch = corso.chapters.find((c) => c.n === num)
   const { p } = useProgress()
-  if (!ch) return <div className="paper p-6">Capitolo non trovato.</div>
+  if (!ch) return <NonTrovata />
   const algos = algosDi(num)
   const gens = gensDi(num)
   const prev = corso.chapters.find((c) => c.n === num - 1)

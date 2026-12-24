@@ -1,6 +1,6 @@
 import type { Algorithm, Cell, Tone, TreeView, View } from '../../../lib/types'
 import { ints } from '../../../lib/rng'
-import { Rec, cellsClone, nums, toCells } from './common'
+import { Rec, cellsClone, toCells, dati } from './common'
 
 // Albero da array heap (1-based nel testo, 0-based qui). d = arietà.
 export function heapTree(a: Cell[], size: number, d = 2, tm: Record<number, Tone> = {}, title?: string): TreeView {
@@ -53,7 +53,7 @@ export const heapify: Algorithm = {
   defaults: { A: [4, 1, 3, 2, 16, 9, 10, 14, 8, 7] },
   random: (r) => ({ A: ints(r, r.int(7, 12), 1, 50) }),
   run({ A }) {
-    const a = toCells(nums(A, [3, 1, 2]))
+    const a = toCells(dati(A, [3, 1, 2]))
     const n = a.length
     const R = new Rec()
     let asks = 0
@@ -131,7 +131,7 @@ export const heapSort: Algorithm = {
   defaults: { A: [16, 14, 10, 8, 7, 9, 3, 2, 4, 1] },
   random: (r) => ({ A: ints(r, r.int(6, 10), 1, 50) }),
   run({ A }) {
-    const a = toCells(nums(A, [3, 1, 2]))
+    const a = toCells(dati(A, [3, 1, 2]))
     const n = a.length
     const R = new Rec()
     const fix = (c: number, i: number, quiet = false) => {
@@ -225,7 +225,7 @@ export const dHeap: Algorithm = {
     let asks = 0
     const parent = (i: number) => Math.floor((i - 1) / D)
     R.push(heapView(a, 0, {}, D), `Il ${D}-heap è vuoto. Con indici da 1, il padre di i è ⌈(i−1)/d⌉ e i suoi figli vanno da d(i−1)+2 a di+1.`, 1)
-    for (const k of nums(keys, [3, 1])) {
+    for (const k of dati(keys, [3, 1])) {
       a.push({ id: `h${id++}`, v: k })
       let i = a.length - 1
       let final = i

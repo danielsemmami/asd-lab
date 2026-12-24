@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { NonTrovata } from '../components/NonTrovata'
 import { Caricamento } from '../components/Attesa'
 import { BackLink } from '../components/GameKit'
 import { corso } from '../corsi/attivo'
@@ -124,5 +125,6 @@ function Partita({ id }: { id: string }) {
 
 export default function Sfide() {
   const { id } = useParams()
+  if (id && !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) return <NonTrovata />
   return id ? <Partita key={id} id={id} /> : <Bacheca />
 }

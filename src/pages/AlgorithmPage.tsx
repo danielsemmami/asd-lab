@@ -3,6 +3,7 @@ import { BookOpen, Dices, Dumbbell, Eye, Hand, Play, Puzzle, Star } from 'lucide
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Md } from '../components/Md'
+import { NonTrovata } from '../components/NonTrovata'
 import { LinkDa } from '../components/Ritorna'
 import { T } from '../components/Tex'
 import { Pick, Slide } from '../lesson/kit'
@@ -184,7 +185,7 @@ export default function AlgorithmPage() {
   }, [algo, input])
   const pseudo = algo ? (typeof algo.pseudo === 'function' ? algo.pseudo(input) : algo.pseudo) : []
 
-  if (!algo) return <div className="paper p-6">Questa pagina non c’è. <Link className="font-semibold text-pink-deep underline" to="/">Torna alla home</Link></div>
+  if (!algo) return <NonTrovata />
   const ch = capitolo(algo.chapter)
   const related = corso.generators.filter((g) => g.algo === algo.id)
   const asks = frames.filter((f) => f.ask).length

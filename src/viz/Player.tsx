@@ -311,12 +311,12 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
                       </motion.span>
                     )}
                     {pendingAsk?.hint && !showHint && (
-                      <button onClick={() => setShowHint(true)} className="inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-wavy decoration-pink underline-offset-4 hover:text-ink">
+                      <button onClick={() => setShowHint(true)} className="tocco inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-wavy decoration-pink underline-offset-4 hover:text-ink">
                         <Lightbulb size={14} /> Suggerimento
                       </button>
                     )}
                     {pendingAsk && (
-                      <button onClick={reveal} className="inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-dotted underline-offset-4 hover:text-red">
+                      <button onClick={reveal} className="tocco inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-dotted underline-offset-4 hover:text-red">
                         <Eye size={14} /> Mostra la risposta
                       </button>
                     )}

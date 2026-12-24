@@ -18,6 +18,8 @@ interface Ctx {
   sopra: HTMLDivElement | null
   largo: number
   alto: number
+  liberi: SVGGElement | null // qui si disegna senza essere tagliati dal bordo
+  dentro: (px: number, py: number) => boolean
 }
 const C = createContext<Ctx>(null!)
 export const usePiano = () => useContext(C)
@@ -84,6 +86,7 @@ interface PianoProps {
 export function Piano({ x: x0, y: y0, forma = 0.6, max = 420, min = 220, etX, etY, logX, logY, tacche = true, griglia = true, assi = 'zero', uguali, nome, tocca, sfondo, className = '', children, margini }: PianoProps) {
   const [ref, largo] = useLargo<HTMLDivElement>()
   const [sopra, setSopra] = useState<HTMLDivElement | null>(null)
+  const [liberi, setLiberi] = useState<SVGGElement | null>(null)
   const svg = useRef<SVGSVGElement>(null)
   const id = useId().replace(/:/g, '')
   const alto = Math.round(Math.max(min, Math.min(max, largo * forma)))
@@ -129,7 +132,7 @@ export function Piano({ x: x0, y: y0, forma = 0.6, max = 420, min = 220, etX, et
   const ax = assi === 'zero' && !logX && x[0] < 0 && x[1] > 0 ? X(0) : m.l
   const ay = assi === 'zero' && !logY && y[0] < 0 && y[1] > 0 ? Y(0) : m.t + h
   return (
-    <C.Provider value={{ X, Y, x, y, dati, sopra, largo, alto }}>
+    <C.Provider value={{ X, Y, x, y, dati, sopra, largo, alto, liberi, dentro: (px, py) => px > m.l - 1 && px < m.l + w + 1 && py > m.t - 1 && py < m.t + h + 1 }}>
       <div ref={ref} className={`relative w-full select-none ${className}`}>
         <svg ref={svg} width={largo} height={alto} viewBox={`0 0 ${largo} ${alto}`} role="img" aria-label={nome} className={`block max-w-full overflow-visible ${tocca ? 'cursor-crosshair' : ''}`} onClick={tocca ? (e) => { const [a, b] = dati(e); if (a >= x[0] && a <= x[1] && b >= y[0] && b <= y[1]) tocca(a, b) } : undefined}>
           <clipPath id={`c${id}`}>
@@ -151,6 +154,8 @@ export function Piano({ x: x0, y: y0, forma = 0.6, max = 420, min = 220, etX, et
           <g clipPath={`url(#c${id})`} data-dentro>
             {children}
           </g>
+          {/* i punti sul bordo del disegno si vedono interi */}
+          <g ref={setLiberi} />
           <g fill="var(--color-lead)" fontSize="13" className="tabular-nums">
             {conX && tx.map((t) => <text key={t} x={X(t)} y={m.t + h + 18} textAnchor="middle">{num(t)}</text>)}
             {conY && ty.map((t) => <text key={t} x={m.l - 7} y={Y(t)} dy="0.34em" textAnchor="end">{num(t)}</text>)}
@@ -197,20 +202,32 @@ export function Tratto({ da, a, colore = 'var(--color-ink)', spesso = 2, tratti,
     </g>
   )
 }
-export function Punto({ x, y, r = 5, colore = 'var(--color-segno)', vuoto, bordo = '#fff' }: { x: number; y: number; r?: number; colore?: string; vuoto?: boolean; bordo?: string }) {
-  const { X, Y } = usePiano()
+/** Con `nelGruppo` resta dove è scritto, per seguire la trasparenza di chi lo contiene. */
+export function Punto({ x, y, r = 5, colore = 'var(--color-segno)', vuoto, bordo = '#fff', nelGruppo }: { x: number; y: number; r?: number; colore?: string; vuoto?: boolean; bordo?: string; nelGruppo?: boolean }) {
+  const { X, Y, liberi, dentro } = usePiano()
   if (!Number.isFinite(x) || !Number.isFinite(y)) return null
-  return <circle cx={X(x)} cy={Y(y)} r={r} fill={vuoto ? '#fff' : colore} stroke={vuoto ? colore : bordo} strokeWidth={vuoto ? 2.4 : 1.6} />
+  const punto = <circle cx={X(x)} cy={Y(y)} r={r} fill={vuoto ? '#fff' : colore} stroke={vuoto ? colore : bordo} strokeWidth={vuoto ? 2.4 : 1.6} />
+  return liberi && !nelGruppo && dentro(X(x), Y(y)) ? createPortal(punto, liberi) : punto
 }
 /** Formula o testo appoggiato in un punto del piano, con il fondo del foglio. */
 export function Nota({ x, y, children, lato = 'su', tex = true, colore, dx = 0, dy = 0, fondo = true }: { x: number; y: number; children: string; lato?: 'su' | 'giu' | 'destra' | 'sinistra' | 'centro'; tex?: boolean; colore?: string; dx?: number; dy?: number; fondo?: boolean }) {
   const { X, Y, sopra, largo, alto } = usePiano()
+  const scritta = useRef<HTMLSpanElement>(null)
+  const [spinta, setSpinta] = useState(0)
+  // vicino ai lati l'etichetta si sposta quanto basta per restare tutta nel disegno
+  useLayoutEffect(() => {
+    const e = scritta.current
+    if (!e) return
+    const l = e.offsetWidth
+    const da = Math.max(12, Math.min(largo - 12, X(x) + dx)) + (lato === 'destra' ? 10 : lato === 'sinistra' ? -10 - l : -l / 2)
+    setSpinta(Math.round(da + l > largo - 2 ? largo - 2 - da - l : da < 2 ? 2 - da : 0))
+  })
   if (!sopra || !Number.isFinite(x) || !Number.isFinite(y)) return null
   const T = { su: 'translate(-50%,calc(-100% - 8px))', giu: 'translate(-50%,8px)', destra: 'translate(10px,-50%)', sinistra: 'translate(calc(-100% - 10px),-50%)', centro: 'translate(-50%,-50%)' }[lato]
   const px = Math.max(12, Math.min(largo - 12, X(x) + dx))
   const py = Math.max(8, Math.min(alto - 8, Y(y) + dy))
   return createPortal(
-    <span className={`absolute whitespace-nowrap rounded px-1 text-[15px] leading-tight ${fondo ? 'bg-white/85' : ''}`} style={{ left: px, top: py, transform: T, color: colore }}>
+    <span ref={scritta} className={`absolute whitespace-nowrap rounded px-1 text-[15px] leading-tight ${fondo ? 'bg-white/85' : ''}`} style={{ left: px + spinta, top: py, transform: T, color: colore }}>
       {tex ? <M>{children}</M> : children}
     </span>,
     sopra,
@@ -225,7 +242,7 @@ export function Maniglia({ x, y, su, nome, passo = 0.1, asse = 'xy', colore = 'v
     const [lx, ly] = [limiti?.x ?? c.x, limiti?.y ?? c.y]
     su(asse === 'y' ? x : Math.max(lx[0], Math.min(lx[1], a)), asse === 'x' ? y : Math.max(ly[0], Math.min(ly[1], b)))
   }
-  return (
+  const presa = (
     <g
       role="slider"
       tabIndex={0}
@@ -257,6 +274,7 @@ export function Maniglia({ x, y, su, nome, passo = 0.1, asse = 'xy', colore = 'v
       <circle cx={c.X(x)} cy={c.Y(y)} r={r} fill={colore} stroke="#fff" strokeWidth="2.2" />
     </g>
   )
+  return c.liberi && c.dentro(c.X(x), c.Y(y)) ? createPortal(presa, c.liberi) : presa
 }
 
 /** Dal poco profondo al profondo, un colore solo. */

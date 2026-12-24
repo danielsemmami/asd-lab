@@ -99,7 +99,8 @@ function ChapterGrid({ onNavigate }: { onNavigate?: () => void }) {
   const loc = useLocation()
   const [hover, setHover] = useState<number | null>(null)
   const [, sec, id] = loc.pathname.split('/')
-  const here = sec === 'capitolo' || sec === 'studia' ? Number(id) : sec === 'algoritmo' ? (algoDi(id)?.chapter ?? null) : null
+  const qui = sec === 'capitolo' || sec === 'studia' ? Number(id) : sec === 'algoritmo' ? algoDi(id)?.chapter : undefined
+  const here = corso.chapters.some((c) => c.n === qui) ? qui! : null
   const shown = hover ?? here
   return (
     <div className="px-1.5" onMouseLeave={() => setHover(null)}>
@@ -346,7 +347,7 @@ export function Layout() {
             </>
           )}
         </AnimatePresence>
-        <main id="contenuto" tabIndex={-1} className="px-4 pb-10 pt-6 outline-none sm:px-6 lg:px-10 lg:pt-8">
+        <main id="contenuto" tabIndex={-1} className="px-4 pb-10 pt-6 outline-none [overflow-x:clip] sm:px-6 lg:px-10 lg:pt-8">
           <Ritorna />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>

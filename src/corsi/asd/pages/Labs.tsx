@@ -26,7 +26,7 @@ export default function Labs() {
     const Icon = lab.icon
     return (
       <div>
-        <Link to="/laboratorio" className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">
+        <Link to="/laboratorio" className="mb-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">
           <ArrowLeft size={16} /> Tutti i laboratori
         </Link>
         <header className="mb-6 flex flex-wrap items-center gap-4">

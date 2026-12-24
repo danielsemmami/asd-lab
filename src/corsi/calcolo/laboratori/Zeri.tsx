@@ -101,7 +101,7 @@ export default function Zeri() {
                 ))}
                 {met === 'secanti' && visti.slice(1).map((q, i) => {
                   const p = i ? visti[i - 1].x : ab[0]
-                  return <g key={i} opacity={i === visti.length - 2 ? 1 : 0.35}><Curva pts={[[p, f(p)], [visti[i].x, f(visti[i].x)], [q.x, 0]]} colore="var(--serie-2)" spesso={2.2} /><Punto x={p} y={f(p)} r={4} colore="var(--color-ink)" /></g>
+                  return <g key={i} opacity={i === visti.length - 2 ? 1 : 0.35}><Curva pts={[[p, f(p)], [visti[i].x, f(visti[i].x)], [q.x, 0]]} colore="var(--serie-2)" spesso={2.2} /><Punto x={p} y={f(p)} r={4} colore="var(--color-ink)" nelGruppo /></g>
                 })}
               </>
             )}

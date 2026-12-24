@@ -1,6 +1,6 @@
 import type { Algorithm, Cell, Tone, TreeView, View } from '../../../lib/types'
 import { ints } from '../../../lib/rng'
-import { INF, Rec, fmt, nums, deposito, insieme } from './common'
+import { INF, Rec, fmt, nums, deposito, insieme, dati } from './common'
 
 /* --------------------------------- Hanoi -------------------------------- */
 export const hanoi: Algorithm = {
@@ -68,7 +68,7 @@ export const restoGreedy: Algorithm = {
   defaults: { R: 389, T: [200, 100, 50, 20, 10, 5, 2, 1] },
   random: (r) => (r.next() < 0.6 ? { R: r.int(30, 499), T: [200, 100, 50, 20, 10, 5, 2, 1] } : { R: r.int(10, 40), T: r.pick([[6, 5, 4, 3], [10, 6, 1], [12, 5, 1], [8, 5, 4]]) }),
   run({ R: R0, T }) {
-    const coins = nums(T, [5, 2, 1]).slice().sort((a, b) => b - a)
+    const coins = dati(T, [5, 2, 1], (x) => x > 0).slice().sort((a, b) => b - a)
     let R = Number(R0) || 1
     const cnt = new Array(coins.length).fill(0)
     const Rr = new Rec()
@@ -120,7 +120,7 @@ export const imbianchino: Algorithm = {
   random: (r) => ({ L: r.int(8, 20), vol: [...new Set(ints(r, r.int(2, 4), 2, 9))] }),
   run({ L, vol }) {
     const Lm = Math.max(1, Math.min(24, Number(L) || 10))
-    const v = nums(vol, [3, 2]).filter((x) => x > 0)
+    const v = dati(vol, [3, 2], (x) => x > 0)
     const m: number[] = new Array(Lm + 1).fill(INF)
     const from: number[] = new Array(Lm + 1).fill(-1)
     m[0] = 0
@@ -206,8 +206,8 @@ export const knapsack: Algorithm = {
     return { p: ints(r, n, 1, 6), v: ints(r, n, 1, 12), P: r.int(5, 10) }
   },
   run({ p, v, P }) {
-    let pp = nums(p, [1, 2])
-    let vv = nums(v, [1, 2])
+    let pp = dati(p, [1, 2]).map((x) => Math.max(1, Math.round(x)))
+    let vv = dati(v, [1, 2])
     const n = Math.min(pp.length, vv.length, 6)
     pp = pp.slice(0, n)
     vv = vv.slice(0, n)
@@ -282,7 +282,7 @@ export const maxSubarray: Algorithm = {
   defaults: { V: [3, -5, 10, 2, -3, 1, 4, -8, 7, -6, -1] },
   random: (r) => ({ V: ints(r, r.int(8, 12), -9, 9) }),
   run({ V }) {
-    const v = nums(V, [1, -2, 3])
+    const v = dati(V, [1, -2, 3])
     const n = v.length
     const S: (number | null)[] = new Array(n).fill(null)
     const R = new Rec()
@@ -290,7 +290,7 @@ export const maxSubarray: Algorithm = {
       kind: 'stack',
       views: [
         { kind: 'array', title: 'V', cells: v.map((x, i) => ({ id: `v${i}`, v: x })), tones: tv, showIndex: true },
-        { kind: 'array', title: 'S[i] = somma massima di un sottovettore che TERMINA in i', key: 'S', cells: S.map((x, i) => ({ id: `s${i}`, v: x ?? '' })), tones: ts, showIndex: true },
+        { kind: 'array', title: 'S[i] = somma massima di un sottovettore che finisce in i', key: 'S', cells: S.map((x, i) => ({ id: `s${i}`, v: x ?? '' })), tones: ts, showIndex: true },
       ],
     })
     S[0] = v[0]
@@ -668,7 +668,7 @@ export const sjf: Algorithm = {
   defaults: { t: [6, 2, 8, 3, 5] },
   random: (r) => ({ t: ints(r, r.int(4, 7), 1, 12) }),
   run({ t }) {
-    const T = nums(t, [3, 1, 2])
+    const T = dati(t, [3, 1, 2])
     const order = T.map((_, i) => i).sort((a, b) => T[a] - T[b] || a - b)
     const R = new Rec()
     const items = (k: number, ord: number[]) => ord.map((i, idx) => ({ id: `j${i}`, label: `J${i + 1}`, len: T[i], tone: (idx < k ? 'done' : idx === k ? 'active' : 'idle') as Tone }))

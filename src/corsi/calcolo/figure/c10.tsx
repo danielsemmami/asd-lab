@@ -127,7 +127,7 @@ export function Newton() {
       <Pick label="Funzione" value={q} onChange={(v) => { setQ(v); setN(1); setX0(FN.find((x) => x.id === v)!.x0) }} options={FN.map((x) => ({ id: x.id, label: `$${x.tex}$` }))} />
       <div className="mt-3">
         <Piano x={s.x} y={s.y} forma={0.58} nome="Grafico della funzione con le tangenti del metodo di Newton">
-          {xs.slice(0, -1).map((x, k) => { const m = s.d(x); const g = (t: number) => s.f(x) + m * (t - x); return <g key={k} opacity={k < xs.length - 4 ? 0.25 : 1}><Tratto da={[x, 0]} a={[x, s.f(x)]} colore="var(--color-lead)" spesso={1.4} tratti="4 4" /><Tratto da={[x, s.f(x)]} a={[xs[k + 1], g(xs[k + 1])]} colore="var(--serie-2)" spesso={2.4} /><Punto x={x} y={s.f(x)} r={4.5} colore="var(--serie-2)" /></g> })}
+          {xs.slice(0, -1).map((x, k) => { const m = s.d(x); const g = (t: number) => s.f(x) + m * (t - x); return <g key={k} opacity={k < xs.length - 4 ? 0.25 : 1}><Tratto da={[x, 0]} a={[x, s.f(x)]} colore="var(--color-lead)" spesso={1.4} tratti="4 4" /><Tratto da={[x, s.f(x)]} a={[xs[k + 1], g(xs[k + 1])]} colore="var(--serie-2)" spesso={2.4} /><Punto x={x} y={s.f(x)} r={4.5} colore="var(--serie-2)" nelGruppo /></g> })}
           {rotto && <Tratto da={[ult - 9, s.f(ult)]} a={[ult + 9, s.f(ult)]} colore="var(--serie-2)" spesso={2.4} />}
           <Curva f={s.f} colore="var(--color-ink)" spesso={3} />
           {xs.slice(1).map((x, k) => <Punto key={k} x={x} y={0} r={k === xs.length - 2 ? 7 : 4} colore={k === xs.length - 2 ? 'var(--color-yellow)' : 'var(--serie-2)'} bordo="var(--color-ink)" />)}
