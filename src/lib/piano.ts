@@ -71,6 +71,12 @@ export function backlog(p: Progress, day = dayKey()): Task[] {
   })
 }
 
+/** Minuti in un giorno di studio, senza contare quelli liberi. */
+export function minutiAlGiorno(piano: PlanDay[]): number {
+  const pieni = piano.filter((d) => d.min > 0)
+  return pieni.length ? Math.round(pieni.reduce((s, d) => s + d.min, 0) / pieni.length) : 0
+}
+
 export function buildPlan(p: Progress, exam: string, today = dayKey()): PlanDay[] {
   const D = daysBetween(today, exam) // giorni utili, oggi compreso
   if (!exam || D <= 0) return []

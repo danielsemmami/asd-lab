@@ -3,7 +3,7 @@ import { Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { ProvaPiano } from '../components/ProvaPiano'
 import { ExamDate, TaskList, leftText, useTodayPlan } from '../components/PlanToday'
-import { buildPlan, type Task } from '../lib/piano'
+import { buildPlan, minutiAlGiorno, type Task } from '../lib/piano'
 import { chInk, chOnInk, medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 
@@ -44,9 +44,9 @@ function GiorniLiberi() {
   return (
     <fieldset className="mt-7">
       <legend className="text-[16px] font-semibold">Giorni in cui non studi</legend>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-2 grid grid-cols-7 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
         {GIORNI.map(([n, nome]) => (
-          <button key={n} type="button" aria-pressed={g.includes(n)} aria-label={nome} onClick={() => cambia(n)} className={`min-h-11 min-w-11 rounded-(--radius-tasto) border-[1.5px] px-3 text-[15.5px] font-semibold ${g.includes(n) ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-edge'}`}>
+          <button key={n} type="button" aria-pressed={g.includes(n)} aria-label={nome} onClick={() => cambia(n)} className={`min-h-11 rounded-(--radius-tasto) border-[1.5px] text-[15.5px] font-semibold sm:px-3 ${g.includes(n) ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-edge'}`}>
             <span className="sm:hidden">{nome.slice(0, 3)}</span>
             <span className="max-sm:hidden">{nome}</span>
           </button>
@@ -63,7 +63,8 @@ export default function Plan() {
   const plan = useMemo(() => buildPlan(p, p.esame, day), [p, day])
   const rest = plan.slice(1)
   const shown = all ? rest : rest.slice(0, 10)
-  const avg = plan.length ? Math.round(plan.reduce((s, d) => s + d.min, 0) / plan.length) : 0
+  const avg = minutiAlGiorno(plan)
+  const liberi = plan.some((d) => !d.min)
   const active = left !== null && left >= 0
 
   return (
@@ -72,7 +73,7 @@ export default function Plan() {
         <div>
           <Testata titolo={active ? leftText(left) : 'Piano di studio'} oggetto="calendario" frasi={['Poco ogni giorno è più facile di tanto tutto insieme.', 'Se salti un giorno, il piano si sistema da solo.', 'Lascia l’ultimo giorno per dormire.']}>
         {active
-              ? `L’esame è ${dt(p.esame, { weekday: 'long', day: 'numeric', month: 'long' })}. ${left > 0 ? `Ti bastano circa ${hours(avg)} al giorno.` : ''}`
+              ? `L’esame è ${dt(p.esame, { weekday: 'long', day: 'numeric', month: 'long' })}. ${left > 0 ? `Ti bastano circa ${hours(avg)} ${liberi ? 'nei giorni in cui studi' : 'al giorno'}.` : ''}`
               : 'Scegli il giorno dell’esame e troverai poche cose da fare ogni giorno. Prima le lezioni e gli esercizi, poi il ripasso, e verso la fine qualche prova completa.'}{' '}
             {active && left > 0 && 'Se salti un giorno non succede niente, il piano si riorganizza da solo.'}
       </Testata>
@@ -81,8 +82,8 @@ export default function Plan() {
         <div className="flex flex-wrap items-end gap-3">
           <ExamDate key={p.esame} />
           {p.esame && (
-            <button onClick={() => patch(() => ({ esame: '' }))} className="btn" aria-label="Togli la data">
-              <Trash2 size={17} />
+            <button onClick={() => patch(() => ({ esame: '' }))} className="btn">
+              <Trash2 size={17} aria-hidden /> <span className="sm:sr-only">Togli la data</span>
             </button>
           )}
         </div>

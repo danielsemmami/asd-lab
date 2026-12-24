@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { BookOpen, Dumbbell, GraduationCap, Layers, ListChecks, NotebookPen, type LucideIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { buildPlan, type Task, type TaskKind } from '../lib/piano'
+import { buildPlan, minutiAlGiorno, type Task, type TaskKind } from '../lib/piano'
 import { chInk, chOnInk, medio } from '../lib/palette'
 import { dayKey, useProgress } from '../lib/progress'
 import { addDays } from '../lib/ripasso'
@@ -20,7 +20,8 @@ export function ProvaPiano() {
   const [scelto, setScelto] = useState(0)
   const esame = addDays(oggi, giorni)
   const piano = useMemo(() => buildPlan(p, esame, oggi), [p, esame, oggi])
-  const media = Math.round(piano.reduce((s, d) => s + d.min, 0) / Math.max(1, piano.length))
+  const media = minutiAlGiorno(piano)
+  const quando = piano.some((d) => !d.min) ? 'nei giorni in cui studi' : 'al giorno'
   const i = Math.min(scelto, piano.length - 1)
   const nome = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })
   // il compito che dà il colore alla giornata è il primo che non sia il ripasso
@@ -30,8 +31,8 @@ export function ProvaPiano() {
       <h2 id="prova-piano" className="font-display text-[clamp(26px,3.6vw,38px)] font-semibold leading-tight">
         E se l’esame fosse tra {giorni} giorni?
       </h2>
-      <p className="mt-2 max-w-[58ch] text-[17px]">Sposta il cursore e guarda come si riempiono le giornate. Verrebbero circa {durata(media)} al giorno.</p>
-      <input type="range" min={5} max={60} value={giorni} onChange={(e) => setGiorni(Number(e.target.value))} aria-label="Giorni che mancano all’esame" aria-valuetext={`${giorni} giorni, circa ${durata(media)} al giorno`} className="mt-5 w-full" />
+      <p className="mt-2 max-w-[58ch] text-[17px]">Sposta il cursore e guarda come si riempiono le giornate. Verrebbero circa {durata(media)} {quando}.</p>
+      <input type="range" min={5} max={60} value={giorni} onChange={(e) => setGiorni(Number(e.target.value))} aria-label="Giorni che mancano all’esame" aria-valuetext={`${giorni} giorni, circa ${durata(media)} ${quando}`} className="mt-5 w-full" />
       <ol className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-2">
         {piano.map((d, k) => {
           const t = guida(d.tasks)
