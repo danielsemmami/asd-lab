@@ -19,6 +19,7 @@ import { RAGIONAMENTI } from './content/ragionamenti'
 import { traguardi } from './content/traguardi'
 import { FIGURE } from './figure'
 import { componi, daId, generators } from './generatori'
+import { GIOCHI } from './giochi/elenco'
 import { LABORATORI } from './laboratori/elenco'
 import { lampo } from './lampo'
 import { makeRng } from '../../lib/rng'
@@ -76,7 +77,7 @@ export const calcolo: Corso = {
   ],
   altreVoci: [],
   figure: FIGURE,
-  giochi: {},
+  giochi: GIOCHI,
   rotte: [
     { path: 'metodi', el: lazy(() => import('./pagine/Metodi')) },
     { path: 'domande', el: lazy(() => import('./pagine/Domande')) },
