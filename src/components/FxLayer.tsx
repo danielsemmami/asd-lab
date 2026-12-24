@@ -215,7 +215,7 @@ export function FxLayer() {
         {live}
       </div>
       {/* XP che volano */}
-      <div className="pointer-events-none fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-6 z-[95] flex flex-col items-end gap-1" aria-hidden>
+      <div className="pointer-events-none fixed bottom-[calc(9.75rem+env(safe-area-inset-bottom))] right-6 z-[95] lg:bottom-24 flex flex-col items-end gap-1" aria-hidden>
         <AnimatePresence>
           {floats.map((f) => (
             <motion.div key={f.id} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }} transition={{ duration: 0.22 }} className="flex items-center gap-2">
@@ -226,7 +226,7 @@ export function FxLayer() {
         </AnimatePresence>
       </div>
       {/* traguardi: si guardano soltanto, i tocchi passano a quello che sta sotto */}
-      <div className="pointer-events-none fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-5 z-[96] lg:bottom-5 flex w-[min(340px,calc(100vw-2.5rem))] flex-col gap-2">
+      <div className="pointer-events-none fixed bottom-[calc(9.25rem+env(safe-area-inset-bottom))] right-5 z-[96] lg:bottom-5 flex w-[min(340px,calc(100vw-2.5rem))] flex-col gap-2">
         <AnimatePresence>
           {toasts.map((t) => {
             return (

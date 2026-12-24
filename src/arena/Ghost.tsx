@@ -1,9 +1,9 @@
 import { COL_MOUSE } from '../lib/tastiera'
 import { motion } from 'framer-motion'
-import { RotateCcw } from 'lucide-react'
+import { ArrowRight, RotateCcw } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ExerciseCard } from '../components/ExerciseCard'
+import { ExerciseCard, type Ripresa } from '../components/ExerciseCard'
 import { FormatArt } from '../components/DalCorso'
 import { Intro, mmss } from '../components/GameKit'
 import { corso } from '../corsi/attivo'
@@ -68,14 +68,18 @@ export function GhostRace() {
   const [qs, setQs] = useState<Q[]>([])
   const [i, setI] = useState(0)
   const [answered, setAnswered] = useState(false)
+  const [finito, setFinito] = useState(false) // risposta giusta, oppure soluzione aperta
   const [penalty, setPenalty] = useState(0)
   const [splits, setSplits] = useState<number[]>([])
   const [flash, setFlash] = useState(0)
   const [rival, setRival] = useState<number[]>(PACER) // fissato alla partenza
   const [hadGhost, setHadGhost] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
-  const clock = useClock(phase === 'play' && !answered, run)
-  const t = clock.t + penalty
+  // il tempo e il fantasma non aspettano: si fermano solo al traguardo, con l'ultima risposta
+  const arrivato = splits.length === N
+  const clock = useClock(phase === 'play' && !arrivato, run)
+  const t = arrivato ? splits[N - 1] : clock.t + penalty
+  const segna = useCallback((r: Ripresa) => setFinito(r.stato === 'ok' || r.stato === 'shown'), [])
 
   const start = useCallback(() => {
     const has = p.ghost.length === N
@@ -131,7 +135,7 @@ export function GhostRace() {
         <p>
           Otto esercizi contro il tuo tempo migliore. {p.ghost.length === N ? <>Da battere c’è <strong>{mmss(p.ghost[N - 1])}</strong>.</> : 'La prima volta l’avversario ci mette 45 secondi a esercizio.'}
         </p>
-        <p className="mt-2">Un errore costa {PENALTY} secondi. Le spiegazioni non contano nel tempo.</p>
+        <p className="mt-2">Un errore costa {PENALTY} secondi. Il tempo scorre sempre, anche mentre leggi le spiegazioni.</p>
       </Intro>
     )
 
@@ -207,7 +211,15 @@ export function GhostRace() {
         </div>
         <Track me={me} ghost={g} hasGhost={hadGhost} />
       </div>
-      {qs[i] && <ExerciseCard key={`${run}-${i}`} ex={qs[i].ex} gen={qs[i].gen} index={i + 1} onResult={onResult} onNext={answered ? next : undefined} />}
+      {qs[i] && <ExerciseCard key={`${run}-${i}`} ex={qs[i].ex} gen={qs[i].gen} index={i + 1} onResult={onResult} onStato={segna} />}
+      {/* col tempo che corre, andare avanti dev'essere sempre a portata: resta in vista anche se la spiegazione è lunga */}
+      {answered && finito && (
+        <div className="pointer-events-none sticky bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-[75] mt-4 flex lg:bottom-5">
+          <button autoFocus={COL_MOUSE} onClick={next} className="btn btn-ink pointer-events-auto">
+            {i + 1 < N ? 'Prossimo esercizio' : 'Vedi il risultato'} <ArrowRight size={17} />
+          </button>
+        </div>
+      )}
     </div>
   )
 }

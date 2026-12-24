@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** Cronometro che avanza solo mentre `running` è vero (si ferma sulle spiegazioni). */
+/** Cronometro che avanza solo mentre `running` è vero. */
 export function useClock(running: boolean, resetKey: unknown = 0) {
   const [t, setT] = useState(0)
   const base = useRef(0)
